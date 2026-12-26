@@ -1,0 +1,30 @@
+import { siteIndexable, siteUrl } from './env';
+
+describe('siteUrl', () => {
+  it('keeps the origin only', () => {
+    expect(siteUrl({ SITE_URL: 'https://edufurther.org/path?x=1' }).href).toBe(
+      'https://edufurther.org/',
+    );
+  });
+
+  it('falls back to localhost off Vercel', () => {
+    expect(siteUrl({}).origin).toBe('http://localhost:3000');
+  });
+
+  it('fails a Vercel build that has no SITE_URL', () => {
+    expect(() => siteUrl({ VERCEL: '1' })).toThrow('SITE_URL is not set');
+  });
+
+  it('refuses plain http on a real host', () => {
+    expect(() => siteUrl({ SITE_URL: 'http://edufurther.org' })).toThrow('https');
+  });
+});
+
+describe('siteIndexable', () => {
+  it('is on only for the exact word true', () => {
+    expect(siteIndexable({ SITE_INDEXABLE: 'true' })).toBe(true);
+    for (const v of [undefined, '', 'false', '1', 'TRUE']) {
+      expect(siteIndexable({ SITE_INDEXABLE: v })).toBe(false);
+    }
+  });
+});

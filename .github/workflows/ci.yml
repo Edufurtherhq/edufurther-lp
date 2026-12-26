@@ -1,0 +1,188 @@
+# Cut down from edufurther-app's ci.yml for a static site.
+#   changes      docs-only PR? (then the heavy jobs skip)
+#   size         over the code reviewer's line limit?
+#   checks       private paths, icons, copy, tokens, types, lint, boundaries,
+#                tests with coverage, build, bundle secrets
+#   page-review  the built site in a real browser: axe, overflow, speed budgets
+#   verify       the required check: green only if all of them are
+
+name: ci
+
+on:
+  push:
+    branches: [main, development]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: '22'
+
+permissions:
+  contents: read
+
+jobs:
+  # A PR that only touches docs needs no build, tests or browser run. Main
+  # always runs everything. Anything that isn't plainly a doc counts as code.
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      code: ${{ steps.diff.outputs.code }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: diff
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT" != "pull_request" ]; then echo "code=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          files=$(git diff --name-only "$BASE" "$HEAD")
+          code=false
+          while IFS= read -r f; do
+            [ -z "$f" ] && continue
+            case "$f" in
+              docs/*|.claude/*|*.md) ;;
+              *) code=true ;;
+            esac
+          done <<< "$files"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          echo "code changed: $code"
+
+  # The GitHub code reviewer skips a PR over its line limit: say so in seconds,
+  # before anyone waits for a review that won't run. Promotions
+  # (development → main) are exempt: they bundle PRs already reviewed.
+  size:
+    if: github.event_name == 'pull_request' && github.head_ref != 'development'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Reviewable size
+        run: node scripts/review-size.mjs "origin/${{ github.base_ref }}" HEAD
+
+  checks:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      # Version comes from package.json "packageManager"; the action refuses two sources.
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check:private
+      - run: pnpm check:icons
+      - run: pnpm check:copy
+      - run: pnpm check:tokens
+      - run: node --test scripts/check-bundle-secrets.test.mjs
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm check:boundaries
+      - run: pnpm test:coverage
+      - run: pnpm build
+      - run: pnpm check:bundle
+
+  page-review:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      # Version comes from package.json "packageManager"; the action refuses two sources.
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      # The browser binary is cached by Playwright's version; the system
+      # libraries it needs are installed every run (they live outside the cache).
+      - name: Playwright version
+        id: pw
+        run: echo "version=$(node -p "require('playwright/package.json').version")" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        id: pw-cache
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.pw.outputs.version }}
+      # Both go through Ubuntu's apt mirrors, which do have outages (11 Nov: DNS
+      # failures hung this step 10 minutes). A time limit and one retry: a
+      # blip passes, an outage fails in minutes and says so.
+      - name: Install the browser and its system libraries
+        timeout-minutes: 11
+        env:
+          CACHED: ${{ steps.pw-cache.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          if [ "$CACHED" = "true" ]; then cmd="install-deps"; else cmd="install --with-deps"; fi
+          for attempt in 1 2; do
+            if timeout 180 pnpm exec playwright $cmd chromium; then exit 0; fi
+            echo "playwright $cmd failed (attempt $attempt); Ubuntu mirrors may be down"
+            sleep 15
+          done
+          # The mirrors are down (11 Nov: over an hour). The runner image ships
+          # Chrome and the libraries it needs, so the browser alone (from
+          # Playwright's own CDN, not apt) runs the same checks; only some
+          # extra fonts may be missing. Said in the run, never silent.
+          echo "::warning::Ubuntu mirrors unreachable: running page-review with the runner's own system libraries."
+          [ "$CACHED" = "true" ] || timeout 180 pnpm exec playwright install chromium
+
+      # A built site: dev-server numbers are not the numbers you ship.
+      - run: pnpm build
+      - run: pnpm start &
+      - name: Wait for the server
+        run: timeout 60 bash -c 'until curl -sf http://localhost:3000 >/dev/null; do sleep 1; done'
+
+      # A route not listed here is a route nobody is measuring.
+      - name: Review pages
+        run: |
+          failed=""
+          for route in / ; do
+            node scripts/review-page.mjs "$route" || failed="$failed $route"
+          done
+          if [ -n "$failed" ]; then echo "failed:$failed"; exit 1; fi
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: page-review
+          path: .review/
+          include-hidden-files: true
+          retention-days: 7
+
+  verify:
+    needs: [changes, size, checks, page-review]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: All gates passed
+        env:
+          CODE: ${{ needs.changes.outputs.code }}
+          CHANGES: ${{ needs.changes.result }}
+          SIZE: ${{ needs.size.result }}
+          CHECKS: ${{ needs.checks.result }}
+          PAGES: ${{ needs.page-review.result }}
+        run: |
+          set -euo pipefail
+          echo "changes=$CHANGES code=$CODE size=$SIZE checks=$CHECKS pages=$PAGES"
+          [ "$CHANGES" = "success" ] || exit 1
+          case "$SIZE" in success|skipped) ;; *) echo "too large for the code reviewer: split the PR"; exit 1 ;; esac
+          if [ "$CODE" = "true" ]; then
+            [ "$CHECKS" = "success" ] && [ "$PAGES" = "success" ] || exit 1
+          fi

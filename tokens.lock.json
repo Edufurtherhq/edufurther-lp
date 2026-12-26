@@ -1,0 +1,13 @@
+{
+  "repo": "Edufurtherhq/edufurther-app",
+  "path": "src/styles/tokens",
+  "commit": "7b3bc3888b74b9cf9f2fffeb243431823923b9b7",
+  "files": {
+    "colors.css": "0bd1ec6bc8b4a7567494452ff69097d556ad1fba12c1d73449f7df35435e3d8d",
+    "typography.css": "941be51b792b2ac88878c2fa255919cc8822fc7fd1b02b4e3dc7df362303a685",
+    "spacing.css": "57dee36324bc35e5e2b83cbc82d6c56fc17d75d3b6956c6e58255e90b6389f16",
+    "elevation.css": "503165c43d01640708c12900d3445f9b5d907dc88d1fe02802bec7e6d148baf0",
+    "fonts.css": "833c5b3027a0ff60f12af89736315fdc722a85ec97c99ef04baff39ef71ca16d",
+    "ours.css": "d8b491f0b6301f17a21b031777a87916ea748ad2ebfa3a705880ee2bc6430c4a"
+  }
+}
