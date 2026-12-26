@@ -22,6 +22,7 @@ export function Icon({ name, size = 20, filled, label, className }: IconProps) {
     <span
       className={cx(styles.icon, filled && styles.filled, className)}
       style={style}
+      translate="no"
       {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })}
     >
       {name}

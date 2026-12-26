@@ -5,7 +5,7 @@ const config: StorybookConfig = {
   addons: ['@storybook/addon-a11y'],
   framework: { name: '@storybook/nextjs-vite', options: {} },
   // The app's self-hosted fonts, served to preview-head.html at /fonts.
-  staticDirs: ['../public', { from: '../src/app/fonts', to: '/fonts' }],
+  staticDirs: [{ from: '../src/app/fonts', to: '/fonts' }],
 };
 
 export default config;
