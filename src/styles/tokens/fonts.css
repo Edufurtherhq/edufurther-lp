@@ -1,0 +1,19 @@
+/* PROVENANCE — DS bundle tokens/fonts.css, imported 2026-09-26; the role names
+   are the DS's. Since 2026-10-10 every role is DM Sans (ADR 0002), and the DS
+   says the same (stacks checked against the live project on 2026-10-12).
+   Inter's gap file comes FIRST: it holds only ₦ and the Yoruba/Igbo/West
+   African letters DM Sans lacks (its unicode-range), and DM Sans's own
+   metric-matched fallback is Arial, which would otherwise draw them. Fonts are
+   self-hosted through next/font/local (app/fonts.ts), as --ff-* variables. */
+:root {
+  --font-text:
+    var(--ff-inter-gaps), var(--ff-dmsans), -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    sans-serif;
+  --font-brand: var(--font-text);
+  --font-ui: var(--font-text);
+  --font-button: var(--font-text);
+  --font-form: var(--font-text);
+  --font-icon: var(--ff-icons), 'Material Symbols Outlined';
+  /* IDs an admin reads or copies (Admin Sessions): the system mono, no web font. */
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}

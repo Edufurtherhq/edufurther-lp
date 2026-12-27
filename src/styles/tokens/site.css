@@ -1,0 +1,5 @@
+/* This site's own tokens. Only a value edufurther-app has no token for goes here;
+   everything else comes from the synced files beside it (tokens.lock.json). */
+:root {
+  --site-gutter: var(--space-6);
+}

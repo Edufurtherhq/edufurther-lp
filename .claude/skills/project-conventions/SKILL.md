@@ -22,6 +22,7 @@ skills; neither is repeated here.
 | Backend and app PRs (B1 to B5, A1) are built by those repos' own sessions. | Owner, 2026-12-26 |
 | A nominee who has not been asked yet gets one personal invite from the team, naming the nominator, with no marketing. Rows are deleted after 90 days. | Owner, 2026-12-26 |
 | The GitHub repo is public. Merging when CI and both reviews pass, and a Vercel staging project hidden from search, need no further word. The domain switch does. | Owner, 2026-12-26 |
+| Analytics count anonymously before an answer and after a decline, as the app does: no cookies, no storage, no identify, no replay. Accept turns on the rest. This replaces PRD 36's rule of nothing before a yes. | Owner, 2026-12-26 |
 
 ## Not decided yet
 - The switch date of edufurther.org from Framer.
@@ -101,8 +102,9 @@ line each, naming the standard followed); Decisions (options weighed and why); V
 
 ## Security and consent
 - Headers in next.config: CSP, frame-ancestors, HSTS, Referrer-Policy.
-- Analytics load only after consent. Non-essential cookies are declined by default. New tracking or
-  cookies are the owner's call.
+- Before a yes, analytics run cookieless only (PostHog cookieless_mode on_reject, opted out by
+  default). Cookies, storage, identify and replay need Accept. New tracking or cookies are the
+  owner's call.
 - Env vars are managed with vercel env and read through one module. NEXT_PUBLIC_ is only for values safe
   in the browser. Never commit .env.
 
