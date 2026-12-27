@@ -1,0 +1,27 @@
+.notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: 18px;
+  border-radius: var(--radius-md);
+  color: var(--navy-900);
+  font-size: var(--text-p-sm);
+}
+.icon {
+  flex: none;
+}
+.danger {
+  background: var(--red-50);
+  box-shadow: inset 0 0 0 var(--border-emphasis) var(--red-500);
+}
+.danger .icon {
+  color: var(--red-500);
+}
+.success {
+  background: var(--green-50);
+  box-shadow: inset 0 0 0 var(--border-emphasis) var(--green-600);
+}
+.success .icon {
+  color: var(--green-600);
+}

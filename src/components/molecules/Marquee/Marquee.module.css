@@ -1,0 +1,112 @@
+.marquee {
+  --marquee-gap: var(--space-5);
+  position: relative;
+  /* A one-line row still has room for its button. */
+  display: grid;
+  min-height: var(--touch-target-min);
+}
+.xl {
+  --marquee-gap: var(--space-16);
+}
+.viewport {
+  /* Clips absolute children too, such as screen reader text. */
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  /* Room for a focus ring inside the clip. */
+  padding-block: var(--space-2);
+  scroll-padding-inline: var(--space-2);
+  overflow: hidden;
+}
+.fade {
+  mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+}
+.track {
+  display: flex;
+  flex: none;
+  width: max-content;
+  min-width: 200%;
+}
+/* The gap is on the end too, so half the track is exactly one set. */
+.set {
+  display: flex;
+  flex: 1 0 auto;
+  align-items: center;
+  justify-content: space-around;
+  gap: var(--marquee-gap);
+  padding-right: var(--marquee-gap);
+}
+.reverse {
+  animation-direction: reverse;
+}
+.marquee[data-paused] .track {
+  animation-play-state: paused;
+}
+/* The row, not its button, or Play would seem to do nothing. Only a real pointer:
+   a phone keeps :hover on whatever was tapped last. */
+@media (hover: hover) {
+  .viewport:hover .track {
+    animation-play-state: paused;
+  }
+}
+/* From the keyboard the row goes back to its start, so any item can be scrolled to. */
+.viewport:has(:focus-visible) .track {
+  animation: none;
+}
+.viewport:has(:focus-visible) {
+  mask-image: none;
+}
+/* Firefox before 121 has no :has: there the row at least stands still. */
+@supports not selector(:has(*)) {
+  .viewport:focus-within .track {
+    animation-play-state: paused;
+  }
+}
+
+/* Out of the way until wanted: under a pointer, on focus, or always on touch. */
+.toggle {
+  position: absolute;
+  right: var(--space-2);
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch-target-min);
+  height: var(--touch-target-min);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--white);
+  box-shadow: var(--shadow-menu);
+  color: var(--ink-900);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}
+.marquee:hover .toggle,
+.marquee[data-paused] .toggle,
+.toggle:focus-visible {
+  opacity: 1;
+}
+@media (hover: none) {
+  .toggle {
+    opacity: 0.9;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .viewport {
+    overflow-x: auto;
+  }
+  .fade {
+    mask-image: none;
+  }
+  .track {
+    min-width: 100%;
+  }
+  .copy,
+  .toggle {
+    display: none;
+  }
+}
