@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { useInView } from '@/lib/motion/useInView';
+import { prefersReducedMotion } from '@/lib/motion/useReducedMotion';
 import styles from './CountUp.module.css';
 
 const DURATION_MS = 2000;
@@ -40,7 +41,7 @@ export function CountUp({
   useEffect(() => {
     const el = ref.current;
     if (!el || inView === null) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (prefersReducedMotion()) return;
     const draw = (n: number) => {
       el.textContent = `${prefix}${format(n, decimals)}${suffix}`;
     };
