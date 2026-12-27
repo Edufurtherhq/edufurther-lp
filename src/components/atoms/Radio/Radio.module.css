@@ -1,0 +1,40 @@
+.line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch-target-min);
+  font-size: var(--text-p-md);
+  cursor: pointer;
+}
+.radio {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border-radius: var(--radius-full);
+  background: var(--white);
+  /* ink-500, not the app's ink-300: a control's edge needs 3:1 (WCAG 1.4.11). */
+  box-shadow: inset 0 0 0 1.5px var(--ink-500);
+  appearance: none;
+  cursor: pointer;
+}
+.radio:checked {
+  background: radial-gradient(circle, var(--action-primary) 4.5px, var(--white) 5px);
+  box-shadow: inset 0 0 0 1.5px var(--action-primary);
+}
+/* The words stay readable: they still say what cannot be picked. */
+.line:has(.radio:disabled) {
+  color: var(--text-tertiary);
+}
+.line:has(.radio:disabled),
+.radio:disabled {
+  cursor: not-allowed;
+}
+.radio:disabled {
+  box-shadow: inset 0 0 0 1.5px var(--ink-300);
+}
+@media (forced-colors: active) {
+  .radio {
+    appearance: auto;
+  }
+}

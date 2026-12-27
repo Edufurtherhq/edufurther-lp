@@ -16,6 +16,7 @@
     "test:coverage": "vitest run --coverage",
     "review:size": "node scripts/review-size.mjs",
     "review:page": "node scripts/review-page.mjs",
+    "review:stories": "node scripts/review-stories.mjs",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "check:private": "node scripts/check-private-paths.mjs",

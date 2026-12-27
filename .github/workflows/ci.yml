@@ -98,7 +98,6 @@ jobs:
       - run: pnpm test:coverage
       - run: pnpm build
       - run: pnpm check:bundle
-      - run: pnpm build-storybook --quiet
 
   page-review:
     needs: changes
@@ -165,6 +164,10 @@ jobs:
             node scripts/review-page.mjs "$route" || failed="$failed $route"
           done
           if [ -n "$failed" ]; then echo "failed:$failed"; exit 1; fi
+
+      # Every component state on its own: axe, errors and overflow, with and without motion.
+      - run: pnpm build-storybook --quiet
+      - run: pnpm review:stories
 
       - uses: actions/upload-artifact@v4
         if: always()

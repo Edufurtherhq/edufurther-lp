@@ -1,0 +1,78 @@
+/* Every shared animation, once. These are global classes, because a CSS module
+   renames any keyframe it mentions. One page's own keyframes stay in its module.
+
+   Everything rests at its final state: with reduced motion, without JavaScript,
+   or before a script runs, the content is simply there. <InView> sets
+   data-inview once it knows. While "false", a reveal goes back to its start, so it
+   plays when seen even if the page had already run it off screen, and a marquee pauses.
+   Only the marquee may run past five seconds, because it has a pause button (WCAG 2.2.2). */
+
+@keyframes ef-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@keyframes ef-word {
+  from {
+    opacity: 0;
+    transform: translateY(0.5em) rotate(4deg);
+    filter: blur(10px);
+  }
+}
+@keyframes ef-char {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes ef-blink {
+  50% {
+    visibility: hidden;
+  }
+}
+@keyframes ef-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes ef-ping {
+  from {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(3);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion-rise {
+    animation: ef-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--motion-delay, 0s) both;
+  }
+  .motion-word {
+    animation: ef-word 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) var(--motion-delay, 0s) both;
+  }
+  .motion-char {
+    animation: ef-char 0.01s linear var(--motion-delay, 0s) both;
+  }
+  .motion-blink {
+    animation: ef-blink 0.9s steps(1) var(--motion-delay, 0s) 5;
+  }
+  .motion-marquee {
+    animation: ef-marquee var(--motion-speed, 45s) linear infinite;
+  }
+  .motion-ping {
+    animation: ef-ping 1.8s ease-out 2 both;
+  }
+  [data-inview='false'] :is(.motion-rise, .motion-word, .motion-char, .motion-ping) {
+    animation-name: none;
+    opacity: 0;
+  }
+  [data-inview='false'] .motion-blink {
+    animation-name: none;
+  }
+  [data-inview='false'] .motion-marquee {
+    animation-play-state: paused;
+  }
+}
