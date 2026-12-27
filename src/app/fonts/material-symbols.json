@@ -14,13 +14,17 @@
     "close",
     "content_copy",
     "edit_note",
+    "error",
+    "expand_more",
     "explore",
     "fact_check",
     "flight_takeoff",
     "forum",
     "handshake",
     "help",
+    "pause",
     "person_add",
+    "play_arrow",
     "schedule",
     "school",
     "science",
@@ -32,5 +36,5 @@
     "waving_hand",
     "workspace_premium"
   ],
-  "sha256": "50517f0732cbfc2b8ca1b512949e2dfec775bc2f16a7aec70f08a9fd19269211"
+  "sha256": "e1f36a0823eaf907b2f1a05f4dce16f0796521311b10a19e221c2f87efd5ae0d"
 }

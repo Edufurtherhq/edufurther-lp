@@ -1,0 +1,27 @@
+import type { ReactNode } from 'react';
+import { cx } from '@/lib/utils/cx';
+import { Icon } from '../Icon/Icon';
+import type { IconName } from '../Icon/iconNames';
+import { LiveDot } from '../LiveDot/LiveDot';
+import styles from './Chip.module.css';
+
+type ChipProps = {
+  /**
+   * mint: outlined topic on navy. dark: solid navy. blue: soft blue.
+   * soon, soon-on-dark: "Coming soon". live: a mint pill on navy.
+   */
+  tone: 'mint' | 'dark' | 'blue' | 'soon' | 'soon-on-dark' | 'live';
+  icon?: IconName;
+  children: ReactNode;
+};
+
+/** A small label. It never does anything when pressed. */
+export function Chip({ tone, icon, children }: ChipProps) {
+  return (
+    <span className={cx(styles.chip, styles[tone])}>
+      {tone === 'live' && <LiveDot tone="mint" />}
+      {icon && <Icon name={icon} size={16} />}
+      {children}
+    </span>
+  );
+}

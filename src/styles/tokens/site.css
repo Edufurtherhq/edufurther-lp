@@ -1,5 +1,30 @@
 /* This site's own tokens. Only a value edufurther-app has no token for goes here;
    everything else comes from the synced files beside it (tokens.lock.json). */
 :root {
-  --site-gutter: var(--space-6);
+  --site-gutter: clamp(var(--space-4), 4vw, var(--space-6));
+  --site-max: 1264px;
+
+  /* Section headings: bigger than any app heading, and fluid. */
+  --text-section: clamp(2.5rem, 4.8vw, 4.25rem);
+  --lh-section: 1;
+  --ls-section: -0.045em;
+  --ls-eyebrow: 0.08em;
+
+  /* The search call to action, taller and rounder than the DS button. */
+  --button-h-pill: 52px;
+
+  /* Lines and tints on the navy sections (design literals). */
+  --navy-line: #2c4a63;
+  --mint-tint: rgba(103, 253, 176, 0.16);
+  --navy-tint: rgba(9, 22, 35, 0.08);
+  --live-dot: #12b76a;
+  --shadow-pill: 0 1px 2px rgba(16, 25, 40, 0.06);
+}
+
+@media (max-width: 640px) {
+  :root {
+    --site-gutter: var(--space-5);
+    --text-section: 2.25rem;
+    --lh-section: 1.04;
+  }
 }

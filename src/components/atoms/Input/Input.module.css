@@ -1,0 +1,53 @@
+.field {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--input-h-lg);
+  padding: 0 var(--space-4);
+  border: var(--border-hairline) solid var(--border-default);
+  border-radius: var(--radius-md);
+  background: var(--surface-card);
+  color: var(--text-primary);
+  /* 16px at every width, or iOS zooms the page into the field. */
+  font-size: var(--text-p-md);
+  transition: border-color var(--duration-fast) var(--ease-standard);
+}
+.field:hover {
+  border-color: var(--ink-400);
+}
+.field:focus-visible {
+  /* Transparent, so forced-colors mode still draws it. */
+  outline: var(--focus-ring-width) solid transparent;
+  border-color: var(--border-focus);
+  box-shadow: var(--field-focus-shadow);
+}
+.field[aria-invalid='true'] {
+  border-color: var(--border-danger);
+}
+.textarea {
+  padding: var(--space-4);
+  line-height: var(--lh-p);
+  resize: vertical;
+}
+.selectWrap {
+  position: relative;
+  display: block;
+}
+.select {
+  padding-right: var(--space-12);
+  appearance: none;
+  cursor: pointer;
+}
+.select:has(option[value='']:checked) {
+  color: var(--text-placeholder);
+}
+.select option {
+  color: var(--text-primary);
+}
+.arrow {
+  position: absolute;
+  top: 50%;
+  right: var(--space-4);
+  color: var(--ink-500);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
