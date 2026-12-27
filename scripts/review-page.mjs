@@ -7,6 +7,7 @@
  *   node scripts/review-page.mjs /posts
  *   node scripts/review-page.mjs /posts --states     # force the failure path
  *   node scripts/review-page.mjs /posts --base http://localhost:5173
+ *   node scripts/review-page.mjs /posts --no-axe     # skip the accessibility scan
  *
  * At each width (390px and 1440px) it captures:
  *   - a full-page screenshot
@@ -38,11 +39,11 @@
  *
  * Exit codes:
  *   0  everything within budget, no errors, no a11y violations
- *   1  something failed — budget exceeded, console error, overflow, a11y
+ *   1  something failed — budget exceeded, console error, overflow, a11y, an
+ *      accessibility scan that did not run, or --states with nothing to force
  *   2  could not run (no Playwright, no server, bad arguments)
  *
- * Playwright and @axe-core/playwright are optional. Without them the script
- * degrades and says which part it skipped rather than failing silently.
+ * --base beats REVIEW_BASE_URL, which beats package.json.
  */
 
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -53,11 +54,13 @@ const CWD = process.cwd();
 const argv = process.argv.slice(2);
 
 const DEFAULTS = {
-  baseUrl: process.env.REVIEW_BASE_URL || 'http://localhost:3000',
+  baseUrl: 'http://localhost:3000',
   widths: [390, 1440],
   outDir: '.review',
   height: 900,
   budgets: { lcpMs: 2500, cls: 0.1, jsKb: 250, totalKb: 1000 },
+  // What --states answers with a 500 (set "stateRoutes" for an API elsewhere). Only the browser's own requests can be forced.
+  stateRoutes: ['**/api/**', '**/graphql'],
   // Paths whose console noise is not yours. Kept short on purpose.
   ignoreConsole: ['favicon.ico', 'Download the React DevTools'],
 };
@@ -71,13 +74,15 @@ function die(msg, code = 2) {
 
 const flags = new Set(argv.filter((a) => a.startsWith('--')));
 const positional = [];
+let askedBase = process.env.REVIEW_BASE_URL;
 for (let i = 0; i < argv.length; i++) {
   if (argv[i] === '--base') {
-    DEFAULTS.baseUrl = argv[++i];
+    askedBase = argv[++i];
+    if (!askedBase) die('--base needs a URL.');
     continue;
   }
   if (argv[i].startsWith('--base=')) {
-    DEFAULTS.baseUrl = argv[i].slice(7);
+    askedBase = argv[i].slice(7);
     continue;
   }
   if (argv[i].startsWith('--')) continue;
@@ -89,6 +94,7 @@ if (!route.startsWith('/')) die(`route must start with "/" — got "${route}"`);
 
 const FORCE_STATES = flags.has('--states');
 const JSON_OUT = flags.has('--json');
+const NO_AXE = flags.has('--no-axe');
 
 // ---------------------------------------------------------------- config ----
 
@@ -102,6 +108,7 @@ try {
 const cfg = {
   ...DEFAULTS,
   ...userCfg,
+  ...(askedBase ? { baseUrl: askedBase } : {}),
   budgets: { ...DEFAULTS.budgets, ...(userCfg.budgets ?? {}) },
   ignoreConsole: [...DEFAULTS.ignoreConsole, ...(userCfg.ignoreConsole ?? [])],
 };
@@ -125,11 +132,15 @@ try {
   );
 }
 
+// A scan that quietly did not run would read as a clean one, so only --no-axe skips it.
 let AxeBuilder = null;
-try {
-  ({ default: AxeBuilder } = await import('@axe-core/playwright'));
-} catch {
-  skipped.push('axe accessibility scan (@axe-core/playwright not installed)');
+if (NO_AXE) skipped.push('axe accessibility scan (--no-axe)');
+else {
+  try {
+    ({ default: AxeBuilder } = await import('@axe-core/playwright'));
+  } catch {
+    die('@axe-core/playwright is not installed. Add it, or pass --no-axe to skip the scan.');
+  }
 }
 
 const launchOpts = {};
@@ -152,7 +163,9 @@ try {
 
 /**
  * Web Vitals, collected in the page. LCP and CLS only — INP requires a real
- * interaction and a fabricated zero is worse than an absence.
+ * interaction and a fabricated zero is worse than an absence. CLS is the worst
+ * session window, as Core Web Vitals defines it: shifts less than 1s apart, in
+ * a window of 5s at most.
  */
 const VITALS_SCRIPT = `
   window.__vitals = { lcp: null, cls: 0 };
@@ -162,9 +175,15 @@ const VITALS_SCRIPT = `
     }).observe({ type: 'largest-contentful-paint', buffered: true });
   } catch {}
   try {
+    let sum = 0, first = 0, last = 0;
     new PerformanceObserver((list) => {
       for (const e of list.getEntries()) {
-        if (!e.hadRecentInput) window.__vitals.cls += e.value;
+        if (e.hadRecentInput) continue;
+        const same = sum > 0 && e.startTime - last < 1000 && e.startTime - first < 5000;
+        if (!same) { sum = 0; first = e.startTime; }
+        sum += e.value;
+        last = e.startTime;
+        window.__vitals.cls = Math.max(window.__vitals.cls, sum);
       }
     }).observe({ type: 'layout-shift', buffered: true });
   } catch {}
@@ -248,6 +267,9 @@ function makeWeightTracker(page) {
 
 // ------------------------------------------------------------------ review ---
 
+/** A guard against a page whose focus never wraps, far above any real page. */
+const MAX_STOPS = 1000;
+
 async function reviewWidth(width) {
   const result = {
     width,
@@ -259,6 +281,8 @@ async function reviewWidth(width) {
     focusStops: [],
     focusIssues: [],
     a11y: null,
+    a11yError: null,
+    forced: 0,
     vitals: null,
     weight: null,
     budgetFailures: [],
@@ -281,16 +305,24 @@ async function reviewWidth(width) {
 
   const weight = makeWeightTracker(page);
 
+  // Chromium's "Failed to load resource" text leaves the URL out; it is in the location.
+  const ignored = (...texts) =>
+    cfg.ignoreConsole.some((frag) => texts.some((text) => text.includes(frag)));
+  const forced = new Set();
+
   page.on('console', (msg) => {
     if (msg.type() !== 'error' && msg.type() !== 'warning') return;
     const text = msg.text();
-    if (cfg.ignoreConsole.some((frag) => text.includes(frag))) return;
+    const from = msg.location().url ?? '';
+    if (ignored(text, from)) return;
+    if (forced.has(from) && text.startsWith('Failed to load resource')) return;
     if (msg.type() === 'error') result.consoleErrors.push(text.slice(0, 300));
   });
   page.on('pageerror', (err) => {
     result.consoleErrors.push(`uncaught: ${err.message}`.slice(0, 300));
   });
   page.on('requestfailed', async (req) => {
+    if (ignored(req.url())) return;
     const reason = req.failure()?.errorText ?? '';
     // Chromium answers a fetch with an empty body (a 204) and then reports the
     // same request as ERR_ABORTED: the page got its answer, so it isn't a
@@ -312,7 +344,7 @@ async function reviewWidth(width) {
     });
   });
   page.on('response', (res) => {
-    if (res.status() >= 400) {
+    if (res.status() >= 400 && !forced.has(res.url()) && !ignored(res.url())) {
       result.badRequests.push({ url: res.url(), status: res.status() });
     }
   });
@@ -320,8 +352,13 @@ async function reviewWidth(width) {
   // --states forces the failure path so the three non-success states are
   // actually looked at. They are the states the design gave you nothing for.
   if (FORCE_STATES) {
-    await page.route('**/api/**', (r) => r.fulfill({ status: 500, body: '{"error":"forced"}' }));
-    await page.route('**/graphql', (r) => r.fulfill({ status: 500, body: '{"errors":[]}' }));
+    for (const pattern of cfg.stateRoutes) {
+      await page.route(pattern, (r) => {
+        forced.add(r.request().url());
+        result.forced += 1;
+        return r.fulfill({ status: 500, body: '{"error":"forced"}' });
+      });
+    }
   }
 
   try {
@@ -370,8 +407,29 @@ async function reviewWidth(width) {
   await page.evaluate(() => {
     document.body.setAttribute('tabindex', '-1');
     document.body.focus();
+    // How each element looks at rest, so a resting shadow is not taken for a ring.
+    window.__lookOf = (el) =>
+      [null, '::before', '::after'].map((pseudo) => {
+        const s = getComputedStyle(el, pseudo);
+        const clear = /^(?:transparent|rgba\(.*,\s*0\))$/.test(s.outlineColor);
+        const outlined = s.outlineStyle !== 'none' && s.outlineWidth !== '0px' && !clear;
+        return [outlined ? s.outline : '', s.boxShadow, s.borderColor, s.borderWidth].join('|');
+      });
+    window.__atRest = new WeakMap();
+    for (const el of document.querySelectorAll('body *')) window.__atRest.set(el, __lookOf(el));
+    window.__hasRing = (el) => {
+      const now = window.__lookOf(el);
+      const rest = window.__atRest.get(el);
+      if (rest) return now.some((look, i) => look !== rest[i]);
+      // Rendered since the snapshot: only an outline or a shadow can be read as a ring.
+      return now.some((look) => !/^\|(?:none)?\|/.test(look));
+    };
   });
-  for (let i = 0; i < 40; i++) {
+  for (let i = 0; ; i++) {
+    if (i === MAX_STOPS) {
+      result.focusIssues.push(`focus trace stopped at ${MAX_STOPS} stops; the rest is unchecked`);
+      break;
+    }
     await page.keyboard.press('Tab');
     const stop = await page.evaluate(() => {
       const el = document.activeElement;
@@ -383,6 +441,10 @@ async function reviewWidth(width) {
       const seen = el.hasAttribute('data-review-focus');
       el.setAttribute('data-review-focus', '');
       const s = getComputedStyle(el);
+      const inner = [...el.querySelectorAll('img[alt], [aria-label]')]
+        .map((n) => n.getAttribute('aria-label') || n.getAttribute('alt') || '')
+        .join(' ')
+        .trim();
       const r = el.getBoundingClientRect();
       const labelledBy = (el.getAttribute('aria-labelledby') || '')
         .split(/\s+/)
@@ -394,6 +456,8 @@ async function reviewWidth(width) {
         labelledBy ||
         (el.id ? document.querySelector(`label[for="${el.id}"]`)?.textContent : '') ||
         el.textContent?.trim().slice(0, 40) ||
+        inner ||
+        el.getAttribute('title') ||
         el.getAttribute('placeholder') ||
         '';
       return {
@@ -401,7 +465,7 @@ async function reviewWidth(width) {
         role: el.getAttribute('role') || '',
         name: (name || '').replace(/\s+/g, ' ').trim(),
         seen,
-        ring: [s.outlineStyle, s.outlineWidth, s.boxShadow].join('|'),
+        ring: window.__hasRing(el),
         offscreen: r.width === 0 || r.height === 0,
         visible: s.visibility !== 'hidden' && s.display !== 'none',
       };
@@ -409,8 +473,12 @@ async function reviewWidth(width) {
     if (!stop) break;
     if (stop.seen) break; // wrapped back to a stop already traced
 
-    const noRing = stop.ring.startsWith('none|0px|none') || stop.ring === 'none|0px|none';
-    if (noRing) {
+    if (!stop.ring) {
+      // A ring that fades in is not there yet on the first look.
+      await page.waitForTimeout(250);
+      stop.ring = await page.evaluate(() => window.__hasRing(document.activeElement));
+    }
+    if (!stop.ring) {
       result.focusIssues.push(
         `no visible focus ring: <${stop.tag}${stop.role ? ` role=${stop.role}` : ''}>` +
           `${stop.name ? ` "${stop.name}"` : ''}`,
@@ -441,7 +509,7 @@ async function reviewWidth(width) {
         target: v.nodes[0]?.target?.join(' ') ?? '',
       }));
     } catch (err) {
-      skipped.push(`axe scan at ${width}px (${err.message})`);
+      result.a11yError = err.message;
     }
   }
 
@@ -482,18 +550,30 @@ await browser.close();
 // ---------------------------------------------------------------- report ----
 
 const kb = (b) => Math.round(b / 1024);
-let failed = false;
+
+/** Decided from the results, so every output format exits the same way. */
+const hasFailed = (r) =>
+  Boolean(r.fatal || r.overflow || r.a11yError) ||
+  [r.consoleErrors, r.badRequests, r.focusIssues, r.a11y ?? [], r.budgetFailures].some(
+    (items) => items.length > 0,
+  );
+// A forced failure that reached no request tested nothing.
+const nothingForced = FORCE_STATES && results.every((r) => r.forced === 0);
+const failed = nothingForced || results.some(hasFailed);
 
 if (JSON_OUT) {
-  writeFileSync(join(outDir, 'review.json'), JSON.stringify({ route, results, skipped }, null, 2));
-  process.stdout.write(`${JSON.stringify({ route, results, skipped }, null, 2)}\n`);
+  mkdirSync(outDir, { recursive: true });
+  writeFileSync(
+    join(outDir, 'review.json'),
+    JSON.stringify({ route, failed, results, skipped }, null, 2),
+  );
+  process.stdout.write(`${JSON.stringify({ route, failed, results, skipped }, null, 2)}\n`);
 } else {
   process.stdout.write(`\nreview-page ${route}${FORCE_STATES ? '  (forced failure state)' : ''}\n`);
   for (const r of results) {
     process.stdout.write(`\n  ${r.width}px — ${r.url}\n`);
     if (r.fatal) {
       process.stdout.write(`    FATAL  ${r.fatal}\n`);
-      failed = true;
       continue;
     }
     process.stdout.write(`    screenshot      ${r.screenshot}\n`);
@@ -518,7 +598,6 @@ if (JSON_OUT) {
         process.stdout.write(`    ${label.padEnd(15)} none\n`);
         return;
       }
-      failed = true;
       process.stdout.write(`    ${label.padEnd(15)} ${items.length}\n`);
       for (const it of items.slice(0, 10)) {
         process.stdout.write(`      - ${fmt(it)}\n`);
@@ -530,7 +609,6 @@ if (JSON_OUT) {
     line('bad requests', r.badRequests, (x) => `${x.status}  ${x.url}`);
 
     if (r.overflow) {
-      failed = true;
       const c = r.overflow.culprit;
       process.stdout.write(
         `    overflow        ${r.overflow.by}px horizontal` +
@@ -547,7 +625,9 @@ if (JSON_OUT) {
     }
     line('focus issues', r.focusIssues);
 
-    if (r.a11y === null) {
+    if (r.a11yError) {
+      process.stdout.write(`    axe             FAILED TO RUN  ${r.a11yError}\n`);
+    } else if (r.a11y === null) {
       process.stdout.write('    axe             skipped\n');
     } else {
       line(
@@ -558,6 +638,13 @@ if (JSON_OUT) {
     }
 
     line('over budget', r.budgetFailures);
+  }
+
+  if (nothingForced) {
+    process.stdout.write(
+      '\n  FAILED: --states forced nothing. The page made no browser request matching\n' +
+        `  ${cfg.stateRoutes.join(', ')}, so its failure state was never shown.\n`,
+    );
   }
 
   if (skipped.length) {

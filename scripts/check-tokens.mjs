@@ -24,13 +24,24 @@ if (files.length === 0) {
   process.exit(2);
 }
 
-const DECL = /^\s*(--[\w-]+)\s*:\s*(#[0-9a-fA-F]{3,8})\s*;/gm;
+const DECL = /(?<![\w-])(--[\w-]+)\s*:\s*(#[0-9a-fA-F]{3,8})\s*(?=[;}])/g;
+
+/** One spelling per colour: #FFF, #ffff and #ffffffff are all #ffffff. */
+function canonical(hex) {
+  let digits = hex.slice(1).toLowerCase();
+  if (digits.length <= 4) digits = [...digits].map((d) => d + d).join('');
+  return `#${digits.length === 8 && digits.endsWith('ff') ? digits.slice(0, 6) : digits}`;
+}
+
+/** Comments blanked, line breaks kept so line numbers still hold. */
+const withoutComments = (css) => css.replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, ' '));
+
 const byValue = new Map();
 for (const f of files) {
-  const src = readFileSync(join(DIR, f), 'utf8');
+  const src = withoutComments(readFileSync(join(DIR, f), 'utf8'));
   for (const m of src.matchAll(DECL)) {
     const line = src.slice(0, m.index).split('\n').length;
-    const hex = m[2].toLowerCase();
+    const hex = canonical(m[2]);
     if (!byValue.has(hex)) byValue.set(hex, []);
     byValue.get(hex).push(`${f}:${line} ${m[1]}`);
   }

@@ -2,7 +2,7 @@
 /**
  * check-bundle-secrets.mjs — no secret ships in the client bundle.
  *
- *   node scripts/check-bundle-secrets.mjs            # scans .next/static, dist, build, out
+ *   node scripts/check-bundle-secrets.mjs            # scans what a build sends to browsers
  *   node scripts/check-bundle-secrets.mjs some/dir   # scans the given directories
  *
  * Anything behind NEXT_PUBLIC_ is in every browser, and removing the variable
@@ -29,10 +29,10 @@ import { listFiles } from './lib/files.mjs';
 
 /** Plain patterns: a match is a secret. */
 export const PATTERNS = [
-  { kind: 'Stripe key', re: /sk_live_|sk_test_/ },
+  { kind: 'Stripe key', re: /sk_live_|sk_test_|rk_(?:live|test)_[A-Za-z0-9]{10,}/ },
   { kind: 'private key', re: /-----BEGIN [A-Z ]*PRIVATE KEY-----/ },
   { kind: 'AWS access key', re: /AKIA[0-9A-Z]{16}/ },
-  { kind: 'GitHub token', re: /gh[pousr]_[A-Za-z0-9]{20,}/ },
+  { kind: 'GitHub token', re: /gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}/ },
   // The SDK's own `sb_secret_` literals end at the quote or the ellipsis; a real
   // key carries a long body.
   { kind: 'Supabase secret key', re: /sb_secret_[A-Za-z0-9_-]{20,}/ },
@@ -67,12 +67,20 @@ export function scanText(text) {
 // grep -I's rule: a NUL byte near the start means binary, not text.
 const isBinary = (buf) => buf.subarray(0, 8000).includes(0);
 
+// Under .next/server only prerendered pages and their data reach a visitor; the
+// JavaScript beside them stays on the server and may hold what a browser may not.
+const SERVER_DIR = /(?:^|[\\/])\.next[\\/]server(?:[\\/]|$)/;
+const SENT_TO_BROWSER = /\.(?:html|rsc|body|json)$/;
+const MANIFEST = /manifest\.json$|\.nft\.json$/;
+const isSent = (path) =>
+  !SERVER_DIR.test(path) || (SENT_TO_BROWSER.test(path) && !MANIFEST.test(path));
+
 /** Scan every text file under `dirs`: { files, findings: [{ file, kinds }] }. */
 export function scanDirs(dirs) {
   let files = 0;
   const findings = [];
   for (const dir of dirs) {
-    for (const file of listFiles(dir)) {
+    for (const file of listFiles(dir, { keep: isSent })) {
       const buf = readFileSync(file);
       if (isBinary(buf)) continue;
       files += 1;
@@ -83,7 +91,7 @@ export function scanDirs(dirs) {
   return { files, findings };
 }
 
-const DEFAULT_DIRS = ['.next/static', 'dist', 'build', 'out'];
+const DEFAULT_DIRS = ['.next/static', '.next/server', 'dist', 'build', 'out'];
 
 function main(argv) {
   const asked = argv.length ? argv : DEFAULT_DIRS;

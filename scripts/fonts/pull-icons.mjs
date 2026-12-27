@@ -28,7 +28,15 @@ const sheet = await fetch(css, { headers: { 'user-agent': UA } }).then((r) => {
 // The subset URL is a `…/l/font?kit=…` query, marked format('woff2').
 const url = sheet.match(/url\((https:[^)]+)\) format\('woff2'\)/)?.[1];
 if (!url) throw new Error('No woff2 URL in the Google Fonts response.');
-const font = Buffer.from(await fetch(url).then((r) => r.arrayBuffer()));
+const font = Buffer.from(
+  await fetch(url).then((r) => {
+    if (!r.ok) throw new Error(`Google Fonts file: HTTP ${r.status}`);
+    return r.arrayBuffer();
+  }),
+);
+// An error page saved as the font would be fingerprinted and pass check:icons.
+if (font.toString('latin1', 0, 4) !== 'wOF2')
+  throw new Error('Google Fonts did not return a woff2 file.');
 
 writeFileSync(`${OUT}.woff2`, font);
 writeFileSync(

@@ -20,9 +20,10 @@
  *     same. A regex looking inside quotes misses every one of them, which is
  *     exactly how the first pass at this list came back two short.
  *
- * So the file is walked once, tracking whether each character is in code, a
- * comment, a string or a template literal. Comments are the only place an em
- * dash is allowed; everywhere else is something a user can end up reading.
+ * So each file is parsed, and only strings, template text and JSX text are
+ * read. Comments never are, so an em dash is allowed there and nowhere else.
+ * The HTML entities and the JavaScript escape reach the user as the same
+ * character, so they count too.
  *
  * SKIPPED, deliberately: tests, stories and the mock API routes. Those hold
  * fixture content standing in for what a *person typed* (a mentee's
@@ -32,10 +33,11 @@
 import { readFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { listFiles } from './lib/files.mjs';
+import { jsxTextIn, lineAt, parseSource, stringsIn } from './lib/source.mjs';
 
 const ROOT = process.cwd();
 const SRC = join(ROOT, 'src');
-const EM_DASH = '—';
+const EM_DASH = /—|&mdash;|&#0*8212;|&#x0*2014;|\\u\{?0*2014\}?/gi;
 
 /** Fixture content: what a person typed, not the product's voice. */
 const isFixture = (p) =>
@@ -46,54 +48,14 @@ const isFixture = (p) =>
 const walk = (dir) =>
   listFiles(dir, { keep: (full, name) => /\.[jt]sx?$/.test(name) && !isFixture(full) });
 
-/**
- * Every em dash that is not inside a comment, with its line number.
- * A single pass over the characters, because only the surrounding state tells
- * a comment apart from JSX text apart from a string.
- */
-function offences(src) {
-  const found = [];
-  let line = 1;
-  let state = 'code'; // code | line-comment | block-comment | ' | " | `
-  for (let i = 0; i < src.length; i++) {
-    const c = src[i];
-    const next = src[i + 1];
-    if (c === '\n') line++;
-
-    if (state === 'line-comment') {
-      if (c === '\n') state = 'code';
-      continue;
-    }
-    if (state === 'block-comment') {
-      if (c === '*' && next === '/') {
-        state = 'code';
-        i++;
-      }
-      continue;
-    }
-    if (state === "'" || state === '"' || state === '`') {
-      if (c === '\\') {
-        i++;
-        continue;
-      }
-      if (c === state) state = 'code';
-      else if (c === EM_DASH) found.push(line);
-      continue;
-    }
-    // code, which includes JSX text between tags
-    if (c === '/' && next === '/') {
-      state = 'line-comment';
-      i++;
-    } else if (c === '/' && next === '*') {
-      state = 'block-comment';
-      i++;
-    } else if (c === "'" || c === '"' || c === '`') {
-      state = c;
-    } else if (c === EM_DASH) {
-      found.push(line);
-    }
-  }
-  return found;
+/** The line of every em dash a user can read. */
+function offences(file, src) {
+  const tree = parseSource(file, src);
+  return [...stringsIn(tree), ...jsxTextIn(tree)]
+    .flatMap(({ raw, start }) =>
+      [...raw.matchAll(EM_DASH)].map((m) => lineAt(tree, start + m.index)),
+    )
+    .sort((a, b) => a - b);
 }
 
 const files = walk(SRC);
@@ -103,9 +65,9 @@ if (files.length === 0)
 const bad = [];
 for (const file of files) {
   const src = readFileSync(file, 'utf8');
-  if (!src.includes(EM_DASH)) continue; // the common case, no walk needed
+  if (src.search(EM_DASH) < 0) continue; // the common case, no parse needed
   const lines = src.split('\n');
-  for (const n of offences(src)) {
+  for (const n of offences(file, src)) {
     bad.push(
       `  ${relative(ROOT, file).split(sep).join('/')}:${n}  ${lines[n - 1].trim().slice(0, 96)}`,
     );
