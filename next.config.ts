@@ -1,7 +1,6 @@
 import type { NextConfig } from 'next';
 import { REDIRECTS } from './src/content/redirects';
-import { siteIndexable, siteIsDev, siteUrl } from './src/lib/config/env';
-import { appUrl } from './src/lib/config/publicEnv';
+import { appUrl, siteIndexable, siteIsDev, siteUrl } from './src/lib/config/env';
 import { securityHeaders } from './src/lib/config/securityHeaders';
 
 // Checked here so a missing or malformed address fails the build.

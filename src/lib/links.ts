@@ -1,4 +1,4 @@
-import { appUrl } from '@/lib/config/publicEnv';
+import { appUrl } from '@/lib/config/env';
 
 /** Every address a page links to. No component types a URL of its own. */
 export const ROLES = ['mentee', 'mentor', 'partner'] as const;

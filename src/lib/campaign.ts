@@ -1,4 +1,4 @@
-import { appUrl } from '@/lib/config/publicEnv';
+import { appUrl } from '@/lib/config/env';
 
 const KEYS = ['utm_source', 'utm_medium', 'utm_campaign'] as const;
 const MAX_LENGTH = 100;

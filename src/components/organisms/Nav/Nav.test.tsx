@@ -1,12 +1,10 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { renderToString } from 'react-dom/server';
 import type { PageKey } from '@/lib/links';
+import { rememberRole } from '@/lib/rememberedRole';
 import { Nav } from './Nav';
 
-afterEach(() => {
-  localStorage.clear();
-  vi.restoreAllMocks();
-});
+afterEach(() => rememberRole(null));
 
 const join = (name: string) => screen.getByRole('link', { name });
 const SIGNUP = 'https://app.edufurther.org/signup?role=';
@@ -43,31 +41,23 @@ describe('Nav', () => {
     expect(join('Join as a mentee')).toHaveAttribute('href', `${SIGNUP}mentee`);
   });
 
-  it('updates an open Home when a pill is opened in a new tab, here or in another', () => {
+  it('updates an open Home when a pill is opened in a new tab', () => {
     render(<Nav active="home" />);
     const mentor = screen.getByRole('link', { name: 'Mentor' });
     fireEvent(mentor, new MouseEvent('auxclick', { bubbles: true, button: 2 }));
     expect(join('Join EduFurther')).toHaveAttribute('href', `${SIGNUP}mentee`);
     fireEvent(mentor, new MouseEvent('auxclick', { bubbles: true, button: 1 }));
     expect(join('Join EduFurther')).toHaveAttribute('href', `${SIGNUP}mentor`);
-
-    localStorage.setItem('ef_role', 'mentee');
-    fireEvent(window, new StorageEvent('storage'));
-    expect(join('Join EduFurther')).toHaveAttribute('href', `${SIGNUP}mentee`);
   });
 
-  it('works with storage blocked, and on the server', () => {
-    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
-      throw new Error('blocked');
-    });
-    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
-      throw new Error('blocked');
-    });
+  it('stores nothing, and renders on the server', () => {
     render(<Nav active="home" />);
     const pill = screen.getByRole('link', { name: 'Partner' });
     pill.addEventListener('click', (e) => e.preventDefault());
     fireEvent.click(pill);
     expect(join('Join EduFurther')).toHaveAttribute('href', `${SIGNUP}mentee`);
+    expect(localStorage).toHaveLength(0);
+    expect(document.cookie).toBe('');
     expect(renderToString(<Nav active="home" />)).toContain('role=mentee');
   });
 });
