@@ -57,6 +57,12 @@
 .viewport:has(:focus-visible) {
   mask-image: none;
 }
+/* Firefox before 121 has no :has: there the row at least stands still. */
+@supports not selector(:has(*)) {
+  .viewport:focus-within .track {
+    animation-play-state: paused;
+  }
+}
 
 /* Out of the way until wanted: under a pointer, on focus, or always on touch. */
 .toggle {

@@ -30,6 +30,15 @@ describe('CopyButton', () => {
     expect(screen.getByRole('status')).toBeEmptyDOMElement();
   });
 
+  it('an earlier failure never overwrites a later success', async () => {
+    clipboard(vi.fn().mockRejectedValueOnce(new Error('denied')).mockResolvedValue(undefined));
+    render(<CopyButton value="x" what="your link" />);
+    await press();
+    await press();
+    await wait(100);
+    expect(screen.getByRole('status')).toHaveTextContent('Copied');
+  });
+
   it.each([
     ['the browser refuses', () => Promise.reject(new Error('denied'))],
     ['there is no clipboard', undefined],

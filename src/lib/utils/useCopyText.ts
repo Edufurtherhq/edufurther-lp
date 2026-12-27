@@ -12,17 +12,19 @@ export type CopyState = 'idle' | 'copied' | 'failed';
 export function useCopyText(resetMs: number) {
   const [state, setState] = useState<CopyState>('idle');
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const mounted = useRef(true);
-  useEffect(() => {
-    mounted.current = true;
-    return () => {
-      mounted.current = false;
+  /** Only the latest try may report; leaving the page ends them all. */
+  const attempt = useRef(0);
+  useEffect(
+    () => () => {
+      attempt.current += 1;
       clearTimeout(timer.current);
-    };
-  }, []);
+    },
+    [],
+  );
 
   const copy = useCallback(
     async (text: string) => {
+      const mine = (attempt.current += 1);
       let outcome: CopyState = 'copied';
       clearTimeout(timer.current);
       // So a second failure in a row is still a change on screen.
@@ -34,8 +36,7 @@ export function useCopyText(resetMs: number) {
         outcome = 'failed';
         await new Promise((done) => setTimeout(done, 100));
       }
-      if (!mounted.current) return;
-      clearTimeout(timer.current);
+      if (mine !== attempt.current) return;
       setState(outcome);
       if (outcome === 'copied') timer.current = setTimeout(() => setState('idle'), resetMs);
     },

@@ -1,4 +1,4 @@
-import { act, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { mockReducedMotion } from '@/test/intersection';
 import { Marquee } from './Marquee';
@@ -36,6 +36,18 @@ describe('Marquee', () => {
     act(() => link.focus());
     viewport.scrollLeft = 200;
     act(() => link.blur());
+    expect(viewport.scrollLeft).toBe(0);
+  });
+
+  it('while paused, stays where it was scrolled to; Play sends it back', async () => {
+    mockReducedMotion(false);
+    const { container } = render(row);
+    const viewport = container.querySelector('.viewport')!;
+    await userEvent.click(screen.getByRole('button', { name: 'Pause: Schools' }));
+    viewport.scrollLeft = 200;
+    fireEvent.scroll(viewport);
+    expect(viewport.scrollLeft).toBe(200);
+    await userEvent.click(screen.getByRole('button', { name: 'Play: Schools' }));
     expect(viewport.scrollLeft).toBe(0);
   });
 

@@ -40,8 +40,10 @@ export function Marquee({
   const [paused, setPaused] = useState(false);
   // The browser can scroll the clipped row (focus, find in page, a dragged selection).
   // Left there, the loop would show its empty end.
-  const settle = (viewport: HTMLElement) => {
-    if (!reduced && !viewport.querySelector(':focus-visible')) viewport.scrollLeft = 0;
+  const viewport = useRef<HTMLDivElement>(null);
+  const settle = () => {
+    const el = viewport.current;
+    if (el && !reduced && !el.querySelector(':focus-visible')) el.scrollLeft = 0;
   };
   return (
     <div
@@ -52,13 +54,15 @@ export function Marquee({
       data-paused={paused || undefined}
     >
       <div
+        ref={viewport}
         className={cx(styles.viewport, fade && styles.fade)}
         onFocus={(e) => {
           if (e.target.matches(':focus-visible'))
             e.target.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
         }}
-        onBlur={(e) => settle(e.currentTarget)}
-        onScroll={(e) => settle(e.currentTarget)}
+        onBlur={settle}
+        // While paused, what the visitor searched for or dragged to stays in view.
+        onScroll={paused ? undefined : settle}
         // A row that scrolls must be reachable by keyboard; one that moves need not be.
         {...(reduced ? { tabIndex: 0, role: 'group', 'aria-label': label } : {})}
       >
@@ -77,7 +81,10 @@ export function Marquee({
         type="button"
         className={styles.toggle}
         aria-label={`${paused ? 'Play' : 'Pause'}: ${label}`}
-        onClick={() => setPaused((p) => !p)}
+        onClick={() => {
+          if (paused) settle();
+          setPaused(!paused);
+        }}
       >
         <Icon name={paused ? 'play_arrow' : 'pause'} size={20} />
       </button>
