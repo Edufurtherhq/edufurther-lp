@@ -64,6 +64,15 @@ textarea::placeholder {
   outline-offset: var(--focus-ring-offset);
 }
 
+/* The small uppercase label above a title or a list. Each use sets its own colour. */
+.eyebrow {
+  font-size: var(--text-caption-sm);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--ls-caption-sm);
+  line-height: var(--lh-caption);
+  text-transform: uppercase;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;

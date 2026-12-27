@@ -19,9 +19,15 @@ if (paths.length === 0) throw new Error('render-og: the sitemap lists no pages.'
 mkdirSync('public/og', { recursive: true });
 const browser = await chromium.launch();
 try {
-  const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
+  const page = await browser.newPage();
   for (const path of paths) {
     await page.goto(new URL(path, base).href, { waitUntil: 'networkidle' });
+    const size = await page.evaluate(() =>
+      ['width', 'height'].map((side) =>
+        Number(document.querySelector(`meta[property="og:image:${side}"]`).content),
+      ),
+    );
+    await page.setViewportSize({ width: size[0], height: size[1] });
     const out = await page.evaluate(async () => {
       const meta = (name) => document.querySelector(`meta[property="og:${name}"]`).content;
       const card = document.createElement('div');
@@ -32,8 +38,10 @@ try {
       logo.src = '/brand/edufurther-logo-630.png';
       logo.style.cssText = 'height:48px;align-self:flex-start;filter:brightness(0) invert(1)';
       const title = document.createElement('p');
-      title.textContent = meta('title').replace(/^EduFurther: | · EduFurther$/g, '');
-      title.textContent = title.textContent[0].toUpperCase() + title.textContent.slice(1);
+      // The logo already says the name.
+      const name = meta('site_name');
+      const text = meta('title').replace(`${name}: `, '').replace(` · ${name}`, '');
+      title.textContent = text[0].toUpperCase() + text.slice(1);
       title.style.cssText =
         'max-width:960px;font-size:84px;font-weight:700;line-height:1.04;letter-spacing:-0.04em;text-wrap:balance';
       const bar = document.createElement('div');

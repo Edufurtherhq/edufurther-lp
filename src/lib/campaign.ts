@@ -14,11 +14,14 @@ export function readCampaign(search: string): URLSearchParams {
   return tags;
 }
 
-/** The same link with the tags added. Any address outside the app is left alone. */
+/** The same link with the tags added, for the app and this site's other pages. Any other address is left alone. */
 export function withCampaign(href: string, tags: URLSearchParams): string {
   if (!URL.canParse(href)) return href;
   const url = new URL(href);
-  if (url.origin !== appUrl()) return href;
+  const { origin, pathname } = window.location;
+  // A link within this page must stay a jump, not become a reload.
+  const ours = url.origin === origin && url.pathname !== pathname;
+  if (!ours && url.origin !== appUrl()) return href;
   tags.forEach((value, key) => {
     if (!url.searchParams.has(key)) url.searchParams.set(key, value);
   });
@@ -27,7 +30,8 @@ export function withCampaign(href: string, tags: URLSearchParams): string {
 
 /**
  * Sign-up still knows which campaign a visitor came from. Pages are static, so
- * the tags are added as a link is used. They live in memory: nothing is stored.
+ * the tags are added as a link is used, so a page opened in a new tab has them
+ * too. They live in memory: nothing is stored.
  */
 export function carryCampaign(): () => void {
   const tags = readCampaign(window.location.search);

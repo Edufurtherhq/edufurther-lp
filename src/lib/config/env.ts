@@ -1,6 +1,8 @@
+import { httpsOrigin } from './httpsOrigin';
+
 /**
- * The one place this site reads its environment. Server only: nothing here is
- * NEXT_PUBLIC_, so no value can reach the browser bundle.
+ * Server settings. Nothing here is NEXT_PUBLIC_, so no value can reach the
+ * browser bundle. What the browser may know is in publicEnv.ts.
  */
 type Env = Record<string, string | undefined>;
 
@@ -11,11 +13,7 @@ export function siteUrl(env: Env = process.env): URL {
     if (env.VERCEL) throw new Error('SITE_URL is not set for this Vercel environment.');
     return new URL('http://localhost:3000');
   }
-  const url = new URL(raw);
-  if (url.protocol !== 'https:' && url.hostname !== 'localhost') {
-    throw new Error('SITE_URL must be https.');
-  }
-  return new URL(url.origin);
+  return new URL(httpsOrigin(raw, 'SITE_URL'));
 }
 
 /** Running under `next dev`, whose tooling needs a looser policy than any build. */

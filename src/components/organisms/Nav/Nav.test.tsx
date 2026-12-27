@@ -43,6 +43,19 @@ describe('Nav', () => {
     expect(join('Join as a mentee')).toHaveAttribute('href', `${SIGNUP}mentee`);
   });
 
+  it('updates an open Home when a pill is opened in a new tab, here or in another', () => {
+    render(<Nav active="home" />);
+    const mentor = screen.getByRole('link', { name: 'Mentor' });
+    fireEvent(mentor, new MouseEvent('auxclick', { bubbles: true, button: 2 }));
+    expect(join('Join EduFurther')).toHaveAttribute('href', `${SIGNUP}mentee`);
+    fireEvent(mentor, new MouseEvent('auxclick', { bubbles: true, button: 1 }));
+    expect(join('Join EduFurther')).toHaveAttribute('href', `${SIGNUP}mentor`);
+
+    localStorage.setItem('ef_role', 'mentee');
+    fireEvent(window, new StorageEvent('storage'));
+    expect(join('Join EduFurther')).toHaveAttribute('href', `${SIGNUP}mentee`);
+  });
+
   it('works with storage blocked, and on the server', () => {
     vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
       throw new Error('blocked');

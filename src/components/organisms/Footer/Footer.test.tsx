@@ -18,6 +18,14 @@ describe('Footer', () => {
     expect(screen.getByRole('link', { name: 'FAQ' })).toHaveAttribute('href', '/mentees#faq');
   });
 
+  it('has the log-in the nav drops on phones', () => {
+    render(<Footer active="home" />);
+    expect(screen.getByRole('link', { name: 'Log in' })).toHaveAttribute(
+      'href',
+      'https://app.edufurther.org/login',
+    );
+  });
+
   it('names the support address in full', () => {
     render(<Footer active="home" />);
     expect(screen.getByRole('link', { name: 'support@edufurther.org' })).toHaveAttribute(

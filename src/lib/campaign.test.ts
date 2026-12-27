@@ -17,6 +17,13 @@ describe('campaign tags', () => {
     expect(withCampaign('/mentees', tags)).toBe('/mentees');
   });
 
+  it('reaches a page opened in a new tab, and leaves a jump within the page alone', () => {
+    const here = window.location.href;
+    const other = new URL('/mentors', here).href;
+    expect(withCampaign(other, tags)).toBe(`${other}?utm_source=news`);
+    expect(withCampaign(`${here}#faq`, tags)).toBe(`${here}#faq`);
+  });
+
   it('follows a visitor to another page, then lets go', () => {
     window.history.replaceState(null, '', '/?utm_source=news');
     const stop = carryCampaign();

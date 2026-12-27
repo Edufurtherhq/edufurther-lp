@@ -29,7 +29,7 @@ export function SectionHeader({
   const parts = typeof title === 'string' ? [title] : title;
   return (
     <div className={cx(styles.header, styles[align], styles[tone])}>
-      {eyebrow && <p className={styles.eyebrow}>{eyebrow}</p>}
+      {eyebrow && <p className={cx('eyebrow', styles.eyebrow)}>{eyebrow}</p>}
       <Heading id={id} className={styles.title}>
         {parts.map((part, i) => (
           // The space sits between the spans: at the start of one it is dropped from the name.

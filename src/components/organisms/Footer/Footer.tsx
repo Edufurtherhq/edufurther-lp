@@ -3,7 +3,8 @@ import type { ReactNode } from 'react';
 import { Logo } from '@/components/atoms/Logo/Logo';
 import { RolePills } from '@/components/molecules/RolePills/RolePills';
 import { TOOLS } from '@/content/tools';
-import { faq, LEGAL, SOCIAL, SUPPORT_EMAIL, support, type PageKey } from '@/lib/links';
+import { faq, LEGAL, login, SOCIAL, SUPPORT_EMAIL, support, type PageKey } from '@/lib/links';
+import { cx } from '@/lib/utils/cx';
 import styles from './Footer.module.css';
 import { Wordmark } from './Wordmark';
 
@@ -12,7 +13,7 @@ const [emailName, emailHost] = SUPPORT_EMAIL.split('@');
 function Column({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div>
-      <h2 className={styles.heading}>{title}</h2>
+      <h2 className={cx('eyebrow', styles.heading)}>{title}</h2>
       <ul className={styles.list}>{children}</ul>
     </div>
   );
@@ -43,6 +44,8 @@ export function Footer({ active }: { active: PageKey }) {
 
         <div className={styles.columns}>
           <Column title="Get help">
+            {/* The nav drops its own on phones. */}
+            <Item href={login()}>Log in</Item>
             <Item href={faq(active)}>FAQ</Item>
             <Item href={support()}>
               {/* A narrow column breaks after the @, never mid-word. */}

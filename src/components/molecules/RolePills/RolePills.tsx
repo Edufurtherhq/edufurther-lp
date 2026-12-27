@@ -20,7 +20,7 @@ type RolePillsProps = {
 export function RolePills({ label, active, tone = 'light', className }: RolePillsProps) {
   return (
     <nav aria-label={label} className={cx(styles.nav, styles[tone], className)}>
-      <span className={styles.label}>I’m a</span>
+      <span className={cx('eyebrow', styles.label)}>I’m a</span>
       <ul className={styles.group}>
         {ROLES.map((role) => (
           <li key={role} className={styles.item}>
@@ -29,6 +29,8 @@ export function RolePills({ label, active, tone = 'light', className }: RolePill
               className={styles.pill}
               aria-current={role === active ? 'page' : undefined}
               onClick={() => rememberRole(role)}
+              // The middle button: opened in a new tab, chosen all the same.
+              onAuxClick={(e) => e.button === 1 && rememberRole(role)}
             >
               {LABELS[role]}
             </Link>
