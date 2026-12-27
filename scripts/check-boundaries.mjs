@@ -2,7 +2,7 @@
 /**
  * check-boundaries.mjs — the mechanical half of the frontend standards.
  *
- * Three rules, zero dependencies:
+ * Three rules, read from the syntax tree (TypeScript is the only dependency):
  *
  *   1. No component imports the generated API client.
  *      One contract change should touch one directory, not thirty components.
@@ -37,6 +37,7 @@
 import { readFileSync, statSync, existsSync } from 'node:fs';
 import { join, relative, dirname, resolve, sep, posix } from 'node:path';
 import { listFiles, packageConfig } from './lib/files.mjs';
+import { importsIn, lineAt, ownerName, parseSource, stringsIn } from './lib/source.mjs';
 
 // ---------------------------------------------------------------- config ----
 
@@ -151,10 +152,10 @@ function walk(dir) {
 function globToRe(glob) {
   const escaped = glob
     .replace(/[.+^${}()|[\]\\]/g, '\\$&')
-    .replace(/\*\*\//g, '\u0000')
+    .replace(/\?/g, '[^/]') // before **/ expands, which writes ? of its own
+    .replace(/\*\*\//g, '\x00')
     .replace(/\*/g, '[^/]*')
-    .replace(/\u0000/g, '(?:.*/)?')
-    .replace(/\?/g, '[^/]');
+    .replaceAll('\x00', '(?:.*/)?');
   return new RegExp(`^${escaped}$`);
 }
 
@@ -168,7 +169,10 @@ function levelOf(relPath) {
   for (let i = 0; i < Math.min(parts.length, 2); i++) {
     if (PAGE_DIRS.includes(parts[i])) return { level: PAGE_LEVEL, name: parts[i] };
   }
-  for (const part of parts) {
+  // Level names count only under components/: lib/layout.ts is a plain helper.
+  const from = parts.indexOf('components');
+  if (from < 0) return null;
+  for (const part of parts.slice(from + 1)) {
     if (Object.hasOwn(LEVELS, part)) return { level: LEVELS[part], name: part };
   }
   return null;
@@ -177,21 +181,6 @@ function levelOf(relPath) {
 const LEVEL_NAMES = { 1: 'atom', 2: 'molecule', 3: 'organism', 4: 'template', 5: 'page' };
 
 // --------------------------------------------------------------- imports ----
-
-// Matches static imports, `export ... from`, and dynamic import() — enough
-// without pulling in a parser. Template-literal specifiers are not resolvable
-// statically and are skipped on purpose.
-const IMPORT_RE =
-  /(?:^|[\s;])(?:import|export)\s+(?:[\s\S]*?\sfrom\s*)?['"]([^'"]+)['"]|(?:^|[^.\w])import\s*\(\s*['"]([^'"]+)['"]\s*\)|require\s*\(\s*['"]([^'"]+)['"]\s*\)/g;
-
-function importsOf(source) {
-  const found = [];
-  for (const m of source.matchAll(IMPORT_RE)) {
-    const spec = m[1] ?? m[2] ?? m[3];
-    if (spec) found.push(spec);
-  }
-  return found;
-}
 
 /**
  * Resolve an import specifier to a repo-relative posix path, or null when it is
@@ -226,21 +215,34 @@ function within(relPath, dirs, rootRel) {
 
 // ------------------------------------------------------------- hex rule -----
 
-// Six- and three-digit hex, with optional alpha. Requires a word boundary
-// before the # so `#fff` in a URL fragment or an id selector is not flagged.
-const HEX_RE = /#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})\b/g;
+// Three, four, six or eight digits, not glued to a word before the #.
+const HEX_RE = /(?<![\w&/#])#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})(?![\w-])/g;
+
+// Values that are addresses or ids, where a # is never a colour.
+const NOT_COLOUR = new Set(['href', 'xlinkHref', 'src', 'id', 'htmlFor', 'url', 'to', 'path']);
+
+// "Order #100" is a number in a sentence; "1px solid #333" is a colour. For a #
+// followed by three or four digits only, what comes before it decides.
+const CSS_BEFORE = /(?:^|[(,:[]|\b(?:solid|dashed|dotted|double)|\d(?:px|rem|em|%)?)\s*$/;
+
+/** Raw colours in a file's strings, as { hex, line }. Comments and JSX text never count. */
+function rawColours(tree) {
+  const found = [];
+  for (const { node, raw, start } of stringsIn(tree)) {
+    if (NOT_COLOUR.has(ownerName(node))) continue;
+    for (const m of raw.matchAll(HEX_RE)) {
+      const before = raw.slice(1, m.index);
+      if (/^#\d{3,4}$/.test(m[0]) && !CSS_BEFORE.test(before)) continue;
+      found.push({ hex: m[0], line: lineAt(tree, start + m.index) });
+    }
+  }
+  return found;
+}
 
 // Colours that are not design decisions. Pure black/white in a box-shadow or an
 // overlay is a mechanism, not a brand token, and flagging it trains people to
 // ignore the checker.
 const HEX_ALLOWLIST = new Set(['#000', '#fff', '#000000', '#ffffff', '#0000', '#00000000']);
-
-function stripCommentsAndImports(source) {
-  return source
-    .replace(/\/\*[\s\S]*?\*\//g, '')
-    .replace(/(^|[^:])\/\/[^\n]*/g, '$1')
-    .replace(/^\s*(?:import|export)[^\n]*from[^\n]*$/gm, '');
-}
 
 // ------------------------------------------------------------------ main ----
 
@@ -284,10 +286,6 @@ function report(rule, file, line, message) {
   violations.push({ rule, file, line, message });
 }
 
-function lineOf(source, index) {
-  return source.slice(0, index).split('\n').length;
-}
-
 for (const file of files) {
   let source;
   try {
@@ -296,20 +294,20 @@ for (const file of files) {
     fail(`cannot read ${file}: ${err.message}`);
   }
 
+  const tree = parseSource(file, source);
   const here = levelOf(file);
   const isComponentish = here !== null && here.level < PAGE_LEVEL;
 
   // ---- rule 1 + 2 + vendor seams, per import
-  for (const spec of importsOf(source)) {
+  for (const { spec, line } of importsIn(tree)) {
     const resolved = resolveSpec(spec, file, rootRel);
 
     // rule 1 — only the page fetches data. Everything below it receives props.
     if (isComponentish && resolved && within(resolved, config.clientModules, rootRel)) {
-      const idx = source.indexOf(spec);
       report(
         'client-import',
         file,
-        idx >= 0 ? lineOf(source, idx) : 1,
+        line,
         `${LEVEL_NAMES[here.level]} imports the generated API client (${spec}). ` +
           `Only the page fetches; pass the data down.`,
       );
@@ -320,11 +318,10 @@ for (const file of files) {
     for (const [mod, allowed] of Object.entries(config.vendorSeams)) {
       const isMod = spec === mod || spec.startsWith(`${mod}/`);
       if (isMod && !within(file, allowed, rootRel)) {
-        const idx = source.indexOf(spec);
         report(
           'vendor-seam',
           file,
-          idx >= 0 ? lineOf(source, idx) : 1,
+          line,
           `imports ${spec} outside its seam. Allowed only in: ${allowed.join(', ')}.`,
         );
       }
@@ -334,11 +331,10 @@ for (const file of files) {
     if (here && resolved) {
       const there = levelOf(resolved);
       if (there && there.level > here.level) {
-        const idx = source.indexOf(spec);
         report(
           'upward-import',
           file,
-          idx >= 0 ? lineOf(source, idx) : 1,
+          line,
           `${LEVEL_NAMES[here.level]} imports a ${LEVEL_NAMES[there.level]} (${spec}). ` +
             `A level that reaches up can no longer render in isolation.`,
         );
@@ -348,18 +344,16 @@ for (const file of files) {
 
   // ---- rule 3 — no raw hex in components
   if (isComponentish && !within(file, config.allowRawHex, rootRel)) {
-    const body = stripCommentsAndImports(source);
     const seen = new Set();
-    for (const m of body.matchAll(HEX_RE)) {
-      const hex = m[0].toLowerCase();
-      if (HEX_ALLOWLIST.has(hex) || seen.has(hex)) continue;
-      seen.add(hex);
-      const idx = source.indexOf(m[0]);
+    for (const { hex, line } of rawColours(tree)) {
+      const key = hex.toLowerCase();
+      if (HEX_ALLOWLIST.has(key) || seen.has(key)) continue;
+      seen.add(key);
       report(
         'raw-hex',
         file,
-        idx >= 0 ? lineOf(source, idx) : 1,
-        `raw colour ${m[0]}. A literal is a copy no design update will reach — ` +
+        line,
+        `raw colour ${hex}. A literal is a copy no design update will reach — ` +
           `use a token. Legitimate exceptions go in "allowRawHex".`,
       );
     }

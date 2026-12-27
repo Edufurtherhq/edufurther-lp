@@ -58,6 +58,33 @@ test('the existing patterns still fire', () => {
   assert.deepEqual(scanText('AKIA' + 'ABCDEFGHIJKLMNOP'), ['AWS access key']);
 });
 
+test('restricted Stripe keys and fine-grained GitHub tokens are caught', () => {
+  assert.deepEqual(scanText(inBundle('rk_' + 'live_' + randomBytes(12).toString('hex'))), [
+    'Stripe key',
+  ]);
+  assert.deepEqual(scanText(inBundle('github_' + 'pat_' + randomBytes(20).toString('hex'))), [
+    'GitHub token',
+  ]);
+});
+
+test('a prerendered page is scanned; the server code beside it is not', () => {
+  const root = mkdtempSync(join(tmpdir(), 'bundle-'));
+  const app = join(root, '.next', 'server', 'app');
+  try {
+    mkdirSync(app, { recursive: true });
+    writeFileSync(join(app, 'index.html'), inBundle(fakeSecretKey()));
+    writeFileSync(join(app, 'index.rsc'), inBundle(fakeSecretKey()));
+    writeFileSync(join(app, 'page.js'), inBundle(fakeSecretKey()));
+    const { findings } = scanDirs([join(root, '.next', 'server')]);
+    assert.deepEqual(findings.map((f) => f.file).sort(), [
+      join(app, 'index.html'),
+      join(app, 'index.rsc'),
+    ]);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 test('scanDirs names the file and skips binaries', () => {
   const dir = mkdtempSync(join(tmpdir(), 'bundle-'));
   try {
