@@ -4,7 +4,9 @@ import { Logo } from '@/components/atoms/Logo/Logo';
 import { RolePills } from '@/components/molecules/RolePills/RolePills';
 import { TOOLS } from '@/content/tools';
 import { faq, LEGAL, login, SOCIAL, SUPPORT_EMAIL, support, type PageKey } from '@/lib/links';
+import { posthogKey } from '@/lib/config/env';
 import { cx } from '@/lib/utils/cx';
+import { CookieChoices } from './CookieChoices';
 import styles from './Footer.module.css';
 import { Wordmark } from './Wordmark';
 
@@ -79,6 +81,11 @@ export function Footer({ active }: { active: PageKey }) {
                 {label}
               </Item>
             ))}
+            {posthogKey() && (
+              <li>
+                <CookieChoices className={styles.link} />
+              </li>
+            )}
           </Column>
         </div>
 

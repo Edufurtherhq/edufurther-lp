@@ -1,11 +1,12 @@
 import type { NextConfig } from 'next';
 import { REDIRECTS } from './src/content/redirects';
-import { appUrl, siteIndexable, siteIsDev, siteUrl } from './src/lib/config/env';
+import { appUrl, posthogHosts, siteIndexable, siteIsDev, siteUrl } from './src/lib/config/env';
 import { securityHeaders } from './src/lib/config/securityHeaders';
 
 // Checked here so a missing or malformed address fails the build.
 siteUrl();
 appUrl();
+posthogHosts();
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
@@ -20,8 +21,12 @@ const nextConfig: NextConfig = {
     imageSizes: [48, 96, 256],
     minimumCacheTTL: 2678400,
   },
+  // PostHog's addresses end in a slash, which Next would redirect away. Every
+  // other address still gets that redirect, below.
+  skipTrailingSlashRedirect: true,
   async redirects() {
-    return REDIRECTS;
+    const withoutSlash = '/:path((?!ingest/).+)';
+    return [{ source: `${withoutSlash}/`, destination: '/:path', permanent: true }, ...REDIRECTS];
   },
   async headers() {
     const headers = securityHeaders({

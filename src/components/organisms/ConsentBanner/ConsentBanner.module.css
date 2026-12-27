@@ -1,0 +1,89 @@
+/* Fixed, so nothing on the page moves when it shows or goes. */
+.banner {
+  position: fixed;
+  z-index: 20;
+  right: var(--space-4);
+  bottom: calc(var(--space-4) + env(safe-area-inset-bottom));
+  left: var(--space-4);
+  display: flex;
+  max-width: 760px;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-6);
+  border-radius: var(--radius-2xl);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-modal);
+  color: var(--ink-700);
+  font-size: var(--text-p-sm);
+}
+.close {
+  position: absolute;
+  top: var(--space-1);
+  right: var(--space-1);
+  display: grid;
+  width: var(--touch-target-min);
+  height: var(--touch-target-min);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--ink-700);
+  cursor: pointer;
+  place-items: center;
+}
+.close:hover {
+  background: var(--surface-muted);
+}
+.lead {
+  padding-right: var(--space-6);
+}
+.title {
+  color: var(--ink-900);
+  font-weight: var(--weight-semibold);
+}
+.links {
+  display: inline-flex;
+  gap: var(--space-2);
+  white-space: nowrap;
+}
+.link {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-link);
+  cursor: pointer;
+  font-weight: var(--weight-semibold);
+  text-decoration: underline;
+}
+/* The tap area, without spreading the lines apart. */
+.link::after {
+  position: absolute;
+  content: '';
+  inset: -10px 0;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}
+
+/* Focus never lands behind the card (WCAG 2.4.11), and the footer clears it. */
+:global(html):has(.banner) {
+  scroll-padding-bottom: var(--consent-h, 0);
+}
+:global(body):has(.banner) :global(footer) {
+  padding-bottom: var(--consent-h, 0);
+}
+
+@media (max-width: 760px) {
+  .banner {
+    padding: var(--space-3) var(--space-4);
+  }
+  .actions > * {
+    flex: 1;
+    white-space: nowrap;
+  }
+}

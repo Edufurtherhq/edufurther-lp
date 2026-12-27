@@ -60,7 +60,10 @@
   white-space: nowrap;
 }
 .link {
+  border: 0;
+  background: none;
   color: var(--ink-300);
+  cursor: pointer;
 }
 .link:hover {
   color: var(--white);
