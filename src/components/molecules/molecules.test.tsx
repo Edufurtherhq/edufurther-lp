@@ -35,8 +35,8 @@ it('Notice: danger interrupts, success waits', () => {
       <Notice tone="success">Good</Notice>
     </>,
   );
-  expect(screen.getByRole('alert')).toHaveTextContent('Bad');
-  expect(screen.getByRole('status')).toHaveTextContent('Good');
+  expect(screen.getAllByRole('alert').map((r) => r.textContent)).toEqual(['Baderror', '']);
+  expect(screen.getAllByRole('status').map((r) => r.textContent)).toEqual(['', 'Goodcheck_circle']);
 });
 
 it('Notice: its region is there before the message, so the message is announced', () => {
@@ -45,6 +45,12 @@ it('Notice: its region is there before the message, so the message is announced'
   expect(region).toBeEmptyDOMElement();
   rerender(<Notice tone="success">Sent</Notice>);
   expect(region).toHaveTextContent('Sent');
+  // A change of tone fills the other region, which was there too.
+  const alert = screen.getByRole('alert');
+  rerender(<Notice tone="danger">Failed</Notice>);
+  expect(screen.getByRole('alert')).toBe(alert);
+  expect(alert).toHaveTextContent('Failed');
+  expect(region).toBeEmptyDOMElement();
 });
 
 it('SectionHeader: highlighted parts read as one heading at the level asked for', () => {

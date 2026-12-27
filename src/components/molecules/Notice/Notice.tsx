@@ -12,21 +12,19 @@ type NoticeProps = {
 
 /**
  * Always render it, and change what is inside: a screen reader only announces a
- * change to a region that was already there.
+ * change to a region that was already there. Hence two regions, one per tone.
  */
 export function Notice({ tone, children }: NoticeProps) {
+  const box = children && (
+    <div className={cx(styles.notice, styles[tone])}>
+      <p>{children}</p>
+      <Icon name={tone === 'danger' ? 'error' : 'check_circle'} size={24} className={styles.icon} />
+    </div>
+  );
   return (
-    <div role={tone === 'danger' ? 'alert' : 'status'}>
-      {children && (
-        <div className={cx(styles.notice, styles[tone])}>
-          <p>{children}</p>
-          <Icon
-            name={tone === 'danger' ? 'error' : 'check_circle'}
-            size={24}
-            className={styles.icon}
-          />
-        </div>
-      )}
+    <div>
+      <div role="alert">{tone === 'danger' && box}</div>
+      <div role="status">{tone === 'success' && box}</div>
     </div>
   );
 }

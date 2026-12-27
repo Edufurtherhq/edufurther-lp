@@ -38,6 +38,11 @@ export function Marquee({
   const inView = useInView(ref);
   const reduced = useReducedMotion();
   const [paused, setPaused] = useState(false);
+  // The browser can scroll the clipped row (focus, find in page, a dragged selection).
+  // Left there, the loop would show its empty end.
+  const settle = (viewport: HTMLElement) => {
+    if (!reduced && !viewport.querySelector(':focus-visible')) viewport.scrollLeft = 0;
+  };
   return (
     <div
       ref={ref}
@@ -48,12 +53,12 @@ export function Marquee({
     >
       <div
         className={cx(styles.viewport, fade && styles.fade)}
-        onFocus={(e) => e.target.scrollIntoView?.({ block: 'nearest', inline: 'nearest' })}
-        onBlur={(e) => {
-          // Focus scrolled the row; left there, the loop would show its empty end.
-          if (!reduced && !e.currentTarget.contains(e.relatedTarget))
-            e.currentTarget.scrollLeft = 0;
+        onFocus={(e) => {
+          if (e.target.matches(':focus-visible'))
+            e.target.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
         }}
+        onBlur={(e) => settle(e.currentTarget)}
+        onScroll={(e) => settle(e.currentTarget)}
         // A row that scrolls must be reachable by keyboard; one that moves need not be.
         {...(reduced ? { tabIndex: 0, role: 'group', 'aria-label': label } : {})}
       >

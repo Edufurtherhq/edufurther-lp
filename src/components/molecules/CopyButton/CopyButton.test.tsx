@@ -15,6 +15,8 @@ afterEach(() => {
 
 const press = () => act(async () => void fireEvent.click(screen.getByRole('button')));
 
+const wait = (ms: number) => act(() => vi.advanceTimersByTimeAsync(ms));
+
 describe('CopyButton', () => {
   it('copies, says so for two seconds, then settles', async () => {
     const write = vi.fn().mockResolvedValue(undefined);
@@ -35,7 +37,17 @@ describe('CopyButton', () => {
     clipboard(write);
     render(<CopyButton value="x" what="your link" />);
     await press();
+    await wait(100);
     expect(screen.getByRole('status')).toHaveTextContent("Couldn't copy");
+    expect(screen.getByRole('status')).not.toHaveClass('sr-only');
     expect(screen.getByRole('button', { name: 'Try again to copy your link' })).toBeInTheDocument();
+
+    // It stays until the next try, and a second failure is a change of its own.
+    await wait(5000);
+    expect(screen.getByRole('status')).toHaveTextContent("Couldn't copy");
+    await press();
+    expect(screen.getByRole('status')).toBeEmptyDOMElement();
+    await wait(100);
+    expect(screen.getByRole('status')).toHaveTextContent("Couldn't copy");
   });
 });

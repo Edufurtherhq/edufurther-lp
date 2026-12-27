@@ -3,7 +3,6 @@
   position: relative;
   /* A one-line row still has room for its button. */
   display: grid;
-  align-content: center;
   min-height: var(--touch-target-min);
 }
 .xl {
@@ -12,6 +11,8 @@
 .viewport {
   /* Clips absolute children too, such as screen reader text. */
   position: relative;
+  display: flex;
+  align-items: center;
   min-width: 0;
   /* Room for a focus ring inside the clip. */
   padding-block: var(--space-2);
@@ -23,6 +24,7 @@
 }
 .track {
   display: flex;
+  flex: none;
   width: max-content;
   min-width: 200%;
 }
@@ -38,13 +40,13 @@
 .reverse {
   animation-direction: reverse;
 }
-.viewport:focus-within .track,
 .marquee[data-paused] .track {
   animation-play-state: paused;
 }
-/* Only a real pointer: a phone keeps :hover on whatever was tapped last. */
+/* The row, not its button, or Play would seem to do nothing. Only a real pointer:
+   a phone keeps :hover on whatever was tapped last. */
 @media (hover: hover) {
-  .marquee:hover .track {
+  .viewport:hover .track {
     animation-play-state: paused;
   }
 }
