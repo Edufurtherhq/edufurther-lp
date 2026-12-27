@@ -1,4 +1,4 @@
-import { siteIndexable, siteUrl } from './env';
+import { siteIndexable, siteIsDev, siteUrl } from './env';
 
 describe('siteUrl', () => {
   it('keeps the origin only', () => {
@@ -17,6 +17,15 @@ describe('siteUrl', () => {
 
   it('refuses plain http on a real host', () => {
     expect(() => siteUrl({ SITE_URL: 'http://edufurther.org' })).toThrow('https');
+  });
+});
+
+describe('siteIsDev', () => {
+  it('is on for next dev alone', () => {
+    expect(siteIsDev({ NODE_ENV: 'development' })).toBe(true);
+    for (const v of [undefined, 'production', 'test']) {
+      expect(siteIsDev({ NODE_ENV: v })).toBe(false);
+    }
   });
 });
 

@@ -18,6 +18,11 @@ export function siteUrl(env: Env = process.env): URL {
   return new URL(url.origin);
 }
 
+/** Running under `next dev`, whose tooling needs a looser policy than any build. */
+export function siteIsDev(env: Env = process.env): boolean {
+  return env.NODE_ENV === 'development';
+}
+
 /** Search engines may list this deployment. Set on the production project only. */
 export function siteIndexable(env: Env = process.env): boolean {
   return env.SITE_INDEXABLE === 'true';

@@ -1,5 +1,5 @@
 import type { NextConfig } from 'next';
-import { siteIndexable, siteUrl } from './src/lib/config/env';
+import { siteIndexable, siteIsDev, siteUrl } from './src/lib/config/env';
 import { securityHeaders } from './src/lib/config/securityHeaders';
 
 // Checked here so a missing or malformed SITE_URL fails the build.
@@ -20,7 +20,7 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     const headers = securityHeaders({
-      dev: process.env.NODE_ENV === 'development',
+      dev: siteIsDev(),
       indexable: siteIndexable(),
     });
     return [{ source: '/:path*', headers }];
