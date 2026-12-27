@@ -34,6 +34,25 @@ export function siteIndexable(env: Env = process.env): boolean {
   return env.SITE_INDEXABLE === 'true';
 }
 
+/**
+ * PostHog's public project key: it only names the project. Without it nothing
+ * is measured and the cookie banner never shows.
+ */
+export const posthogKey = (): string => process.env.NEXT_PUBLIC_POSTHOG_KEY?.trim() ?? '';
+
+/** Where the /ingest path is forwarded, or null while analytics is off. */
+export function posthogHosts(env: Env = process.env): { api: string; assets: string } | null {
+  const raw = env.POSTHOG_HOST?.trim();
+  if (!raw) {
+    if (env.NEXT_PUBLIC_POSTHOG_KEY?.trim())
+      throw new Error('POSTHOG_HOST is not set, but its key is.');
+    return null;
+  }
+  const api = httpsOrigin(raw, 'POSTHOG_HOST');
+  // PostHog Cloud keeps its files on a second host: eu.i becomes eu-assets.i.
+  return { api, assets: api.replace(/^(https:\/\/[a-z0-9-]+)(\.i\.posthog\.com)$/, '$1-assets$2') };
+}
+
 /** The app that sign-up and log-in links open. */
 export function appUrl(raw = process.env.NEXT_PUBLIC_APP_URL): string {
   return httpsOrigin(raw || 'https://app.edufurther.org', 'NEXT_PUBLIC_APP_URL');

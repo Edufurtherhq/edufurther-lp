@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { track } from '@/lib/analytics/events';
 import { pagePath, ROLES, type PageKey, type Role } from '@/lib/links';
 import { rememberRole } from '@/lib/rememberedRole';
 import { cx } from '@/lib/utils/cx';
@@ -11,13 +12,17 @@ const LABELS: Record<Role, string> = { mentee: 'Mentee', mentor: 'Mentor', partn
 type RolePillsProps = {
   /** Names the landmark: a page shows two of these. */
   label: string;
-  active?: PageKey;
+  active: PageKey;
   /** dark: outlined, for navy grounds. */
   tone?: 'light' | 'dark';
   className?: string;
 };
 
 export function RolePills({ label, active, tone = 'light', className }: RolePillsProps) {
+  const choose = (role: Role) => {
+    rememberRole(role);
+    if (role !== active) track('audience_switched', { from: active, to: role });
+  };
   return (
     <nav aria-label={label} className={cx(styles.nav, styles[tone], className)}>
       <span className={cx('eyebrow', styles.label)}>I’m a</span>
@@ -28,9 +33,9 @@ export function RolePills({ label, active, tone = 'light', className }: RolePill
               href={pagePath(role)}
               className={styles.pill}
               aria-current={role === active ? 'page' : undefined}
-              onClick={() => rememberRole(role)}
+              onClick={() => choose(role)}
               // The middle button: opened in a new tab, chosen all the same.
-              onAuxClick={(e) => e.button === 1 && rememberRole(role)}
+              onAuxClick={(e) => e.button === 1 && choose(role)}
             >
               {LABELS[role]}
             </Link>

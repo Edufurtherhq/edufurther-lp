@@ -3,7 +3,7 @@ import { RolePills } from './RolePills';
 
 const meta = {
   component: RolePills,
-  args: { label: 'Choose your page' },
+  args: { label: 'Choose your page', active: 'home' },
 } satisfies Meta<typeof RolePills>;
 export default meta;
 type Story = StoryObj<typeof meta>;

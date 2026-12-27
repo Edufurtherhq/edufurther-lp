@@ -15,6 +15,9 @@ const PATHS: Record<PageKey, string> = {
 };
 
 export const pagePath = (page: PageKey): string => PATHS[page];
+/** Which page an address is, or undefined for one we don't have. */
+export const pageAt = (path: string): PageKey | undefined =>
+  (Object.keys(PATHS) as PageKey[]).find((page) => PATHS[page] === path);
 export const signup = (role: SignupRole): string => `${appUrl()}/signup?role=${role}`;
 export const login = (): string => `${appUrl()}/login`;
 export const partnerForm = (): string => `${PATHS.partner}#form`;
@@ -33,7 +36,8 @@ export const SOCIAL = [
 
 // Absolute, as the app links to them. This site has to serve both pages before
 // the domain moves here (PR L9).
+export const PRIVACY_URL = 'https://edufurther.org/privacy';
 export const LEGAL = [
-  { label: 'Privacy Policy', href: 'https://edufurther.org/privacy' },
+  { label: 'Privacy Policy', href: PRIVACY_URL },
   { label: 'Terms of Service', href: 'https://edufurther.org/terms' },
 ] as const;

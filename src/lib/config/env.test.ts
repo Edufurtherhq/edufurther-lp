@@ -1,4 +1,4 @@
-import { appUrl, siteIndexable, siteIsDev, siteUrl } from './env';
+import { appUrl, posthogHosts, siteIndexable, siteIsDev, siteUrl } from './env';
 
 describe('siteUrl', () => {
   it('keeps the origin only', () => {
@@ -35,6 +35,22 @@ describe('siteIndexable', () => {
     for (const v of [undefined, '', 'false', '1', 'TRUE']) {
       expect(siteIndexable({ SITE_INDEXABLE: v })).toBe(false);
     }
+  });
+});
+
+describe('posthogHosts', () => {
+  it('is off without a host, and refuses a key with nowhere to send', () => {
+    expect(posthogHosts({})).toBeNull();
+    expect(posthogHosts({ NEXT_PUBLIC_POSTHOG_KEY: ' ' })).toBeNull();
+    expect(() => posthogHosts({ NEXT_PUBLIC_POSTHOG_KEY: 'phc_x' })).toThrow('POSTHOG_HOST');
+    expect(() => posthogHosts({ POSTHOG_HOST: 'http://example.com' })).toThrow('https');
+  });
+
+  it("finds PostHog Cloud's second host", () => {
+    expect(posthogHosts({ POSTHOG_HOST: 'https://eu.i.posthog.com' })).toEqual({
+      api: 'https://eu.i.posthog.com',
+      assets: 'https://eu-assets.i.posthog.com',
+    });
   });
 });
 
