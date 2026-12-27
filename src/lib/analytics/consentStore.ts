@@ -32,10 +32,24 @@ export const answerConsent = (method: ConsentMethod) =>
 /** Taking a yes back has to be as easy as giving it. */
 export const askConsentAgain = () => set({ ...current(), asking: true });
 
+/**
+ * The app and other tabs write the same cookie, and a cookie announces nothing,
+ * so it is read again on the way back here. No cookie is not an answer: a
+ * browser that blocks them would be asked on every visit to the tab.
+ */
+function refresh() {
+  const answer = readConsent();
+  if (answer && answer.granted !== current().answer?.granted) set({ answer, asking: false });
+}
+
+const RETURNS = ['focus', 'pageshow', 'visibilitychange'];
+
 export function subscribeConsent(changed: () => void) {
+  if (listeners.size === 0) RETURNS.forEach((e) => window.addEventListener(e, refresh));
   listeners.add(changed);
   return () => {
     listeners.delete(changed);
+    if (listeners.size === 0) RETURNS.forEach((e) => window.removeEventListener(e, refresh));
   };
 }
 

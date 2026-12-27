@@ -41,6 +41,7 @@ describe('siteIndexable', () => {
 describe('posthogHosts', () => {
   it('is off without a host, and refuses a key with nowhere to send', () => {
     expect(posthogHosts({})).toBeNull();
+    expect(posthogHosts({ NEXT_PUBLIC_POSTHOG_KEY: ' ' })).toBeNull();
     expect(() => posthogHosts({ NEXT_PUBLIC_POSTHOG_KEY: 'phc_x' })).toThrow('POSTHOG_HOST');
     expect(() => posthogHosts({ POSTHOG_HOST: 'http://example.com' })).toThrow('https');
   });

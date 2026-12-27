@@ -17,7 +17,6 @@ export function AnalyticsRoot() {
 
 function Analytics({ projectKey }: { projectKey: string }) {
   const { answer, asking } = useConsent();
-  const granted = answer?.granted ?? false;
   const pathname = usePathname();
   const viewed = useRef<string | null>(null);
 
@@ -26,7 +25,7 @@ function Analytics({ projectKey }: { projectKey: string }) {
     loadAnalytics(projectKey)
       .then((vendor) => {
         if (!wanted) return;
-        vendor.setGranted(granted);
+        vendor.setGranted(answer?.granted ?? false);
         connect(vendor.send);
       })
       .catch(() => {
@@ -35,7 +34,8 @@ function Analytics({ projectKey }: { projectKey: string }) {
     return () => {
       wanted = false;
     };
-  }, [projectKey, granted]);
+    // Each answer is a new object, so a second no still reaches PostHog.
+  }, [projectKey, answer]);
 
   useEffect(() => {
     if (viewed.current === pathname) return;

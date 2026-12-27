@@ -1,8 +1,9 @@
-import { act, renderHook } from '@testing-library/react';
+import { act, cleanup, renderHook } from '@testing-library/react';
 import { answerConsent, resetConsentForTests } from '@/lib/analytics/consentStore';
 import { rememberRole, useRememberedRole } from './rememberedRole';
 
 afterEach(() => {
+  cleanup(); // Still mounted, it would read the old answer back in.
   rememberRole(null);
   localStorage.clear();
   document.cookie = 'ef_consent=; Max-Age=0; Path=/';
@@ -24,11 +25,17 @@ it('is kept on the device only while the answer is yes', () => {
   expect(result.current).toBe('mentor');
 });
 
-it('comes back on a later visit after a yes, and never after a no', () => {
+it('comes back on a later visit after a yes', () => {
+  document.cookie = 'ef_consent=2026-11-22.1.1766800000000.accept; Path=/';
   localStorage.setItem('ef_role', 'mentor');
-  expect(renderHook(useRememberedRole).result.current).toBe('mentee');
-  act(() => answerConsent('accept'));
   expect(renderHook(useRememberedRole).result.current).toBe('mentor');
+});
+
+it('forgets a saved role when the yes was taken back in the app', () => {
+  localStorage.setItem('ef_role', 'mentor');
+  document.cookie = 'ef_consent=2026-11-22.0.1766800000000.settings; Path=/';
+  renderHook(useRememberedRole);
+  expect(stored()).toBeNull();
 });
 
 it('still remembers this visit when storage is blocked', () => {

@@ -21,6 +21,7 @@ it('forwards to PostHog without our cookies or the page address', () => {
   vi.stubEnv('POSTHOG_HOST', 'https://eu.i.posthog.com');
   expect(target('/ingest/e/?v=1')).toBe('https://eu.i.posthog.com/e/?v=1');
   expect(target('/INGEST/static/a.js')).toBe('https://eu-assets.i.posthog.com/static/a.js');
+  expect(target('/ingest//evil.com/x.js')).toBe('https://eu.i.posthog.com//evil.com/x.js');
   const kept = call('/ingest/e/').headers.get('x-middleware-override-headers')?.split(',');
   expect(kept).toContain('accept');
   expect(kept).not.toContain('cookie');

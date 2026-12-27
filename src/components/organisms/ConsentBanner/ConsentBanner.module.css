@@ -7,6 +7,9 @@
   left: var(--space-4);
   display: flex;
   max-width: 760px;
+  /* On a short or zoomed screen the card scrolls, so its top is never out of reach. */
+  max-height: calc(100dvh - 2 * var(--space-4) - env(safe-area-inset-bottom));
+  overflow-y: auto;
   flex-direction: column;
   gap: var(--space-3);
   margin: 0 auto;

@@ -44,7 +44,8 @@ export const posthogKey = (): string => process.env.NEXT_PUBLIC_POSTHOG_KEY?.tri
 export function posthogHosts(env: Env = process.env): { api: string; assets: string } | null {
   const raw = env.POSTHOG_HOST?.trim();
   if (!raw) {
-    if (env.NEXT_PUBLIC_POSTHOG_KEY) throw new Error('POSTHOG_HOST is not set, but its key is.');
+    if (env.NEXT_PUBLIC_POSTHOG_KEY?.trim())
+      throw new Error('POSTHOG_HOST is not set, but its key is.');
     return null;
   }
   const api = httpsOrigin(raw, 'POSTHOG_HOST');

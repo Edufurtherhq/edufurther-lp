@@ -25,7 +25,8 @@ const nextConfig: NextConfig = {
   // other address still gets that redirect, below.
   skipTrailingSlashRedirect: true,
   async redirects() {
-    const withoutSlash = '/:path((?!ingest/).+)';
+    // Never a second slash first: `//evil.com/` would redirect to another site.
+    const withoutSlash = '/:path((?!ingest/)[^/\\\\].*)';
     return [{ source: `${withoutSlash}/`, destination: '/:path', permanent: true }, ...REDIRECTS];
   },
   async headers() {

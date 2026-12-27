@@ -23,21 +23,25 @@ export type AnalyticsEvents = {
 type VendorEvents = { $pageview: Record<string, never> };
 type AllEvents = AnalyticsEvents & VendorEvents;
 
-export type Send = (event: string, props: Record<string, unknown>) => void;
+/** Where and when a held event happened. PostHog would record where it was sent. */
+export type Held = { page: { $current_url: string; $pathname: string }; at: Date };
+export type Send = (event: string, props: Record<string, unknown>, held?: Held) => void;
 /** Before PostHog has loaded. Capped, so a page left open can't grow it. */
 const MAX_WAITING = 50;
 let send: Send | null = null;
 let waiting: Parameters<Send>[] = [];
 
 export function track<K extends keyof AllEvents>(event: K, props: AllEvents[K]): void {
-  if (send) send(event, props);
-  else if (waiting.length < MAX_WAITING) waiting.push([event, props]);
+  if (send) return send(event, props);
+  if (waiting.length >= MAX_WAITING) return;
+  const { href, pathname } = window.location;
+  const page = { $current_url: href, $pathname: pathname };
+  waiting.push([event, props, { page, at: new Date() }]);
 }
 
 /** PostHog is ready: what waited goes first. */
-export function connect(to: Send | null): void {
+export function connect(to: Send): void {
   send = to;
-  if (!to) return;
   const held = waiting;
   waiting = [];
   held.forEach((args) => to(...args));

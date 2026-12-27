@@ -43,7 +43,7 @@ it('counts anonymously before an answer, and writes nothing', async () => {
   await show();
   expect(banner()).not.toBeNull();
   expect(vendor.setGranted).toHaveBeenLastCalledWith(false);
-  expect(vendor.send.mock.calls).toEqual([
+  expect(vendor.send.mock.calls.map(([event, props]) => [event, props])).toEqual([
     ['$pageview', {}],
     ['landing_viewed', { page: 'mentee' }],
   ]);
@@ -71,6 +71,22 @@ it('respects a no given in the app, and lets it be changed', async () => {
   expect(banner()).toHaveFocus();
   await press('Allow analytics');
   expect(vendor.setGranted).toHaveBeenLastCalledWith(true);
+});
+
+it('passes on a no even when it was not on here, for another tab may have said yes', async () => {
+  await show();
+  vendor.setGranted.mockClear();
+  await press('Essential only');
+  expect(vendor.setGranted).toHaveBeenCalledExactlyOnceWith(false);
+});
+
+it('picks up an answer given in the app or another tab', async () => {
+  await show();
+  await press('Allow analytics');
+  document.cookie = 'ef_consent=2026-11-22.0.1766800000000.settings; Path=/';
+  await act(async () => void window.dispatchEvent(new Event('focus')));
+  expect(vendor.setGranted).toHaveBeenLastCalledWith(false);
+  expect(banner()).toBeNull();
 });
 
 it('counts each page once', async () => {

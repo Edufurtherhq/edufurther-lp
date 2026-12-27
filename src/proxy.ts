@@ -13,8 +13,11 @@ export function proxy(request: NextRequest): NextResponse {
   for (const name of ['cookie', 'authorization', 'referer']) headers.delete(name);
   const { pathname, search } = request.nextUrl;
   const path = pathname.replace(/^\/ingest/i, '') || '/';
-  const origin = path.startsWith('/static/') ? hosts.assets : hosts.api;
-  return NextResponse.rewrite(new URL(path + search, origin), { request: { headers } });
+  // Set part by part: `//evil.com` given to new URL() would replace the host.
+  const to = new URL(path.startsWith('/static/') ? hosts.assets : hosts.api);
+  to.pathname = path;
+  to.search = search;
+  return NextResponse.rewrite(to, { request: { headers } });
 }
 
 export const config = {

@@ -24,6 +24,7 @@ function sync() {
 }
 
 function subscribe(changed: () => void) {
+  sync(); // The yes may have been taken back in the app since the last visit.
   listeners.add(changed);
   const stop = subscribeConsent(() => {
     sync();

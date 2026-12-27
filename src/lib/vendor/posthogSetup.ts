@@ -1,4 +1,5 @@
 import type { CaptureResult, PostHog, PostHogConfig } from 'posthog-js/dist/module.slim';
+import { readCampaign } from '@/lib/campaign';
 import { pageAt } from '@/lib/links';
 import type { VendorAnalytics } from './analytics';
 
@@ -11,6 +12,8 @@ export function scrubUrl(value: string): string {
 }
 
 const ADDRESS = /(url|pathname|referrer)$/;
+/** What someone typed into a search engine, which PostHog reads off the referrer. */
+const SEARCH_TEXT = /ph_keyword$/;
 
 /** PostHog nests some addresses one level down, so this looks inside. */
 function scrub<T>(value: T, key = ''): T {
@@ -18,7 +21,8 @@ function scrub<T>(value: T, key = ''): T {
   if (Array.isArray(value)) return value.map((item) => scrub(item)) as T;
   if (value === null || typeof value !== 'object') return value;
   if (Object.getPrototypeOf(value) !== Object.prototype) return value;
-  return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, scrub(v, k)])) as T;
+  const kept = Object.entries(value).filter(([k]) => !SEARCH_TEXT.test(k));
+  return Object.fromEntries(kept.map(([k, v]) => [k, scrub(v, k)])) as T;
 }
 
 export function beforeSend(event: CaptureResult | null): CaptureResult | null {
@@ -32,12 +36,17 @@ export function beforeSend(event: CaptureResult | null): CaptureResult | null {
   );
 }
 
+/** Everything in this page's address but its campaign tags, which could name a person. */
+const privateParams = () =>
+  [...new URLSearchParams(window.location.search).keys()].filter((k) => !k.startsWith('utm_'));
+
 /**
  * The app's setup (edufurther-app src/lib/vendor/posthogSetup.ts) without what
  * this site has no use for: accounts, session replay and error reports.
  */
 export function posthogConfig(): Partial<PostHogConfig> {
   return {
+    // Also named in src/proxy.ts and next.config.ts.
     api_host: '/ingest',
     // Until a yes: counted by PostHog's server, with no cookie or storage.
     cookieless_mode: 'on_reject',
@@ -45,6 +54,9 @@ export function posthogConfig(): Partial<PostHogConfig> {
     person_profiles: 'identified_only',
     // Ad click ids (gclid, fbclid) can point to a person.
     mask_personal_data_properties: true,
+    // After a yes PostHog keeps the first address on the device, before beforeSend sees it.
+    custom_personal_data_properties: privateParams(),
+    disable_capture_url_hashes: true,
     // Our own typed events only. The root sends one page view per page.
     autocapture: false,
     capture_pageview: false,
@@ -67,22 +79,30 @@ export function posthogConfig(): Partial<PostHogConfig> {
 }
 
 export function wrap(posthog: PostHog): VendorAnalytics {
-  // An earlier yes is in PostHog's own storage, and may have been taken back in the app since.
-  let on = posthog.get_explicit_consent_status() === 'granted';
+  // PostHog keeps the yes where every tab reads it, so another tab or an earlier
+  // visit may have set it. `on` is what this tab is doing.
+  const stored = () => posthog.get_explicit_consent_status() === 'granted';
+  let on = stored();
+  // PostHog starts afresh at a yes and forgets which campaign brought them.
+  const campaign = Object.fromEntries(readCampaign(window.location.search));
   return {
-    send: (event, props) => {
-      posthog.capture(event, props);
+    send: (event, props, held) => {
+      if (!held) posthog.capture(event, props);
+      else posthog.capture(event, { ...props, ...held.page }, { timestamp: held.at });
     },
     setGranted: (granted) => {
-      if (granted === on) return;
+      if (granted ? on && stored() : !on && !stored()) return;
       on = granted;
       if (granted) {
         posthog.opt_in_capturing({ captureEventName: false });
+        posthog.register_for_session(campaign);
         return;
       }
       // reset() makes a fresh id and stores it, so its storage goes last.
       posthog.reset();
       posthog.opt_out_capturing();
+      // Its own note of the no. Ours is ef_consent, and off is the default.
+      posthog.clear_opt_in_out_capturing();
       posthog.persistence?.remove();
       posthog.sessionPersistence?.remove();
       // Its window and tab ids, which it leaves behind.
