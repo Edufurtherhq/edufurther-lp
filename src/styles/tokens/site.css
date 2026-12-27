@@ -10,6 +10,9 @@
   --ls-section: -0.045em;
   --ls-eyebrow: 0.08em;
 
+  /* The Mentee, Mentor and Partner pills, between the DS 14 and 16. */
+  --text-pill: 0.9375rem;
+
   /* The search call to action, taller and rounder than the DS button. */
   --button-h-pill: 52px;
 

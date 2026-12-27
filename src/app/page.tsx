@@ -1,11 +1,8 @@
-import styles from './page.module.css';
+import { PlaceholderPage } from './_shell/PlaceholderPage';
+import { pageMetadata } from '@/lib/seo/pageMetadata';
 
-/** Placeholder until Home ships (PR L5). */
+export const metadata = pageMetadata('home');
+
 export default function HomePage() {
-  return (
-    <main className={styles.page}>
-      <h1 className={styles.title}>EduFurther</h1>
-      <p>Our new site is on its way.</p>
-    </main>
-  );
+  return <PlaceholderPage page="home" />;
 }

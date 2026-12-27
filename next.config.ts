@@ -1,9 +1,11 @@
 import type { NextConfig } from 'next';
-import { siteIndexable, siteIsDev, siteUrl } from './src/lib/config/env';
+import { REDIRECTS } from './src/content/redirects';
+import { appUrl, siteIndexable, siteIsDev, siteUrl } from './src/lib/config/env';
 import { securityHeaders } from './src/lib/config/securityHeaders';
 
-// Checked here so a missing or malformed SITE_URL fails the build.
+// Checked here so a missing or malformed address fails the build.
 siteUrl();
+appUrl();
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
@@ -17,6 +19,9 @@ const nextConfig: NextConfig = {
     deviceSizes: [640, 1080, 1920],
     imageSizes: [48, 96, 256],
     minimumCacheTTL: 2678400,
+  },
+  async redirects() {
+    return REDIRECTS;
   },
   async headers() {
     const headers = securityHeaders({

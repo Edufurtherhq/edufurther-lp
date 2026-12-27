@@ -1,4 +1,4 @@
-import { siteIndexable, siteIsDev, siteUrl } from './env';
+import { appUrl, siteIndexable, siteIsDev, siteUrl } from './env';
 
 describe('siteUrl', () => {
   it('keeps the origin only', () => {
@@ -35,5 +35,13 @@ describe('siteIndexable', () => {
     for (const v of [undefined, '', 'false', '1', 'TRUE']) {
       expect(siteIndexable({ SITE_INDEXABLE: v })).toBe(false);
     }
+  });
+});
+
+describe('appUrl', () => {
+  it('takes only an https address, or localhost', () => {
+    expect(appUrl('https://staging.example.com/path')).toBe('https://staging.example.com');
+    expect(appUrl('http://localhost:3001')).toBe('http://localhost:3001');
+    expect(() => appUrl('http://example.com')).toThrow('https');
   });
 });

@@ -1,12 +1,14 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { siteUrl } from '@/lib/config/env';
+import { SITE_NAME } from '@/lib/seo/pageMetadata';
+import { CampaignLinks } from './_shell/CampaignLinks';
 import { fontVariables } from './fonts';
 import '@/styles/globals.css';
 
 export const metadata: Metadata = {
   metadataBase: siteUrl(),
-  title: { default: 'EduFurther', template: '%s · EduFurther' },
+  title: SITE_NAME,
 };
 
 export const viewport: Viewport = {
@@ -19,7 +21,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={fontVariables}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <CampaignLinks />
+      </body>
     </html>
   );
 }

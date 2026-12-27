@@ -1,0 +1,43 @@
+.word {
+  max-width: var(--site-max);
+  margin: 0 auto;
+  height: clamp(90px, 17vw, 250px);
+  overflow: hidden;
+}
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.text {
+  fill: none;
+  font-family: var(--font-brand);
+  font-weight: var(--weight-bold);
+  letter-spacing: -8px;
+  stroke: var(--white);
+  stroke-opacity: 0.32;
+  stroke-width: 1.2;
+}
+
+/* Drawn as an endless 9s loop. Once, under 5s, needs no pause button (WCAG 2.2.2). */
+@keyframes draw {
+  from {
+    stroke-dasharray: 1600;
+    stroke-dashoffset: 1600;
+    stroke-opacity: 0.12;
+  }
+  to {
+    stroke-dasharray: 1600;
+    stroke-dashoffset: 0;
+    stroke-opacity: 0.32;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .text {
+    animation: draw 4s ease-in-out;
+  }
+  [data-inview='false'] .text {
+    animation-name: none;
+  }
+}
