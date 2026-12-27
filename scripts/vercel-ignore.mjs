@@ -32,7 +32,7 @@ const NOT_DEPLOYED = [
   /\.(test|stories)\.[cm]?[jt]sx?$/,
   /\.(testkit|harness)\.[jt]sx?$/,
   /^vitest\.(config|setup)\.ts$/,
-  /^scripts\/(check-[\w-]+|review-page|review-stories)\.mjs$/,
+  /^scripts\/(check-[\w-]+|render-og|review-page|review-stories)\.mjs$/,
 ];
 const skip = files.length > 0 && files.every((f) => NOT_DEPLOYED.some((re) => re.test(f)));
 console.log(skip ? 'Skipped: nothing deployed changed.' : 'Building.');

@@ -34,6 +34,9 @@ skills; neither is repeated here.
 ## Planning
 - Builds doc: https://claude.ai/artifact/6NUzF6mPKHJGfCpTRgSw1Q
 - Read its Overview tab first. Do not start a second tab for a build that has one.
+- Every PR has a row in the "PR tracker (landing)" sub-tab: add it when the PR opens (In review), update it
+  when it merges and reaches staging. Refresh our Overview row, and tick the plan's checklist, when a build
+  step is done. The backend session keeps its own B1 to B5 tab (owner, 2026-12-27).
 
 ## Design and brand
 - Import the app's tokens rather than redefining them.
