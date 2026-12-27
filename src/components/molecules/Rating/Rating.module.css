@@ -1,0 +1,10 @@
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+.star {
+  color: var(--rating-star);
+}

@@ -1,0 +1,13 @@
+.stack {
+  display: inline-flex;
+  flex: none;
+}
+.face {
+  border: var(--border-emphasis) solid var(--white);
+}
+.stack[data-ring='navy'] .face {
+  border-color: var(--navy-900);
+}
+.face + .face {
+  margin-left: -10px;
+}
