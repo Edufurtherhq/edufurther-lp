@@ -91,7 +91,7 @@ jobs:
       - run: pnpm check:icons
       - run: pnpm check:copy
       - run: pnpm check:tokens
-      - run: node --test scripts/check-bundle-secrets.test.mjs
+      - run: node --test scripts/check-bundle-secrets.test.mjs scripts/checks.test.mjs
       - run: pnpm typecheck
       - run: pnpm lint
       - run: pnpm check:boundaries
@@ -146,6 +146,10 @@ jobs:
           # extra fonts may be missing. Said in the run, never silent.
           echo "::warning::Ubuntu mirrors unreachable: running page-review with the runner's own system libraries."
           [ "$CACHED" = "true" ] || timeout 180 pnpm exec playwright install chromium
+
+      # The review itself, against pages with known faults: a checker that misses
+      # one would pass every page after it.
+      - run: node --test scripts/review-page.test.mjs
 
       # A built site: dev-server numbers are not the numbers you ship.
       - run: pnpm build
