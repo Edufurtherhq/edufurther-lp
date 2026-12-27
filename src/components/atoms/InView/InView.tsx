@@ -4,7 +4,7 @@ import { useRef, type ReactNode } from 'react';
 import { useInView } from '@/lib/motion/useInView';
 
 type InViewProps = {
-  /** Reveals play once. Loops leave this off, so they pause whenever they scroll away. */
+  /** For reveals: they play once. Without it, a marquee pauses and a dot starts over each time. */
   once?: boolean;
   threshold?: number;
   className?: string;

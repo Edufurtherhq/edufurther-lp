@@ -10,6 +10,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Off: Story = {};
 export const On: Story = { args: { defaultChecked: true } };
+export const Disabled: Story = { args: { disabled: true } };
 export const Group: Story = {
   render: () => (
     <fieldset>

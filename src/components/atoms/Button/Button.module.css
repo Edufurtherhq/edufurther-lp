@@ -112,3 +112,19 @@
   cursor: progress;
   opacity: 0.8;
 }
+
+.button:disabled {
+  background: var(--action-disabled);
+  box-shadow: none;
+  color: var(--text-on-action);
+  cursor: not-allowed;
+}
+.text:disabled,
+.secondary-outlined:disabled {
+  background: transparent;
+  color: var(--text-disabled);
+  text-decoration: none;
+}
+.secondary-outlined:disabled {
+  box-shadow: inset 0 0 0 var(--border-hairline) var(--action-disabled);
+}

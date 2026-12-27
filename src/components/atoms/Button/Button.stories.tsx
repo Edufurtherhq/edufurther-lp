@@ -20,4 +20,8 @@ export const Pill: Story = { args: { size: 'pill' } };
 export const WithIcon: Story = { args: { icon: 'arrow_forward' } };
 export const FullWidth: Story = { args: { fullWidth: true } };
 export const Busy: Story = { args: { busy: true } };
+export const Disabled: Story = { args: { disabled: true } };
+export const OutlinedDisabled: Story = {
+  args: { variant: 'secondary-outlined', disabled: true },
+};
 export const AsLink: Story = { args: { href: '/mentors' } };

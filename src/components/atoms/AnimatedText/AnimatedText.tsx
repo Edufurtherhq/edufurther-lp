@@ -51,7 +51,8 @@ export function AnimatedText({
             )}
           </span>
         ))}
-        {caret && <span className={cx(styles.caret, 'motion-blink')} />}
+        {/* It blinks once the typing is done, then rests. */}
+        {caret && <span className={cx(styles.caret, 'motion-blink')} style={at(text.length)} />}
       </span>
     </>
   );

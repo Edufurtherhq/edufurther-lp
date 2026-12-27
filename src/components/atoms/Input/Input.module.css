@@ -23,6 +23,12 @@
 .field[aria-invalid='true'] {
   border-color: var(--border-danger);
 }
+.field:disabled {
+  border-color: var(--border-default);
+  background: var(--surface-subtle);
+  color: var(--text-tertiary);
+  cursor: not-allowed;
+}
 .textarea {
   padding: var(--space-4);
   line-height: var(--lh-p);

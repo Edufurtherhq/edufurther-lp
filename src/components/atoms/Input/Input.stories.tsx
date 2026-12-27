@@ -16,6 +16,7 @@ const options = [
 export const Empty: Story = {};
 export const Filled: Story = { args: { defaultValue: 'Amaka Okafor' } };
 export const Invalid: Story = { args: { invalid: true } };
+export const Disabled: Story = { args: { defaultValue: 'Amaka Okafor', disabled: true } };
 export const Multiline: Story = {
   render: () => <Textarea aria-label="Message" placeholder="What would you like to do together?" />,
 };

@@ -49,6 +49,22 @@ const server = createServer((req, res) => {
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const base = `http://127.0.0.1:${server.address().port}`;
 
+/**
+ * Waits out every animation that ends. Storybook also holds a story's background
+ * back until then, so an early look reads light text on white.
+ */
+async function settled(page) {
+  await page.evaluate(() =>
+    Promise.allSettled(
+      document
+        .getAnimations()
+        .filter((a) => a.effect?.getComputedTiming().endTime !== Infinity)
+        .map((a) => a.finished),
+    ),
+  );
+  await page.waitForTimeout(400);
+}
+
 mkdirSync(OUT, { recursive: true });
 const browser = await chromium.launch();
 const problems = [];
@@ -72,10 +88,12 @@ for (const width of [390, 1440]) {
       await page.evaluate(() => document.fonts.ready);
       // Reveals settle, so contrast is read on what people see.
       await page.waitForTimeout(reducedMotion === 'reduce' ? 50 : 1500);
+      await settled(page);
       // Anything below the fold reveals when scrolled to: show it, then let it settle.
       if (await page.evaluate(() => document.documentElement.scrollHeight > innerHeight + 1)) {
         await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
-        await page.waitForTimeout(reducedMotion === 'reduce' ? 50 : 1200);
+        await page.waitForTimeout(100);
+        await settled(page);
       }
       const over = await page.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
