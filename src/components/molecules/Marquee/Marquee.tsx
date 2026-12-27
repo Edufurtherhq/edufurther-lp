@@ -48,6 +48,12 @@ export function Marquee({
     >
       <div
         className={cx(styles.viewport, fade && styles.fade)}
+        onFocus={(e) => e.target.scrollIntoView?.({ block: 'nearest', inline: 'nearest' })}
+        onBlur={(e) => {
+          // Focus scrolled the row; left there, the loop would show its empty end.
+          if (!reduced && !e.currentTarget.contains(e.relatedTarget))
+            e.currentTarget.scrollLeft = 0;
+        }}
         // A row that scrolls must be reachable by keyboard; one that moves need not be.
         {...(reduced ? { tabIndex: 0, role: 'group', 'aria-label': label } : {})}
       >

@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { mockReducedMotion } from '@/test/intersection';
 import { Marquee } from './Marquee';
@@ -26,6 +26,17 @@ describe('Marquee', () => {
     expect(screen.getByRole('group', { name: 'Schools' })).toHaveAttribute('data-paused');
     await userEvent.click(screen.getByRole('button', { name: 'Play: Schools' }));
     expect(screen.getByRole('group', { name: 'Schools' })).not.toHaveAttribute('data-paused');
+  });
+
+  it('goes back to its start once focus leaves', () => {
+    mockReducedMotion(false);
+    const { container } = render(row);
+    const link = screen.getByRole('link', { name: 'Alder' });
+    const viewport = container.querySelector('.viewport')!;
+    act(() => link.focus());
+    viewport.scrollLeft = 200;
+    act(() => link.blur());
+    expect(viewport.scrollLeft).toBe(0);
   });
 
   it('with reduced motion, the row can be scrolled from the keyboard', () => {

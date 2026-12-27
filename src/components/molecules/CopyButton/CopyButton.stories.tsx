@@ -3,7 +3,7 @@ import { CopyButton } from './CopyButton';
 
 const meta = {
   component: CopyButton,
-  args: { value: 'https://example.org', label: 'Copy your invite link' },
+  args: { value: 'https://example.org', what: 'your invite link' },
 } satisfies Meta<typeof CopyButton>;
 export default meta;
 type Story = StoryObj<typeof meta>;

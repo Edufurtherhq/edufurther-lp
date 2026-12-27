@@ -19,7 +19,8 @@ describe('CopyButton', () => {
   it('copies, says so for two seconds, then settles', async () => {
     const write = vi.fn().mockResolvedValue(undefined);
     clipboard(write);
-    render(<CopyButton value="https://example.org" label="Copy your link" />);
+    render(<CopyButton value="https://example.org" what="your link" />);
+    expect(screen.getByRole('button', { name: /^Copy your link$/ })).toBeInTheDocument();
     await press();
     expect(write).toHaveBeenCalledWith('https://example.org');
     expect(screen.getByRole('status')).toHaveTextContent('Copied');
@@ -32,8 +33,9 @@ describe('CopyButton', () => {
     ['there is no clipboard', undefined],
   ])('never claims success when %s', async (_, write) => {
     clipboard(write);
-    render(<CopyButton value="x" label="Copy your link" />);
+    render(<CopyButton value="x" what="your link" />);
     await press();
     expect(screen.getByRole('status')).toHaveTextContent("Couldn't copy");
+    expect(screen.getByRole('button', { name: 'Try again to copy your link' })).toBeInTheDocument();
   });
 });

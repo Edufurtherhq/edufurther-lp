@@ -39,6 +39,14 @@ it('Notice: danger interrupts, success waits', () => {
   expect(screen.getByRole('status')).toHaveTextContent('Good');
 });
 
+it('Notice: its region is there before the message, so the message is announced', () => {
+  const { rerender } = render(<Notice tone="success">{null}</Notice>);
+  const region = screen.getByRole('status');
+  expect(region).toBeEmptyDOMElement();
+  rerender(<Notice tone="success">Sent</Notice>);
+  expect(region).toHaveTextContent('Sent');
+});
+
 it('SectionHeader: highlighted parts read as one heading at the level asked for', () => {
   render(<SectionHeader as="h1" title={['Bring anything.', { text: 'Leave.', tone: 'mint' }]} />);
   expect(

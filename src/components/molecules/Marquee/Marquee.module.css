@@ -10,7 +10,12 @@
   --marquee-gap: var(--space-16);
 }
 .viewport {
+  /* Clips absolute children too, such as screen reader text. */
+  position: relative;
   min-width: 0;
+  /* Room for a focus ring inside the clip. */
+  padding-block: var(--space-2);
+  scroll-padding-inline: var(--space-2);
   overflow: hidden;
 }
 .fade {
@@ -33,10 +38,22 @@
 .reverse {
   animation-direction: reverse;
 }
-.marquee:hover .track,
 .viewport:focus-within .track,
 .marquee[data-paused] .track {
   animation-play-state: paused;
+}
+/* Only a real pointer: a phone keeps :hover on whatever was tapped last. */
+@media (hover: hover) {
+  .marquee:hover .track {
+    animation-play-state: paused;
+  }
+}
+/* From the keyboard the row goes back to its start, so any item can be scrolled to. */
+.viewport:has(:focus-visible) .track {
+  animation: none;
+}
+.viewport:has(:focus-visible) {
+  mask-image: none;
 }
 
 /* Out of the way until wanted: under a pointer, on focus, or always on touch. */
