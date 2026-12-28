@@ -1,0 +1,34 @@
+.section {
+  position: relative;
+  display: grid;
+  gap: clamp(var(--space-8), 4vw, var(--space-14));
+  padding-block: clamp(72px, 9vw, 128px);
+  overflow: hidden;
+}
+/* A long row inside may not widen the band. */
+.section > * {
+  min-width: 0;
+}
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+.top > :first-child {
+  max-width: 760px;
+}
+.navy,
+.action {
+  --focus-ring-color: var(--mint-400);
+  color: var(--white);
+}
+.navy {
+  background: var(--navy-900);
+}
+.action {
+  --focus-ring-color: var(--white);
+  background:
+    radial-gradient(circle at 92% 0, var(--mint-glow), transparent 440px), var(--action-primary);
+}

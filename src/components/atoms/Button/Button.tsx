@@ -6,7 +6,7 @@ import type { IconName } from '../Icon/iconNames';
 import styles from './Button.module.css';
 
 type Common = {
-  variant?: 'primary' | 'secondary' | 'secondary-outlined' | 'text' | 'primary-on-dark';
+  variant?: 'primary' | 'secondary' | 'secondary-outlined' | 'text' | 'primary-on-dark' | 'dark';
   /** pill: the round 52px action inside a search bar. */
   size?: 'sm' | 'lg' | 'pill';
   fullWidth?: boolean;
@@ -46,7 +46,7 @@ export function Button({
     fullWidth && styles.full,
     className,
   );
-  const glyph = icon && <Icon name={icon} size={18} />;
+  const glyph = icon && <Icon name={icon} size={18} className={styles.glyph} />;
   const content = (
     <>
       {iconPosition === 'leading' && glyph}

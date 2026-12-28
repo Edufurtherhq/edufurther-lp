@@ -36,7 +36,7 @@ function Item({ href, children, ...rest }: ComponentProps<'a'> & { href: string 
 export function Footer({ active }: { active: PageKey }) {
   return (
     <footer className={styles.footer}>
-      <div className={styles.wrap}>
+      <div className={cx('site-wrap', styles.wrap)}>
         <div className={styles.top}>
           <div className={styles.about}>
             <Logo tone="inverse" height={32} />

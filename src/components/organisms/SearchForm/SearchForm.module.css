@@ -15,23 +15,22 @@
 }
 .part {
   position: relative;
-  display: flex;
   flex: 1 1 0;
-  align-items: center;
   min-width: 0;
-  padding-left: var(--space-4);
+}
+/* The field fills its part of the bar, icon and all, so its ring does too. */
+.part :is(input, select) {
+  min-height: var(--button-h-pill);
+  padding-left: var(--space-12);
   border-radius: var(--radius-pill);
 }
 .part:first-child {
   flex-grow: 1.5;
 }
-/* The field has no edge of its own, so its part of the bar shows the focus. */
-.part:has(:focus-visible) {
-  box-shadow: 0 0 0 var(--focus-ring-width) var(--focus-ring-color);
-}
 .part + .part::before {
   content: '';
   position: absolute;
+  top: calc(50% - var(--space-7) / 2);
   left: 0;
   width: 1px;
   height: var(--space-7);
@@ -41,18 +40,11 @@
   display: none;
 }
 .icon {
-  flex: none;
+  position: absolute;
+  top: calc(50% - 12px);
+  left: var(--space-4);
   color: var(--text-tertiary);
-}
-.part input {
-  padding-inline: var(--space-2);
-}
-.part > :last-child {
-  flex: 1;
-  min-width: 0;
-}
-.country {
-  padding-left: var(--space-2);
+  pointer-events: none;
 }
 .go {
   flex: none;
@@ -68,7 +60,7 @@
     padding: 6px;
     border-radius: var(--radius-panel);
   }
-  .part {
+  .part :is(input, select) {
     border-radius: var(--radius-photo);
   }
   .part + .part::before {

@@ -5,6 +5,7 @@
   --site-max: 1264px;
 
   /* Section headings: bigger than any app heading, and fluid. */
+  --text-hero: clamp(2.75rem, 6vw, 5.25rem);
   --text-section: clamp(2.5rem, 4.8vw, 4.25rem);
   --lh-section: 1;
   --ls-section: -0.045em;
@@ -19,6 +20,9 @@
   /* Lines and tints on the navy sections (design literals). */
   --navy-line: #2c4a63;
   --mint-tint: rgba(103, 253, 176, 0.16);
+  --mint-glow: rgba(103, 253, 176, 0.25);
+  /* The faint grid behind a page's title. */
+  --grid-line: rgba(0, 100, 255, 0.07);
   --navy-tint: rgba(9, 22, 35, 0.08);
   /* Under words on a photo, and white on it still passes over a white picture. */
   --navy-veil: rgba(9, 22, 35, 0.78);
@@ -46,6 +50,7 @@
 @media (max-width: 640px) {
   :root {
     --site-gutter: var(--space-5);
+    --text-hero: 2.6rem;
     --text-section: 2.25rem;
     --lh-section: 1.04;
   }

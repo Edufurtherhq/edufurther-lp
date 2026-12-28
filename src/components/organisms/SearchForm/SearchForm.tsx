@@ -51,12 +51,7 @@ export function SearchForm({
       <label className={styles.part}>
         <Icon name="public" size={24} className={styles.icon} />
         <span className="sr-only">{countryLabel}</span>
-        <Select
-          bare
-          name="country"
-          className={styles.country}
-          options={[{ value: '', label: anyCountry }, ...COUNTRIES]}
-        />
+        <Select bare name="country" options={[{ value: '', label: anyCountry }, ...COUNTRIES]} />
       </label>
       <Button type="submit" size="pill" className={styles.go}>
         {cta}

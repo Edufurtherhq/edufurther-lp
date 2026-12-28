@@ -9,3 +9,9 @@
   flex: none;
   color: var(--text-success);
 }
+.plain {
+  font-weight: var(--weight-semibold);
+}
+.plain .icon {
+  color: inherit;
+}

@@ -71,6 +71,19 @@ textarea::placeholder {
   outline-offset: var(--focus-ring-offset);
 }
 
+/* The page's one column: as wide as the content gets, never touching the edges. */
+.site-wrap {
+  width: 100%;
+  max-width: var(--site-max);
+  margin-inline: auto;
+  padding-inline: var(--site-gutter);
+}
+
+/* Room under a page's last card, before the footer. */
+.site-end {
+  padding-bottom: clamp(72px, 9vw, 128px);
+}
+
 /* The small uppercase label above a title or a list. Each use sets its own colour. */
 .eyebrow {
   font-size: var(--text-caption-sm);
