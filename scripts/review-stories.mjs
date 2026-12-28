@@ -11,6 +11,7 @@ import { createServer } from 'node:http';
 import { extname, join, normalize } from 'node:path';
 import AxeBuilder from '@axe-core/playwright';
 import { chromium } from 'playwright';
+import { settled } from './lib/settled.mjs';
 
 const ROOT = join(process.cwd(), 'storybook-static');
 const OUT = join(process.cwd(), '.review', 'stories');
@@ -49,19 +50,9 @@ const server = createServer((req, res) => {
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const base = `http://127.0.0.1:${server.address().port}`;
 
-/**
- * Waits out every animation that ends. Storybook also holds a story's background
- * back until then, so an early look reads light text on white.
- */
-async function settled(page) {
-  await page.evaluate(() =>
-    Promise.allSettled(
-      document
-        .getAnimations()
-        .filter((a) => a.effect?.getComputedTiming().endTime !== Infinity)
-        .map((a) => a.finished),
-    ),
-  );
+/** Storybook also holds a story's background back a moment: an early look reads light text on white. */
+async function shown(page) {
+  await settled(page);
   await page.waitForTimeout(400);
 }
 
@@ -88,12 +79,12 @@ for (const width of [390, 1440]) {
       await page.evaluate(() => document.fonts.ready);
       // Reveals settle, so contrast is read on what people see.
       await page.waitForTimeout(reducedMotion === 'reduce' ? 50 : 1500);
-      await settled(page);
+      await shown(page);
       // Anything below the fold reveals when scrolled to: show it, then let it settle.
       if (await page.evaluate(() => document.documentElement.scrollHeight > innerHeight + 1)) {
         await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
         await page.waitForTimeout(100);
-        await settled(page);
+        await shown(page);
       }
       const over = await page.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,

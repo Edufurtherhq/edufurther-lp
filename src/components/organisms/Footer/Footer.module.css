@@ -8,9 +8,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-12);
-  max-width: var(--site-max);
-  margin: 0 auto;
-  padding: var(--space-16) var(--site-gutter) var(--space-4);
+  padding-block: var(--space-16) var(--space-4);
 }
 .top {
   display: flex;

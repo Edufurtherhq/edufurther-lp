@@ -6,7 +6,7 @@ import styles from './Input.module.css';
 type Look = {
   /** The one way to mark a field wrong: it becomes aria-invalid. */
   invalid?: boolean;
-  /** No box of its own: it sits in one, such as a search bar, that shows its focus. */
+  /** No box of its own until it has the focus: it sits in one, such as a search bar. */
   bare?: boolean;
 };
 

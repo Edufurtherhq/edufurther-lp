@@ -1,0 +1,10 @@
+.circle {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  aspect-ratio: 1;
+  border-radius: var(--radius-full);
+  background: var(--arrow-ground, var(--mint-400));
+  color: var(--arrow, var(--navy-900));
+}

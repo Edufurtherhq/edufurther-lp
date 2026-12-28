@@ -29,6 +29,7 @@
 }
 
 .light {
+  container-type: inline-size;
   position: relative;
   aspect-ratio: var(--shape);
   overflow: hidden;
@@ -148,12 +149,14 @@
   .label {
     display: none;
   }
-  /* Over the sea, clear of the pins south of it. */
+  .face {
+    transform: scale(0.77);
+  }
+}
+/* On a small map the label sits over the sea, clear of the pins south of it. */
+@container (max-width: 760px) {
   .you {
     margin-top: 0;
     transform: translate(calc(-100% - var(--space-2)), -50%);
-  }
-  .face {
-    transform: scale(0.77);
   }
 }

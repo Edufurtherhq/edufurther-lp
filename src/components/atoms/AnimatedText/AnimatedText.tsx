@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import { motionDelay, WORD_STEP } from '@/lib/motion/delay';
 import { cx } from '@/lib/utils/cx';
 import styles from './AnimatedText.module.css';
 
@@ -21,11 +21,10 @@ export function AnimatedText({
   text,
   by,
   delay = 0,
-  step = by === 'word' ? 0.08 : 0.045,
+  step = by === 'word' ? WORD_STEP : 0.045,
   caret,
 }: AnimatedTextProps) {
-  const at = (i: number) =>
-    ({ '--motion-delay': `${(delay + i * step).toFixed(3)}s` }) as CSSProperties;
+  const at = (i: number) => motionDelay(delay + i * step);
   const words = text.split(' ');
   // Where each word's first letter falls in the whole text, spaces counted.
   const starts = words.map((_, i) => words.slice(0, i).join(' ').length + (i > 0 ? 1 : 0));

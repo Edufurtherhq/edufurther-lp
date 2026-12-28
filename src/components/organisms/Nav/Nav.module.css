@@ -8,10 +8,8 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
-  max-width: var(--site-max);
   min-height: 80px;
-  margin: 0 auto;
-  padding: var(--space-4) var(--site-gutter);
+  padding-block: var(--space-4);
 }
 
 /* 32px high where there is room. It shrinks before the button drops to its own row. */

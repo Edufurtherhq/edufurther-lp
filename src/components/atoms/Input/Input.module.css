@@ -34,8 +34,10 @@
 .bare:focus-visible {
   border-color: transparent;
   background: transparent;
-  box-shadow: none;
   text-overflow: ellipsis;
+}
+.bare:focus-visible {
+  box-shadow: 0 0 0 var(--focus-ring-width) var(--focus-ring-color);
 }
 .textarea {
   padding: var(--space-4);

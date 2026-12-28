@@ -37,7 +37,7 @@ function ToolCard({ name, body, icon, tone, href }: Tool) {
 
 export function ToolCards({ tools }: { tools: readonly Tool[] }) {
   return (
-    <ul className={styles.grid}>
+    <ul className="cols-3">
       {tools.map((tool) => (
         <li key={tool.name}>
           <ToolCard {...tool} />

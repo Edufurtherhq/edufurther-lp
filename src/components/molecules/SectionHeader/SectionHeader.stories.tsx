@@ -12,6 +12,13 @@ export const Default: Story = {};
 export const Full: Story = {
   args: { eyebrow: 'The community', lead: 'Every mentor has a story.', align: 'center' },
 };
+export const PageTitle: Story = {
+  args: {
+    as: 'h1',
+    title: ['Every journey abroad starts with', { text: 'one good conversation.', tone: 'action' }],
+    lead: 'Find guidance, share experience and discover opportunities to move forward.',
+  },
+};
 export const Dark: Story = {
   args: {
     tone: 'dark',

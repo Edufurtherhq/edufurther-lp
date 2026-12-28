@@ -24,6 +24,17 @@
   color: var(--text-secondary);
   font-size: var(--text-p-md);
 }
+.page {
+  gap: var(--space-6);
+}
+.page .title {
+  font-size: var(--text-hero);
+  text-wrap: wrap;
+}
+.page .lead {
+  max-width: 520px;
+  font-size: var(--text-p-lg);
+}
 .dark .eyebrow {
   color: var(--mint-400);
 }

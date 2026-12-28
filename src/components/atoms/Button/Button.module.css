@@ -108,6 +108,17 @@
   --focus-ring-color: var(--mint-400);
 }
 
+.dark,
+.dark:hover {
+  gap: var(--space-3);
+  padding-right: 6px;
+  background: var(--navy-900);
+  color: var(--white);
+}
+.dark:hover {
+  background: var(--action-primary);
+}
+
 .button[aria-busy='true'] {
   cursor: progress;
   opacity: 0.8;
