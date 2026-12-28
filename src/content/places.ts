@@ -41,8 +41,8 @@ export const PLACES: Readonly<Record<string, readonly [number, number]>> = {
 /** Every route on the map starts here. */
 export const LAGOS = [3.39, 6.52] as const;
 /**
- * Where routes go when there are too few mentors to show. The last four are far from the
- * rest, so some are always clear of the mentors' own pins.
+ * Where routes go when there are too few mentors to show. The last two are far from the
+ * rest, so there are always enough clear of the mentors' own pins.
  */
 export const DESTINATIONS = [
   [-2.6, 51.4], // Bristol
@@ -55,7 +55,5 @@ export const DESTINATIONS = [
   [-8.5, 51.9], // Cork
   [-90.1, 30], // New Orleans
   [18.4, -33.9], // Cape Town
-  [139.7, 35.7], // Tokyo
-  [145, -37.8], // Melbourne
   [-46.6, -23.5], // São Paulo
 ] as const;

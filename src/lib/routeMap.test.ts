@@ -1,3 +1,4 @@
+import { PLACES } from '@/content/places';
 import { mentors } from '@/test/people';
 import { onBox, ORIGIN, route, stops } from './routeMap';
 
@@ -17,10 +18,16 @@ describe('stops', () => {
     expect(stops([amaka!, kofi!], 5).filter((s) => s.who)).toHaveLength(1);
   });
 
-  it('draws every route asked for, wherever the mentors are', () => {
-    const at = (country: string) => ({ ...amaka!, handle: country, country });
-    const few = ['United Kingdom', 'United States', 'Türkiye', 'Malaysia'].map(at);
-    for (let n = 0; n <= few.length; n++) expect(stops(few.slice(0, n), 5)).toHaveLength(5);
+  it('draws every route asked for, wherever four mentors are', () => {
+    const everyone = Object.keys(PLACES).map((country) => ({ ...amaka!, country }));
+    const short: string[] = [];
+    const add = (chosen: typeof everyone, from: number) => {
+      if (stops(chosen, 5).length < 5) short.push(chosen.map((who) => who.country).join(', '));
+      if (chosen.length === 4) return;
+      for (let i = from; i < everyone.length; i++) add([...chosen, everyone[i]!], i + 1);
+    };
+    add([], 0);
+    expect(short).toEqual([]);
   });
 
   it('skips who has no photo, or a country not on the map', () => {

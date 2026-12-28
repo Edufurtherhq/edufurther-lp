@@ -4,7 +4,7 @@
   gap: var(--space-2);
   width: 100%;
   /* Wider than drawn (780px), where both hints were cut off. */
-  max-width: 960px;
+  max-width: 1020px;
   padding: var(--space-2);
   border: var(--border-hairline) solid var(--border-default);
   border-radius: var(--radius-pill);
@@ -56,8 +56,10 @@
   flex: none;
 }
 
-@media (max-width: 760px) {
+/* Narrower than this, the hints no longer fit side by side. */
+@media (max-width: 1080px) {
   .bar {
+    max-width: 560px;
     flex-direction: column;
     align-items: stretch;
     gap: 0;
