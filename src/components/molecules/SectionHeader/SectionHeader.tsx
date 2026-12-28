@@ -1,5 +1,6 @@
-import { Fragment, type CSSProperties, type ReactNode } from 'react';
+import { Fragment, type ReactNode } from 'react';
 import { AnimatedText } from '@/components/atoms/AnimatedText/AnimatedText';
+import { motionDelay, WORD_STEP } from '@/lib/motion/delay';
 import { cx } from '@/lib/utils/cx';
 import styles from './SectionHeader.module.css';
 
@@ -33,7 +34,7 @@ export function SectionHeader({
   const isPageTitle = Heading === 'h1';
   // Each part starts where the one before it ends.
   const delay = (i: number) =>
-    0.1 + 0.08 * texts.slice(0, i).flatMap((text) => text.split(' ')).length;
+    0.1 + WORD_STEP * texts.slice(0, i).flatMap((text) => text.split(' ')).length;
   const words = (i: number) =>
     isPageTitle ? <AnimatedText text={texts[i]!} by="word" delay={delay(i)} /> : texts[i];
   return (
@@ -55,7 +56,7 @@ export function SectionHeader({
       {lead && (
         <p
           className={cx(styles.lead, isPageTitle && 'motion-rise')}
-          style={isPageTitle ? ({ '--motion-delay': '0.8s' } as CSSProperties) : undefined}
+          style={isPageTitle ? motionDelay(0.8) : undefined}
         >
           {lead}
         </p>

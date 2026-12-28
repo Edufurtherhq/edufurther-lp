@@ -51,7 +51,7 @@
 }
 
 /* Narrower than this, the hints no longer fit side by side. */
-@media (max-width: 1080px) {
+@media (max-width: 1180px) {
   .bar {
     max-width: 560px;
     flex-direction: column;

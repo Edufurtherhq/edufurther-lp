@@ -10,12 +10,13 @@ import { shownStats, StatGrid } from '@/components/organisms/StatGrid/StatGrid';
 import { ToolCards } from '@/components/organisms/ToolCards/ToolCards';
 import { UniversityStrip } from '@/components/organisms/UniversityStrip/UniversityStrip';
 import { SiteLayout } from '@/components/templates/SiteLayout/SiteLayout';
-import { DOORS, HOME_SEARCH, HOME_STATS } from '@/content/home';
+import { DOORS, HOME_SEARCH, HOME_STATS, WAY_IN } from '@/content/home';
 import { TOOLS } from '@/content/tools';
 import { cta } from '@/lib/analytics/ctaClicks';
 import { readMentors, readReviews, readSchools, readStats } from '@/lib/backend';
 import { figureText, statFigure } from '@/lib/format';
 import { pagePath } from '@/lib/links';
+import { toFaces } from '@/lib/mentors';
 import { pageMetadata } from '@/lib/seo/pageMetadata';
 
 export const metadata = pageMetadata('home');
@@ -27,7 +28,6 @@ export default async function HomePage() {
     readSchools(),
     readReviews(),
   ]);
-  const faces = mentors.map((m) => ({ id: m.handle, initials: m.initials, src: m.photo }));
   const countries = statFigure(stats, 'mentorCountries');
   const doors = DOORS.map((door) =>
     door.to === 'mentee' && countries
@@ -36,7 +36,7 @@ export default async function HomePage() {
   );
   return (
     <SiteLayout active="home">
-      <HomeHero stats={stats} faces={faces} travellers={mentors} />
+      <HomeHero stats={stats} mentors={mentors} />
       <Section
         eyebrow="Pick your door"
         title={[
@@ -64,7 +64,6 @@ export default async function HomePage() {
             <Button
               variant="dark"
               size="pill"
-              icon="arrow_forward"
               href={pagePath('mentor')}
               {...cta('community_mentors', 'page')}
             >
@@ -97,12 +96,12 @@ export default async function HomePage() {
         <EndCtaMap
           title={['Your story starts with', { text: 'one conversation.', tone: 'mint' }]}
           lead="Find someone who’s been there. Ask the questions. Take your next step."
-          people={faces}
+          people={toFaces(mentors)}
           search={HOME_SEARCH}
         >
           Studied abroad?{' '}
           <Link href={pagePath('mentor')} {...cta('end_become_mentor', 'page')}>
-            Become a mentor
+            {WAY_IN.mentor}
           </Link>
         </EndCtaMap>
       </div>

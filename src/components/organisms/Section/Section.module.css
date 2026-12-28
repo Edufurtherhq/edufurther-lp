@@ -2,7 +2,7 @@
   position: relative;
   display: grid;
   gap: clamp(var(--space-8), 4vw, var(--space-14));
-  padding-block: clamp(72px, 9vw, 128px);
+  padding-block: var(--section-pad);
   overflow: hidden;
 }
 /* A long row inside may not widen the band. */

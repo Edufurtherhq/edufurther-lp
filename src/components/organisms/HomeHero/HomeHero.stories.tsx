@@ -7,8 +7,7 @@ const meta = {
   parameters: { layout: 'fullscreen' },
   args: {
     stats: siteStats,
-    faces: mentors.map((m) => ({ id: m.handle, initials: m.initials, src: m.photo })),
-    travellers: mentors,
+    mentors,
   },
 } satisfies Meta<typeof HomeHero>;
 export default meta;
@@ -18,4 +17,4 @@ export const Default: Story = {};
 /** The numbers are under their minimums. */
 export const SmallNumbers: Story = { args: { stats: null } };
 /** The backend could not be read. */
-export const Bare: Story = { args: { stats: null, faces: [], travellers: [] } };
+export const Bare: Story = { args: { stats: null, mentors: [] } };

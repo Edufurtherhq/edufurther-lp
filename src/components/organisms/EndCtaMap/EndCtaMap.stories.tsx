@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import { toFaces } from '@/lib/mentors';
 import { mentors } from '@/test/people';
 import { EndCtaMap } from './EndCtaMap';
 
@@ -7,7 +8,7 @@ const meta = {
   args: {
     title: ['Your story starts with', { text: 'one conversation.', tone: 'mint' }],
     lead: 'Find someone who’s been there. Ask the questions. Take your next step.',
-    people: mentors.map((m) => ({ id: m.handle, initials: m.initials, src: m.photo })),
+    people: toFaces(mentors),
     search: {
       label: 'School, programme or topic',
       placeholder: 'Search by school, programme or area of guidance',

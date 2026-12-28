@@ -108,27 +108,15 @@
   --focus-ring-color: var(--mint-400);
 }
 
-/* Navy, its icon in a mint circle. */
 .dark,
 .dark:hover {
+  gap: var(--space-3);
+  padding-right: 6px;
   background: var(--navy-900);
   color: var(--white);
 }
 .dark:hover {
   background: var(--action-primary);
-}
-.dark:has(.glyph) {
-  gap: var(--space-3);
-  padding-right: var(--space-2);
-}
-.dark .glyph {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: var(--radius-full);
-  background: var(--mint-400);
-  color: var(--navy-900);
 }
 
 .button[aria-busy='true'] {

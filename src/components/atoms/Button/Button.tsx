@@ -1,11 +1,13 @@
 import Link from 'next/link';
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'react';
 import { cx } from '@/lib/utils/cx';
+import { ArrowCircle } from '../ArrowCircle/ArrowCircle';
 import { Icon } from '../Icon/Icon';
 import type { IconName } from '../Icon/iconNames';
 import styles from './Button.module.css';
 
 type Common = {
+  /** dark: navy, and always with an arrow in a mint circle. */
   variant?: 'primary' | 'secondary' | 'secondary-outlined' | 'text' | 'primary-on-dark' | 'dark';
   /** pill: the round 52px action inside a search bar. */
   size?: 'sm' | 'lg' | 'pill';
@@ -46,12 +48,12 @@ export function Button({
     fullWidth && styles.full,
     className,
   );
-  const glyph = icon && <Icon name={icon} size={18} className={styles.glyph} />;
+  const glyph = icon && <Icon name={icon} size={18} />;
   const content = (
     <>
       {iconPosition === 'leading' && glyph}
       <span>{children}</span>
-      {iconPosition === 'trailing' && glyph}
+      {variant === 'dark' ? <ArrowCircle /> : iconPosition === 'trailing' && glyph}
     </>
   );
 

@@ -81,7 +81,26 @@ textarea::placeholder {
 
 /* Room under a page's last card, before the footer. */
 .site-end {
-  padding-bottom: clamp(72px, 9vw, 128px);
+  padding-bottom: var(--section-pad);
+}
+
+/* Cards side by side: three then one, or four then two. :where, so a component's own
+   rule wins whichever stylesheet loads first. */
+:where(.cols-3, .cols-4) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+:where(.cols-4) {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (max-width: 1000px) {
+  :where(.cols-3) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :where(.cols-4) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 /* The small uppercase label above a title or a list. Each use sets its own colour. */

@@ -3,6 +3,13 @@ import type { StatItem } from '@/components/organisms/StatGrid/StatGrid';
 import type { IconName } from '@/components/atoms/Icon/iconNames';
 import type { Role } from '@/lib/links';
 
+/** What each way in is called, on every button that leads there. */
+export const WAY_IN = {
+  mentee: 'Find a mentor',
+  mentor: 'Become a mentor',
+  partner: 'Partner with us',
+} as const satisfies Record<Role, string>;
+
 export type Door = {
   to: Role;
   tone: 'blue' | 'mint' | 'outline';
@@ -11,7 +18,6 @@ export type Door = {
   title: string;
   body: string;
   checks: readonly string[];
-  cta: string;
 };
 
 export const DOORS: readonly Door[] = [
@@ -23,7 +29,6 @@ export const DOORS: readonly Door[] = [
     title: 'Start your journey with someone who gets it.',
     body: 'Get guidance on school choices, scholarships, SOPs, interviews and visas.',
     checks: ['Free first session'],
-    cta: 'Find a mentor',
   },
   {
     to: 'mentor',
@@ -33,7 +38,6 @@ export const DOORS: readonly Door[] = [
     title: 'Be the person you wish you had.',
     body: 'Share what you learned, on your own schedule. Build a public profile with real reviews from mentees.',
     checks: ['Set your own hours', 'Built-in tools and video'],
-    cta: 'Become a mentor',
   },
   {
     to: 'partner',
@@ -43,19 +47,23 @@ export const DOORS: readonly Door[] = [
     title: 'Reach students with ambition and potential.',
     body: 'Universities, scholarship bodies and education organisations: share your programmes with students ready for their next step.',
     checks: ['Programmes and scholarships', 'Events and campus mentors'],
-    cta: 'Partner with us',
   },
 ];
 
+const MEMBERS = { key: 'communityMembers', label: 'community members' } as const;
+const RATING = { key: 'averageRating', label: 'average mentor rating' } as const;
+
 export const HOME_STATS: readonly StatItem[] = [
-  { key: 'communityMembers', label: 'community members' },
+  MEMBERS,
   { key: 'mentoringMinutes', label: 'mentoring minutes' },
   { key: 'sessionsHeld', label: 'sessions held' },
-  { key: 'averageRating', label: 'average mentor rating' },
+  RATING,
 ];
+/** The two beside the faces in the hero. */
+export const HERO_STATS = { members: MEMBERS, rating: RATING };
 
 export const HOME_SEARCH: SearchFormProps = {
-  label: 'School, program or topic',
+  label: 'School, programme or topic',
   placeholder: 'Search by school, programme or area of guidance',
   countryLabel: 'Preferred study destination',
   cta: 'Find your mentor',

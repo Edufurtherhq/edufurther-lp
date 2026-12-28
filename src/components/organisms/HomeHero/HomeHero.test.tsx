@@ -2,9 +2,8 @@ import { render, screen } from '@testing-library/react';
 import { mentors, siteStats } from '@/test/people';
 import { HomeHero } from './HomeHero';
 
-const faces = [{ id: '1', initials: 'AE' }];
 const hero = (props: Partial<Parameters<typeof HomeHero>[0]> = {}) =>
-  render(<HomeHero stats={siteStats} faces={faces} travellers={mentors} {...props} />);
+  render(<HomeHero stats={siteStats} mentors={mentors} {...props} />);
 
 describe('HomeHero', () => {
   it('is titled as one sentence, and offers both ways in', () => {
@@ -22,9 +21,7 @@ describe('HomeHero', () => {
     const { rerender } = hero();
     const both = '1,000+ community members · 4.7/5 average mentor rating';
     expect(screen.getByText(both)).toBeInTheDocument();
-    rerender(
-      <HomeHero stats={{ ...siteStats, ratingCount: 2 }} faces={faces} travellers={mentors} />,
-    );
+    rerender(<HomeHero stats={{ ...siteStats, ratingCount: 2 }} mentors={mentors} />);
     expect(screen.getByText('1,000+ community members')).toBeInTheDocument();
   });
 
@@ -32,7 +29,7 @@ describe('HomeHero', () => {
     const words = 'Mentors who’ve navigated the journey';
     const { rerender } = hero({ stats: null });
     expect(screen.getByText(words)).toBeInTheDocument();
-    rerender(<HomeHero stats={null} faces={[]} travellers={[]} />);
+    rerender(<HomeHero stats={null} mentors={[]} />);
     expect(screen.queryByText(words)).not.toBeInTheDocument();
   });
 

@@ -15,7 +15,7 @@ export const PrimaryOnDark: Story = {
   args: { variant: 'primary-on-dark' },
   globals: { backgrounds: { value: 'navy' } },
 };
-export const Dark: Story = { args: { variant: 'dark', size: 'pill', icon: 'arrow_forward' } };
+export const Dark: Story = { args: { variant: 'dark', size: 'pill' } };
 export const Small: Story = { args: { size: 'sm' } };
 export const Pill: Story = { args: { size: 'pill' } };
 export const WithIcon: Story = { args: { icon: 'arrow_forward' } };

@@ -1,5 +1,6 @@
 import { StatTile, type StatTileProps } from '@/components/molecules/StatTile/StatTile';
 import { atLeast, MINIMUMS, statFigure, type SiteStats, type StatKey } from '@/lib/format';
+import { cx } from '@/lib/utils/cx';
 import styles from './StatGrid.module.css';
 
 export type StatItem = { key: StatKey; label: string; source?: string };
@@ -26,7 +27,7 @@ export function StatGrid({ stats, items, variant }: StatGridProps) {
   const tiles = shownStats(stats, items);
   if (tiles.length === 0) return null;
   return (
-    <ul className={styles.grid} data-count={tiles.length}>
+    <ul className={cx('cols-4', styles.grid)} data-count={tiles.length}>
       {tiles.map(({ key, ...tile }, i) => (
         <li key={key}>
           <StatTile

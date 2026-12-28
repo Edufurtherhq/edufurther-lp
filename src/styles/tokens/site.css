@@ -3,6 +3,7 @@
 :root {
   --site-gutter: clamp(var(--space-4), 4vw, var(--space-6));
   --site-max: 1264px;
+  --section-pad: clamp(72px, 9vw, 128px);
 
   /* Section headings: bigger than any app heading, and fluid. */
   --text-hero: clamp(2.75rem, 6vw, 5.25rem);
