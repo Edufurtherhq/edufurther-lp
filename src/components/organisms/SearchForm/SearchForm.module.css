@@ -3,7 +3,8 @@
   align-items: center;
   gap: var(--space-2);
   width: 100%;
-  max-width: 780px;
+  /* Wider than drawn (780px), where both hints were cut off. */
+  max-width: 960px;
   padding: var(--space-2);
   border: var(--border-hairline) solid var(--border-default);
   border-radius: var(--radius-pill);

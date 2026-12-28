@@ -12,8 +12,6 @@
   flex-direction: column;
   align-items: center;
   gap: var(--space-6);
-  max-width: 780px;
-  margin: 0 auto;
 }
 .more {
   color: var(--ink-300);

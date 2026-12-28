@@ -163,6 +163,11 @@
   .label {
     display: none;
   }
+  /* Over the sea, clear of the pins south of it. */
+  .you {
+    margin-top: 0;
+    transform: translate(calc(-100% - var(--space-2)), -50%);
+  }
   .face {
     transform: scale(0.77);
   }
