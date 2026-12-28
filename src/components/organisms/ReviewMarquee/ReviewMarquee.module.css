@@ -1,0 +1,8 @@
+.rows {
+  display: grid;
+  gap: var(--space-5);
+}
+/* Cards in a row are one height, whatever their quotes. */
+.rows figure {
+  align-self: stretch;
+}

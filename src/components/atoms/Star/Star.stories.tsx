@@ -7,3 +7,4 @@ type Story = StoryObj<typeof meta>;
 
 export const Large: Story = {};
 export const Small: Story = { args: { size: 14 } };
+export const Text: Story = { args: { size: 'text' } };

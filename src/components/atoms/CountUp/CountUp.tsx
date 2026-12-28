@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { useInView } from '@/lib/motion/useInView';
 import { prefersReducedMotion } from '@/lib/motion/useReducedMotion';
+import { formatNumber } from '@/lib/format';
 import styles from './CountUp.module.css';
 
 const DURATION_MS = 2000;
@@ -15,13 +16,6 @@ type CountUpProps = {
   prefix?: string;
   suffix?: string;
 };
-
-function format(value: number, decimals: number) {
-  return value.toLocaleString('en-GB', {
-    minimumFractionDigits: decimals,
-    maximumFractionDigits: decimals,
-  });
-}
 
 /**
  * Counts from 0 once, when 30% of it shows. The page is sent with the final
@@ -36,14 +30,14 @@ export function CountUp({
 }: CountUpProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, threshold: 0.3 });
-  const final = `${prefix}${format(value, decimals)}${suffix}`;
+  const final = `${prefix}${formatNumber(value, decimals)}${suffix}`;
 
   useEffect(() => {
     const el = ref.current;
     if (!el || inView === null) return;
     if (prefersReducedMotion()) return;
     const draw = (n: number) => {
-      el.textContent = `${prefix}${format(n, decimals)}${suffix}`;
+      el.textContent = `${prefix}${formatNumber(n, decimals)}${suffix}`;
     };
     draw(0);
     if (!inView) return;

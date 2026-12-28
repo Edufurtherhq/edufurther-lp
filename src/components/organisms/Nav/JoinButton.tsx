@@ -1,7 +1,7 @@
 'use client';
 
 import { Button } from '@/components/atoms/Button/Button';
-import { track } from '@/lib/analytics/events';
+import { cta } from '@/lib/analytics/ctaClicks';
 import { partnerForm, signup, type PageKey, type SignupRole } from '@/lib/links';
 import { useRememberedRole } from '@/lib/rememberedRole';
 
@@ -18,13 +18,7 @@ export function JoinButton({ active }: { active: PageKey }) {
     <Button
       size="sm"
       href={role ? signup(role) : partnerForm()}
-      onClick={() =>
-        track('cta_clicked', {
-          page: active,
-          cta: 'nav_join',
-          target: role ? `signup_${role}` : 'page',
-        })
-      }
+      {...cta('nav_join', role ? `signup_${role}` : 'page')}
     >
       {label}
     </Button>

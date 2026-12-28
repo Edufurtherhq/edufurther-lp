@@ -1,12 +1,22 @@
 import type { NextConfig } from 'next';
 import { REDIRECTS } from './src/content/redirects';
-import { appUrl, posthogHosts, siteIndexable, siteIsDev, siteUrl } from './src/lib/config/env';
+import {
+  appUrl,
+  backend,
+  photoFolder,
+  posthogHosts,
+  siteIndexable,
+  siteIsDev,
+  siteUrl,
+} from './src/lib/config/env';
 import { securityHeaders } from './src/lib/config/securityHeaders';
 
 // Checked here so a missing or malformed address fails the build.
 siteUrl();
 appUrl();
 posthogHosts();
+backend();
+const photos = photoFolder();
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
@@ -14,9 +24,9 @@ const nextConfig: NextConfig = {
   agentRules: false,
   poweredByHeader: false,
   // Every source, width and quality the optimizer makes is billed: few widths,
-  // cached for a month, and nothing remote.
+  // cached for a month, and from elsewhere only the mentors' photos.
   images: {
-    remotePatterns: [],
+    remotePatterns: photos ? [new URL(`${photos}**`)] : [],
     deviceSizes: [640, 1080, 1920],
     imageSizes: [48, 96, 256],
     minimumCacheTTL: 2678400,

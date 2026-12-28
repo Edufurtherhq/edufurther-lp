@@ -20,6 +20,22 @@
   --navy-line: #2c4a63;
   --mint-tint: rgba(103, 253, 176, 0.16);
   --navy-tint: rgba(9, 22, 35, 0.08);
+  /* Under words on a photo, and white on it still passes over a white picture. */
+  --navy-veil: rgba(9, 22, 35, 0.78);
+  /* Cards on navy. */
+  --navy-card: #13263b;
+  --navy-edge: #22384f;
+
+  /* A number that fills its tile: sized by the tile (cqi), so "1,000+" fits any column. */
+  --text-stat: clamp(2rem, 28cqi, 4.75rem);
+  --ls-stat: -0.045em;
+
+  /* Bigger corners than the app's cards, and how one lifts under a pointer. */
+  --radius-photo: 20px;
+  --radius-panel: 24px;
+  --radius-card: 28px;
+  --shadow-lift: 0 24px 48px rgba(16, 25, 40, 0.12);
+
   --live-dot: #12b76a;
   --shadow-pill: 0 1px 2px rgba(16, 25, 40, 0.06);
 }

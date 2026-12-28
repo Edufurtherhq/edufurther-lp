@@ -1,4 +1,12 @@
-import { appUrl, posthogHosts, siteIndexable, siteIsDev, siteUrl } from './env';
+import {
+  appUrl,
+  backend,
+  photoFolder,
+  posthogHosts,
+  siteIndexable,
+  siteIsDev,
+  siteUrl,
+} from './env';
 
 describe('siteUrl', () => {
   it('keeps the origin only', () => {
@@ -51,6 +59,34 @@ describe('posthogHosts', () => {
       api: 'https://eu.i.posthog.com',
       assets: 'https://eu-assets.i.posthog.com',
     });
+  });
+});
+
+describe('backend', () => {
+  const EDGE_PROXY_SECRET = 'test-only';
+
+  it('is off without an address, and refuses one without its secret', () => {
+    expect(backend({ EDGE_PROXY_SECRET })).toBeNull();
+    expect(() => backend({ BACKEND_URL: 'https://api.example.com' })).toThrow('EDGE_PROXY_SECRET');
+  });
+
+  it('never sends the secret in the clear', () => {
+    expect(() => backend({ BACKEND_URL: 'http://api.example.com', EDGE_PROXY_SECRET })).toThrow(
+      'https',
+    );
+    expect(backend({ BACKEND_URL: 'https://api.example.com/x', EDGE_PROXY_SECRET })).toEqual({
+      origin: 'https://api.example.com',
+      secret: 'test-only',
+    });
+  });
+});
+
+describe('photoFolder', () => {
+  it('is one folder on one host, or nothing', () => {
+    expect(photoFolder({})).toBeNull();
+    expect(photoFolder({ PHOTO_STORAGE_URL: 'https://files.example.com/' })).toBe(
+      'https://files.example.com/storage/v1/object/public/profile-images/',
+    );
   });
 });
 

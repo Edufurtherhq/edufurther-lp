@@ -26,6 +26,14 @@
   background: var(--surface-brand-subtle);
   color: var(--blue-700);
 }
+.soft {
+  background: var(--surface-accent-subtle);
+  color: var(--navy-900);
+}
+.photo {
+  background: var(--navy-veil);
+  color: var(--white);
+}
 .soon,
 .soon-on-dark {
   padding: 3px 9px;
