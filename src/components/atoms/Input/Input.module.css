@@ -29,6 +29,14 @@
   color: var(--text-tertiary);
   cursor: not-allowed;
 }
+.bare,
+.bare:hover,
+.bare:focus-visible {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  text-overflow: ellipsis;
+}
 .textarea {
   padding: var(--space-4);
   line-height: var(--lh-p);

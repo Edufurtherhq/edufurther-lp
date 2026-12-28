@@ -35,7 +35,8 @@
   color: var(--white);
 }
 .soon,
-.soon-on-dark {
+.soon-on-dark,
+.soon-on-blue {
   padding: 3px 9px;
   font-size: var(--text-message-meta);
   letter-spacing: 0.06em;
@@ -45,6 +46,11 @@
 .soon {
   background: var(--navy-tint);
   color: var(--navy-900);
+}
+/* Solid: mint on tinted blue is under 4.5:1. */
+.soon-on-blue {
+  background: var(--navy-900);
+  color: var(--mint-400);
 }
 .soon-on-dark,
 .live {

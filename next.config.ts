@@ -43,6 +43,7 @@ const nextConfig: NextConfig = {
     const headers = securityHeaders({
       dev: siteIsDev(),
       indexable: siteIndexable(),
+      app: appUrl(),
     });
     return [{ source: '/:path*', headers }];
   },

@@ -1,7 +1,8 @@
 import { securityHeaders } from './securityHeaders';
 
+const APP = 'https://app.example.com';
 const valueOf = (key: string, opts: { dev: boolean; indexable: boolean }) =>
-  securityHeaders(opts).find((h) => h.key === key)?.value;
+  securityHeaders({ ...opts, app: APP }).find((h) => h.key === key)?.value;
 
 describe('securityHeaders', () => {
   it('sends noindex unless the site may be listed', () => {
@@ -13,6 +14,12 @@ describe('securityHeaders', () => {
     const csp = (dev: boolean) => valueOf('Content-Security-Policy', { dev, indexable: true });
     expect(csp(true)).toContain("'unsafe-eval'");
     expect(csp(false)).not.toContain("'unsafe-eval'");
+  });
+
+  it('lets a form go to this site or the app, and nowhere else', () => {
+    expect(valueOf('Content-Security-Policy', { dev: false, indexable: true })).toContain(
+      `form-action 'self' ${APP};`,
+    );
   });
 
   it('refuses to be framed', () => {

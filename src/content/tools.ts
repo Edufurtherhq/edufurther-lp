@@ -1,6 +1,34 @@
-/** The free tools. One without an address shows as coming soon and is not a link. */
-export const TOOLS: readonly { name: string; href: string | null }[] = [
-  { name: 'Scholarship Finder', href: null },
-  { name: 'Fundable', href: null },
-  { name: 'Study Cost Calculator', href: null },
+import type { IconName } from '@/components/atoms/Icon/iconNames';
+
+export type Tool = {
+  name: string;
+  body: string;
+  icon: IconName;
+  tone: 'blue' | 'navy' | 'mint';
+  /** Null until it is live: it then shows as coming soon and is not a link. */
+  href: string | null;
+};
+
+export const TOOLS: readonly Tool[] = [
+  {
+    name: 'Scholarship Finder',
+    body: 'Answer four questions and see scholarships that fit you, including ones that reopen soon.',
+    icon: 'workspace_premium',
+    tone: 'blue',
+    href: null,
+  },
+  {
+    name: 'Fundable',
+    body: 'Find professors with funded positions in your field.',
+    icon: 'science',
+    tone: 'navy',
+    href: null,
+  },
+  {
+    name: 'Study Cost Calculator',
+    body: 'Work out what your degree abroad will really cost, before you apply.',
+    icon: 'calculate',
+    tone: 'mint',
+    href: null,
+  },
 ];

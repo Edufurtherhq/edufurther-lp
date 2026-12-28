@@ -1,0 +1,48 @@
+import { Chip } from '@/components/atoms/Chip/Chip';
+import { Icon } from '@/components/atoms/Icon/Icon';
+import type { Tool } from '@/content/tools';
+import { freeTool } from '@/lib/analytics/ctaClicks';
+import { cx } from '@/lib/utils/cx';
+import styles from './ToolCards.module.css';
+
+const SOON = { blue: 'soon-on-blue', navy: 'soon-on-dark', mint: 'soon' } as const;
+
+function ToolCard({ name, body, icon, tone, href }: Tool) {
+  const words = (
+    <>
+      <div className={styles.top}>
+        <Icon name={icon} size={40} />
+        {!href && <Chip tone={SOON[tone]}>Coming soon</Chip>}
+      </div>
+      <div className={styles.words}>
+        <h3 className={styles.name}>{name}</h3>
+        <p className={styles.body}>{body}</p>
+        {href && (
+          <p className={styles.go}>
+            Try it free <Icon name="arrow_forward" size={20} />
+          </p>
+        )}
+      </div>
+    </>
+  );
+  const look = cx(styles.card, styles[tone]);
+  return href ? (
+    <a href={href} className={look} {...freeTool(name)}>
+      {words}
+    </a>
+  ) : (
+    <div className={look}>{words}</div>
+  );
+}
+
+export function ToolCards({ tools }: { tools: readonly Tool[] }) {
+  return (
+    <ul className={styles.grid}>
+      {tools.map((tool) => (
+        <li key={tool.name}>
+          <ToolCard {...tool} />
+        </li>
+      ))}
+    </ul>
+  );
+}

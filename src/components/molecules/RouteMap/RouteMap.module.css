@@ -1,0 +1,169 @@
+@keyframes flow {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+@keyframes travel {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  10%,
+  90% {
+    opacity: 1;
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+@keyframes ping {
+  from {
+    opacity: 0.9;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+}
+
+.light {
+  position: relative;
+  aspect-ratio: 1200 / 520;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-lift);
+}
+/* Fills its parent, and fades behind the words in the middle of it. */
+.dark {
+  position: absolute;
+  inset: 0;
+}
+.dark::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 60% 70% at 50% 50%,
+    color-mix(in srgb, var(--map-night) 92%, transparent) 0%,
+    color-mix(in srgb, var(--map-night) 70%, transparent) 60%,
+    color-mix(in srgb, var(--map-night) 15%, transparent) 100%
+  );
+}
+.drawing {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.land {
+  fill: var(--map-land);
+  stroke: var(--map-coast);
+  stroke-width: 0.8;
+  stroke-dasharray: 1.5 2.5;
+}
+.dark .land {
+  fill: var(--on-dark-fill);
+  stroke: var(--on-dark-border);
+}
+.route {
+  fill: none;
+  stroke: var(--action-primary);
+  stroke-dasharray: 3 7;
+  stroke-linecap: round;
+  stroke-opacity: 0.55;
+  stroke-width: 1.6;
+}
+.stop,
+.traveller {
+  fill: var(--action-primary);
+}
+.dark .route {
+  stroke: var(--mint-400);
+}
+.dark .stop {
+  fill: var(--mint-400);
+}
+.dark .traveller {
+  fill: var(--white);
+}
+.origin {
+  fill: var(--action-primary);
+  stroke: var(--white);
+  stroke-width: 2.5;
+}
+.ping {
+  fill: none;
+  stroke: var(--action-primary);
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+/* At rest neither has anywhere to be. */
+.traveller,
+.ping {
+  opacity: 0;
+}
+
+.pin,
+.you {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+.pin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+}
+.face {
+  border: var(--border-emphasis) solid var(--white);
+  box-shadow: var(--shadow-menu);
+}
+.label,
+.you {
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-caption-xs);
+  font-weight: var(--weight-bold);
+  white-space: nowrap;
+}
+.label {
+  border: var(--border-hairline) solid var(--border-subtle);
+  background: var(--white);
+  color: var(--text-secondary);
+}
+.you {
+  margin-top: var(--space-6);
+  background: var(--navy-900);
+  color: var(--white);
+}
+.pause {
+  bottom: var(--space-2);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .route {
+    animation: flow 3s linear infinite;
+  }
+  .traveller {
+    offset-rotate: 0deg;
+    animation: travel 4.5s ease-in-out var(--wait) infinite;
+  }
+  .ping {
+    animation: ping 2.4s ease-out infinite;
+  }
+  .map[data-still] :is(.route, .traveller, .ping) {
+    animation-play-state: paused;
+  }
+}
+@media (max-width: 640px) {
+  .label {
+    display: none;
+  }
+  .face {
+    transform: scale(0.77);
+  }
+}

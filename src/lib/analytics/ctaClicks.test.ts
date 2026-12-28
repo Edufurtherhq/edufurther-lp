@@ -1,4 +1,4 @@
-import { cta, watchCtas } from './ctaClicks';
+import { cta, freeTool, watchCtas } from './ctaClicks';
 import { connect, resetEventsForTests } from './events';
 
 let stop: () => void;
@@ -26,6 +26,13 @@ it('counts a press on anything inside a labelled link, with the page it was on',
   expect(send.mock.calls).toEqual([
     ['cta_clicked', { page: 'mentee', cta: 'hero_find_mentor', target: 'explore' }],
   ]);
+});
+
+it('counts a free tool by its name', () => {
+  const link = document.querySelector('a[href="#b"]')!;
+  Object.entries(freeTool('Fundable')).forEach(([name, value]) => link.setAttribute(name, value));
+  press('a[href="#b"]');
+  expect(send.mock.calls).toEqual([['free_tool_clicked', { tool: 'Fundable' }]]);
 });
 
 it('counts the middle button, and not the right one', () => {
