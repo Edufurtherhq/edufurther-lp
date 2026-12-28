@@ -30,6 +30,7 @@ export const ICON_NAMES = [
   'pause',
   'person_add',
   'play_arrow',
+  'public',
   'schedule',
   'school',
   'science',

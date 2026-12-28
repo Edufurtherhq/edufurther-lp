@@ -2,9 +2,7 @@
   overflow: hidden;
   background: var(--navy-900);
   color: var(--white);
-}
-.footer :focus-visible {
-  outline-color: var(--mint-400);
+  --focus-ring-color: var(--mint-400);
 }
 .wrap {
   display: flex;

@@ -131,6 +131,11 @@ describe('readMentors', () => {
     expect(found).toMatchObject({ rating: null, photo: `${PHOTOS}a.webp` });
   });
 
+  it('says a country the way people do', async () => {
+    answer({ data: [{ ...mentor, primary_study_country: 'Korea, Republic of' }] });
+    expect((await readMentors())[0]!.country).toBe('South Korea');
+  });
+
   it('leaves out who cannot be booked, puts photos first, and keeps to our own photo folder', async () => {
     answer({
       data: [

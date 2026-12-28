@@ -26,6 +26,10 @@
   --navy-card: #13263b;
   --navy-edge: #22384f;
 
+  /* The route map. */
+  --map-land: #eef4ff;
+  --map-coast: #9db8e6;
+
   /* A number that fills its tile: sized by the tile (cqi), so "1,000+" fits any column. */
   --text-stat: clamp(1.5rem, 28cqi, 4.75rem);
 

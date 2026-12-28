@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { Icon } from '@/components/atoms/Icon/Icon';
+import { PauseButton } from '@/components/atoms/PauseButton/PauseButton';
 import { useInView } from '@/lib/motion/useInView';
 import { useReducedMotion } from '@/lib/motion/useReducedMotion';
 import { cx } from '@/lib/utils/cx';
@@ -52,6 +52,7 @@ export function Marquee({
       className={cx(styles.marquee, styles[gap])}
       data-inview={inView ?? undefined}
       data-paused={paused || undefined}
+      data-motion=""
     >
       <div
         ref={viewport}
@@ -77,17 +78,14 @@ export function Marquee({
           </div>
         </div>
       </div>
-      <button
-        type="button"
-        className={styles.toggle}
-        aria-label={`${paused ? 'Play' : 'Pause'}: ${label}`}
-        onClick={() => {
+      <PauseButton
+        label={label}
+        paused={paused}
+        onToggle={() => {
           if (paused) settle();
           setPaused(!paused);
         }}
-      >
-        <Icon name={paused ? 'play_arrow' : 'pause'} size={20} />
-      </button>
+      />
     </div>
   );
 }

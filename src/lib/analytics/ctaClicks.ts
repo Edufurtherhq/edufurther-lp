@@ -12,14 +12,21 @@ export const cta = (id: string, target: Target) => ({
   'data-cta-target': target,
 });
 
-/** Counts every press of one, from one listener on the page. */
+/** The same, for a link to a free tool. */
+export const freeTool = (name: string) => ({ 'data-tool': name });
+
+/** Counts every press of either, from one listener on the page. */
 export function watchCtas(): () => void {
   const report = (event: MouseEvent) => {
     // The middle button opens a new tab. The right one only opens a menu.
     if (event.type === 'auxclick' && event.button !== 1) return;
-    const pressed = event.target instanceof Element && event.target.closest('[data-cta]');
+    const pressed =
+      event.target instanceof Element && event.target.closest('[data-cta], [data-tool]');
+    if (!pressed) return;
+    const tool = pressed.getAttribute('data-tool');
+    if (tool) return track('free_tool_clicked', { tool });
     const page = pageAt(window.location.pathname);
-    if (!pressed || !page) return;
+    if (!page) return;
     track('cta_clicked', {
       page,
       cta: pressed.getAttribute('data-cta')!,

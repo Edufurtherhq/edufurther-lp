@@ -120,11 +120,15 @@ export async function readSchools(): Promise<readonly string[]> {
   return atLeast(MINIMUMS.schools, [...new Set(names)]);
 }
 
+/** The backend uses ISO's formal names. Said the way people say it. */
+const EVERYDAY: Record<string, string> = { 'Korea, Republic of': 'South Korea' };
+
 function toMentor(row: Row, photos: string | null): Mentor[] {
   const handle = text(row.slug);
   const first = text(row.first_name);
   if (!handle || !first || row.taking_bookings !== true) return [];
   const last = text(row.last_name);
+  const country = text(row.primary_study_country);
   // The optimizer allows the bare address only. Each photo has its own, so nothing is lost.
   const avatar = text(row.avatar_url)?.split('?')[0];
   const focus = isRow(row.avatar_focus) ? row.avatar_focus : {};
@@ -139,7 +143,7 @@ function toMentor(row: Row, photos: string | null): Mentor[] {
       // The image optimizer refuses any other address, which would show a broken picture.
       photo: avatar && photos && avatar.startsWith(photos) ? avatar : null,
       focus: x !== null && y !== null ? { x, y } : null,
-      country: text(row.primary_study_country),
+      country: country && (EVERYDAY[country] ?? country),
       degree: text(row.degree),
       field: text(row.study_course),
       school: text(row.institution),

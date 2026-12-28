@@ -1,0 +1,82 @@
+.bar {
+  /* White, whatever it sits on. */
+  --focus-ring-color: var(--border-focus);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  /* Wider than drawn (780px), where both hints were cut off. */
+  max-width: 1020px;
+  padding: var(--space-2);
+  border: var(--border-hairline) solid var(--border-default);
+  border-radius: var(--radius-pill);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-menu);
+}
+.part {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  min-width: 0;
+  padding-left: var(--space-4);
+  border-radius: var(--radius-pill);
+}
+.part:first-child {
+  flex-grow: 1.5;
+}
+/* The field has no edge of its own, so its part of the bar shows the focus. */
+.part:has(:focus-visible) {
+  box-shadow: 0 0 0 var(--focus-ring-width) var(--focus-ring-color);
+}
+.part + .part::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 1px;
+  height: var(--space-7);
+  background: var(--border-subtle);
+}
+.part + .part:has(:focus-visible)::before {
+  display: none;
+}
+.icon {
+  flex: none;
+  color: var(--text-tertiary);
+}
+.part input {
+  padding-inline: var(--space-2);
+}
+.part > :last-child {
+  flex: 1;
+  min-width: 0;
+}
+.country {
+  padding-left: var(--space-2);
+}
+.go {
+  flex: none;
+}
+
+/* Narrower than this, the hints no longer fit side by side. */
+@media (max-width: 1080px) {
+  .bar {
+    max-width: 560px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 6px;
+    border-radius: var(--radius-panel);
+  }
+  .part {
+    border-radius: var(--radius-photo);
+  }
+  .part + .part::before {
+    top: 0;
+    width: 100%;
+    height: 1px;
+  }
+  .go {
+    margin-top: 6px;
+  }
+}

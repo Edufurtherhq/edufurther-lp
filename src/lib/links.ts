@@ -22,6 +22,13 @@ export const signup = (role: SignupRole): string => `${appUrl()}/signup?role=${r
 export const login = (): string => `${appUrl()}/login`;
 export const mentorProfile = (handle: string): string =>
   `${appUrl()}/mentors/${encodeURIComponent(handle)}`;
+/** The app's list of mentors, already searched. Country is a two-letter code. */
+export function explore({ q, country }: { q?: string; country?: string } = {}): string {
+  const url = new URL('/explore', appUrl());
+  if (q?.trim()) url.searchParams.set('q', q.trim());
+  if (country) url.searchParams.set('country', country);
+  return url.href;
+}
 export const partnerForm = (): string => `${PATHS.partner}#form`;
 
 /** Only Mentees and Mentors have questions of their own. */
