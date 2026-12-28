@@ -31,6 +31,14 @@ const PAGES = {
     '<button>Go</button>',
     '<style>button{transition:box-shadow .1s}:focus-visible{outline:none;box-shadow:0 0 0 3px blue}</style>',
   ),
+  '/fades-in': page(
+    '<a href="/ok">Home</a>',
+    '<style>@keyframes in{from{opacity:0}}body{animation:in 6s linear}</style>',
+  ),
+  '/faint': page(
+    '<p>Too pale</p>',
+    '<style>@keyframes in{from{opacity:0}}p{color:#bbb;animation:in 1s linear}</style>',
+  ),
   '/logo': page(`<a href="/ok"><img alt="EduFurther" width="40" height="40" src="${PIXEL}"></a>`),
   '/long': page('<a href="/ok">x</a> '.repeat(45) + '<button></button>'),
   '/shifts': page(
@@ -95,6 +103,13 @@ test('a missing focus ring fails, a resting shadow is not one', async () => {
 
 test('a ring drawn with a shadow that fades in counts', async () => {
   assert.deepEqual((await review('/shadow-ring')).result.focusIssues, []);
+});
+
+test('contrast is read after text has faded in, and still fails if it is too pale', async () => {
+  assert.deepEqual((await review('/fades-in')).result.a11y, []);
+  const { code, result } = await review('/faint');
+  assert.equal(code, 1);
+  assert.match(result.a11y.map((v) => v.id).join(), /color-contrast/);
 });
 
 test('a link named by its image has a name', async () => {

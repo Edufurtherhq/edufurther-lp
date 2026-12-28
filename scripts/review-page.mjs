@@ -49,6 +49,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { packageConfig } from './lib/files.mjs';
+import { settled } from './lib/settled.mjs';
 
 const CWD = process.cwd();
 const argv = process.argv.slice(2);
@@ -498,6 +499,8 @@ async function reviewWidth(width) {
   // ---- axe
   if (AxeBuilder) {
     try {
+      // Mid-fade, any text is too faint. Contrast is read once it has arrived.
+      await settled(page);
       const scan = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
         .analyze();
