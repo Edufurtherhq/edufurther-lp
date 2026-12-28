@@ -2,6 +2,7 @@
 
 import { useRef, useState, type CSSProperties } from 'react';
 import { Avatar } from '@/components/atoms/Avatar/Avatar';
+import { Chip } from '@/components/atoms/Chip/Chip';
 import { PauseButton } from '@/components/atoms/PauseButton/PauseButton';
 import { useInView } from '@/lib/motion/useInView';
 import { MAP, onBox, ORIGIN, route, stops, type Traveller } from '@/lib/routeMap';
@@ -17,19 +18,12 @@ type RouteMapProps = {
   tone?: 'light' | 'dark';
   /** The label on Lagos. */
   origin?: string;
-  className?: string;
 };
 
 const wait = (seconds: number) => ({ '--wait': `${seconds.toFixed(2)}s` }) as CSSProperties;
 
 /** Routes out of Lagos to where mentors have studied. Decoration: it says nothing the page doesn't. */
-export function RouteMap({
-  people = [],
-  routes = 5,
-  tone = 'light',
-  origin,
-  className,
-}: RouteMapProps) {
+export function RouteMap({ people = [], routes = 5, tone = 'light', origin }: RouteMapProps) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref);
   const [paused, setPaused] = useState(false);
@@ -37,7 +31,8 @@ export function RouteMap({
   return (
     <div
       ref={ref}
-      className={cx(styles.map, styles[tone], className)}
+      className={cx(styles.map, styles[tone])}
+      style={{ '--shape': `${MAP.width} / ${MAP.height}` } as CSSProperties}
       data-motion=""
       data-still={paused || inView === false || undefined}
     >
@@ -72,13 +67,19 @@ export function RouteMap({
             who && (
               <span key={who.handle} className={styles.pin} style={onBox(at)}>
                 <Avatar src={who.photo} initials={who.initials} alt="" className={styles.face} />
-                <span className={styles.label}>{who.country}</span>
+                <span className={styles.label}>
+                  <Chip tone="white" size="sm">
+                    {who.country}
+                  </Chip>
+                </span>
               </span>
             ),
         )}
         {origin && (
           <span className={styles.you} style={onBox(ORIGIN)}>
-            {origin}
+            <Chip tone="dark" size="sm">
+              {origin}
+            </Chip>
           </span>
         )}
       </div>

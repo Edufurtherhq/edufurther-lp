@@ -18,6 +18,11 @@
   line-height: var(--lh-caption);
   text-transform: uppercase;
 }
+.white {
+  background: var(--white);
+  box-shadow: inset 0 0 0 var(--border-hairline) var(--border-subtle);
+  color: var(--text-secondary);
+}
 .dark {
   background: var(--navy-900);
   color: var(--white);
@@ -60,4 +65,9 @@
 .live {
   letter-spacing: var(--ls-eyebrow);
   text-transform: uppercase;
+}
+.sm {
+  padding: 1px var(--space-2);
+  font-size: var(--text-caption-xs);
+  white-space: nowrap;
 }

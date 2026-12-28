@@ -1,6 +1,6 @@
 import { Chip } from '@/components/atoms/Chip/Chip';
 import { Icon } from '@/components/atoms/Icon/Icon';
-import type { Tool } from '@/content/tools';
+import { COMING_SOON, type Tool } from '@/content/tools';
 import { freeTool } from '@/lib/analytics/ctaClicks';
 import { cx } from '@/lib/utils/cx';
 import styles from './ToolCards.module.css';
@@ -12,7 +12,7 @@ function ToolCard({ name, body, icon, tone, href }: Tool) {
     <>
       <div className={styles.top}>
         <Icon name={icon} size={40} />
-        {!href && <Chip tone={SOON[tone]}>Coming soon</Chip>}
+        {!href && <Chip tone={SOON[tone]}>{COMING_SOON}</Chip>}
       </div>
       <div className={styles.words}>
         <h3 className={styles.name}>{name}</h3>

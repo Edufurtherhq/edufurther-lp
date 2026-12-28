@@ -1,20 +1,22 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { connect, resetEventsForTests } from '@/lib/analytics/events';
+import { carryCampaign } from '@/lib/campaign';
 import { SearchForm } from './SearchForm';
 
 const EXPLORE = 'https://app.edufurther.org/explore';
 const send = vi.fn();
 const assign = vi.fn();
+let stop: () => void;
 
 beforeEach(() => {
   connect(send);
-  vi.stubGlobal('location', {
-    origin: 'https://edufurther.org',
-    pathname: '/mentees',
-    search: '?utm_source=news&token=x',
-    assign,
-  });
+  // Arrived on Home from a newsletter, then moved to Mentees.
+  const at = (pathname: string, search: string) =>
+    vi.stubGlobal('location', { origin: 'https://edufurther.org', pathname, search, assign });
+  at('/', '?utm_source=news&token=x');
+  stop = carryCampaign();
+  at('/mentees', '');
   render(
     <SearchForm
       label="School or topic"
@@ -26,6 +28,7 @@ beforeEach(() => {
   );
 });
 afterEach(() => {
+  stop();
   vi.unstubAllGlobals();
   vi.clearAllMocks();
   resetEventsForTests();

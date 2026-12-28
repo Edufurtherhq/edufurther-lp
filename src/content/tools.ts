@@ -9,6 +9,8 @@ export type Tool = {
   href: string | null;
 };
 
+export const COMING_SOON = 'Coming soon';
+
 export const TOOLS: readonly Tool[] = [
   {
     name: 'Scholarship Finder',

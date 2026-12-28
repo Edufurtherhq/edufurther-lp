@@ -1,4 +1,7 @@
-/** Where a country's pin sits on the map: longitude, latitude. Named as the backend names them. */
+/**
+ * Where a country's pin sits on the map: longitude, latitude. Named as mentors' countries
+ * are read (lib/backend). New Zealand is left out: its pin would run off the edge.
+ */
 export const PLACES: Readonly<Record<string, readonly [number, number]>> = {
   Argentina: [-62, -35],
   Australia: [147, -34],
@@ -19,7 +22,6 @@ export const PLACES: Readonly<Record<string, readonly [number, number]>> = {
   Japan: [138, 36],
   Malaysia: [101.7, 3.1],
   Netherlands: [5.3, 52.2],
-  'New Zealand': [172, -42],
   Norway: [9, 61],
   Poland: [20, 52],
   Portugal: [-8.5, 39.5],
@@ -38,7 +40,10 @@ export const PLACES: Readonly<Record<string, readonly [number, number]>> = {
 
 /** Every route on the map starts here. */
 export const LAGOS = [3.39, 6.52] as const;
-/** Where routes go when there are too few mentors to show: places our mentors have studied. */
+/**
+ * Where routes go when there are too few mentors to show. The last four are far from the
+ * rest, so some are always clear of the mentors' own pins.
+ */
 export const DESTINATIONS = [
   [-2.6, 51.4], // Bristol
   [-83.4, 34], // Georgia
@@ -49,4 +54,8 @@ export const DESTINATIONS = [
   [-73.6, 45.5], // Montreal
   [-8.5, 51.9], // Cork
   [-90.1, 30], // New Orleans
+  [18.4, -33.9], // Cape Town
+  [139.7, 35.7], // Tokyo
+  [145, -37.8], // Melbourne
+  [-46.6, -23.5], // São Paulo
 ] as const;

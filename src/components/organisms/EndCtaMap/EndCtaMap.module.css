@@ -3,7 +3,7 @@
   overflow: hidden;
   padding: clamp(var(--space-16), 9vw, 128px) clamp(var(--space-5), 5vw, 72px);
   border-radius: var(--radius-card);
-  background: var(--map-night);
+  background: var(--navy-900);
 }
 /* No z-index: the map's pause button has to stay above this. */
 .words {
@@ -13,7 +13,12 @@
   align-items: center;
   gap: var(--space-6);
 }
+/* Two lines, as drawn. The search is wider. */
+.title {
+  max-width: 780px;
+}
 .more {
+  --focus-ring-color: var(--mint-400);
   color: var(--ink-300);
   font-size: var(--text-p-md);
 }
@@ -23,7 +28,4 @@
 }
 .more a:hover {
   text-decoration: underline;
-}
-.more a:focus-visible {
-  outline-color: var(--mint-400);
 }

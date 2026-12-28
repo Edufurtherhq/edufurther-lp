@@ -30,7 +30,7 @@
 
 .light {
   position: relative;
-  aspect-ratio: 1200 / 520;
+  aspect-ratio: var(--shape);
   overflow: hidden;
   border-radius: var(--radius-card);
   background: var(--surface-card);
@@ -47,9 +47,9 @@
   inset: 0;
   background: radial-gradient(
     ellipse 60% 70% at 50% 50%,
-    color-mix(in srgb, var(--map-night) 92%, transparent) 0%,
-    color-mix(in srgb, var(--map-night) 70%, transparent) 60%,
-    color-mix(in srgb, var(--map-night) 15%, transparent) 100%
+    color-mix(in srgb, var(--navy-900) 92%, transparent) 0%,
+    color-mix(in srgb, var(--navy-900) 70%, transparent) 60%,
+    color-mix(in srgb, var(--navy-900) 15%, transparent) 100%
   );
 }
 .drawing {
@@ -122,23 +122,8 @@
   border: var(--border-emphasis) solid var(--white);
   box-shadow: var(--shadow-menu);
 }
-.label,
-.you {
-  padding: 2px var(--space-2);
-  border-radius: var(--radius-pill);
-  font-size: var(--text-caption-xs);
-  font-weight: var(--weight-bold);
-  white-space: nowrap;
-}
-.label {
-  border: var(--border-hairline) solid var(--border-subtle);
-  background: var(--white);
-  color: var(--text-secondary);
-}
 .you {
   margin-top: var(--space-6);
-  background: var(--navy-900);
-  color: var(--white);
 }
 .pause {
   bottom: var(--space-2);

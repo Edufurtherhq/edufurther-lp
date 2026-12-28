@@ -21,7 +21,7 @@
   border-radius: var(--radius-pill);
 }
 .part:first-child {
-  flex-grow: 1.4;
+  flex-grow: 1.5;
 }
 /* The field has no edge of its own, so its part of the bar shows the focus. */
 .part:has(:focus-visible) {
@@ -43,7 +43,7 @@
   color: var(--text-tertiary);
 }
 .part input {
-  padding-inline: var(--space-2) var(--space-4);
+  padding-inline: var(--space-2);
 }
 .part > :last-child {
   flex: 1;

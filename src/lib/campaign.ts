@@ -14,8 +14,11 @@ export function readCampaign(search: string): URLSearchParams {
   return tags;
 }
 
+/** What this visitor arrived with. In memory: nothing is stored. */
+let arrived = new URLSearchParams();
+
 /** The same link with the tags added, for the app and this site's other pages. Any other address is left alone. */
-export function withCampaign(href: string, tags: URLSearchParams): string {
+export function withCampaign(href: string, tags: URLSearchParams = arrived): string {
   if (!URL.canParse(href)) return href;
   const url = new URL(href);
   const { origin, pathname } = window.location;
@@ -31,14 +34,14 @@ export function withCampaign(href: string, tags: URLSearchParams): string {
 /**
  * Sign-up still knows which campaign a visitor came from. Pages are static, so
  * the tags are added as a link is used, so a page opened in a new tab has them
- * too. They live in memory: nothing is stored.
+ * too.
  */
 export function carryCampaign(): () => void {
-  const tags = readCampaign(window.location.search);
-  if (tags.size === 0) return () => {};
+  arrived = readCampaign(window.location.search);
+  if (arrived.size === 0) return () => {};
   const add = (event: Event) => {
     const link = event.target instanceof Element && event.target.closest('a');
-    if (link) link.href = withCampaign(link.href, tags);
+    if (link) link.href = withCampaign(link.href);
   };
   // auxclick: the middle button. contextmenu: "Open in new tab".
   const events = ['click', 'auxclick', 'contextmenu'];

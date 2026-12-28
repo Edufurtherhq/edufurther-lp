@@ -1,8 +1,9 @@
 import Link from 'next/link';
-import type { ReactNode } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import { Logo } from '@/components/atoms/Logo/Logo';
 import { RolePills } from '@/components/molecules/RolePills/RolePills';
-import { TOOLS } from '@/content/tools';
+import { COMING_SOON, TOOLS } from '@/content/tools';
+import { freeTool } from '@/lib/analytics/ctaClicks';
 import { faq, LEGAL, login, SOCIAL, SUPPORT_EMAIL, support, type PageKey } from '@/lib/links';
 import { posthogKey } from '@/lib/config/env';
 import { cx } from '@/lib/utils/cx';
@@ -21,11 +22,11 @@ function Column({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-function Item({ href, children }: { href: string; children: ReactNode }) {
+function Item({ href, children, ...rest }: ComponentProps<'a'> & { href: string }) {
   const Tag = href.startsWith('/') ? Link : 'a';
   return (
     <li>
-      <Tag href={href} className={styles.link}>
+      <Tag {...rest} href={href} className={styles.link}>
         {children}
       </Tag>
     </li>
@@ -58,12 +59,12 @@ export function Footer({ active }: { active: PageKey }) {
           <Column title="Free tools">
             {TOOLS.map(({ name, href }) =>
               href ? (
-                <Item key={name} href={href}>
+                <Item key={name} href={href} {...freeTool(name)}>
                   {name}
                 </Item>
               ) : (
                 <li key={name} className={styles.soon}>
-                  {name} <span>Coming soon</span>
+                  {name} <span>{COMING_SOON}</span>
                 </li>
               ),
             )}

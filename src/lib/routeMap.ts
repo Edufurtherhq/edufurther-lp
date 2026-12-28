@@ -1,3 +1,4 @@
+import type { Mentor } from '@/lib/backend';
 import { DESTINATIONS, LAGOS, PLACES } from '@/content/places';
 
 /** The map file, public/map/world.svg: the whole world, 1200 across, cropped top and bottom. */
@@ -14,12 +15,7 @@ const point = ([lon, lat]: readonly [number, number]): Point => ({
 export const ORIGIN = point(LAGOS);
 
 /** Someone to put on the map, by the country they studied in. */
-export type Traveller = {
-  handle: string;
-  initials: string;
-  photo: string | null;
-  country: string | null;
-};
+export type Traveller = Pick<Mentor, 'handle' | 'initials' | 'photo' | 'country'>;
 export type Stop = { at: Point; who?: Traveller };
 
 /** Closer than this, two photos would cover each other. */

@@ -6,7 +6,7 @@ import { Icon } from '@/components/atoms/Icon/Icon';
 import { Input, Select } from '@/components/atoms/Input/Input';
 import { COUNTRIES } from '@/content/countries';
 import { track } from '@/lib/analytics/events';
-import { readCampaign, withCampaign } from '@/lib/campaign';
+import { withCampaign } from '@/lib/campaign';
 import { explore, pageAt } from '@/lib/links';
 import styles from './SearchForm.module.css';
 
@@ -39,9 +39,7 @@ export function SearchForm({
     const page = pageAt(window.location.pathname);
     // What they typed is never sent, only whether they typed.
     if (page) track('search_started', { page, has_query: q !== '', country: country || null });
-    window.location.assign(
-      withCampaign(explore({ q, country }), readCampaign(window.location.search)),
-    );
+    window.location.assign(withCampaign(explore({ q, country })));
   };
   return (
     <form role="search" action={explore()} className={styles.bar} onSubmit={search}>
