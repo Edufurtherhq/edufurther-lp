@@ -27,8 +27,7 @@
   --navy-edge: #22384f;
 
   /* A number that fills its tile: sized by the tile (cqi), so "1,000+" fits any column. */
-  --text-stat: clamp(2rem, 28cqi, 4.75rem);
-  --ls-stat: -0.045em;
+  --text-stat: clamp(1.5rem, 28cqi, 4.75rem);
 
   /* Bigger corners than the app's cards, and how one lifts under a pointer. */
   --radius-photo: 20px;

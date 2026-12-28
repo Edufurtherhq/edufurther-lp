@@ -30,16 +30,16 @@ type Rule = {
   min: number;
   /** Rounded down to a multiple of this, with a "+". 1 keeps it exact, without one. */
   step: (exact: number) => number;
-  /** From here, thousands are written "k". */
-  kFrom?: number;
 };
+/** From here every number is in thousands, "19k+", so it still fits its tile. */
+const THOUSANDS_FROM = 10_000;
 
 const countries: Rule = { min: 3, step: (n) => (n < 10 ? 1 : 5) };
 
 /** The one place the rounding and the minimums live. A first pass: the data decides (PRD 33). */
-export const STAT_RULES: Record<Exclude<StatKey, 'averageRating'>, Rule> = {
+const STAT_RULES: Record<Exclude<StatKey, 'averageRating'>, Rule> = {
   communityMembers: { min: 200, step: (n) => (n < 1000 ? 50 : 1000) },
-  mentoringMinutes: { min: 5000, step: (n) => (n < 10_000 ? 500 : 1000), kFrom: 10_000 },
+  mentoringMinutes: { min: 5000, step: () => 500 },
   sessionsHeld: { min: 100, step: () => 50 },
   menteesHelped: { min: 50, step: (n) => (n < 100 ? 10 : 50) },
   originCountries: countries,
@@ -57,16 +57,12 @@ export function statFigure(stats: SiteStats | null, key: StatKey): Figure | null
     if (exact < RATING.min || (stats?.ratingCount ?? 0) < RATING.minCount) return null;
     return { value: exact, decimals: 1, suffix: '' };
   }
-  const { min, step, kFrom = Infinity } = STAT_RULES[key];
+  const { min, step } = STAT_RULES[key];
   if (exact < min) return null;
+  if (exact >= THOUSANDS_FROM)
+    return { value: Math.floor(exact / 1000), decimals: 0, suffix: 'k+' };
   const by = step(exact);
-  const rounded = Math.floor(exact / by) * by;
-  const inThousands = exact >= kFrom;
-  return {
-    value: inThousands ? rounded / 1000 : rounded,
-    decimals: 0,
-    suffix: `${inThousands ? 'k' : ''}${by > 1 ? '+' : ''}`,
-  };
+  return { value: Math.floor(exact / by) * by, decimals: 0, suffix: by > 1 ? '+' : '' };
 }
 
 /** The fewest that make a section worth showing. */

@@ -62,7 +62,14 @@ export function backend(env: Env = process.env): { origin: string; secret: strin
   if (!raw) return null;
   const secret = env.EDGE_PROXY_SECRET?.trim();
   if (!secret) throw new Error('EDGE_PROXY_SECRET is not set, but BACKEND_URL is.');
+  // fetch refuses a header with a line break in it, and prints the value as it does.
+  if (!/^[\x21-\x7e]+$/.test(secret)) throw new Error('EDGE_PROXY_SECRET is not one plain word.');
   return { origin: httpsOrigin(raw, 'BACKEND_URL'), secret };
+}
+
+/** A live page is being built again, so there is a last good one to keep. Not so in a build or next dev. */
+export function keepsLastPage(env: Env = process.env): boolean {
+  return env.NODE_ENV === 'production' && env.NEXT_PHASE !== 'phase-production-build';
 }
 
 /** The one folder mentor photos may load from. Null: everyone shows initials. */

@@ -1,6 +1,7 @@
 import {
   appUrl,
   backend,
+  keepsLastPage,
   photoFolder,
   posthogHosts,
   siteIndexable,
@@ -70,6 +71,11 @@ describe('backend', () => {
     expect(() => backend({ BACKEND_URL: 'https://api.example.com' })).toThrow('EDGE_PROXY_SECRET');
   });
 
+  it('refuses a badly pasted secret without repeating it', () => {
+    const paste = () => backend({ BACKEND_URL: 'https://a.example', EDGE_PROXY_SECRET: 'ab\ncd' });
+    expect(paste).toThrow('EDGE_PROXY_SECRET is not one plain word.');
+  });
+
   it('never sends the secret in the clear', () => {
     expect(() => backend({ BACKEND_URL: 'http://api.example.com', EDGE_PROXY_SECRET })).toThrow(
       'https',
@@ -78,6 +84,16 @@ describe('backend', () => {
       origin: 'https://api.example.com',
       secret: 'test-only',
     });
+  });
+});
+
+describe('keepsLastPage', () => {
+  it('is on for a live server alone', () => {
+    expect(keepsLastPage({ NODE_ENV: 'production' })).toBe(true);
+    expect(keepsLastPage({ NODE_ENV: 'production', NEXT_PHASE: 'phase-production-build' })).toBe(
+      false,
+    );
+    expect(keepsLastPage({ NODE_ENV: 'development' })).toBe(false);
   });
 });
 

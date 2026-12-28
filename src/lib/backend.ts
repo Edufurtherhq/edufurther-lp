@@ -1,9 +1,11 @@
-import { backend, photoFolder } from '@/lib/config/env';
+import 'server-only';
+import { backend, keepsLastPage, photoFolder } from '@/lib/config/env';
 import { atLeast, MINIMUMS, type SiteStats } from '@/lib/format';
 
 /**
- * Every read of the backend, on the server only. A read that fails or comes back
- * short gives an empty answer, so its section hides: a visitor never sees an error.
+ * Every read of the backend, on the server only. A visitor never sees an error:
+ * - down for a moment, while a live page is built again: the last good page stays up;
+ * - refused, too short, or down during a build: the answer is empty and its section hides.
  */
 
 /** Pages are built again at most every ten minutes, as often as the backend counts. */
@@ -46,9 +48,14 @@ const text = (v: unknown): string | null => (typeof v === 'string' && v.trim()) 
 const number = (v: unknown): number | null =>
   typeof v === 'number' && Number.isFinite(v) && v >= 0 ? v : null;
 
+/** Worth asking again later. Any other refusal is an answer: this read is not to be had. */
+const isPassing = (status: number) => status >= 500 || status === 408 || status === 429;
+
 async function read(path: string): Promise<unknown> {
   const api = backend();
   if (!api) return null;
+  let failure: string;
+  let passing = true;
   try {
     const response = await fetch(`${api.origin}/api/v1${path}`, {
       headers: { 'X-EduFurther-Proxy-Secret': api.secret },
@@ -57,12 +64,16 @@ async function read(path: string): Promise<unknown> {
       signal: AbortSignal.timeout(TIMEOUT_MS),
       next: { revalidate: REVALIDATE_SECONDS },
     });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    return await response.json();
+    if (response.ok) return await response.json();
+    failure = `HTTP ${response.status}`;
+    passing = isPassing(response.status);
   } catch (error) {
-    console.error(`Backend read failed, its section is hidden: ${path}:`, String(error));
-    return null;
+    failure = String(error);
   }
+  // Thrown, it makes Next keep serving the page it has.
+  if (passing && keepsLastPage()) throw new Error(`Backend read failed: ${path}: ${failure}`);
+  console.error(`Backend read failed, its section is hidden: ${path}: ${failure}`);
+  return null;
 }
 
 export async function readStats(): Promise<SiteStats | null> {
@@ -114,7 +125,8 @@ function toMentor(row: Row, photos: string | null): Mentor[] {
   const first = text(row.first_name);
   if (!handle || !first || row.taking_bookings !== true) return [];
   const last = text(row.last_name);
-  const avatar = text(row.avatar_url);
+  // The optimizer allows the bare address only. Each photo has its own, so nothing is lost.
+  const avatar = text(row.avatar_url)?.split('?')[0];
   const focus = isRow(row.avatar_focus) ? row.avatar_focus : {};
   const x = number(focus.x);
   const y = number(focus.y);
@@ -132,7 +144,7 @@ function toMentor(row: Row, photos: string | null): Mentor[] {
       field: text(row.study_course),
       school: text(row.institution),
       area: text(offering?.display_name),
-      rating: number(row.session_value),
+      rating: number(row.session_value) || null,
       reviews: number(row.review_count) ?? 0,
       sessions: number(row.completed_sessions) ?? 0,
     },

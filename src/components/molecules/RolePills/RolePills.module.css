@@ -10,11 +10,9 @@
 .group {
   display: flex;
   gap: var(--space-1);
-  margin: 0;
   padding: var(--space-1);
   border-radius: var(--radius-pill);
   background: var(--surface-muted);
-  list-style: none;
 }
 .item {
   display: flex;

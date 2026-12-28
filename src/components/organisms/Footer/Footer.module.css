@@ -40,10 +40,7 @@
   color: var(--ink-400);
 }
 .list {
-  margin: 0;
-  padding: 0;
   font-size: var(--text-p-sm);
-  list-style: none;
 }
 .link,
 .soon {

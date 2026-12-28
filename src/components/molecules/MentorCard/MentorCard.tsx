@@ -3,6 +3,7 @@ import { Portrait } from '@/components/atoms/Portrait/Portrait';
 import { Rating } from '@/components/molecules/Rating/Rating';
 import { cta } from '@/lib/analytics/ctaClicks';
 import type { Mentor } from '@/lib/backend';
+import { formatNumber } from '@/lib/format';
 import { mentorProfile } from '@/lib/links';
 import { cx } from '@/lib/utils/cx';
 import styles from './MentorCard.module.css';
@@ -19,7 +20,7 @@ const SIZES = {
   compact: '(max-width: 640px) 70vw, (max-width: 1000px) 31vw, 200px',
 };
 
-const count = (n: number, one: string) => `${n} ${n === 1 ? one : `${one}s`}`;
+const count = (n: number, one: string) => `${formatNumber(n)} ${n === 1 ? one : `${one}s`}`;
 const join = (parts: (string | null)[], by: string) => parts.filter(Boolean).join(by);
 
 /** A mentor, linking to their profile in the app. What a profile leaves out is left out here. */

@@ -13,7 +13,7 @@ type StatGridProps = {
 const STAGGER_SECONDS = 0.12;
 
 /** The numbers worth showing. A section with none of them has nothing to say, and hides too. */
-export const shownStats = (stats: SiteStats | null, items: readonly StatItem[]) =>
+const shownStats = (stats: SiteStats | null, items: readonly StatItem[]) =>
   atLeast(
     MINIMUMS.tiles,
     items.flatMap((item) => {

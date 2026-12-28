@@ -65,21 +65,40 @@ describe('a read', () => {
   });
 
   it.each([
+    ['unreachable', () => fetchMock.mockRejectedValue(new TypeError('fetch failed'))],
+    ['restarting', () => answer({}, 502)],
+    ['busy', () => answer({}, 429)],
+  ])('with the backend %s, a live page keeps what it last showed', async (_, set) => {
+    vi.stubEnv('NODE_ENV', 'production');
+    set();
+    await expect(readStats()).rejects.toThrow('Backend read failed: /site/stats');
+  });
+
+  it('hides what a live backend refuses, so one missing read cannot freeze the page', async () => {
+    vi.stubEnv('NODE_ENV', 'production');
+    answer({ detail: 'Not Found' }, 404);
+    expect(await readReviews()).toEqual([]);
+  });
+
+  it.each([
     ['down', () => fetchMock.mockRejectedValue(new TypeError('fetch failed'))],
     ['refusing', () => answer({ detail: 'no' }, 403)],
     ['answering in another shape', () => answer(['?'])],
     ['answering with no list', () => answer({ data: 'soon' })],
-  ])('with the backend %s, every section is empty and nothing throws', async (_, set) => {
-    set();
-    expect(await readReviews()).toEqual([]);
-    set();
-    expect(await readSchools()).toEqual([]);
-    set();
-    expect(await readMentors()).toEqual([]);
-    set();
-    expect((await readStats())?.sessionsHeld ?? null).toBeNull();
-    expect(logged.mock.calls.flat().join(' ')).not.toContain('test-only');
-  });
+  ])(
+    'while building, with the backend %s, every section is empty and nothing throws',
+    async (_, set) => {
+      set();
+      expect(await readReviews()).toEqual([]);
+      set();
+      expect(await readSchools()).toEqual([]);
+      set();
+      expect(await readMentors()).toEqual([]);
+      set();
+      expect((await readStats())?.sessionsHeld ?? null).toBeNull();
+      expect(logged.mock.calls.flat().join(' ')).not.toContain('test-only');
+    },
+  );
 });
 
 describe('readMentors', () => {
@@ -102,6 +121,14 @@ describe('readMentors', () => {
         sessions: 9,
       },
     ]);
+  });
+
+  it('says new, not zero, for a mentor nobody has reviewed; and asks for the bare photo', async () => {
+    answer({
+      data: [{ ...mentor, session_value: 0, avatar_url: `${PHOTOS}a.webp?v=2` }],
+    });
+    const [found] = await readMentors();
+    expect(found).toMatchObject({ rating: null, photo: `${PHOTOS}a.webp` });
   });
 
   it('leaves out who cannot be booked, puts photos first, and keeps to our own photo folder', async () => {

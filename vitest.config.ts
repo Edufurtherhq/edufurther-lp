@@ -4,7 +4,13 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   plugins: [react()],
-  resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
+  resolve: {
+    alias: {
+      '@': fileURLToPath(new URL('./src', import.meta.url)),
+      // Next resolves this itself, and fails a build that sends such a file to the browser.
+      'server-only': 'next/dist/compiled/server-only/empty.js',
+    },
+  },
   test: {
     environment: 'jsdom',
     globals: true,

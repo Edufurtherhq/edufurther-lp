@@ -86,6 +86,12 @@ export const reviews: readonly Review[] = quotes.map((quote, i) => ({
   topic: i === 1 ? null : ['SOP and essay reviews', 'Visa steps', 'Interview practice'][i % 3]!,
 }));
 
+/** Enough to fill two rows. */
+export const twelveReviews: readonly Review[] = [
+  ...reviews,
+  ...reviews.map((r) => ({ ...r, id: `${r.id}-b` })),
+];
+
 export const siteStats: SiteStats = {
   communityMembers: 1240,
   mentoringMinutes: 19_400,

@@ -23,6 +23,7 @@ describe('statFigure', () => {
     ['communityMembers', 200, '200+'],
     ['communityMembers', 999, '950+'],
     ['communityMembers', 1999, '1,000+'],
+    ['communityMembers', 12_900, '12k+'],
     ['mentoringMinutes', 4999, null],
     ['mentoringMinutes', 9999, '9,500+'],
     ['mentoringMinutes', 19_999, '19k+'],
