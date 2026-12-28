@@ -1,4 +1,6 @@
 .bar {
+  /* White, whatever it sits on. */
+  --focus-ring-color: var(--border-focus);
   display: flex;
   align-items: center;
   gap: var(--space-2);

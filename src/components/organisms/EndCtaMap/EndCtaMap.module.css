@@ -1,4 +1,5 @@
 .card {
+  --focus-ring-color: var(--mint-400);
   position: relative;
   overflow: hidden;
   padding: clamp(var(--space-16), 9vw, 128px) clamp(var(--space-5), 5vw, 72px);
@@ -18,7 +19,6 @@
   max-width: 780px;
 }
 .more {
-  --focus-ring-color: var(--mint-400);
   color: var(--ink-300);
   font-size: var(--text-p-md);
 }
