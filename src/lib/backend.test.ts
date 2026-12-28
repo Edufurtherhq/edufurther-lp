@@ -1,0 +1,170 @@
+import { readMentors, readReviews, readSchools, readStats } from './backend';
+
+const PHOTOS = 'https://files.example.com/storage/v1/object/public/profile-images/';
+const fetchMock = vi.fn();
+const answer = (body: unknown, status = 200) =>
+  fetchMock.mockResolvedValue(new Response(JSON.stringify(body), { status }));
+const logged = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+beforeEach(() => {
+  vi.stubGlobal('fetch', fetchMock);
+  vi.stubEnv('BACKEND_URL', 'https://api.example.com');
+  vi.stubEnv('EDGE_PROXY_SECRET', 'test-only');
+  vi.stubEnv('PHOTO_STORAGE_URL', 'https://files.example.com');
+});
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.unstubAllEnvs();
+  fetchMock.mockReset();
+  logged.mockClear();
+});
+
+const mentor = {
+  slug: 'amaka-example',
+  first_name: 'Amaka',
+  last_name: 'Example',
+  avatar_url: `${PHOTOS}a.webp`,
+  avatar_focus: { x: 0.5, y: 0.3 },
+  primary_study_country: 'Ireland',
+  degree: "Master's",
+  study_course: 'Public Health',
+  institution: 'Alder University',
+  offerings: [{ slug: 'visa', display_name: 'Visa steps' }],
+  session_value: 4.8,
+  review_count: 3,
+  completed_sessions: 9,
+  taking_bookings: true,
+};
+const review = {
+  id: '1',
+  quote: 'Clear and kind.',
+  author: 'Tola A.',
+  mentor_first_name: 'Amaka',
+  mentor_institution: null,
+  topic: null,
+};
+
+describe('a read', () => {
+  it('sends the secret, never follows a redirect with it, and is kept ten minutes', async () => {
+    answer({ sessions_held: 120 });
+    expect((await readStats())?.sessionsHeld).toBe(120);
+    expect(fetchMock).toHaveBeenCalledWith(
+      'https://api.example.com/api/v1/site/stats',
+      expect.objectContaining({
+        headers: { 'X-EduFurther-Proxy-Secret': 'test-only' },
+        redirect: 'error',
+        next: { revalidate: 600 },
+      }),
+    );
+  });
+
+  it('asks nothing while no backend is set', async () => {
+    vi.stubEnv('BACKEND_URL', '');
+    expect(await readStats()).toBeNull();
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['unreachable', () => fetchMock.mockRejectedValue(new TypeError('fetch failed'))],
+    ['restarting', () => answer({}, 502)],
+    ['busy', () => answer({}, 429)],
+  ])('with the backend %s, a live page keeps what it last showed', async (_, set) => {
+    vi.stubEnv('NODE_ENV', 'production');
+    set();
+    await expect(readStats()).rejects.toThrow('Backend read failed: /site/stats');
+  });
+
+  it('hides what a live backend refuses, so one missing read cannot freeze the page', async () => {
+    vi.stubEnv('NODE_ENV', 'production');
+    answer({ detail: 'Not Found' }, 404);
+    expect(await readReviews()).toEqual([]);
+  });
+
+  it.each([
+    ['down', () => fetchMock.mockRejectedValue(new TypeError('fetch failed'))],
+    ['refusing', () => answer({ detail: 'no' }, 403)],
+    ['answering in another shape', () => answer(['?'])],
+    ['answering with no list', () => answer({ data: 'soon' })],
+  ])(
+    'while building, with the backend %s, every section is empty and nothing throws',
+    async (_, set) => {
+      set();
+      expect(await readReviews()).toEqual([]);
+      set();
+      expect(await readSchools()).toEqual([]);
+      set();
+      expect(await readMentors()).toEqual([]);
+      set();
+      expect((await readStats())?.sessionsHeld ?? null).toBeNull();
+      expect(logged.mock.calls.flat().join(' ')).not.toContain('test-only');
+    },
+  );
+});
+
+describe('readMentors', () => {
+  it('gives a card what it shows', async () => {
+    answer({ data: [mentor] });
+    expect(await readMentors()).toEqual([
+      {
+        handle: 'amaka-example',
+        name: 'Amaka Example',
+        initials: 'AE',
+        photo: `${PHOTOS}a.webp`,
+        focus: { x: 0.5, y: 0.3 },
+        country: 'Ireland',
+        degree: "Master's",
+        field: 'Public Health',
+        school: 'Alder University',
+        area: 'Visa steps',
+        rating: 4.8,
+        reviews: 3,
+        sessions: 9,
+      },
+    ]);
+  });
+
+  it('says new, not zero, for a mentor nobody has reviewed; and asks for the bare photo', async () => {
+    answer({
+      data: [{ ...mentor, session_value: 0, avatar_url: `${PHOTOS}a.webp?v=2` }],
+    });
+    const [found] = await readMentors();
+    expect(found).toMatchObject({ rating: null, photo: `${PHOTOS}a.webp` });
+  });
+
+  it('leaves out who cannot be booked, puts photos first, and keeps to our own photo folder', async () => {
+    answer({
+      data: [
+        { ...mentor, slug: 'elsewhere', avatar_url: 'https://evil.example/a.svg' },
+        { ...mentor, slug: 'full', taking_bookings: false },
+        { ...mentor, slug: 'bare', last_name: null, avatar_url: null, offerings: null },
+        mentor,
+        { first_name: 'No handle', taking_bookings: true },
+      ],
+    });
+    const found = await readMentors();
+    expect(found.map((m) => [m.handle, Boolean(m.photo)])).toEqual([
+      ['amaka-example', true],
+      ['elsewhere', false],
+      ['bare', false],
+    ]);
+    expect(found[2]).toMatchObject({ name: 'Amaka', initials: 'A', area: null });
+  });
+});
+
+describe('short lists', () => {
+  it('shows reviews from six up, and only whole ones', async () => {
+    const six = Array.from({ length: 6 }, (_, i) => ({ ...review, id: `${i}` }));
+    answer({ data: six });
+    expect(await readReviews()).toHaveLength(6);
+    answer({ data: [...six.slice(1), { ...review, quote: ' ' }] });
+    expect(await readReviews()).toEqual([]);
+  });
+
+  it('shows schools from four up, each once', async () => {
+    const names = ['Alder', 'Birch', 'Cedar', 'Dogwood'].map((name) => ({ name }));
+    answer({ data: [...names, { name: 'Alder' }, { name: null }] });
+    expect(await readSchools()).toEqual(['Alder', 'Birch', 'Cedar', 'Dogwood']);
+    answer({ data: [...names.slice(1), { name: 'Birch' }] });
+    expect(await readSchools()).toEqual([]);
+  });
+});

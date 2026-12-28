@@ -22,6 +22,7 @@
     "forum",
     "handshake",
     "help",
+    "location_on",
     "pause",
     "person_add",
     "play_arrow",
@@ -36,5 +37,5 @@
     "waving_hand",
     "workspace_premium"
   ],
-  "sha256": "e1f36a0823eaf907b2f1a05f4dce16f0796521311b10a19e221c2f87efd5ae0d"
+  "sha256": "4907b210e028e7915b9806e06e8de39a63cd72ba4434fa162e538f930994c222"
 }

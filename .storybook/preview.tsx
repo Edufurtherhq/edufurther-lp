@@ -9,6 +9,7 @@ const preview: Preview = {
     backgrounds: {
       options: {
         navy: { name: 'Navy', value: 'var(--navy-900)' },
+        action: { name: 'Action blue', value: 'var(--action-primary)' },
         blue: { name: 'Blue', value: 'var(--surface-brand-subtle)' },
       },
     },

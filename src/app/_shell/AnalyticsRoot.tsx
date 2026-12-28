@@ -4,6 +4,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef } from 'react';
 import { ConsentBanner } from '@/components/organisms/ConsentBanner/ConsentBanner';
 import { answerConsent, useConsent } from '@/lib/analytics/consentStore';
+import { watchCtas } from '@/lib/analytics/ctaClicks';
 import { connect, track } from '@/lib/analytics/events';
 import { posthogKey } from '@/lib/config/env';
 import { pageAt } from '@/lib/links';
@@ -36,6 +37,8 @@ function Analytics({ projectKey }: { projectKey: string }) {
     };
     // Each answer is a new object, so a second no still reaches PostHog.
   }, [projectKey, answer]);
+
+  useEffect(watchCtas, []);
 
   useEffect(() => {
     if (viewed.current === pathname) return;

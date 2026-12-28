@@ -1,7 +1,8 @@
 'use client';
 
 import Image from 'next/image';
-import { useState, type CSSProperties } from 'react';
+import type { CSSProperties } from 'react';
+import { usePhoto } from '@/lib/usePhoto';
 import { cx } from '@/lib/utils/cx';
 import styles from './Avatar.module.css';
 
@@ -18,17 +19,15 @@ type AvatarProps = {
 };
 
 export function Avatar({ src, initials, alt, size = 44, className }: AvatarProps) {
-  // Remembers which photo failed, so a new one gets its own try.
-  const [failed, setFailed] = useState<string | null>(null);
-  const showPhoto = src && failed !== src;
+  const { photo, onError } = usePhoto(src);
   return (
     <span
       className={cx(styles.avatar, className)}
       style={{ '--avatar-size': `${size}px` } as CSSProperties}
-      {...(!showPhoto && (alt ? { role: 'img', 'aria-label': alt } : { 'aria-hidden': true }))}
+      {...(!photo && (alt ? { role: 'img', 'aria-label': alt } : { 'aria-hidden': true }))}
     >
-      {showPhoto ? (
-        <Image src={src} alt={alt} width={size} height={size} onError={() => setFailed(src)} />
+      {photo ? (
+        <Image src={photo} alt={alt} width={size} height={size} onError={onError} />
       ) : (
         initials
       )}

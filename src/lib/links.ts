@@ -20,6 +20,8 @@ export const pageAt = (path: string): PageKey | undefined =>
   (Object.keys(PATHS) as PageKey[]).find((page) => PATHS[page] === path);
 export const signup = (role: SignupRole): string => `${appUrl()}/signup?role=${role}`;
 export const login = (): string => `${appUrl()}/login`;
+export const mentorProfile = (handle: string): string =>
+  `${appUrl()}/mentors/${encodeURIComponent(handle)}`;
 export const partnerForm = (): string => `${PATHS.partner}#form`;
 
 /** Only Mentees and Mentors have questions of their own. */

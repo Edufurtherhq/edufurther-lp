@@ -26,6 +26,7 @@ export const ICON_NAMES = [
   'forum',
   'handshake',
   'help',
+  'location_on',
   'pause',
   'person_add',
   'play_arrow',

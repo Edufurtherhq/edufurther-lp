@@ -29,8 +29,15 @@ body {
 h1,
 h2,
 h3,
-p {
+p,
+ul {
   margin: 0;
+}
+
+/* Every list here is laid out, none is prose. */
+ul {
+  padding: 0;
+  list-style: none;
 }
 
 a {

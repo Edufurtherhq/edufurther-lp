@@ -8,9 +8,10 @@ import styles from './Chip.module.css';
 type ChipProps = {
   /**
    * mint: outlined topic on navy. dark: solid navy. blue: soft blue.
+   * soft: pale mint, on white. photo: see-through navy, over a photo.
    * soon, soon-on-dark: "Coming soon". live: a mint pill on navy.
    */
-  tone: 'mint' | 'dark' | 'blue' | 'soon' | 'soon-on-dark' | 'live';
+  tone: 'mint' | 'dark' | 'blue' | 'soft' | 'photo' | 'soon' | 'soon-on-dark' | 'live';
   icon?: IconName;
   children: ReactNode;
 };

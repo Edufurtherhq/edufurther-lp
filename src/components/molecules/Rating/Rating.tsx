@@ -1,4 +1,5 @@
 import { Star, type StarSize } from '@/components/atoms/Star/Star';
+import { formatNumber } from '@/lib/format';
 import styles from './Rating.module.css';
 
 type RatingProps = {
@@ -9,7 +10,7 @@ type RatingProps = {
 
 export function Rating({ value, size = 14 }: RatingProps) {
   if (value === null) return <span className={styles.rating}>New</span>;
-  const shown = value.toFixed(1);
+  const shown = formatNumber(value, 1);
   return (
     <span className={styles.rating}>
       <Star size={size} className={styles.star} />

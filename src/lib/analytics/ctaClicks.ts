@@ -1,0 +1,36 @@
+import { pageAt } from '@/lib/links';
+import { track, type AnalyticsEvents } from './events';
+
+type Target = AnalyticsEvents['cta_clicked']['target'];
+
+/**
+ * Spread on any link or button that is a call to action. It is only a label, so a
+ * link in a server component is counted without sending the component to the browser.
+ */
+export const cta = (id: string, target: Target) => ({
+  'data-cta': id,
+  'data-cta-target': target,
+});
+
+/** Counts every press of one, from one listener on the page. */
+export function watchCtas(): () => void {
+  const report = (event: MouseEvent) => {
+    // The middle button opens a new tab. The right one only opens a menu.
+    if (event.type === 'auxclick' && event.button !== 1) return;
+    const pressed = event.target instanceof Element && event.target.closest('[data-cta]');
+    const page = pageAt(window.location.pathname);
+    if (!pressed || !page) return;
+    track('cta_clicked', {
+      page,
+      cta: pressed.getAttribute('data-cta')!,
+      target: pressed.getAttribute('data-cta-target') as Target,
+    });
+  };
+  // Heard on the way down: by the time a link has worked, this may be the next page.
+  document.addEventListener('click', report, true);
+  document.addEventListener('auxclick', report, true);
+  return () => {
+    document.removeEventListener('click', report, true);
+    document.removeEventListener('auxclick', report, true);
+  };
+}

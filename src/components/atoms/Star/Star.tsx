@@ -2,8 +2,8 @@ import type { CSSProperties } from 'react';
 import { cx } from '@/lib/utils/cx';
 import styles from './Star.module.css';
 
-/** px. */
-export type StarSize = 12 | 14 | 16 | 20 | 32;
+/** px, or as tall as the capitals of the text it follows. */
+export type StarSize = 12 | 14 | 16 | 20 | 32 | 'text';
 
 type StarProps = {
   size?: StarSize;
@@ -17,7 +17,7 @@ type StarProps = {
  * the rating it belongs to carries the accessible text.
  */
 export function Star({ size = 14, className }: StarProps) {
-  const style = { '--star-size': `${size}px` } as CSSProperties;
+  const style = { '--star-size': size === 'text' ? '0.62em' : `${size}px` } as CSSProperties;
   return (
     <svg
       className={cx(styles.star, className)}

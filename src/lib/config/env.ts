@@ -53,6 +53,32 @@ export function posthogHosts(env: Env = process.env): { api: string; assets: str
   return { api, assets: api.replace(/^(https:\/\/[a-z0-9-]+)(\.i\.posthog\.com)$/, '$1-assets$2') };
 }
 
+/**
+ * The backend and the secret it asks of every caller. Null until its address is
+ * set: the sections it feeds stay hidden.
+ */
+export function backend(env: Env = process.env): { origin: string; secret: string } | null {
+  const raw = env.BACKEND_URL?.trim();
+  if (!raw) return null;
+  const secret = env.EDGE_PROXY_SECRET?.trim();
+  if (!secret) throw new Error('EDGE_PROXY_SECRET is not set, but BACKEND_URL is.');
+  // fetch refuses a header with a line break in it, and prints the value as it does.
+  if (!/^[\x21-\x7e]+$/.test(secret)) throw new Error('EDGE_PROXY_SECRET is not one plain word.');
+  return { origin: httpsOrigin(raw, 'BACKEND_URL'), secret };
+}
+
+/** A live page is being built again, so there is a last good one to keep. Not so in a build or next dev. */
+export function keepsLastPage(env: Env = process.env): boolean {
+  return env.NODE_ENV === 'production' && env.NEXT_PHASE !== 'phase-production-build';
+}
+
+/** The one folder mentor photos may load from. Null: everyone shows initials. */
+export function photoFolder(env: Env = process.env): string | null {
+  const raw = env.PHOTO_STORAGE_URL?.trim();
+  if (!raw) return null;
+  return `${httpsOrigin(raw, 'PHOTO_STORAGE_URL')}/storage/v1/object/public/profile-images/`;
+}
+
 /** The app that sign-up and log-in links open. */
 export function appUrl(raw = process.env.NEXT_PUBLIC_APP_URL): string {
   return httpsOrigin(raw || 'https://app.edufurther.org', 'NEXT_PUBLIC_APP_URL');
