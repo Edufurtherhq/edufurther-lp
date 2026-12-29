@@ -8,6 +8,8 @@
   /* Section headings: bigger than any app heading, and fluid. */
   --text-hero: clamp(2.75rem, 6vw, 5.25rem);
   --text-section: clamp(2.5rem, 4.8vw, 4.25rem);
+  /* A chapter of the story, a step under its section's title. */
+  --text-chapter: clamp(2rem, 3.6vw, 3.25rem);
   --lh-section: 1;
   --ls-section: -0.045em;
   --ls-eyebrow: 0.08em;

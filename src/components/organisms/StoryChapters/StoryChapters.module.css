@@ -1,0 +1,64 @@
+.story {
+  /* Lets the rail's bar follow the list beside it. */
+  timeline-scope: --story;
+}
+.list {
+  view-timeline: --story block;
+}
+.chapter {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(var(--space-8), 5vw, 80px);
+  align-items: center;
+  min-height: min(86vh, 760px);
+  padding-block: clamp(var(--space-8), 4vw, var(--space-14));
+}
+.chapter + .chapter {
+  border-top: var(--border-hairline) solid var(--navy-edge);
+}
+.chapter:nth-child(even) .words {
+  order: 1;
+}
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 470px;
+}
+.eyebrow {
+  color: var(--mint-400);
+}
+.title {
+  /* A jump leaves the chapter in the middle of the screen, clear of the rail. */
+  scroll-margin-top: max(128px, 30vh);
+  font-family: var(--font-brand);
+  font-size: var(--text-chapter);
+  font-weight: var(--weight-bold);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.body {
+  color: var(--ink-300);
+  font-size: var(--text-p-lg);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+  padding-top: var(--space-2);
+}
+
+@media (max-width: 1000px) {
+  .chapter {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-7);
+    min-height: 0;
+  }
+  .chapter:nth-child(even) .words {
+    order: 0;
+  }
+  .title {
+    scroll-margin-top: 128px;
+  }
+}

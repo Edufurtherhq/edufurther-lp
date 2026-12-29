@@ -8,7 +8,14 @@ import styles from './Button.module.css';
 
 type Common = {
   /** dark: navy, and always with an arrow in a mint circle. */
-  variant?: 'primary' | 'secondary' | 'secondary-outlined' | 'text' | 'primary-on-dark' | 'dark';
+  variant?:
+    | 'primary'
+    | 'secondary'
+    | 'secondary-outlined'
+    | 'text'
+    | 'text-on-dark'
+    | 'primary-on-dark'
+    | 'dark';
   /** pill: the round 52px action inside a search bar. */
   size?: 'sm' | 'lg' | 'pill';
   fullWidth?: boolean;

@@ -15,6 +15,7 @@
     "content_copy",
     "edit_note",
     "error",
+    "event_available",
     "expand_more",
     "explore",
     "fact_check",
@@ -31,6 +32,7 @@
     "school",
     "science",
     "search",
+    "tab",
     "task_alt",
     "travel_explore",
     "videocam",
@@ -38,5 +40,5 @@
     "waving_hand",
     "workspace_premium"
   ],
-  "sha256": "5cd9278e0d52d83d8bb3bd72f898fcc685fce7035877224b447565534ebd86ef"
+  "sha256": "4d7c65f0f2557e851cbd6263d79c0656607af28070fe3217d67fffc3fe9b1cac"
 }

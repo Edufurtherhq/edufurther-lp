@@ -7,10 +7,16 @@
   height: var(--avatar-size);
   overflow: hidden;
   border-radius: var(--radius-full);
-  background: var(--mint-400);
-  color: var(--navy-900);
   font-size: calc(var(--avatar-size) / 3);
   font-weight: var(--weight-bold);
+}
+.mint {
+  background: var(--mint-400);
+  color: var(--navy-900);
+}
+.blue {
+  background: var(--action-primary);
+  color: var(--white);
 }
 .avatar img {
   width: 100%;

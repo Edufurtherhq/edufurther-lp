@@ -3,7 +3,8 @@
   display: grid;
   gap: clamp(var(--space-8), 4vw, var(--space-14));
   padding-block: var(--section-pad);
-  overflow: hidden;
+  /* Not hidden: that would stop anything inside from sticking to the screen. */
+  overflow: clip;
 }
 /* A long row inside may not widen the band. */
 .section > * {

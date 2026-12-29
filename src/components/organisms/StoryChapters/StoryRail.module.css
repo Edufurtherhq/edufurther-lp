@@ -1,0 +1,85 @@
+.rail {
+  position: sticky;
+  top: var(--space-3);
+  z-index: 1;
+  padding: 10px 10px 18px;
+  border-radius: var(--radius-photo);
+  background: var(--navy-veil);
+  backdrop-filter: blur(10px);
+  box-shadow: inset 0 0 0 var(--border-hairline) var(--navy-edge);
+}
+.list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+.link,
+.link:hover {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch-target-min);
+  padding-inline: 10px;
+  border-radius: 12px;
+  color: var(--ink-300);
+  font-size: var(--text-p-xs);
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+.link:hover,
+.link[aria-current] {
+  background: var(--navy-edge);
+  color: var(--white);
+}
+.link[aria-current] {
+  font-weight: var(--weight-bold);
+}
+.number {
+  color: var(--mint-400);
+}
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* How far through the story the page is. Only where a browser can tie it to scrolling:
+   anywhere else it would sit there full. */
+.track {
+  display: none;
+}
+@supports (animation-timeline: view()) {
+  .track {
+    position: absolute;
+    right: 18px;
+    bottom: var(--space-2);
+    left: 18px;
+    display: block;
+    height: 3px;
+    overflow: hidden;
+    border-radius: var(--radius-pill);
+    background: var(--navy-edge);
+  }
+  .bar {
+    display: block;
+    height: 100%;
+    background: var(--mint-400);
+    transform-origin: 0 50%;
+    animation: read linear both;
+    animation-timeline: --story;
+    animation-range: contain 0% contain 100%;
+  }
+}
+@keyframes read {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (max-width: 1000px) {
+  .link {
+    justify-content: center;
+  }
+  .name {
+    display: none;
+  }
+}

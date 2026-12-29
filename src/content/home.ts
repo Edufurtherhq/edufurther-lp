@@ -50,6 +50,40 @@ export const DOORS: readonly Door[] = [
   },
 ];
 
+/** Each id is also the address of its chapter, such as /#noise. */
+export const STORY = [
+  {
+    id: 'question',
+    name: 'The question',
+    title: 'It starts with a question.',
+    body: 'A dream school, a late-night search and no idea where to begin. For many students, this is where the journey starts.',
+  },
+  {
+    id: 'noise',
+    name: 'The noise',
+    title: 'Then the noise begins.',
+    body: 'Forty-seven tabs, three WhatsApp groups and advice that contradicts itself. More information, less clarity.',
+  },
+  {
+    id: 'conversation',
+    name: 'The conversation',
+    title: 'Until you talk to someone who’s been there.',
+    body: 'A free intro call with someone who’s navigated a similar journey. Talk through your questions, learn from their experience and get a clearer picture of what lies ahead.',
+  },
+  {
+    id: 'plan',
+    name: 'The plan',
+    title: 'You leave with a plan.',
+    body: 'Leave with more than advice. Get a clearer direction, practical next steps and guidance shaped around what you’re trying to achieve.',
+  },
+  {
+    id: 'full-circle',
+    name: 'Full circle',
+    title: 'And one day, you’re the one answering.',
+    body: 'Many of our mentors were once the student asking. That’s how EduFurther keeps growing: people paying it forward.',
+  },
+] as const;
+
 const MEMBERS = { key: 'communityMembers', label: 'community members' } as const;
 const RATING = { key: 'averageRating', label: 'average mentor rating' } as const;
 

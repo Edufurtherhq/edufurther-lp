@@ -1,5 +1,6 @@
 import { render, screen, within } from '@testing-library/react';
 import { readMentors, readReviews, readSchools, readStats } from '@/lib/backend';
+import { explore } from '@/lib/links';
 import { mockIntersection, mockReducedMotion } from '@/test/intersection';
 import { mentors, reviews, schools, siteStats } from '@/test/people';
 import HomePage from './page';
@@ -18,6 +19,7 @@ const titles = () =>
     .getAllByRole('heading', { level: 2 })
     .map((h) => h.textContent);
 const always = [
+  'Every journey abroad is a story. Here’s how ours usually goes.',
   'Wherever you are in the story, there’s a place for you.',
   'Not ready to book? Start here.',
   'Your story starts with one conversation.',
@@ -32,17 +34,18 @@ describe('Home', () => {
     render(await HomePage());
     expect(titles()).toEqual([
       always[0],
+      always[1],
       'A growing community with big conversations.',
       'Different journeys. Shared experiences.',
       'Our mentors study and work at',
       'What they said after the call.',
-      always[1],
       always[2],
+      always[3],
     ]);
     expect(screen.getByText('Mentors across 10+ countries')).toBeInTheDocument();
     expect(main().getByRole('link', { name: /Meet our mentors/ })).toHaveAttribute(
       'href',
-      '/mentors',
+      explore(),
     );
   });
 
@@ -53,6 +56,6 @@ describe('Home', () => {
     vi.mocked(readReviews).mockResolvedValue([]);
     render(await HomePage());
     expect(titles()).toEqual(always);
-    expect(screen.queryByText(/countries/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Mentors across/)).not.toBeInTheDocument();
   });
 });
