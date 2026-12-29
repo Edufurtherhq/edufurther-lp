@@ -35,6 +35,10 @@
   background: var(--surface-accent-subtle);
   color: var(--navy-900);
 }
+.alert {
+  background: var(--red-600);
+  color: var(--white);
+}
 .photo {
   background: var(--navy-veil);
   color: var(--white);

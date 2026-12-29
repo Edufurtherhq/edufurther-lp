@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Button } from '@/components/atoms/Button/Button';
 import { InView } from '@/components/atoms/InView/InView';
+import { SectionHeader } from '@/components/molecules/SectionHeader/SectionHeader';
 import { STORY, WAY_IN } from '@/content/home';
 import { cta } from '@/lib/analytics/ctaClicks';
 import { pagePath } from '@/lib/links';
@@ -28,14 +29,16 @@ export function StoryChapters() {
           <article key={id} aria-labelledby={id} className={styles.chapter}>
             <InView once className={styles.words}>
               <div className={cx('motion-rise', styles.copy)}>
-                <p className={cx('eyebrow', styles.eyebrow)}>
-                  {number} · {name}
-                </p>
                 {/* The rail's links land here, so a keyboard carries on from the chapter. */}
-                <h3 id={id} tabIndex={-1} className={styles.title}>
-                  {title}
-                </h3>
-                <p className={styles.body}>{body}</p>
+                <SectionHeader
+                  as="h3"
+                  id={id}
+                  jumpTarget
+                  tone="dark"
+                  eyebrow={`${number} · ${name}`}
+                  title={title}
+                  lead={body}
+                />
                 {id === 'full-circle' && (
                   <div className={styles.actions}>
                     <Button
@@ -58,7 +61,7 @@ export function StoryChapters() {
               </div>
             </InView>
             {/* Amaka and Tobi are made up, and the words tell the story without them. */}
-            <div aria-hidden="true" className={styles.visual}>
+            <div aria-hidden="true">
               <InView once threshold={0.35}>
                 {SCENES[id]}
               </InView>

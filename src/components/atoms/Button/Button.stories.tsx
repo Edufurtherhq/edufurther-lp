@@ -11,6 +11,10 @@ export const Primary: Story = {};
 export const Secondary: Story = { args: { variant: 'secondary' } };
 export const SecondaryOutlined: Story = { args: { variant: 'secondary-outlined' } };
 export const Text: Story = { args: { variant: 'text' } };
+export const TextOnDark: Story = {
+  args: { variant: 'text-on-dark', icon: 'arrow_forward' },
+  globals: { backgrounds: { value: 'navy' } },
+};
 export const PrimaryOnDark: Story = {
   args: { variant: 'primary-on-dark' },
   globals: { backgrounds: { value: 'navy' } },

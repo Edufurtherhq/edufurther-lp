@@ -1,22 +1,11 @@
-import { act, render, screen, within } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { STORY } from '@/content/home';
+import { mockIntersection } from '@/test/intersection';
 import { StoryChapters } from './StoryChapters';
 
-type Notify = (entries: { target: Element; isIntersecting: boolean }[]) => void;
-/** Several observers at once: the rail's is the one that watches articles. */
-let watchers: { notify: Notify; watched: Element[] }[] = [];
-
+let view: ReturnType<typeof mockIntersection>;
 beforeEach(() => {
-  watchers = [];
-  class FakeObserver {
-    watched: Element[] = [];
-    constructor(notify: Notify) {
-      watchers.push({ notify, watched: this.watched });
-    }
-    observe = (el: Element) => this.watched.push(el);
-    disconnect = vi.fn();
-  }
-  vi.stubGlobal('IntersectionObserver', FakeObserver);
+  view = mockIntersection();
 });
 afterEach(() => vi.unstubAllGlobals());
 
@@ -42,16 +31,17 @@ it('each link in the rail lands on a heading that can take focus', () => {
 it('marks the chapter in the middle of the screen, and none outside the story', () => {
   render(<StoryChapters />);
   const articles = screen.getAllByRole('article');
-  const { notify, watched } = watchers.find((w) => w.watched.includes(articles[0]!))!;
-  expect(watched).toEqual(articles);
-  const cross = (i: number, isIntersecting: boolean) =>
-    act(() => notify([{ target: articles[i]!, isIntersecting }]));
+  const cross = (i: number, seen: boolean) => view.cross(articles[i]!, seen);
   expect(current()).toEqual([]);
   cross(1, true);
   expect(current()).toEqual(['#noise']);
   // The next one can arrive before the last one leaves.
   cross(2, true);
   cross(1, false);
+  expect(current()).toEqual(['#conversation']);
+  // Turning back on the line between two: the one never left is current again.
+  cross(3, true);
+  cross(3, false);
   expect(current()).toEqual(['#conversation']);
   cross(2, false);
   expect(current()).toEqual([]);

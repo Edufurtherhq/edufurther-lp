@@ -139,6 +139,7 @@
   cursor: not-allowed;
 }
 .text:disabled,
+.text-on-dark:disabled,
 .secondary-outlined:disabled {
   background: transparent;
   color: var(--text-disabled);

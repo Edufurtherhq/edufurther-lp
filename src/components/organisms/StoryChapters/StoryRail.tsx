@@ -1,6 +1,7 @@
 'use client';
 
 import { useCurrentArticle } from '@/lib/motion/useCurrentArticle';
+import { cx } from '@/lib/utils/cx';
 import styles from './StoryRail.module.css';
 
 type StoryRailProps = { chapters: readonly { id: string; number: string; name: string }[] };
@@ -26,7 +27,7 @@ export function StoryRail({ chapters }: StoryRailProps) {
         ))}
       </ul>
       <span aria-hidden="true" className={styles.track}>
-        <span className={styles.bar} />
+        <span className={cx('motion-reading', styles.bar)} />
       </span>
     </nav>
   );

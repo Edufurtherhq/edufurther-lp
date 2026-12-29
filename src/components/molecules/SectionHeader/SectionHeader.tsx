@@ -11,8 +11,13 @@ export type SectionHeaderProps = {
   title: string | readonly TitlePart[];
   /** Point the section's aria-labelledby at this. */
   id?: string;
-  /** h1 is the page's own title, in the largest size, and arrives word by word. */
+  /**
+   * h1 is the page's own title, in the largest size, and arrives word by word.
+   * h3 is a chapter within a section, a step smaller.
+   */
   as?: 'h1' | 'h2' | 'h3';
+  /** A link on this page leads to it: focus moves here, and it stops clear of what sticks to the top. */
+  jumpTarget?: boolean;
   eyebrow?: string;
   lead?: ReactNode;
   align?: 'start' | 'center';
@@ -24,6 +29,7 @@ export function SectionHeader({
   title,
   id,
   as: Heading = 'h2',
+  jumpTarget,
   eyebrow,
   lead,
   align = 'start',
@@ -38,9 +44,13 @@ export function SectionHeader({
   const words = (i: number) =>
     isPageTitle ? <AnimatedText text={texts[i]!} by="word" delay={delay(i)} /> : texts[i];
   return (
-    <div className={cx(styles.header, styles[align], styles[tone], isPageTitle && styles.page)}>
+    <div className={cx(styles.header, styles[align], styles[tone], styles[Heading])}>
       {eyebrow && <p className={cx('eyebrow', styles.eyebrow)}>{eyebrow}</p>}
-      <Heading id={id} className={styles.title}>
+      <Heading
+        id={id}
+        tabIndex={jumpTarget ? -1 : undefined}
+        className={cx(styles.title, jumpTarget && styles.jumpTarget)}
+      >
         {parts.map((part, i) => (
           // The space sits between the spans: at the start of one it is dropped from the name.
           <Fragment key={i}>

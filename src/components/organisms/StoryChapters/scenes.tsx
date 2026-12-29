@@ -99,8 +99,9 @@ export function NoiseScene() {
         </span>
       ))}
       <span className={styles.open}>
-        <Icon name="tab" size={16} />
-        47 tabs open
+        <Chip tone="alert" icon="tab">
+          47 tabs open
+        </Chip>
       </span>
     </Scene>
   );
@@ -116,7 +117,9 @@ export function CallScene() {
         <span className={styles.self}>
           <Avatar initials="AO" alt="" size={44} />
         </span>
-        <span className={styles.onCall}>Free intro call</span>
+        <span className={styles.onCall}>
+          <Chip tone="alert">Free intro call</Chip>
+        </span>
         <span className={styles.caption}>
           <b className={styles.speaker}>Tobi · MSc, University of Bristol</b>
           <span>
@@ -157,7 +160,7 @@ export function PlanScene() {
           </span>
         ))}
         <span className={styles.progress}>
-          <span className={styles.done} />
+          <span className={cx('motion-fill', styles.done)} />
         </span>
       </div>
     </Scene>

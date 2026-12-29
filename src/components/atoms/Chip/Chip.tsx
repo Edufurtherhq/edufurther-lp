@@ -10,6 +10,7 @@ type ChipProps = {
    * mint: outlined topic on navy. dark: solid navy. blue: soft blue.
    * white: outlined. soft: pale mint, on white. photo: see-through navy, over a photo.
    * soon, soon-on-dark, soon-on-blue: "Coming soon". live: a mint pill on navy.
+   * alert: solid red.
    */
   tone:
     | 'mint'
@@ -21,7 +22,8 @@ type ChipProps = {
     | 'soon'
     | 'soon-on-dark'
     | 'soon-on-blue'
-    | 'live';
+    | 'live'
+    | 'alert';
   /** sm: a caption on a picture. */
   size?: 'sm';
   icon?: IconName;
