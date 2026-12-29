@@ -28,6 +28,19 @@ export const Dark: Story = {
   },
   globals: { backgrounds: { value: 'navy' } },
 };
+export const Chapter: Story = {
+  args: {
+    as: 'h3',
+    tone: 'dark',
+    jumpTarget: true,
+    eyebrow: '02 · The noise',
+    title: 'Then the noise begins.',
+    lead: 'More information, less clarity.',
+  },
+  // On its own, without the h2 it sits under.
+  parameters: { a11y: { config: { rules: [{ id: 'heading-order', enabled: false }] } } },
+  globals: { backgrounds: { value: 'navy' } },
+};
 export const Muted: Story = {
   args: { title: ['Ambition is easy.', { text: 'Knowing what to do next?', tone: 'muted' }] },
 };

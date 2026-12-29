@@ -24,16 +24,33 @@
   color: var(--text-secondary);
   font-size: var(--text-p-md);
 }
-.page {
+.h1 {
   gap: var(--space-6);
 }
-.page .title {
+.h1 .title {
   font-size: var(--text-hero);
   text-wrap: wrap;
 }
-.page .lead {
+.h1 .lead {
   max-width: 520px;
   font-size: var(--text-p-lg);
+}
+.h3 .title {
+  font-size: var(--text-chapter);
+  letter-spacing: var(--ls-h2);
+  line-height: 1.05;
+}
+.h3 .lead {
+  font-size: var(--text-p-lg);
+}
+/* A jump leaves it near the middle of the screen, or just under the top on a small one. */
+.jumpTarget {
+  scroll-margin-top: max(128px, 30vh);
+}
+@media (max-width: 1000px) {
+  .jumpTarget {
+    scroll-margin-top: 128px;
+  }
 }
 .dark .eyebrow {
   color: var(--mint-400);

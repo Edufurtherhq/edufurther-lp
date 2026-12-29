@@ -6,7 +6,7 @@ import { usePhoto } from '@/lib/usePhoto';
 import { cx } from '@/lib/utils/cx';
 import styles from './Avatar.module.css';
 
-export type AvatarSize = 34 | 36 | 44 | 52;
+export type AvatarSize = 34 | 36 | 44 | 52 | 72 | 104;
 
 type AvatarProps = {
   src?: string | null;
@@ -15,14 +15,16 @@ type AvatarProps = {
   /** The person's name, or "" when their name is written beside the photo. */
   alt: string;
   size?: AvatarSize;
+  /** Behind the initials. */
+  tone?: 'mint' | 'blue';
   className?: string;
 };
 
-export function Avatar({ src, initials, alt, size = 44, className }: AvatarProps) {
+export function Avatar({ src, initials, alt, size = 44, tone = 'mint', className }: AvatarProps) {
   const { photo, onError } = usePhoto(src);
   return (
     <span
-      className={cx(styles.avatar, className)}
+      className={cx(styles.avatar, styles[tone], className)}
       style={{ '--avatar-size': `${size}px` } as CSSProperties}
       {...(!photo && (alt ? { role: 'img', 'aria-label': alt } : { 'aria-hidden': true }))}
     >

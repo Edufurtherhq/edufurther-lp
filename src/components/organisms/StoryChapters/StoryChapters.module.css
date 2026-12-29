@@ -1,0 +1,53 @@
+.story {
+  /* Lets the rail's bar follow the list beside it. */
+  timeline-scope: --reading;
+}
+.list {
+  view-timeline: --reading block;
+}
+.chapter {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(var(--space-8), 5vw, 80px);
+  align-items: center;
+  min-height: min(86vh, 760px);
+  padding-block: clamp(var(--space-8), 4vw, var(--space-14));
+}
+.chapter + .chapter {
+  border-top: var(--border-hairline) solid var(--navy-edge);
+}
+/* The scene changes sides, and keeps the wider column. */
+.chapter:nth-child(even) {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+}
+.chapter:nth-child(even) .words {
+  order: 1;
+}
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  max-width: 470px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+}
+
+/* Tabbed to from below, a link would stop under the rail. */
+.actions > * {
+  scroll-margin-top: 104px;
+}
+
+@media (max-width: 1000px) {
+  .chapter,
+  .chapter:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-7);
+    min-height: 0;
+  }
+  .chapter:nth-child(even) .words {
+    order: 0;
+  }
+}

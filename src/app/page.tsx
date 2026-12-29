@@ -7,6 +7,7 @@ import { MentorGrid } from '@/components/organisms/MentorGrid/MentorGrid';
 import { ReviewMarquee } from '@/components/organisms/ReviewMarquee/ReviewMarquee';
 import { Section } from '@/components/organisms/Section/Section';
 import { shownStats, StatGrid } from '@/components/organisms/StatGrid/StatGrid';
+import { StoryChapters } from '@/components/organisms/StoryChapters/StoryChapters';
 import { ToolCards } from '@/components/organisms/ToolCards/ToolCards';
 import { UniversityStrip } from '@/components/organisms/UniversityStrip/UniversityStrip';
 import { SiteLayout } from '@/components/templates/SiteLayout/SiteLayout';
@@ -15,7 +16,7 @@ import { TOOLS } from '@/content/tools';
 import { cta } from '@/lib/analytics/ctaClicks';
 import { readMentors, readReviews, readSchools, readStats } from '@/lib/backend';
 import { figureText, statFigure } from '@/lib/format';
-import { pagePath } from '@/lib/links';
+import { explore, pagePath } from '@/lib/links';
 import { toFaces } from '@/lib/mentors';
 import { pageMetadata } from '@/lib/seo/pageMetadata';
 
@@ -37,6 +38,17 @@ export default async function HomePage() {
   return (
     <SiteLayout active="home">
       <HomeHero stats={stats} mentors={mentors} />
+      <Section
+        ground="navy"
+        eyebrow="The EduFurther story"
+        title={[
+          'Every journey abroad is a story.',
+          { text: 'Here’s how ours usually goes.', tone: 'muted' },
+        ]}
+        lead="Follow Amaka from a late-night search to a plan, and one day, to helping the next student through it."
+      >
+        <StoryChapters />
+      </Section>
       <Section
         eyebrow="Pick your door"
         title={[
@@ -64,8 +76,8 @@ export default async function HomePage() {
             <Button
               variant="dark"
               size="pill"
-              href={pagePath('mentor')}
-              {...cta('community_mentors', 'page')}
+              href={explore()}
+              {...cta('community_mentors', 'explore')}
             >
               Meet our mentors
             </Button>

@@ -88,7 +88,14 @@
   background: transparent;
   color: var(--blue-600);
 }
-.text:hover {
+.text-on-dark,
+.text-on-dark:hover {
+  padding-inline: 0;
+  background: transparent;
+  color: var(--white);
+}
+.text:hover,
+.text-on-dark:hover {
   text-decoration: underline;
 }
 
@@ -104,7 +111,8 @@
   background: var(--mint-500);
 }
 /* The blue ring is under 3:1 on navy. */
-.primary-on-dark {
+.primary-on-dark,
+.text-on-dark {
   --focus-ring-color: var(--mint-400);
 }
 
@@ -131,6 +139,7 @@
   cursor: not-allowed;
 }
 .text:disabled,
+.text-on-dark:disabled,
 .secondary-outlined:disabled {
   background: transparent;
   color: var(--text-disabled);

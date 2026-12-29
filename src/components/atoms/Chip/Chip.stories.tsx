@@ -12,6 +12,7 @@ export const Dark: Story = { args: { tone: 'dark' } };
 export const WithIcon: Story = { args: { icon: 'school' } };
 export const Soft: Story = { args: { tone: 'soft', icon: 'forum' } };
 export const Photo: Story = { args: { tone: 'photo', icon: 'location_on', children: 'Ireland' } };
+export const Alert: Story = { args: { tone: 'alert', icon: 'tab', children: '47 tabs open' } };
 export const WhiteSmall: Story = { args: { tone: 'white', size: 'sm' } };
 export const Soon: Story = { args: { tone: 'soon', children: 'Coming soon' } };
 export const Mint: Story = { args: { tone: 'mint' }, globals: { backgrounds: { value: 'navy' } } };
