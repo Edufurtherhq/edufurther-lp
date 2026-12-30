@@ -1,4 +1,4 @@
-import type { Mentor, Review } from '@/lib/backend';
+import type { Mentor, MentorStory, Review } from '@/lib/backend';
 import type { SiteStats } from '@/lib/format';
 
 /** Invented people, for tests and stories. Never a real name or face: this repo is public. */
@@ -18,7 +18,8 @@ export const amaka: Mentor = {
   degree: "Master's",
   field: 'Public Health',
   school: 'Alder University',
-  area: 'SOP and essay reviews',
+  areas: ['SOP and essay reviews', 'Interview practice', 'Visa steps', 'Funding'],
+  award: 'Alder Global Scholarship 2025',
   rating: 4.8,
   reviews: 20,
   sessions: 103,
@@ -36,7 +37,8 @@ export const mentors: readonly Mentor[] = [
     degree: 'Ph.D',
     field: 'Data Science and Analytics',
     school: 'Birch Technological University',
-    area: 'Grad school strategy',
+    areas: ['SOP and essay reviews', 'Grad school strategy'],
+    award: null,
     reviews: 1,
     sessions: 1,
   },
@@ -49,7 +51,8 @@ export const mentors: readonly Mentor[] = [
     focus: null,
     country: 'Ireland',
     school: 'Cedar Institute',
-    area: 'Interview practice',
+    areas: ['SOP and essay reviews'],
+    award: null,
     rating: null,
     reviews: 0,
     sessions: 0,
@@ -64,9 +67,21 @@ export const mentors: readonly Mentor[] = [
     degree: null,
     field: null,
     school: null,
-    area: null,
+    areas: [],
+    award: null,
+    sessions: 0,
   },
 ];
+
+/** One long enough to be cut, one short, and two who have not written anything. */
+export const stories: readonly MentorStory[] = mentors.map((mentor, i) => ({
+  ...mentor,
+  intro:
+    [
+      'I moved from Enugu to Leeds for my master’s after two years of applying. I kept every draft, every rejection and every budget, and I use them to help others start further ahead than I did. Ask me about statements, references and living costs.',
+      'I work with data and still remember my first interview.',
+    ][i] ?? null,
+}));
 
 const quotes = [
   'My mentor read my statement line by line and told me what the panel looks for. I rewrote it that night.',

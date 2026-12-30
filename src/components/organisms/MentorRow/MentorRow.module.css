@@ -1,0 +1,44 @@
+.row {
+  /* In line with the page's column, then on to the edge of the screen. */
+  --edge: max(var(--site-gutter), calc((100% - var(--site-max)) / 2 + var(--site-gutter)));
+
+  display: grid;
+  grid-auto-columns: min(560px, 88%);
+  grid-auto-flow: column;
+  gap: var(--space-6);
+  /* Room for a card to lift and cast its shadow: a row that scrolls cuts off what sticks out. */
+  margin-block: calc(-1 * var(--space-3)) calc(-1 * var(--space-16));
+  padding: var(--space-3) var(--edge) var(--space-16);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: var(--edge);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.row > li {
+  min-width: 0;
+  scroll-snap-align: start;
+}
+.end {
+  display: grid;
+  gap: var(--space-4);
+  place-content: center;
+  justify-items: center;
+  width: min(300px, 100%);
+  padding: var(--space-6);
+  border-radius: var(--radius-card);
+  background: var(--navy-900);
+  color: var(--white);
+  font-size: var(--text-h6);
+  font-weight: var(--weight-semibold);
+  line-height: var(--lh-h6);
+  text-align: center;
+}
+@media (max-width: 640px) {
+  .row {
+    gap: 14px;
+  }
+  .end {
+    width: 100%;
+  }
+}

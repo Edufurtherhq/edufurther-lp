@@ -31,6 +31,10 @@
   background: var(--surface-brand-subtle);
   color: var(--blue-700);
 }
+.quiet {
+  background: var(--ink-100);
+  color: var(--text-secondary);
+}
 .soft,
 .photo {
   font-size: var(--text-note);

@@ -1,10 +1,11 @@
 import Link from 'next/link';
 import { Button } from '@/components/atoms/Button/Button';
+import { RowArrows } from '@/components/molecules/RowArrows/RowArrows';
 import { DoorCards } from '@/components/organisms/DoorCards/DoorCards';
 import { Faq } from '@/components/organisms/Faq/Faq';
 import { EndCtaMap } from '@/components/organisms/EndCtaMap/EndCtaMap';
 import { HomeHero } from '@/components/organisms/HomeHero/HomeHero';
-import { MentorGrid } from '@/components/organisms/MentorGrid/MentorGrid';
+import { MENTOR_ROW_ID, MentorRow } from '@/components/organisms/MentorRow/MentorRow';
 import { ReviewMarquee } from '@/components/organisms/ReviewMarquee/ReviewMarquee';
 import { Section } from '@/components/organisms/Section/Section';
 import { shownStats, StatGrid } from '@/components/organisms/StatGrid/StatGrid';
@@ -16,10 +17,10 @@ import { FAQS } from '@/content/faq';
 import { DOORS, HOME_SEARCH, HOME_STATS, WAY_IN } from '@/content/home';
 import { TOOLS } from '@/content/tools';
 import { cta } from '@/lib/analytics/ctaClicks';
-import { readMentors, readReviews, readSchools, readStats } from '@/lib/backend';
+import { readMentors, readReviews, readSchools, readStats, readStories } from '@/lib/backend';
 import { figureText, statFigure } from '@/lib/format';
 import { explore, pagePath } from '@/lib/links';
-import { toFaces } from '@/lib/mentors';
+import { shownMentors, toFaces } from '@/lib/mentors';
 import { pageMetadata } from '@/lib/seo/pageMetadata';
 
 export const metadata = pageMetadata('home');
@@ -31,6 +32,7 @@ export default async function HomePage() {
     readSchools(),
     readReviews(),
   ]);
+  const stories = await readStories(shownMentors(mentors));
   const countries = statFigure(stats, 'mentorCountries');
   const doors = DOORS.map((door) =>
     door.to === 'mentee' && countries
@@ -74,23 +76,27 @@ export default async function HomePage() {
           <StatGrid stats={stats} items={HOME_STATS} />
         </Section>
       )}
-      {mentors.length > 0 && (
+      {stories.length > 0 && (
         <Section
+          bleed
           eyebrow="The community"
           title={['Different journeys.', { text: 'Shared experiences.', tone: 'action' }]}
           lead="Every mentor has a story. Different countries, universities, disciplines and routes to getting there. What connects them is a willingness to help someone else navigate the journey."
           aside={
-            <Button
-              variant="dark"
-              size="pill"
-              href={explore()}
-              {...cta('community_mentors', 'explore')}
-            >
-              Meet our mentors
-            </Button>
+            <div className="button-row">
+              <RowArrows rowId={MENTOR_ROW_ID} label="mentors" />
+              <Button
+                variant="dark"
+                size="pill"
+                href={explore()}
+                {...cta('community_mentors', 'explore')}
+              >
+                Meet our mentors
+              </Button>
+            </div>
           }
         >
-          <MentorGrid mentors={mentors} />
+          <MentorRow mentors={stories} />
         </Section>
       )}
       <UniversityStrip heading="Our mentors study and work at" schools={schools} />

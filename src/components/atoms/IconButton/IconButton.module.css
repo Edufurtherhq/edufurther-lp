@@ -1,0 +1,16 @@
+/* :where, so whoever uses it wins whichever stylesheet loads first. */
+:where(.button) {
+  display: grid;
+  place-items: center;
+  width: var(--touch-target-min);
+  height: var(--touch-target-min);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: none;
+  cursor: pointer;
+}
+.button[aria-disabled='true'] {
+  color: var(--text-disabled);
+  cursor: default;
+}

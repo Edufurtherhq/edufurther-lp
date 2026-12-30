@@ -54,3 +54,9 @@
     radial-gradient(circle at calc(100% - 150px) 110px, var(--mint-glow), transparent 307px),
     var(--action-primary);
 }
+/* Under the title there, so its buttons can take the whole row. */
+@media (max-width: 640px) {
+  .top > :nth-child(2) {
+    flex-basis: 100%;
+  }
+}

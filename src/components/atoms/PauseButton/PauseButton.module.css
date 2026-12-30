@@ -4,18 +4,9 @@
   z-index: 1;
   right: var(--space-2);
   bottom: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--touch-target-min);
-  height: var(--touch-target-min);
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-full);
   background: var(--white);
   box-shadow: var(--shadow-menu);
   color: var(--ink-900);
-  cursor: pointer;
   opacity: 0;
   transition: opacity var(--duration-fast) var(--ease-standard);
 }

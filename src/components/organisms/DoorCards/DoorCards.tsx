@@ -29,7 +29,11 @@ export function DoorCards({ doors }: { doors: readonly Door[] }) {
               </CheckLine>
             ))}
           </div>
-          <Link href={pagePath(to)} className={styles.link} {...cta(`door_${to}`, 'page')}>
+          <Link
+            href={pagePath(to)}
+            className={cx('card-link', styles.link)}
+            {...cta(`door_${to}`, 'page')}
+          >
             {WAY_IN[to]}
             <ArrowCircle className={styles.arrow} />
           </Link>

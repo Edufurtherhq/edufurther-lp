@@ -1,4 +1,5 @@
-import { readMentors, readReviews, readSchools, readStats } from './backend';
+import { amaka } from '@/test/people';
+import { readMentors, readReviews, readSchools, readStats, readStories } from './backend';
 
 const PHOTOS = 'https://files.example.com/storage/v1/object/public/profile-images/';
 const fetchMock = vi.fn();
@@ -29,7 +30,12 @@ const mentor = {
   degree: "Master's",
   study_course: 'Public Health',
   institution: 'Alder University',
-  offerings: [{ slug: 'visa', display_name: 'Visa steps' }],
+  offerings: [
+    { slug: 'visa', display_name: 'Visa steps' },
+    { slug: 'blank', display_name: null },
+    { slug: 'funding', display_name: 'Funding' },
+  ],
+  top_award: 'Alder Scholarship',
   session_value: 4.8,
   review_count: 3,
   completed_sessions: 9,
@@ -115,7 +121,8 @@ describe('readMentors', () => {
         degree: "Master's",
         field: 'Public Health',
         school: 'Alder University',
-        area: 'Visa steps',
+        areas: ['Visa steps', 'Funding'],
+        award: 'Alder Scholarship',
         rating: 4.8,
         reviews: 3,
         sessions: 9,
@@ -182,7 +189,37 @@ describe('readMentors', () => {
       ['elsewhere', false],
       ['bare', false],
     ]);
-    expect(found[2]).toMatchObject({ name: 'Amaka', initials: 'A', area: null });
+    expect(found[2]).toMatchObject({ name: 'Amaka', initials: 'A', areas: [] });
+  });
+});
+
+describe('readStories', () => {
+  it('adds the start of what a mentor says, on one line and in whole words', async () => {
+    answer({ about_me: 'I moved.\n\nIt was hard.' });
+    expect(await readStories([amaka])).toEqual([{ ...amaka, intro: 'I moved. It was hard.' }]);
+    expect(fetchMock.mock.calls[0]![0]).toBe(
+      'https://api.example.com/api/v1/mentors/amaka-example',
+    );
+    answer({ about_me: 'word '.repeat(100) });
+    const [long] = await readStories([amaka]);
+    expect(long!.intro).toMatch(/^(word )+word…$/);
+    expect(long!.intro!.length).toBeLessThanOrEqual(281);
+    answer({ about_me: ' ' });
+    expect((await readStories([amaka]))[0]!.intro).toBeNull();
+  });
+
+  it('shows one mentor without their words, but keeps the last page when half are missing', async () => {
+    vi.stubEnv('NODE_ENV', 'production');
+    const said = () => new Response(JSON.stringify({ about_me: 'Hello.' }));
+    const down = () => new Response('', { status: 502 });
+    const intros = async () => (await readStories([amaka, amaka, amaka])).map((m) => m.intro);
+    fetchMock.mockResolvedValueOnce(said()).mockResolvedValueOnce(down());
+    fetchMock.mockResolvedValueOnce(said());
+    expect(await intros()).toEqual(['Hello.', null, 'Hello.']);
+    fetchMock.mockResolvedValueOnce(said()).mockResolvedValueOnce(down());
+    fetchMock.mockResolvedValueOnce(down());
+    await expect(intros()).rejects.toThrow('Backend read failed: /mentors/amaka-example');
+    expect(await readStories([])).toEqual([]);
   });
 });
 

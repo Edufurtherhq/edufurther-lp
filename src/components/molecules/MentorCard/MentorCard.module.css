@@ -1,14 +1,14 @@
 .card {
+  position: relative;
   display: flex;
   flex-direction: column;
-  color: var(--text-primary);
 }
-.card:hover {
+.link,
+.link:hover {
   color: var(--text-primary);
 }
 .photo {
   position: relative;
-  display: block;
   overflow: hidden;
 }
 .portrait {
@@ -16,10 +16,13 @@
   height: 100%;
 }
 
-.feature {
-  gap: var(--space-4);
+.story {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: var(--space-5);
   height: 100%;
-  padding: 10px 10px var(--space-5);
+  padding: var(--space-3);
   border: var(--border-hairline) solid var(--border-subtle);
   border-radius: var(--radius-card);
   background: var(--surface-card);
@@ -28,37 +31,85 @@
     box-shadow var(--duration-slow) var(--ease-standard),
     border-color var(--duration-slow) var(--ease-standard);
 }
-.feature .photo {
-  aspect-ratio: 4 / 5;
+.story .photo {
+  grid-row: 1 / 3;
+  min-height: 310px;
   border-radius: var(--radius-photo);
 }
+/* Never taller than the words beside it. */
+.story .portrait {
+  position: absolute;
+  inset: 0;
+}
+/* On the photo. On phones it is a line of the words instead. */
 .place {
   position: absolute;
-  inset: auto 10px 10px;
-  display: flex;
+  bottom: calc(var(--space-3) + 10px);
+  left: calc(var(--space-3) + 10px);
+  max-width: 180px;
 }
 .words {
-  display: flex;
-  flex-direction: column;
+  display: grid;
   gap: 6px;
-  padding: 0 var(--space-1);
-}
-.area {
-  display: flex;
-  padding: 0 var(--space-1);
+  padding: var(--space-3) var(--space-2) 0 0;
 }
 .name {
   overflow-wrap: anywhere;
-  font-size: var(--text-card);
+  font-size: var(--text-h5);
   font-weight: var(--weight-semibold);
-  letter-spacing: var(--ls-h4);
-  line-height: var(--lh-h4);
+  letter-spacing: var(--ls-h5);
+  line-height: var(--lh-h5);
 }
 .study {
   color: var(--text-secondary);
 }
+.study b {
+  font-weight: var(--weight-semibold);
+}
+.more {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: 10px var(--space-2) var(--space-2) 0;
+}
+.intro {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  color: var(--text-secondary);
+}
+.proof {
+  display: grid;
+  gap: 6px;
+  font-weight: var(--weight-semibold);
+}
+.proof li {
+  display: flex;
+  gap: var(--space-2);
+}
+.sign {
+  margin-top: 1px;
+  color: var(--action-primary);
+}
+.areas {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: auto;
+}
+.areas p {
+  color: var(--text-tertiary);
+  font-size: var(--text-p-xs);
+}
+.areas ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
 
 .compact {
+  --card-ring-radius: var(--radius-2xl);
+
   gap: 6px;
 }
 .compact .photo {
@@ -98,24 +149,44 @@
 }
 
 @media (hover: hover) {
-  .feature:hover {
+  .story:hover {
     border-color: var(--action-primary);
     box-shadow: var(--shadow-lift);
   }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .feature:hover {
+  .story:hover {
     transform: translateY(-6px);
   }
-  .feature .portrait {
+  .story .portrait {
     transition: transform var(--duration-slow) var(--ease-standard);
   }
-  .feature:hover .portrait {
+  .story:hover .portrait {
     transform: scale(1.05);
   }
 }
+/* The photo is beside the name only, and the words get the whole card. */
 @media (max-width: 640px) {
-  .feature .photo {
-    aspect-ratio: 4 / 3;
+  .story {
+    grid-template-columns: min(104px, 38%) minmax(0, 1fr);
+    column-gap: 14px;
+  }
+  .story .photo {
+    grid-row: 1;
+    min-height: 128px;
+  }
+  .place {
+    position: static;
+  }
+  .words {
+    align-content: start;
+    padding-top: var(--space-1);
+  }
+  .more {
+    grid-column: 1 / 3;
+    padding: 14px var(--space-1) var(--space-1);
+  }
+  .intro {
+    -webkit-line-clamp: 3;
   }
 }
