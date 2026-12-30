@@ -114,6 +114,11 @@ textarea::placeholder {
   }
 }
 
+/* The faint blue grid behind a page's opening. */
+.grid-ground {
+  background: var(--grid), var(--surface-brand-subtle);
+}
+
 /* One or two buttons. On phones each takes the whole row, or shares it where both fit. */
 :where(.button-row) {
   display: flex;

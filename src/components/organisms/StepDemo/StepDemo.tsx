@@ -110,11 +110,8 @@ export function StepDemo({ title, address, steps, children }: StepDemoProps) {
               <div
                 key={step.title}
                 hidden={i !== current}
-                className={cx(
-                  'motion-loop motion-rise',
-                  styles.screen,
-                  i === rested && styles.rest,
-                )}
+                // Its short entrance always finishes, or a stop would leave it half faded in.
+                className={cx('motion-rise', styles.screen, i === rested && styles.rest)}
               >
                 {step.screen}
               </div>

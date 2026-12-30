@@ -120,7 +120,6 @@
   display: none;
 }
 /* Chosen while the demo is stopped, it has nothing to play from: it shows how it ends. */
-.screen.rest,
 .rest :global(.motion-loop) {
   animation: none;
 }

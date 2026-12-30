@@ -11,6 +11,12 @@
 .face + .face {
   margin-left: -10px;
 }
+/* Five big ones leave the words no room. */
+@media (max-width: 640px) {
+  .few .face:nth-child(n + 4) {
+    display: none;
+  }
+}
 @media (max-width: 380px) {
   .few .face:nth-child(n + 3) {
     display: none;

@@ -39,6 +39,9 @@
   --rating-star: #dcb42e;
   /* The faint grid behind a page's title. */
   --grid-line: rgba(0, 100, 255, 0.07);
+  --grid:
+    linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 48px 48px;
   --navy-tint: rgba(9, 22, 35, 0.08);
   /* Under words on a photo, and white on it still passes over a white picture. */
   --navy-veil: rgba(9, 22, 35, 0.78);

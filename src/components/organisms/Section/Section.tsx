@@ -6,14 +6,17 @@ import {
 import { cx } from '@/lib/utils/cx';
 import styles from './Section.module.css';
 
-type SectionProps = Pick<
+export type SectionProps = Pick<
   SectionHeaderProps,
-  'title' | 'titleWidth' | 'lit' | 'eyebrow' | 'lead'
+  'title' | 'titleWidth' | 'motion' | 'eyebrow' | 'lead'
 > & {
   /** Lets a link lead here: focus moves to the title. */
   id?: string;
-  /** What it sits on. */
-  ground?: 'page' | 'subtle' | 'navy' | 'action';
+  /**
+   * What it sits on. grid: pale blue with a grid, down to the foot of what is in it.
+   * fade: that same grid, turning blue before the words start.
+   */
+  ground?: 'page' | 'subtle' | 'navy' | 'action' | 'grid' | 'fade';
   /** sm: a quieter part of the page, with less air. */
   size?: 'sm' | 'md' | 'lg';
   children: ReactNode;
@@ -35,6 +38,8 @@ type SectionProps = Pick<
       }
   );
 
+const ON_DARK: ReadonlySet<string> = new Set(['navy', 'action', 'fade']);
+
 /** A titled band of a page. */
 export function Section({
   id,
@@ -55,11 +60,19 @@ export function Section({
       id={titleId}
       jumpTarget={id !== undefined}
       leadAt={leadAt}
-      tone={ground === 'navy' || ground === 'action' ? 'dark' : 'light'}
+      tone={ON_DARK.has(ground) ? 'dark' : 'light'}
     />
   );
   return (
-    <section aria-labelledby={titleId} className={cx(styles.section, styles[ground], styles[size])}>
+    <section
+      aria-labelledby={titleId}
+      className={cx(
+        styles.section,
+        styles[ground],
+        styles[size],
+        ground === 'grid' && 'grid-ground',
+      )}
+    >
       {layout === 'split' ? (
         <div className={cx('site-wrap cols-2', styles.split)}>
           {title}
@@ -71,7 +84,8 @@ export function Section({
             className={cx(
               'site-wrap',
               styles.top,
-              leadAt === 'below' && size !== 'sm' && styles.narrow,
+              // Words to read as you scroll are a paragraph, and take the width of one.
+              leadAt === 'below' && size !== 'sm' && header.motion !== 'lit' && styles.narrow,
             )}
           >
             {title}

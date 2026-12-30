@@ -1,9 +1,7 @@
 import { cx } from '@/lib/utils/cx';
 import styles from './Logo.module.css';
 
-/** The wordmark's own size. */
-const WIDTH = 630;
-const HEIGHT = 84;
+const WORDMARK = { src: '/brand/edufurther-logo-630.png', width: 630, height: 84 };
 /** The icon alone. */
 const MARK = { src: '/brand/edufurther-mark-256.png', width: 256, height: 110 };
 
@@ -16,6 +14,8 @@ type LogoProps = {
   alt?: string;
   /** Above the fold: fetched first, never lazy. */
   priority?: boolean;
+  /** The icon alone, beside our name in words. */
+  mark?: boolean;
   /** On phones and small tablets the icon alone stands in for the wordmark. Only the one shown is fetched. */
   markOnPhones?: boolean;
 };
@@ -26,14 +26,16 @@ export function Logo({
   height = 24,
   alt = 'EduFurther',
   priority,
+  mark,
   markOnPhones,
 }: LogoProps) {
+  const { src, width, height: full } = mark ? MARK : WORDMARK;
   const image = (
     // eslint-disable-next-line @next/next/no-img-element -- pre-sized; the optimizer would only add cost
     <img
-      src="/brand/edufurther-logo-630.png"
+      src={src}
       alt={alt}
-      width={Math.round((height * WIDTH) / HEIGHT)}
+      width={Math.round((height * width) / full)}
       height={height}
       className={cx(styles.logo, tone === 'inverse' && styles.inverse)}
       decoding="async"

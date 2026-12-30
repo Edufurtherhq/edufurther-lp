@@ -6,7 +6,8 @@ import { CheckLine } from '@/components/molecules/CheckLine/CheckLine';
 import { ProofPill } from '@/components/molecules/ProofPill/ProofPill';
 import { RouteMap } from '@/components/molecules/RouteMap/RouteMap';
 import { SectionHeader } from '@/components/molecules/SectionHeader/SectionHeader';
-import { HERO_STATS, WAY_IN } from '@/content/home';
+import { WAY_IN } from '@/content/home';
+import { PROOF_IN_WORDS, STATS } from '@/content/stats';
 import { TALKS } from '@/content/talks';
 import { cta } from '@/lib/analytics/ctaClicks';
 import type { Mentor } from '@/lib/backend';
@@ -25,13 +26,13 @@ type HomeHeroProps = {
 
 /** What the faces stand for: our numbers, or plain words while they are too small to show. */
 function proof(stats: SiteStats | null) {
-  const members = statFigure(stats, HERO_STATS.members.key);
-  const rating = statFigure(stats, HERO_STATS.rating.key);
+  const members = statFigure(stats, STATS.members.key);
+  const rating = statFigure(stats, STATS.rating.key);
   const said = [
-    members && `${figureText(members)} ${HERO_STATS.members.label}`,
-    rating && `${figureText(rating)}/5 ${HERO_STATS.rating.label}`,
+    members && `${figureText(members)} ${STATS.members.label}`,
+    rating && `${figureText(rating)}/5 ${STATS.rating.label}`,
   ].filter(Boolean);
-  return said.join(' · ') || 'Mentors who’ve navigated the journey';
+  return said.join(' · ') || PROOF_IN_WORDS;
 }
 
 const { asks, answers } = TALKS.home;
@@ -39,7 +40,7 @@ const { asks, answers } = TALKS.home;
 export function HomeHero({ stats, mentors }: HomeHeroProps) {
   const id = useId();
   return (
-    <section aria-labelledby={id} className={styles.hero}>
+    <section aria-labelledby={id} className={cx('grid-ground', styles.hero)}>
       <div className={cx('site-wrap', styles.columns)}>
         <div className={styles.words}>
           {mentors.length > 0 && (

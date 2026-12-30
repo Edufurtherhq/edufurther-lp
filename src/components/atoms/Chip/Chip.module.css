@@ -88,6 +88,13 @@
   letter-spacing: var(--ls-eyebrow);
   text-transform: uppercase;
 }
+.lg {
+  gap: var(--space-2);
+  min-height: 38px;
+  padding: 0 14px;
+  font-size: var(--text-p-sm);
+  white-space: nowrap;
+}
 .sm {
   padding: 1px var(--space-2);
   font-size: var(--text-caption-xs);

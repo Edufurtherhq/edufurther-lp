@@ -62,9 +62,9 @@ export const toFaces = (mentors: readonly Mentor[]) =>
 
 /**
  * Those the route map can pin, and only what it draws: it runs in the browser. The pin says
- * the country, not the school: a mentor's school can be in another one.
+ * the country on the flat map, whose school can be in another one, and the school on the globe.
  */
 export const toTravellers = (mentors: readonly Mentor[]) =>
-  mentors.flatMap(({ handle, initials, photo, country }) =>
-    photo && country ? [{ handle, initials, photo, country }] : [],
+  mentors.flatMap(({ handle, initials, photo, country, school }) =>
+    photo && country ? [{ handle, initials, photo, country, school }] : [],
   );
