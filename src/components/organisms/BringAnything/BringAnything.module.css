@@ -1,0 +1,71 @@
+.all {
+  display: grid;
+  gap: clamp(var(--space-8), 4vw, var(--space-12));
+}
+.all > * {
+  min-width: 0;
+}
+.label {
+  margin-bottom: var(--space-1);
+  color: var(--text-tertiary);
+}
+.thing {
+  --drift: -6px;
+
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4) var(--space-3) var(--space-3);
+  margin-bottom: var(--space-4);
+  border: var(--border-hairline) solid var(--border-subtle);
+  border-radius: var(--radius-tab);
+  background: var(--white);
+  box-shadow: var(--shadow-note);
+  white-space: nowrap;
+}
+.icon {
+  --tile-ground: color-mix(in srgb, var(--tile-ink) 8%, var(--white));
+}
+.doc {
+  --tile-ink: var(--action-primary);
+}
+.pdf {
+  --tile-ink: var(--red-500);
+}
+.sheet {
+  --tile-ink: var(--green-500);
+}
+.essay {
+  --tile-ink: var(--rating-star);
+}
+.switch {
+  --tile-ink: var(--file-violet);
+}
+.name,
+.help {
+  display: block;
+}
+.help {
+  color: var(--text-tertiary);
+  font-size: var(--text-p-xs);
+}
+.close {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+  text-align: center;
+}
+.closing {
+  max-width: 22ch;
+  font-size: var(--text-closing-sm);
+  font-weight: var(--weight-bold);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+@media (max-width: 640px) {
+  .close > :last-child {
+    width: 100%;
+  }
+}

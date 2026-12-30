@@ -1,3 +1,4 @@
+import { BringAnything } from '@/components/organisms/BringAnything/BringAnything';
 import { CompareTable } from '@/components/organisms/CompareTable/CompareTable';
 import { EndCtaMap } from '@/components/organisms/EndCtaMap/EndCtaMap';
 import { Faq } from '@/components/organisms/Faq/Faq';
@@ -5,9 +6,11 @@ import { MeetGlobe } from '@/components/organisms/MeetGlobe/MeetGlobe';
 import { MenteeHero } from '@/components/organisms/MenteeHero/MenteeHero';
 import { MenteeSteps } from '@/components/organisms/MenteeSteps/MenteeSteps';
 import { MentorRow } from '@/components/organisms/MentorRow/MentorRow';
+import { ProblemBrowser } from '@/components/organisms/ProblemBrowser/ProblemBrowser';
 import { ReviewMarquee } from '@/components/organisms/ReviewMarquee/ReviewMarquee';
 import { StatGrid } from '@/components/organisms/StatGrid/StatGrid';
 import { ToolCards } from '@/components/organisms/ToolCards/ToolCards';
+import { ZoomStage } from '@/components/organisms/ZoomStage/ZoomStage';
 import { SiteLayout } from '@/components/templates/SiteLayout/SiteLayout';
 import { FAQS } from '@/content/faq';
 import { FIND_YOUR_MENTOR } from '@/content/home';
@@ -33,6 +36,9 @@ export default async function MenteesPage() {
         stats={stats}
         items={MENTEE_STATS}
       />
+      <ProblemBrowser />
+      <ZoomStage />
+      <BringAnything mentors={mentors} />
       <MentorRow
         size="sm"
         mentors={stories}

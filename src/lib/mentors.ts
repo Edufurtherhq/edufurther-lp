@@ -51,6 +51,14 @@ export const join = (parts: (string | null)[], by: string) => parts.filter(Boole
 export const studyOf = ({ degree, field }: Pick<Mentor, 'degree' | 'field'>) =>
   join([degree, field], ', ');
 
+/** Someone in a drawn scene, with their live profile if they are listed. */
+export const withProfile =
+  (mentors: readonly Mentor[]) =>
+  <T extends { handle: string }>(who: T) => ({
+    ...who,
+    listed: mentors.find(({ handle }) => handle === who.handle),
+  });
+
 /** A mentor in a row of faces. */
 export const toFaces = (mentors: readonly Mentor[]) =>
   mentors.map(({ handle, initials, photo }) => ({ id: handle, initials, src: photo }));

@@ -29,3 +29,65 @@
   color: var(--text-tertiary);
   font-size: var(--text-p-xs);
 }
+
+.dark {
+  border-color: var(--navy-edge);
+  border-radius: var(--radius-bubble);
+  background: var(--navy-card);
+  box-shadow: var(--shadow-scene);
+}
+.dark .bar {
+  align-items: flex-end;
+  padding: 10px var(--space-3) 0;
+  border-bottom: 0;
+  background: none;
+}
+.dark .dot {
+  margin-bottom: 14px;
+}
+.dark .dot:nth-child(1) {
+  margin-left: 6px;
+  background: var(--window-close);
+}
+.dark .dot:nth-child(2) {
+  background: var(--window-shrink);
+}
+.dark .dot:nth-child(3) {
+  background: var(--window-grow);
+}
+.tabs {
+  flex: 1;
+  min-width: 0;
+  margin-left: var(--space-3);
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, black 80%, transparent);
+}
+.track {
+  display: flex;
+  width: max-content;
+}
+/* The space is part of each, so half the track is exactly one set. */
+.tab {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-2);
+  width: 210px;
+  padding: 10px 14px;
+  margin-right: var(--space-1);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: var(--navy-edge);
+  color: var(--ink-400);
+  font-size: var(--text-note);
+  font-weight: var(--weight-semibold);
+}
+.open {
+  background: var(--white);
+  color: var(--text-primary);
+}
+.name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

@@ -21,6 +21,9 @@
   gap: clamp(var(--space-8), 6vw, 96px);
   align-items: start;
 }
+.middle {
+  align-items: center;
+}
 .narrow > :first-child {
   max-width: 760px;
 }

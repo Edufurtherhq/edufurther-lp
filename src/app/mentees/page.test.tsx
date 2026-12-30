@@ -35,6 +35,9 @@ describe('Mentees', () => {
     ).toBeInTheDocument();
     expect(titles().slice(1)).toEqual([
       'A growing community with big conversations.',
+      'Ambition is easy. Knowing what to do next? That’s the hard part.',
+      'That’s exactly why we built EduFurther',
+      'Bring anything. Leave with a plan.',
       'Mentors you can book now',
       'From hello to a plan in four steps.',
       'What they said after the call.',

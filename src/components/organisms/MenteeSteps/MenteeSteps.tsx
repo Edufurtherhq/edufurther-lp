@@ -4,15 +4,13 @@ import { cta } from '@/lib/analytics/ctaClicks';
 import type { Mentor } from '@/lib/backend';
 import { APP_HOST } from '@/lib/config/env';
 import { signup } from '@/lib/links';
+import { withProfile } from '@/lib/mentors';
 import { StepDemo } from '../StepDemo/StepDemo';
 import { BookScreen, MeetScreen, PickScreen, SignUpScreen } from './screens';
 
 /** How a mentee gets from sign-up to a first call. */
 export function MenteeSteps({ mentors }: { mentors: readonly Mentor[] }) {
-  const live = <T extends { handle: string }>(who: T) => ({
-    ...who,
-    listed: mentors.find(({ handle }) => handle === who.handle),
-  });
+  const live = withProfile(mentors);
   const guide = live(DEMO_GUIDE);
   return (
     <StepDemo

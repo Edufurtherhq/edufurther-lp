@@ -1,0 +1,412 @@
+.session {
+  --cols: minmax(0, 7fr) minmax(0, 5fr);
+
+  position: relative;
+}
+/* Beside the last line of the plan, which leaves it room. */
+.session .stop {
+  right: clamp(30px, 3.4vw, 38px);
+  bottom: clamp(30px, 3.4vw, 38px);
+}
+
+/* The draft */
+.doc {
+  position: relative;
+  overflow: hidden;
+  border: var(--border-hairline) solid var(--border-subtle);
+  border-radius: var(--radius-photo);
+  background: var(--white);
+  box-shadow: var(--shadow-lift);
+}
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  padding: 14px var(--space-5);
+  border-bottom: var(--border-hairline) solid var(--border-subtle);
+}
+.file {
+  color: var(--action-primary);
+}
+.live {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+  color: var(--green-700);
+  font-size: var(--text-p-xs);
+  font-weight: var(--weight-semibold);
+}
+.sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: var(--space-5);
+  padding: var(--space-7) var(--space-6) var(--space-8);
+}
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: var(--text-secondary);
+  font-family: var(--font-document);
+  font-size: var(--text-pill);
+  line-height: 1.7;
+}
+.kind {
+  color: var(--text-tertiary);
+  font-family: var(--font-brand);
+}
+.cut {
+  background: var(--surface-danger-subtle);
+  color: var(--text-tertiary);
+  text-decoration: line-through;
+}
+.added {
+  display: inline-block;
+  background: var(--green-50);
+  color: var(--green-700);
+}
+.marked {
+  background: var(--mark-yellow);
+}
+.lines {
+  display: grid;
+  gap: 10px;
+  padding-top: var(--space-1);
+}
+.lines i {
+  width: 94%;
+  height: 10px;
+  border-radius: var(--radius-sm);
+  background: var(--border-subtle);
+}
+.lines i:last-child {
+  width: 62%;
+}
+.comments {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: var(--text-note);
+}
+.comment {
+  padding: var(--space-3);
+  border: var(--border-hairline) solid var(--comment-edge);
+  border-radius: var(--radius-note);
+  background: var(--comment);
+}
+.by {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: 6px;
+  color: var(--ink-600);
+}
+.by b {
+  color: var(--text-primary);
+}
+/* The size of the page, so the pointer can move by parts of it without laying it out again. */
+.over {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  pointer-events: none;
+}
+.cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1);
+  padding: 3px var(--space-2);
+  margin-left: 18px;
+  border-radius: var(--radius-sm);
+  background: var(--action-primary);
+  color: var(--white);
+  font-size: var(--text-message-meta);
+  font-weight: var(--weight-bold);
+  translate: 78cqw 80cqh;
+}
+.cursor svg {
+  position: absolute;
+  top: -10px;
+  left: -18px;
+  fill: var(--action-primary);
+  stroke: var(--white);
+  stroke-width: 1.5;
+}
+
+/* The plan */
+.plan {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: clamp(var(--space-6), 3vw, var(--space-8));
+  border-radius: var(--radius-photo);
+  background: var(--navy-900);
+  color: var(--white);
+}
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.yours {
+  display: block;
+  color: var(--mint-400);
+}
+.weeks {
+  font-size: var(--text-h5);
+  letter-spacing: -0.02em;
+}
+.plan .track {
+  height: 6px;
+}
+.task {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+  border-bottom: var(--border-hairline) solid var(--navy-edge);
+  line-height: 1.35;
+}
+.tick {
+  --tile-ground: var(--mint-400);
+  --tile-ink: var(--navy-900);
+}
+.what {
+  flex: 1;
+}
+.when {
+  color: var(--ink-400);
+  font-size: var(--text-p-xs);
+  white-space: nowrap;
+}
+.next {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 14px var(--space-16) 14px 14px;
+  margin-top: auto;
+  border-radius: var(--radius-note);
+  background: var(--navy-card);
+}
+.date {
+  color: var(--mint-400);
+}
+.time {
+  display: block;
+}
+
+@media (max-width: 640px) {
+  .sheet {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--space-5);
+  }
+  .live {
+    margin-left: 0;
+  }
+  .over {
+    display: none;
+  }
+}
+
+/* One session, start to finish, every 18 seconds. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .cut,
+  .added,
+  .marked,
+  .comment,
+  .cursor,
+  .tick,
+  .done {
+    animation: cut 18s infinite;
+  }
+  .added {
+    animation-name: added;
+  }
+  .marked {
+    animation-name: marked;
+  }
+  .early {
+    animation-name: early;
+  }
+  .late {
+    animation-name: late;
+  }
+  .cursor {
+    animation-name: point;
+    animation-timing-function: ease-in-out;
+  }
+  .first {
+    animation-name: first;
+  }
+  .second {
+    animation-name: second;
+  }
+  .third {
+    animation-name: third;
+  }
+  .fourth {
+    animation-name: fourth;
+  }
+  .done {
+    transform-origin: 0 50%;
+    animation-name: done;
+  }
+}
+@keyframes cut {
+  0%,
+  18% {
+    background: transparent;
+    color: inherit;
+    text-decoration-color: transparent;
+  }
+  22% {
+    background: var(--surface-danger-subtle);
+    color: var(--text-tertiary);
+    text-decoration-color: currentcolor;
+  }
+}
+@keyframes added {
+  0%,
+  24% {
+    clip-path: inset(0 100% 0 0);
+  }
+  32%,
+  100% {
+    clip-path: inset(0);
+  }
+}
+@keyframes marked {
+  0%,
+  38% {
+    background: transparent;
+  }
+  42% {
+    background: var(--mark-yellow);
+  }
+}
+@keyframes early {
+  0%,
+  10% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  14%,
+  95% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes late {
+  0%,
+  40% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  44%,
+  95% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes point {
+  0% {
+    translate: 70cqw 70cqh;
+  }
+  12% {
+    translate: 14cqw 30cqh;
+  }
+  22% {
+    translate: 44cqw 30cqh;
+  }
+  36% {
+    translate: 40cqw 52cqh;
+  }
+  48% {
+    translate: 62cqw 58cqh;
+  }
+}
+/* Each task is ticked in turn, and all are cleared together. */
+@keyframes first {
+  0%,
+  52%,
+  100% {
+    background: transparent;
+    box-shadow: inset 0 0 0 var(--border-control) var(--ink-600);
+  }
+  55%,
+  96% {
+    background: var(--mint-400);
+    box-shadow: inset 0 0 0 var(--border-control) var(--mint-400);
+  }
+}
+@keyframes second {
+  0%,
+  62%,
+  100% {
+    background: transparent;
+    box-shadow: inset 0 0 0 var(--border-control) var(--ink-600);
+  }
+  65%,
+  96% {
+    background: var(--mint-400);
+    box-shadow: inset 0 0 0 var(--border-control) var(--mint-400);
+  }
+}
+@keyframes third {
+  0%,
+  72%,
+  100% {
+    background: transparent;
+    box-shadow: inset 0 0 0 var(--border-control) var(--ink-600);
+  }
+  75%,
+  96% {
+    background: var(--mint-400);
+    box-shadow: inset 0 0 0 var(--border-control) var(--mint-400);
+  }
+}
+@keyframes fourth {
+  0%,
+  82%,
+  100% {
+    background: transparent;
+    box-shadow: inset 0 0 0 var(--border-control) var(--ink-600);
+  }
+  85%,
+  96% {
+    background: var(--mint-400);
+    box-shadow: inset 0 0 0 var(--border-control) var(--mint-400);
+  }
+}
+@keyframes done {
+  0%,
+  50%,
+  100% {
+    transform: scaleX(0);
+  }
+  55% {
+    transform: scaleX(0.25);
+  }
+  65% {
+    transform: scaleX(0.5);
+  }
+  75% {
+    transform: scaleX(0.75);
+  }
+  85%,
+  96% {
+    transform: scaleX(1);
+  }
+}

@@ -19,7 +19,8 @@ export type SectionHeaderProps = {
   /** A link on this page leads to it: focus moves here, and it stops clear of what sticks to the top. */
   jumpTarget?: boolean;
   eyebrow?: string;
-  lead?: ReactNode;
+  /** A list of strings: a paragraph each. */
+  lead?: ReactNode | readonly string[];
   /** beside: across from the title, at its foot. column: the same, in a column of its own. */
   leadAt?: 'below' | 'beside' | 'column';
   align?: 'start' | 'center';
@@ -93,17 +94,27 @@ export function SectionHeader({
       )}
     >
       {below ? heading : <div className={styles.header}>{heading}</div>}
-      {lead && (
-        <p
-          className={cx(styles.lead, isPageTitle && 'motion-rise')}
-          style={
-            isPageTitle
-              ? motionDelay(motion === 'type' ? typedBy(texts.join(' ')) : 0.8)
-              : undefined
-          }
-        >
-          {lead}
-        </p>
+      {Array.isArray(lead) ? (
+        <div className={styles.paragraphs}>
+          {lead.map((words: string) => (
+            <p key={words} className={styles.lead}>
+              {words}
+            </p>
+          ))}
+        </div>
+      ) : (
+        lead && (
+          <p
+            className={cx(styles.lead, isPageTitle && 'motion-rise')}
+            style={
+              isPageTitle
+                ? motionDelay(motion === 'type' ? typedBy(texts.join(' ')) : 0.8)
+                : undefined
+            }
+          >
+            {lead}
+          </p>
+        )
       )}
     </div>
   );
