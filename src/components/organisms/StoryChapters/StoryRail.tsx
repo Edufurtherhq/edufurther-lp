@@ -1,7 +1,7 @@
 'use client';
 
+import { ProgressTrack } from '@/components/atoms/ProgressTrack/ProgressTrack';
 import { useCurrentArticle } from '@/lib/motion/useCurrentArticle';
-import { cx } from '@/lib/utils/cx';
 import styles from './StoryRail.module.css';
 
 type StoryRailProps = { chapters: readonly { id: string; number: string; name: string }[] };
@@ -26,9 +26,7 @@ export function StoryRail({ chapters }: StoryRailProps) {
           </li>
         ))}
       </ul>
-      <span aria-hidden="true" className={styles.track}>
-        <span className={cx('motion-reading', styles.bar)} />
-      </span>
+      <ProgressTrack tone="dark" className={styles.track} bar={{ className: 'motion-reading' }} />
     </nav>
   );
 }

@@ -1,6 +1,6 @@
 import { Fragment, type ReactNode } from 'react';
 import { AnimatedText } from '@/components/atoms/AnimatedText/AnimatedText';
-import { motionDelay, WORD_STEP } from '@/lib/motion/delay';
+import { motionDelay } from '@/lib/motion/delay';
 import { cx } from '@/lib/utils/cx';
 import styles from './SectionHeader.module.css';
 
@@ -23,6 +23,8 @@ export type SectionHeaderProps = {
   /** beside: across from the title, at its foot. column: the same, in a column of its own. */
   leadAt?: 'below' | 'beside' | 'column';
   align?: 'start' | 'center';
+  /** Its words darken one by one as the page is scrolled past them. */
+  lit?: boolean;
   /** Where the title breaks, in characters, where the design sets it. */
   titleWidth?: number;
   /** The ground it sits on. */
@@ -38,6 +40,7 @@ export function SectionHeader({
   lead,
   leadAt = 'below',
   align = 'start',
+  lit,
   titleWidth,
   tone = 'light',
 }: SectionHeaderProps) {
@@ -45,10 +48,18 @@ export function SectionHeader({
   const texts = parts.map((part) => (typeof part === 'string' ? part : part.text));
   const isPageTitle = Heading === 'h1';
   // Each part starts where the one before it ends.
-  const delay = (i: number) =>
-    0.1 + WORD_STEP * texts.slice(0, i).flatMap((text) => text.split(' ')).length;
+  const before = (i: number) => texts.slice(0, i).flatMap((text) => text.split(' ')).length;
   const words = (i: number) =>
-    isPageTitle ? <AnimatedText text={texts[i]!} delay={delay(i)} /> : texts[i];
+    isPageTitle || lit ? (
+      <AnimatedText
+        text={texts[i]!}
+        motion={lit ? 'lit' : 'arrive'}
+        delay={0.1}
+        after={before(i)}
+      />
+    ) : (
+      texts[i]
+    );
   const below = leadAt === 'below';
   const heading = (
     <>

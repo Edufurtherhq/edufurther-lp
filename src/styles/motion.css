@@ -30,6 +30,12 @@
     transform: scaleX(0);
   }
 }
+/* Types a line out. */
+@keyframes ef-type {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
 /* Drifts and comes back. On translate, so it leaves any lean alone. */
 @keyframes ef-float {
   50% {
@@ -85,12 +91,35 @@
   }
 }
 
+/* A word that darkens as it is read past. Each says where in the scroll its turn is. */
+@keyframes ef-lit {
+  from {
+    color: var(--ink-300);
+  }
+}
+@supports (animation-timeline: view()) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .motion-lit {
+      animation: ef-lit linear both;
+      animation-timeline: view();
+      animation-range: cover var(--lit-from) cover calc(var(--lit-from) + 7%);
+    }
+  }
+}
+
 @media screen and (prefers-reduced-motion: no-preference) {
   .motion-rise {
     animation: ef-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--motion-delay, 0s) both;
   }
   .motion-word {
     animation: ef-word 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) var(--motion-delay, 0s) both;
+  }
+  .motion-typed {
+    animation: ef-type var(--motion-speed, 1.6s) steps(24) var(--motion-delay, 0s) both;
+  }
+  .motion-fill {
+    transform-origin: 0 50%;
+    animation: ef-fill var(--motion-speed, 6s) linear both;
   }
   .motion-marquee {
     animation: ef-marquee var(--motion-speed, 45s) linear infinite;

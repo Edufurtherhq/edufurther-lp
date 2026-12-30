@@ -3,6 +3,7 @@ import { Avatar } from '@/components/atoms/Avatar/Avatar';
 import { Chip } from '@/components/atoms/Chip/Chip';
 import { Icon } from '@/components/atoms/Icon/Icon';
 import { Looping } from '@/components/atoms/Looping/Looping';
+import { ProgressTrack } from '@/components/atoms/ProgressTrack/ProgressTrack';
 import { Star } from '@/components/atoms/Star/Star';
 import { motionDelay } from '@/lib/motion/delay';
 import { cx } from '@/lib/utils/cx';
@@ -196,9 +197,11 @@ export function PlanScene() {
             </span>
           ))}
         </div>
-        <span className={styles.progress}>
-          <span className={cx('motion-loop', styles.done)} />
-        </span>
+        <ProgressTrack
+          tone="dark"
+          className={styles.progress}
+          bar={{ className: cx('motion-loop', styles.done) }}
+        />
       </div>
     </Scene>
   );

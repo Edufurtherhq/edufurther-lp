@@ -1,0 +1,31 @@
+.window {
+  overflow: hidden;
+  border: var(--border-hairline) solid var(--border-subtle);
+  border-radius: var(--radius-panel);
+  background: var(--white);
+  box-shadow: var(--shadow-menu);
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: var(--space-3) var(--space-4);
+  border-bottom: var(--border-hairline) solid var(--border-subtle);
+  background: var(--surface-subtle);
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-full);
+  background: var(--border-subtle);
+}
+.address {
+  flex: 1;
+  padding: 6px var(--space-3);
+  margin-left: var(--space-3);
+  border: var(--border-hairline) solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  background: var(--white);
+  color: var(--text-tertiary);
+  font-size: var(--text-p-xs);
+}

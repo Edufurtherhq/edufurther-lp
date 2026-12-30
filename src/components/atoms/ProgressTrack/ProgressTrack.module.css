@@ -1,0 +1,23 @@
+.track {
+  display: block;
+  height: 3px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+}
+.bar {
+  display: block;
+  height: 100%;
+  transform-origin: 0 50%;
+}
+.light {
+  background: var(--border-subtle);
+}
+.light .bar {
+  background: var(--action-primary);
+}
+.dark {
+  background: var(--on-dark-hover);
+}
+.dark .bar {
+  background: var(--mint-400);
+}

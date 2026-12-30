@@ -1,0 +1,156 @@
+.section {
+  padding-block: var(--space-16);
+  background: var(--surface-subtle);
+  overflow: clip;
+}
+.demo {
+  --cols: minmax(0, 0.9fr) minmax(0, 1.1fr);
+
+  position: relative;
+  gap: clamp(var(--space-8), 6vw, 88px);
+  align-items: center;
+}
+.words {
+  display: grid;
+  gap: var(--space-6);
+}
+.steps {
+  display: grid;
+  gap: var(--space-2);
+}
+.step {
+  --card-ring-radius: var(--radius-xl);
+
+  position: relative;
+  display: flex;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-xl);
+  transition:
+    background var(--duration-slow) var(--ease-standard),
+    box-shadow var(--duration-slow) var(--ease-standard);
+}
+.on {
+  background: var(--white);
+  box-shadow: 0 0 0 1px var(--border-subtle);
+}
+@media (hover: hover) {
+  .step:hover {
+    background: var(--white);
+  }
+}
+.icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--space-11);
+  height: var(--space-11);
+  border-radius: var(--radius-lg);
+  background: var(--surface-muted);
+  color: var(--text-tertiary);
+  transition:
+    background var(--duration-slow) var(--ease-standard),
+    color var(--duration-slow) var(--ease-standard);
+}
+.on .icon {
+  background: var(--action-primary);
+  color: var(--white);
+}
+.text {
+  flex: 1;
+  min-width: 0;
+}
+.number {
+  color: var(--text-tertiary);
+  font-size: var(--text-caption-xs);
+}
+.name {
+  margin-top: var(--space-1);
+  font-size: var(--text-h6);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--ls-h6);
+  line-height: var(--lh-h6);
+}
+.show {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+/* Closed to nothing, and opened to whatever its words need. */
+.more {
+  display: grid;
+  grid-template-rows: 0fr;
+  margin-top: var(--space-1);
+  opacity: 0;
+  transition:
+    grid-template-rows var(--duration-slow) var(--ease-standard),
+    opacity var(--duration-slow) var(--ease-standard);
+}
+.on .more {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.body {
+  overflow: hidden;
+  color: var(--text-tertiary);
+}
+.track {
+  margin-top: var(--space-3);
+}
+.way {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+  padding-left: var(--space-5);
+  color: var(--text-tertiary);
+}
+.screens {
+  position: relative;
+  height: 500px;
+}
+.screen {
+  position: absolute;
+  inset: 0;
+}
+.screen[hidden] {
+  display: none;
+}
+/* Chosen while the demo is stopped, it has nothing to play from: it shows how it ends. */
+.screen.rest,
+.rest :global(.motion-loop) {
+  animation: none;
+}
+.pause {
+  right: var(--site-gutter);
+}
+/* While someone reads a step or looks at its screen, it stays. The screen plays on. */
+@media (hover: hover) {
+  .demo:has(.steps:hover, .window:hover) .bar {
+    animation-play-state: paused;
+  }
+}
+.steps:has(:focus-visible) .bar {
+  animation-play-state: paused;
+}
+
+@media (max-width: 640px) {
+  .screens {
+    height: 430px;
+  }
+  .way {
+    justify-items: stretch;
+    padding-left: 0;
+    text-align: center;
+  }
+}
+/* Nothing moves on by itself, so every step says all it has to say. */
+@media (prefers-reduced-motion: reduce) {
+  .more {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+}
