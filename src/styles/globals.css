@@ -16,6 +16,11 @@
 html {
   -webkit-text-size-adjust: 100%;
 }
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
 
 body {
   margin: 0;
@@ -81,7 +86,7 @@ textarea::placeholder {
 
 /* Room under a page's last card, before the footer. */
 .site-end {
-  padding-bottom: var(--section-pad);
+  padding-bottom: var(--space-16);
 }
 
 /* Cards side by side: three then one, or four then two. :where, so a component's own
@@ -106,7 +111,7 @@ textarea::placeholder {
 /* The small uppercase label above a title or a list. Each use sets its own colour. */
 .eyebrow {
   font-size: var(--text-caption-sm);
-  font-weight: var(--weight-bold);
+  font-weight: var(--weight-semibold);
   letter-spacing: var(--ls-caption-sm);
   line-height: var(--lh-caption);
   text-transform: uppercase;

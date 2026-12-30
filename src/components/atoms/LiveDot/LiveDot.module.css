@@ -10,8 +10,9 @@
 .green {
   color: var(--live-dot);
 }
-.mint {
-  color: var(--mint-400);
+.still {
+  width: 6px;
+  height: 6px;
 }
 .ring {
   position: absolute;

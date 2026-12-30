@@ -1,8 +1,8 @@
 .card {
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
-  width: min(380px, 80vw);
+  gap: var(--space-4);
+  width: min(430px, 86vw);
   margin: 0;
   padding: var(--space-6);
   border: var(--border-hairline) solid var(--navy-edge);

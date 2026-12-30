@@ -70,30 +70,30 @@ export function HomeHero({ stats, mentors }: HomeHeroProps) {
           </div>
         </div>
         <div className={cx('motion-rise', styles.map)} style={motionDelay(0.3)}>
-          <RouteMap people={toTravellers(mentors)} origin="You, in Lagos" />
-          {/* A scene, not real people. */}
-          <div aria-hidden="true">
-            <div className={cx('motion-rise', styles.bubble, styles.asks)} style={motionDelay(1.4)}>
-              <p className={styles.who}>
-                <Avatar initials="AO" alt="" size={34} />
-                Student · Lagos
-              </p>
-              <p>Which schools actually fund international students?</p>
+          <RouteMap people={toTravellers(mentors)} origin="You, in Lagos">
+            {/* A scene, not real people. */}
+            <div aria-hidden="true">
+              <div className={cx('motion-loop motion-float', styles.bubble, styles.asks)}>
+                <p className={styles.who}>
+                  <Avatar initials="AO" alt="" size={30} />
+                  Student · Lagos
+                </p>
+                <p>Which schools actually fund international students?</p>
+              </div>
+              <div className={cx('motion-loop motion-float', styles.bubble, styles.answers)}>
+                <p className={styles.who}>
+                  <Avatar initials="TF" alt="" size={30} tone="blue" />
+                  Mentor · Bristol
+                  <Chip tone="live" size="sm">
+                    Live
+                  </Chip>
+                </p>
+                <p>
+                  Let’s look at your profile first. I’ll share the shortlist that worked for me.
+                </p>
+              </div>
             </div>
-            <div
-              className={cx('motion-rise', styles.bubble, styles.answers)}
-              style={motionDelay(2.4)}
-            >
-              <p className={styles.who}>
-                <Avatar initials="TF" alt="" size={34} />
-                Mentor · Bristol
-                <Chip tone="live" size="sm">
-                  Live
-                </Chip>
-              </p>
-              <p>Let’s look at your profile first. I’ll share the shortlist that worked for me.</p>
-            </div>
-          </div>
+          </RouteMap>
         </div>
       </div>
     </section>

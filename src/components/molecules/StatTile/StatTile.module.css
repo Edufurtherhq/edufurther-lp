@@ -27,9 +27,6 @@
   letter-spacing: var(--ls-section);
   line-height: 1;
 }
-.star {
-  color: var(--rating-star);
-}
 .label {
   font-size: var(--text-p-lg);
   font-weight: var(--weight-semibold);
@@ -47,8 +44,5 @@
 @media (max-width: 640px) {
   .card {
     padding: var(--space-5);
-  }
-  .label {
-    font-size: var(--text-p-md);
   }
 }

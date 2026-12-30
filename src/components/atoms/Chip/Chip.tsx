@@ -8,14 +8,16 @@ import styles from './Chip.module.css';
 type ChipProps = {
   /**
    * mint: outlined topic on navy. dark: solid navy. blue: soft blue.
-   * white: outlined. soft: pale mint, on white. photo: see-through navy, over a photo.
+   * white: outlined. mint-on-navy: the same, in mint.
+   * soft: pale mint, on white. photo: see-through navy, over a photo.
    * soon, soon-on-dark, soon-on-blue: "Coming soon". live: a mint pill on navy.
-   * alert: solid red.
+   * alert: solid red. alarm: the same said softly, on navy.
    */
   tone:
     | 'mint'
     | 'white'
     | 'dark'
+    | 'mint-on-navy'
     | 'blue'
     | 'soft'
     | 'photo'
@@ -23,18 +25,22 @@ type ChipProps = {
     | 'soon-on-dark'
     | 'soon-on-blue'
     | 'live'
-    | 'alert';
+    | 'alert'
+    | 'alarm';
   /** sm: a caption on a picture. */
   size?: 'sm';
   icon?: IconName;
+  /** A still dot, in the colour of the words. */
+  dot?: boolean;
   children: ReactNode;
 };
 
 /** A small label. It never does anything when pressed. */
-export function Chip({ tone, size, icon, children }: ChipProps) {
+export function Chip({ tone, size, icon, dot, children }: ChipProps) {
   return (
     <span className={cx(styles.chip, styles[tone], size && styles[size])}>
-      {tone === 'live' && <LiveDot tone="mint" />}
+      {tone === 'live' && !size && <LiveDot />}
+      {dot && <LiveDot still />}
       {icon && <Icon name={icon} size={16} />}
       {children}
     </span>

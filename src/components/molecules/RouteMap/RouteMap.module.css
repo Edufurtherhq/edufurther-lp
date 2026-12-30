@@ -28,14 +28,23 @@
   }
 }
 
+@keyframes land {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -30%) scale(0.6);
+  }
+}
+
 .light {
-  container-type: inline-size;
+  position: relative;
+}
+.light .panel {
   position: relative;
   aspect-ratio: var(--shape);
   overflow: hidden;
   border-radius: var(--radius-card);
   background: var(--surface-card);
-  box-shadow: var(--shadow-lift);
+  box-shadow: var(--shadow-map);
 }
 /* Fills its parent, and fades behind the words in the middle of it. */
 .dark {
@@ -47,9 +56,9 @@
   position: absolute;
   inset: 0;
   background: radial-gradient(
-    ellipse 60% 70% at 50% 50%,
+    ellipse 55% 60% at 50% 50%,
     color-mix(in srgb, var(--navy-900) 92%, transparent) 0%,
-    color-mix(in srgb, var(--navy-900) 70%, transparent) 60%,
+    color-mix(in srgb, var(--navy-900) 60%, transparent) 55%,
     color-mix(in srgb, var(--navy-900) 15%, transparent) 100%
   );
 }
@@ -62,7 +71,7 @@
 .land {
   fill: var(--map-land);
   stroke: var(--map-coast);
-  stroke-width: 0.8;
+  stroke-width: 0.7;
   stroke-dasharray: 1.5 2.5;
 }
 .dark .land {
@@ -83,6 +92,12 @@
 }
 .dark .route {
   stroke: var(--mint-400);
+  stroke-dasharray: 2 6;
+  stroke-width: 1.4;
+}
+.ping.small {
+  stroke: var(--mint-400);
+  stroke-width: 1;
 }
 .dark .stop {
   fill: var(--mint-400);
@@ -102,9 +117,8 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-/* At rest neither has anywhere to be. */
-.traveller,
-.ping {
+/* At rest it has nowhere to be. */
+.traveller {
   opacity: 0;
 }
 
@@ -121,10 +135,10 @@
 }
 .face {
   border: var(--border-emphasis) solid var(--white);
-  box-shadow: var(--shadow-menu);
+  box-shadow: var(--shadow-pill);
 }
 .you {
-  margin-top: var(--space-6);
+  transform: translate(-50%, var(--space-4));
 }
 .pause {
   bottom: var(--space-2);
@@ -136,13 +150,13 @@
   }
   .traveller {
     offset-rotate: 0deg;
-    animation: travel 4.5s ease-in-out var(--wait) infinite;
+    animation: travel 4.5s ease-in-out var(--motion-delay) infinite;
   }
   .ping {
     animation: ping 2.4s ease-out infinite;
   }
-  .map[data-still] :is(.route, .traveller, .ping) {
-    animation-play-state: paused;
+  .pin {
+    animation: land 0.6s cubic-bezier(0.2, 1.5, 0.4, 1) var(--motion-delay) both;
   }
 }
 @media (max-width: 640px) {
@@ -151,12 +165,5 @@
   }
   .face {
     transform: scale(0.77);
-  }
-}
-/* On a small map the label sits over the sea, clear of the pins south of it. */
-@container (max-width: 760px) {
-  .you {
-    margin-top: 0;
-    transform: translate(calc(-100% - var(--space-2)), -50%);
   }
 }

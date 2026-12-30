@@ -18,11 +18,11 @@ export function ReviewMarquee({ reviews, rows = 1 }: ReviewMarqueeProps) {
   const cards = (list: readonly Review[]) => list.map((r) => <ReviewCard key={r.id} review={r} />);
   return (
     <div className={styles.rows}>
-      <Marquee label="What mentees said" speed={70}>
+      <Marquee label="What mentees said" speed={70} fade={false}>
         {cards(first)}
       </Marquee>
       {second.length > 0 && (
-        <Marquee label="More of what mentees said" speed={80} reverse>
+        <Marquee label="More of what mentees said" speed={80} reverse fade={false}>
           {cards(second)}
         </Marquee>
       )}

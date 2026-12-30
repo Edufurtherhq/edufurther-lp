@@ -15,10 +15,10 @@ export function DoorCards({ doors }: { doors: readonly Door[] }) {
       {doors.map(({ to, tone, icon, who, title, body, checks }) => (
         <li key={to} className={cx(styles.card, styles[tone])}>
           <span className={styles.icon}>
-            <Icon name={icon} size={28} />
+            <Icon name={icon} size={30} />
           </span>
           <div className={styles.words}>
-            <p className="eyebrow">{who}</p>
+            <p className={cx('eyebrow', styles.who)}>{who}</p>
             <h3 className={styles.title}>{title}</h3>
             <p className={styles.body}>{body}</p>
           </div>

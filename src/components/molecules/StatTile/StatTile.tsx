@@ -21,7 +21,7 @@ export function StatTile({ figure, label, source, star, variant = 'plain', delay
     <div className={cx(styles.tile, styles[variant])}>
       <p className={styles.number}>
         <CountUp {...figure} delay={delay} />
-        {star && <Star size="text" className={styles.star} />}
+        {star && <Star size="text" />}
       </p>
       <p className={styles.label}>{label}</p>
       {source && <p className={styles.source}>{source}</p>}

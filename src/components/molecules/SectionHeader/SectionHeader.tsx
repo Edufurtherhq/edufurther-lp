@@ -20,7 +20,11 @@ export type SectionHeaderProps = {
   jumpTarget?: boolean;
   eyebrow?: string;
   lead?: ReactNode;
+  /** beside: across from the title, at its foot. column: the same, in a column of its own. */
+  leadAt?: 'below' | 'beside' | 'column';
   align?: 'start' | 'center';
+  /** Where the title breaks, in characters, where the design sets it. */
+  titleWidth?: number;
   /** The ground it sits on. */
   tone?: 'light' | 'dark';
 };
@@ -32,7 +36,9 @@ export function SectionHeader({
   jumpTarget,
   eyebrow,
   lead,
+  leadAt = 'below',
   align = 'start',
+  titleWidth,
   tone = 'light',
 }: SectionHeaderProps) {
   const parts = typeof title === 'string' ? [title] : title;
@@ -43,13 +49,15 @@ export function SectionHeader({
     0.1 + WORD_STEP * texts.slice(0, i).flatMap((text) => text.split(' ')).length;
   const words = (i: number) =>
     isPageTitle ? <AnimatedText text={texts[i]!} by="word" delay={delay(i)} /> : texts[i];
-  return (
-    <div className={cx(styles.header, styles[align], styles[tone], styles[Heading])}>
+  const below = leadAt === 'below';
+  const heading = (
+    <>
       {eyebrow && <p className={cx('eyebrow', styles.eyebrow)}>{eyebrow}</p>}
       <Heading
         id={id}
         tabIndex={jumpTarget ? -1 : undefined}
         className={cx(styles.title, jumpTarget && styles.jumpTarget)}
+        style={titleWidth ? { maxWidth: `${titleWidth}ch` } : undefined}
       >
         {parts.map((part, i) => (
           // The space sits between the spans: at the start of one it is dropped from the name.
@@ -63,6 +71,19 @@ export function SectionHeader({
           </Fragment>
         ))}
       </Heading>
+    </>
+  );
+  return (
+    <div
+      className={cx(
+        below ? styles.header : styles[leadAt],
+        below && styles[align],
+        styles[tone],
+        styles[Heading],
+        below && Boolean(lead) && styles.led,
+      )}
+    >
+      {below ? heading : <div className={styles.header}>{heading}</div>}
       {lead && (
         <p
           className={cx(styles.lead, isPageTitle && 'motion-rise')}

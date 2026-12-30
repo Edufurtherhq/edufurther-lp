@@ -23,9 +23,14 @@ export function EndCtaMap({ title, lead, people = [], search, children }: EndCta
       <RouteMap tone="dark" routes={9} />
       <div className={styles.words}>
         {people.length > 0 && <AvatarStack people={people} max={5} size={44} />}
-        <div className={styles.title}>
-          <SectionHeader id={id} title={title} lead={lead} align="center" tone="dark" />
-        </div>
+        <SectionHeader
+          id={id}
+          title={title}
+          titleWidth={16}
+          lead={lead}
+          align="center"
+          tone="dark"
+        />
         <SearchForm {...search} />
         {children && <p className={styles.more}>{children}</p>}
       </div>

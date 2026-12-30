@@ -6,9 +6,14 @@ import {
 import { cx } from '@/lib/utils/cx';
 import styles from './Section.module.css';
 
-type SectionProps = Pick<SectionHeaderProps, 'title' | 'eyebrow' | 'lead'> & {
+type SectionProps = Pick<
+  SectionHeaderProps,
+  'title' | 'titleWidth' | 'eyebrow' | 'lead' | 'leadAt'
+> & {
   /** What it sits on. */
   ground?: 'page' | 'navy' | 'action';
+  /** sm: a quieter part of the page, with less air. */
+  size?: 'sm' | 'md' | 'lg';
   /** Beside the title where there is room. */
   aside?: ReactNode;
   /** Edge to edge, for a row that runs off both sides. */
@@ -17,12 +22,25 @@ type SectionProps = Pick<SectionHeaderProps, 'title' | 'eyebrow' | 'lead'> & {
 };
 
 /** A titled band of a page. */
-export function Section({ ground = 'page', aside, bleed, children, ...header }: SectionProps) {
+export function Section({
+  ground = 'page',
+  size = 'lg',
+  leadAt = 'below',
+  aside,
+  bleed,
+  children,
+  ...header
+}: SectionProps) {
   const id = useId();
   return (
-    <section aria-labelledby={id} className={cx(styles.section, styles[ground])}>
-      <div className={cx('site-wrap', styles.top)}>
-        <SectionHeader {...header} id={id} tone={ground === 'page' ? 'light' : 'dark'} />
+    <section aria-labelledby={id} className={cx(styles.section, styles[ground], styles[size])}>
+      <div className={cx('site-wrap', styles.top, leadAt === 'below' && styles.narrow)}>
+        <SectionHeader
+          {...header}
+          id={id}
+          leadAt={leadAt}
+          tone={ground === 'page' ? 'light' : 'dark'}
+        />
         {aside}
       </div>
       <div className={bleed ? undefined : 'site-wrap'}>{children}</div>

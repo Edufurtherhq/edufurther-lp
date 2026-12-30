@@ -2,6 +2,7 @@
 .star {
   display: block;
   flex: none;
+  color: var(--rating-star);
   width: var(--star-size);
   height: var(--star-size);
 }

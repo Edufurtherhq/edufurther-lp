@@ -13,7 +13,7 @@ export function Rating({ value, size = 14 }: RatingProps) {
   const shown = formatNumber(value, 1);
   return (
     <span className={styles.rating}>
-      <Star size={size} className={styles.star} />
+      <Star size={size} />
       <span aria-hidden="true">{shown}</span>
       <span className="sr-only">Rated {shown} out of 5</span>
     </span>

@@ -7,7 +7,7 @@ import styles from './ToolCards.module.css';
 
 const SOON = { blue: 'soon-on-blue', navy: 'soon-on-dark', mint: 'soon' } as const;
 
-function ToolCard({ name, body, icon, tone, href }: Tool) {
+function ToolCard({ name, body, icon, tone, href, go = 'Try it free' }: Tool) {
   const words = (
     <>
       <div className={styles.top}>
@@ -19,7 +19,7 @@ function ToolCard({ name, body, icon, tone, href }: Tool) {
         <p className={styles.body}>{body}</p>
         {href && (
           <p className={styles.go}>
-            Try it free <Icon name="arrow_forward" size={20} />
+            {go} <Icon name="arrow_forward" size={20} />
           </p>
         )}
       </div>

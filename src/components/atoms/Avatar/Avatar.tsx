@@ -6,7 +6,7 @@ import { usePhoto } from '@/lib/usePhoto';
 import { cx } from '@/lib/utils/cx';
 import styles from './Avatar.module.css';
 
-export type AvatarSize = 34 | 36 | 44 | 52 | 72 | 104;
+export type AvatarSize = 30 | 34 | 36 | 42 | 44 | 52 | 72 | 104;
 
 type AvatarProps = {
   src?: string | null;

@@ -45,6 +45,7 @@ export default async function HomePage() {
           'Every journey abroad is a story.',
           { text: 'Here’s how ours usually goes.', tone: 'muted' },
         ]}
+        leadAt="column"
         lead="Follow Amaka from a late-night search to a plan, and one day, to helping the next student through it."
       >
         <StoryChapters />
@@ -55,6 +56,8 @@ export default async function HomePage() {
           'Wherever you are in the story,',
           { text: 'there’s a place for you.', tone: 'action' },
         ]}
+        titleWidth={15}
+        leadAt="beside"
         lead="EduFurther works because three kinds of people show up for each other."
       >
         <DoorCards doors={doors} />
@@ -62,6 +65,8 @@ export default async function HomePage() {
       {shownStats(stats, HOME_STATS).length > 0 && (
         <Section
           ground="action"
+          size="md"
+          titleWidth={16}
           title={['A growing community with', { text: 'big conversations.', tone: 'mint' }]}
         >
           <StatGrid stats={stats} items={HOME_STATS} />
@@ -90,14 +95,16 @@ export default async function HomePage() {
       {reviews.length > 0 && (
         <Section
           ground="navy"
+          size="sm"
           bleed
           eyebrow="Straight from mentees"
-          title="What they said after the call."
+          title={['What they said', { text: 'after the call.', tone: 'mint' }]}
         >
           <ReviewMarquee reviews={reviews} />
         </Section>
       )}
       <Section
+        size="sm"
         eyebrow="Free resources"
         title="Not ready to book? Start here."
         lead="Sometimes you need a conversation. Sometimes you need the right resource to get started."
