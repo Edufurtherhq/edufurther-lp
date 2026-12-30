@@ -14,6 +14,9 @@ import { TALKS } from '../src/content/talks.ts';
 
 const base = process.argv[2] ?? 'http://localhost:3000';
 
+/** How far apart routes end, in the map's own units. The site's plain dots may sit closer. */
+const APART = 100;
+
 const CSS = `
   .og { position: fixed; inset: 0; z-index: 9999; overflow: hidden;
     background: var(--navy-900); color: var(--white); font-family: var(--font-brand); }
@@ -47,22 +50,26 @@ const CSS = `
   .og .answers span { background: var(--white); color: var(--action-primary); }
 `;
 
-/** Home's map of plain routes: the same every day, unlike the one with mentors on it. */
-function readMap() {
+/** Other files here cannot be imported: they need the build. So Home itself is read. */
+function readSite() {
+  const side = (name) =>
+    Number(document.querySelector(`meta[property="og:image:${name}"]`).content);
+  // The last map has plain routes: the same every day, unlike the one with mentors on it.
   const svg = [...document.querySelectorAll('svg')].findLast((s) =>
     s.querySelector('use[href$="#land"]'),
   );
   return {
+    size: { width: side('width'), height: side('height') },
     land: svg.querySelector('use').getAttribute('href'),
     routes: [...svg.querySelectorAll('path')].map((path) => path.getAttribute('d')),
-    pages: [...document.querySelectorAll('header nav a, header a, footer a')]
+    pages: [...document.querySelectorAll('header a, footer a')]
       .filter((a) => a.origin === location.origin)
       .map((a) => a.pathname),
   };
 }
 
 /** Lays the card over the page. Text goes in as text, never as markup. */
-async function drawCard({ map, talk }) {
+async function drawCard({ map, size, talk, apart }) {
   const meta = (name) => document.querySelector(`meta[property="og:${name}"]`).content;
   const el = (tag, className, ...children) => {
     const node = document.createElement(tag);
@@ -96,7 +103,7 @@ async function drawCard({ map, talk }) {
 
   const asks = line('asks', talk.asks);
   const answers = line('answers', talk.answers);
-  const drawing = shape('svg', '', { viewBox: '0 0 1200 630' });
+  const drawing = shape('svg', '', { viewBox: `0 0 ${size.width} ${size.height}` });
   const words = el('div', 'words', logo, title, el('p', 'site', 'edufurther.org'));
   const card = el('div', 'og', drawing, el('div', 'fade'), words, asks, answers);
   document.body.append(card);
@@ -107,7 +114,8 @@ async function drawCard({ map, talk }) {
     transform: `translate(815 332) scale(1.05) translate(${-x} ${-y})`,
   });
   drawing.append(world);
-  world.append(shape('use', 'land', { href: map.land }));
+  const land = shape('use', 'land', { href: map.land });
+  world.append(land);
   const reply = answers.getBoundingClientRect();
   const ends = [];
   for (const d of map.routes) {
@@ -116,7 +124,7 @@ async function drawCard({ map, talk }) {
       .map(Number)
       .slice(-2);
     // One to a part of the world, or they bunch up.
-    if (ends.some((end) => Math.hypot(end.cx - cx, end.cy - cy) < 100)) continue;
+    if (ends.some((end) => Math.hypot(end.cx - cx, end.cy - cy) < apart)) continue;
     const dot = shape('circle', 'stop', { cx, cy, r: 9 });
     world.append(dot);
     const at = dot.getBoundingClientRect();
@@ -130,17 +138,21 @@ async function drawCard({ map, talk }) {
   }
   world.append(shape('circle', 'lagos', { cx: x, cy: y, r: 12 }));
   await Promise.all([logo.decode(), document.fonts.ready]);
+  // The coastline is its own file, and nothing says when it is in: it has no size until then.
+  const late = Date.now() + 10_000;
+  while (land.getBBox().width === 0) {
+    if (Date.now() > late) throw new Error('render-og: the map did not load.');
+    await new Promise((done) => setTimeout(done, 50));
+  }
 }
 
 mkdirSync('public/og', { recursive: true });
 const browser = await chromium.launch();
 try {
-  const page = await browser.newPage({
-    viewport: { width: 1200, height: 630 },
-    reducedMotion: 'reduce',
-  });
+  const page = await browser.newPage({ reducedMotion: 'reduce' });
   await page.goto(base, { waitUntil: 'networkidle' });
-  const { pages, ...map } = await page.evaluate(readMap);
+  const { pages, size, ...map } = await page.evaluate(readSite);
+  await page.setViewportSize(size);
   const left = new Set(Object.keys(TALKS));
   for (const path of new Set(['/', ...pages])) {
     await page.goto(new URL(path, base).href, { waitUntil: 'networkidle' });
@@ -149,7 +161,7 @@ try {
     // Drawn already: a page without a talk borrows Home's.
     if (!left.delete(key)) continue;
     await page.addStyleTag({ content: CSS });
-    await page.evaluate(drawCard, { map, talk: TALKS[key] });
+    await page.evaluate(drawCard, { map, size, talk: TALKS[key], apart: APART });
     await page.screenshot({ path: `public/og/${key}.png` });
     console.log(`public/og/${key}.png`);
   }
