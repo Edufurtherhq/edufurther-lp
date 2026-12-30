@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * render-og.mjs — draws the share image of every page in the sitemap.
+ * render-og.mjs — draws the share image of every page in the sitemap that has its own.
  *
  *   pnpm build && pnpm start     (in another terminal)
  *   node scripts/render-og.mjs [http://localhost:3000]
@@ -27,6 +27,12 @@ try {
         Number(document.querySelector(`meta[property="og:image:${side}"]`).content),
       ),
     );
+    // Its picture is named for another page: it borrows that one's.
+    const borrowed = await page.evaluate(() => {
+      const meta = (name) => document.querySelector(`meta[property="og:${name}"]`).content;
+      return meta('image:alt') !== meta('title');
+    });
+    if (borrowed) continue;
     await page.setViewportSize({ width: size[0], height: size[1] });
     const out = await page.evaluate(async () => {
       const meta = (name) => document.querySelector(`meta[property="og:${name}"]`).content;

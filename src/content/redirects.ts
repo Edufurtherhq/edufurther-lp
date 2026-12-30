@@ -1,2 +1,2 @@
-/** Addresses the old site used. PR L9 completes the list before the domain moves. */
+/** Addresses the old site used and this one does not. Its others, /privacy and /terms, are pages here. */
 export const REDIRECTS = [{ source: '/mentee', destination: '/mentees', permanent: true }];

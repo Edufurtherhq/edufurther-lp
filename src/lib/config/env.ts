@@ -36,7 +36,9 @@ export function siteIndexable(env: Env = process.env): boolean {
 
 /**
  * PostHog's public project key: it only names the project. Without it nothing
- * is measured and the cookie banner never shows.
+ * is measured and the cookie banner never shows. Production launches without it:
+ * the privacy policy promises analytics with no cookies, and a yes in the banner
+ * sets them, so one of the two changes before the key goes in (owner, 2026-12-30).
  */
 export const posthogKey = (): string => process.env.NEXT_PUBLIC_POSTHOG_KEY?.trim() ?? '';
 

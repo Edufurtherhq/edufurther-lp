@@ -7,6 +7,7 @@ describe('what leaves the browser', () => {
   it('keeps our pages by path, other sites by name, and drops the rest', () => {
     expect(scrubUrl(`${here}/mentees?email=a@b.c#faq`)).toBe(`${here}/mentees`);
     expect(scrubUrl(`${here}/reset/secret-token`)).toBe(`${here}/(other)`);
+    expect(scrubUrl('/privacy')).toBe('/privacy');
     expect(scrubUrl('https://mail.example.com/inbox/42?q=x')).toBe('https://mail.example.com');
     expect(scrubUrl('$direct')).toBe('$direct');
   });

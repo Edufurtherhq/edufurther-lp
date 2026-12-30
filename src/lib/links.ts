@@ -31,9 +31,10 @@ export function explore({ q, country }: { q?: string; country?: string } = {}): 
 }
 export const partnerForm = (): string => `${PATHS.partner}#form`;
 
-/** Only Mentees and Mentors have questions of their own. */
+/** Whose questions a page's FAQ link opens. Only Mentees and Mentors have their own. */
+export const faqPage = (from: PageKey): Role => (from === 'mentor' ? 'mentor' : 'mentee');
 export const faq = (from: PageKey): string =>
-  from === 'mentee' || from === 'mentor' ? '#faq' : `${PATHS.mentee}#faq`;
+  faqPage(from) === from ? '#faq' : `${PATHS[faqPage(from)]}#faq`;
 
 /**
  * An address that is not EduFurther's: it opens in a new tab. The app is ours, and stays in
@@ -54,10 +55,14 @@ export const SOCIAL = [
   { label: 'X', href: 'https://x.com/EduFurther' },
 ] as const;
 
-// Absolute, as the app links to them. This site has to serve both pages before
-// the domain moves here (PR L9).
-export const PRIVACY_URL = 'https://edufurther.org/privacy';
+/** An address of this site: one of the four pages, or a legal one. */
+export const isSitePath = (path: string): boolean =>
+  pageAt(path) !== undefined || LEGAL.some(({ href }) => href === path);
+
+/** The app links to both at edufurther.org, so these addresses never change. */
+export const PRIVACY = '/privacy';
+export const TERMS = '/terms';
 export const LEGAL = [
-  { label: 'Privacy Policy', href: PRIVACY_URL },
-  { label: 'Terms of Service', href: 'https://edufurther.org/terms' },
+  { label: 'Privacy Policy', href: PRIVACY },
+  { label: 'Terms of Service', href: TERMS },
 ] as const;
