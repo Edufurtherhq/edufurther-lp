@@ -50,6 +50,17 @@ export function isOutside(href: string): boolean {
 export const SUPPORT_EMAIL = 'support@edufurther.org';
 export const support = (): string => `mailto:${SUPPORT_EMAIL}`;
 
+/**
+ * Help anyone can read signed out. The app's own Help centre is for members, so these open the
+ * ProductLift portal until there are public help pages here (owner, 19 Dec 2026).
+ */
+const HELP_PORTAL = 'https://edufurther.productlift.dev';
+export const HELP = [
+  { label: 'Help desk', href: `${HELP_PORTAL}/t/knowledge-base` },
+  { label: 'Community guidelines', href: `${HELP_PORTAL}/p/community-guidelines-X4vAou` },
+  { label: 'Who can mentor', href: `${HELP_PORTAL}/p/who-can-mentor-on-edufurther-Fux7Pn` },
+] as const;
+
 export const SOCIAL = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/company/edufurther' },
   { label: 'X', href: 'https://x.com/EduFurther' },
