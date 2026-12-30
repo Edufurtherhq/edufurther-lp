@@ -24,16 +24,8 @@
   position: absolute;
   top: var(--space-1);
   right: var(--space-1);
-  display: grid;
-  width: var(--touch-target-min);
-  height: var(--touch-target-min);
-  padding: 0;
-  border: 0;
   border-radius: var(--radius-md);
-  background: none;
   color: var(--ink-700);
-  cursor: pointer;
-  place-items: center;
 }
 .close:hover {
   background: var(--surface-muted);

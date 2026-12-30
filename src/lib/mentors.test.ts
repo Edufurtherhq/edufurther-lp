@@ -1,10 +1,27 @@
 import { amaka, mentors } from '@/test/people';
-import { inTurn, MENTORS_SHOWN, toTravellers } from './mentors';
+import { inTurn, MENTORS_SHOWN, shownMentors, toTravellers } from './mentors';
 
 it('sends the browser only the mentors it can pin, and only what it draws', () => {
   const sent = toTravellers(mentors);
   expect(sent.map((t) => t.country)).toEqual(['United Kingdom', 'Germany']);
   expect(Object.keys(sent[0]!)).toEqual(['handle', 'initials', 'photo', 'country']);
+});
+
+it('leads each mentor with what the fewest of those shown help with', () => {
+  const helps = (handle: string, ...areas: string[]) => ({ ...amaka, handle, areas });
+  const listed = [
+    helps('a', 'Documents', 'Schools', 'Tests'),
+    helps('b', 'Documents', 'Schools'),
+    helps('c', 'Documents'),
+    ...Array.from({ length: MENTORS_SHOWN }, (_, i) => helps(`more${i}`, 'Documents')),
+  ];
+  const shown = shownMentors(listed);
+  expect(shown).toHaveLength(MENTORS_SHOWN);
+  expect(shown.slice(0, 3).map((m) => m.areas)).toEqual([
+    ['Tests', 'Schools', 'Documents'],
+    ['Schools', 'Documents'],
+    ['Documents'],
+  ]);
 });
 
 describe('who comes first', () => {
@@ -34,12 +51,16 @@ describe('who comes first', () => {
     expect(order(listed, now).at(-1)).toBe('busy');
   });
 
-  it('keeps one order all day, changes it the next, and gives every active mentor a turn', () => {
-    const listed = Array.from({ length: 10 }, (_, i) => one(`m${i}`));
-    const shown = (at: number) => order(listed, at).slice(0, MENTORS_SHOWN);
-    expect(shown(now + DAY / 4)).toEqual(shown(now));
-    expect(shown(now + DAY).filter((m) => shown(now).includes(m))).toEqual([]);
-    const week = Array.from({ length: 5 }, (_, day) => shown(now + day * DAY)).flat();
-    expect(new Set(week).size).toBe(10);
-  });
+  // 8, 16 and 24: a turn as long as the row would never move the first of these.
+  it.each([8, 10, 16, 24])(
+    'with %i active: one order all day, other faces the next, and everyone leads in time',
+    (active) => {
+      const listed = Array.from({ length: active }, (_, i) => one(`m${i}`));
+      const faces = (at: number) => order(listed, at).slice(0, 4);
+      expect(faces(now + DAY / 4)).toEqual(faces(now));
+      expect(faces(now + DAY).filter((m) => faces(now).includes(m))).toEqual([]);
+      const week = Array.from({ length: 7 }, (_, day) => faces(now + day * DAY)).flat();
+      expect(new Set(week).size).toBe(active);
+    },
+  );
 });

@@ -37,3 +37,21 @@ export function mockReducedMotion(matches: boolean) {
     removeEventListener: vi.fn(),
   }));
 }
+
+/** Stands in for the browser's own, and returns what tells its watchers a size changed. */
+export function mockResize(): () => void {
+  const watchers = new Set<() => void>();
+  vi.stubGlobal(
+    'ResizeObserver',
+    class {
+      constructor(private changed: () => void) {}
+      observe() {
+        watchers.add(this.changed);
+      }
+      disconnect() {
+        watchers.delete(this.changed);
+      }
+    },
+  );
+  return () => watchers.forEach((changed) => changed());
+}

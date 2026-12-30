@@ -1,23 +1,22 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { amaka, mentors } from '@/test/people';
+import { mentors, stories } from '@/test/people';
 import { MentorCard } from './MentorCard';
 import styles from './MentorCard.stories.module.css';
 
-const meta = { component: MentorCard, args: { mentor: amaka } } satisfies Meta<typeof MentorCard>;
+const meta: Meta<typeof MentorCard> = { component: MentorCard };
 export default meta;
-type Story = StoryObj<typeof meta>;
 
-/** With a photo, a long name, no photo, and next to nothing filled in. */
-export const Feature: Story = {
+/** With everything, with a long name, no photo, and next to nothing filled in. */
+export const Story: StoryObj = {
   render: () => (
-    <div className={styles.four}>
-      {mentors.map((m) => (
-        <MentorCard key={m.handle} mentor={m} />
+    <div className={styles.two}>
+      {stories.map((m) => (
+        <MentorCard key={m.handle} mentor={m} variant="story" />
       ))}
     </div>
   ),
 };
-export const Compact: Story = {
+export const Compact: StoryObj = {
   render: () => (
     <div className={styles.six}>
       {mentors.map((m) => (

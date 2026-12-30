@@ -9,7 +9,7 @@ type ChipProps = {
   /**
    * mint: outlined topic on navy. dark: solid navy. blue: soft blue.
    * white: outlined. mint-on-navy: mint words on solid navy.
-   * soft: pale mint, on white. photo: see-through navy, over a photo.
+   * quiet: grey, for what matters less. soft: pale mint, on white. photo: see-through navy, over a photo.
    * soon, soon-on-dark, soon-on-blue: "Coming soon". live: a mint pill on navy.
    * alert: solid red. alarm: the same said softly, on navy.
    */
@@ -19,6 +19,7 @@ type ChipProps = {
     | 'dark'
     | 'mint-on-navy'
     | 'blue'
+    | 'quiet'
     | 'soft'
     | 'photo'
     | 'soon'

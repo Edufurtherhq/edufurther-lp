@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useId, useRef, useState } from 'react';
 import { Button } from '@/components/atoms/Button/Button';
-import { Icon } from '@/components/atoms/Icon/Icon';
+import { IconButton } from '@/components/atoms/IconButton/IconButton';
 import { CONSENT_COPY as C } from '@/content/consent';
 import type { ConsentMethod } from '@/lib/analytics/consent';
 import { PRIVACY } from '@/lib/links';
@@ -44,14 +44,12 @@ export function ConsentBanner({ onAnswer, takeFocus }: ConsentBannerProps) {
 
   return (
     <section ref={ref} tabIndex={-1} className={styles.banner} aria-labelledby={`${id}-title`}>
-      <button
-        type="button"
+      <IconButton
+        icon="close"
+        label={C.close}
         className={styles.close}
-        aria-label={C.close}
         onClick={() => onAnswer('close')}
-      >
-        <Icon name="close" size={20} />
-      </button>
+      />
       <p className={styles.lead}>
         <span id={`${id}-title`} className={styles.title}>
           {C.short}

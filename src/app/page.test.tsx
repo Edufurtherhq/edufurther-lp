@@ -1,8 +1,8 @@
 import { render, screen, within } from '@testing-library/react';
-import { readMentors, readReviews, readSchools, readStats } from '@/lib/backend';
+import { readMentors, readReviews, readSchools, readStats, readStories } from '@/lib/backend';
 import { explore } from '@/lib/links';
-import { mockIntersection, mockReducedMotion } from '@/test/intersection';
-import { mentors, reviews, schools, siteStats } from '@/test/people';
+import { mockIntersection, mockReducedMotion, mockResize } from '@/test/intersection';
+import { mentors, reviews, schools, siteStats, stories } from '@/test/people';
 import HomePage from './page';
 
 vi.mock('@/lib/backend');
@@ -10,6 +10,7 @@ vi.mock('@/lib/backend');
 beforeEach(() => {
   mockIntersection();
   mockReducedMotion(false);
+  mockResize();
 });
 afterEach(() => vi.unstubAllGlobals());
 
@@ -30,6 +31,7 @@ describe('Home', () => {
   it('shows every section when everything can be read', async () => {
     vi.mocked(readStats).mockResolvedValue(siteStats);
     vi.mocked(readMentors).mockResolvedValue(mentors);
+    vi.mocked(readStories).mockResolvedValue([...stories]);
     vi.mocked(readSchools).mockResolvedValue(schools);
     vi.mocked(readReviews).mockResolvedValue(reviews);
     render(await HomePage());
@@ -44,16 +46,16 @@ describe('Home', () => {
       always[3],
       always[4],
     ]);
+    // By text: finding by role reads the whole page each time, which is slow on one this long.
+    for (const words of ['Meet our mentors', 'See all mentors'])
+      expect(screen.getByText(words).closest('a')).toHaveAttribute('href', explore());
     expect(screen.getByText('Mentors across 10+ countries')).toBeInTheDocument();
-    expect(main().getByRole('link', { name: /Meet our mentors/ })).toHaveAttribute(
-      'href',
-      explore(),
-    );
   });
 
   it('hides what could not be read, title and all', async () => {
     vi.mocked(readStats).mockResolvedValue(null);
     vi.mocked(readMentors).mockResolvedValue([]);
+    vi.mocked(readStories).mockResolvedValue([]);
     vi.mocked(readSchools).mockResolvedValue([]);
     vi.mocked(readReviews).mockResolvedValue([]);
     render(await HomePage());
