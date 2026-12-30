@@ -1,5 +1,7 @@
 .scene {
   position: relative;
+  /* Its layers stay in it, under the rail. */
+  isolation: isolate;
   overflow: clip;
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-scene);

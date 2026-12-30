@@ -51,4 +51,9 @@
   .chapter:nth-child(even) .words {
     order: 0;
   }
+  /* Fades in without rising: a jump lands where the title is before it rises, which put the
+     line above it under the rail. */
+  .words {
+    --arrive-from: 0px;
+  }
 }
