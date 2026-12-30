@@ -1,5 +1,6 @@
 import { Chip } from '@/components/atoms/Chip/Chip';
 import { Icon } from '@/components/atoms/Icon/Icon';
+import { SmartLink } from '@/components/atoms/SmartLink/SmartLink';
 import { COMING_SOON, type Tool } from '@/content/tools';
 import { freeTool } from '@/lib/analytics/ctaClicks';
 import { cx } from '@/lib/utils/cx';
@@ -27,9 +28,9 @@ function ToolCard({ name, body, icon, tone, href, go = 'Try it free' }: Tool) {
   );
   const look = cx(styles.card, styles[tone]);
   return href ? (
-    <a href={href} className={look} {...freeTool(name)}>
+    <SmartLink href={href} className={look} {...freeTool(name)}>
       {words}
-    </a>
+    </SmartLink>
   ) : (
     <div className={look}>{words}</div>
   );

@@ -70,7 +70,7 @@ export function HomeHero({ stats, mentors }: HomeHeroProps) {
           </div>
         </div>
         <div className={cx('motion-rise', styles.map)} style={motionDelay(0.3)}>
-          <RouteMap people={toTravellers(mentors)} origin="You, in Lagos">
+          <RouteMap people={toTravellers(mentors)} origin="Amaka, in Lagos">
             {/* A scene, not real people. */}
             <div aria-hidden="true">
               <div className={cx('motion-loop motion-float', styles.bubble, styles.asks)}>

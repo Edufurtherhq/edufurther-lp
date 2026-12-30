@@ -35,6 +35,17 @@ export const partnerForm = (): string => `${PATHS.partner}#form`;
 export const faq = (from: PageKey): string =>
   from === 'mentee' || from === 'mentor' ? '#faq' : `${PATHS.mentee}#faq`;
 
+/**
+ * An address that is not EduFurther's: it opens in a new tab. The app is ours, and stays in
+ * this one (owner, 30 Dec 2026).
+ */
+export function isOutside(href: string): boolean {
+  if (!/^https?:/i.test(href)) return false;
+  const { hostname, origin } = new URL(href);
+  const ours = hostname === 'edufurther.org' || hostname.endsWith('.edufurther.org');
+  return !ours && origin !== appUrl();
+}
+
 export const SUPPORT_EMAIL = 'support@edufurther.org';
 export const support = (): string => `mailto:${SUPPORT_EMAIL}`;
 
