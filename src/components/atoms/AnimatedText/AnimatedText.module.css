@@ -2,17 +2,3 @@
 .piece {
   display: inline-block;
 }
-.caret {
-  display: inline-block;
-  width: 0.06em;
-  height: 0.9em;
-  margin-left: 0.04em;
-  border-radius: 2px;
-  background: var(--action-primary);
-  vertical-align: -0.06em;
-}
-@media (prefers-reduced-motion: reduce) {
-  .caret {
-    display: none;
-  }
-}

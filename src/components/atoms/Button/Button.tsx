@@ -1,9 +1,9 @@
-import Link from 'next/link';
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'react';
 import { cx } from '@/lib/utils/cx';
 import { ArrowCircle } from '../ArrowCircle/ArrowCircle';
 import { Icon } from '../Icon/Icon';
 import type { IconName } from '../Icon/iconNames';
+import { SmartLink } from '../SmartLink/SmartLink';
 import styles from './Button.module.css';
 
 type Common = {
@@ -66,15 +66,10 @@ export function Button({
 
   if (rest.href !== undefined) {
     const { href, ...anchor } = rest;
-    // Only this site's own pages go through the router.
-    return href.startsWith('/') ? (
-      <Link href={href} className={classes} {...anchor}>
+    return (
+      <SmartLink href={href} className={classes} {...anchor}>
         {content}
-      </Link>
-    ) : (
-      <a href={href} className={classes} {...anchor}>
-        {content}
-      </a>
+      </SmartLink>
     );
   }
 

@@ -8,7 +8,7 @@ const people = ['United Kingdom', 'United States', 'Türkiye', 'Malaysia', 'Sout
 
 const meta = {
   component: RouteMap,
-  args: { people, origin: 'You, in Lagos' },
+  args: { people, origin: 'Amaka, in Lagos' },
 } satisfies Meta<typeof RouteMap>;
 export default meta;
 type Story = StoryObj<typeof meta>;

@@ -1,6 +1,6 @@
-import Link from 'next/link';
-import type { ComponentProps, ReactNode } from 'react';
+import type { ComponentPropsWithoutRef, ReactNode } from 'react';
 import { Logo } from '@/components/atoms/Logo/Logo';
+import { SmartLink } from '@/components/atoms/SmartLink/SmartLink';
 import { RolePills } from '@/components/molecules/RolePills/RolePills';
 import { COMING_SOON, TOOLS } from '@/content/tools';
 import { freeTool } from '@/lib/analytics/ctaClicks';
@@ -22,13 +22,10 @@ function Column({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-function Item({ href, children, ...rest }: ComponentProps<'a'> & { href: string }) {
-  const Tag = href.startsWith('/') ? Link : 'a';
+function Item(props: ComponentPropsWithoutRef<typeof SmartLink>) {
   return (
     <li>
-      <Tag {...rest} href={href} className={styles.link}>
-        {children}
-      </Tag>
+      <SmartLink {...props} className={styles.link} />
     </li>
   );
 }

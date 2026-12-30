@@ -3,7 +3,7 @@
 import { useEffect, useState, type RefObject } from 'react';
 
 type Options = {
-  /** Stay true after the first time (count-up, reveals). Off for loops, which pause again. */
+  /** Stay true after the first time (count-up). Off for loops, which pause again. */
   once?: boolean;
   /** How much must show, 0 to 1. */
   threshold?: number;

@@ -48,7 +48,7 @@ export function SectionHeader({
   const delay = (i: number) =>
     0.1 + WORD_STEP * texts.slice(0, i).flatMap((text) => text.split(' ')).length;
   const words = (i: number) =>
-    isPageTitle ? <AnimatedText text={texts[i]!} by="word" delay={delay(i)} /> : texts[i];
+    isPageTitle ? <AnimatedText text={texts[i]!} delay={delay(i)} /> : texts[i];
   const below = leadAt === 'below';
   const heading = (
     <>

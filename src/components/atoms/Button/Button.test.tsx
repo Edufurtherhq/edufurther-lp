@@ -7,14 +7,14 @@ describe('Button', () => {
     render(
       <>
         <Button href="/mentors">Mentors</Button>
-        <Button href="https://app.example.org/signup">Sign up</Button>
+        <Button href="https://app.edufurther.org/signup">Sign up</Button>
         <Button>Send</Button>
       </>,
     );
     expect(screen.getByRole('link', { name: 'Mentors' })).toHaveAttribute('href', '/mentors');
     expect(screen.getByRole('link', { name: 'Sign up' })).toHaveAttribute(
       'href',
-      'https://app.example.org/signup',
+      'https://app.edufurther.org/signup',
     );
     expect(screen.getByRole('button', { name: 'Send' })).toHaveAttribute('type', 'button');
   });
