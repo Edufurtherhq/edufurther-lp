@@ -47,6 +47,10 @@ const PAGES = {
     fetch('/slow')</script>`,
   ),
   '/noisy': page(`<img alt="" width="1" height="1" src="/noisy-vendor.png">`),
+  '/closed': page(
+    '<details><summary>More</summary><p>Hidden</p></details>',
+    '<style>@keyframes in{from{opacity:0}}p{animation:in .3s linear}</style>',
+  ),
   '/stuck': page(`<a href="/ok">Home</a> <button onfocus="while (true) {}">Go</button>`),
   '/fetches': page(`<p>Loading</p><script>fetch('/api/x')</script>`),
 };
@@ -139,6 +143,11 @@ test('--states fails when it forced nothing, and passes when it did', async () =
   const { code, result } = await review('/fetches', { args: ['--states'] });
   assert.equal(code, 0, JSON.stringify(result));
   assert.ok(result.forced > 0);
+});
+
+test('motion inside something closed is not waited for', async () => {
+  const { code, result } = await review('/closed', { config: { hungMs: 20_000 } });
+  assert.equal(code, 0, JSON.stringify(result));
 });
 
 test('a page that stops answering fails and says where, instead of holding the run', async () => {

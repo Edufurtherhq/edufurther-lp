@@ -85,7 +85,8 @@ details[open] > .question::after {
       background-color var(--duration-base) var(--ease-standard),
       color var(--duration-base) var(--ease-standard);
   }
-  .answer {
+  /* Only once open: a closed answer's would start unseen and might never end. */
+  details[open] > .answer {
     animation: answer 0.35s var(--ease-standard) both;
   }
 }
