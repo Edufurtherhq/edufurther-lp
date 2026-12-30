@@ -32,12 +32,12 @@ describe('Footer', () => {
     expect(screen.getByRole('link', { name: 'FAQ' })).toHaveAttribute('href', '/mentees#faq');
   });
 
-  it('has the log-in the nav drops on phones', () => {
+  it.each([
+    ['Log in', 'https://app.edufurther.org/login'],
+    ['Help desk', 'https://app.edufurther.org/help'],
+  ])('opens the app from %s', (name, href) => {
     render(<Footer active="home" />);
-    expect(screen.getByRole('link', { name: 'Log in' })).toHaveAttribute(
-      'href',
-      'https://app.edufurther.org/login',
-    );
+    expect(screen.getByRole('link', { name })).toHaveAttribute('href', href);
   });
 
   it('names the support address in full', () => {

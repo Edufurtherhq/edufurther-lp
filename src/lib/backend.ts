@@ -1,6 +1,7 @@
 import 'server-only';
 import { backend, keepsLastPage, photoFolder } from '@/lib/config/env';
 import { atLeast, MINIMUMS, type SiteStats } from '@/lib/format';
+import { inTurn } from '@/lib/mentors';
 
 /**
  * Every read of the backend, on the server only. A visitor never sees an error:
@@ -156,11 +157,14 @@ function toMentor(row: Row, photos: string | null): Mentor[] {
 }
 
 /**
- * Mentors who can be booked now, in the backend's order, those with a photo first.
+ * Mentors who take bookings, the active ones first and in turn (`inTurn`).
  * More than a page shows, because many can have neither a photo nor an open hour.
  */
 export async function readMentors(): Promise<readonly Mentor[]> {
   const photos = photoFolder();
-  const mentors = rows(await read('/mentors?limit=48')).flatMap((row) => toMentor(row, photos));
-  return [...mentors.filter((m) => m.photo), ...mentors.filter((m) => !m.photo)];
+  return inTurn(
+    rows(await read('/mentors?limit=48')).flatMap((row) =>
+      toMentor(row, photos).map((mentor) => ({ mentor, nextFree: text(row.next_available_at) })),
+    ),
+  );
 }

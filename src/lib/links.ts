@@ -20,6 +20,8 @@ export const pageAt = (path: string): PageKey | undefined =>
   (Object.keys(PATHS) as PageKey[]).find((page) => PATHS[page] === path);
 export const signup = (role: SignupRole): string => `${appUrl()}/signup?role=${role}`;
 export const login = (): string => `${appUrl()}/login`;
+/** The app's Help centre is for members: anyone signed out logs in first, then lands on it. */
+export const helpDesk = (): string => `${appUrl()}/help`;
 export const mentorProfile = (handle: string): string =>
   `${appUrl()}/mentors/${encodeURIComponent(handle)}`;
 /** The app's list of mentors, already searched. Country is a two-letter code. */

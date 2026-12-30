@@ -123,6 +123,12 @@ describe('readMentors', () => {
     ]);
   });
 
+  it('puts a mentor with a free time soon before a newer one without', async () => {
+    const next_available_at = new Date(Date.now() + 3_600_000).toISOString();
+    answer({ data: [mentor, { ...mentor, slug: 'free-example', next_available_at }] });
+    expect((await readMentors()).map((m) => m.handle)).toEqual(['free-example', 'amaka-example']);
+  });
+
   it('says new, not zero, for a mentor nobody has reviewed; and asks for the bare photo', async () => {
     answer({
       data: [{ ...mentor, session_value: 0, avatar_url: `${PHOTOS}a.webp?v=2` }],
