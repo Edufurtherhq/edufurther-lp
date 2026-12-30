@@ -1,4 +1,4 @@
-import { cta, freeTool, watchCtas } from './ctaClicks';
+import { cta, faqQuestion, freeTool, watchCtas } from './ctaClicks';
 import { connect, resetEventsForTests } from './events';
 
 let stop: () => void;
@@ -40,6 +40,17 @@ it('counts the middle button, and not the right one', () => {
   expect(send).not.toHaveBeenCalled();
   press('span', 'auxclick', 1);
   expect(send).toHaveBeenCalledTimes(1);
+});
+
+it('counts a question as it opens, and not as it closes', () => {
+  const [[name, value]] = Object.entries(faqQuestion(2)) as [[string, number]];
+  document.body.innerHTML = `<details><summary ${name}="${value}">Free?</summary></details>`;
+  press('summary', 'auxclick', 1);
+  expect(send).not.toHaveBeenCalled();
+  press('summary');
+  document.querySelector('details')!.open = true;
+  press('summary');
+  expect(send.mock.calls).toEqual([['faq_opened', { page: 'mentee', index: 2 }]]);
 });
 
 it('leaves every other link alone, and stops when told', () => {

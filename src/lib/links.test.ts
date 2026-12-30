@@ -1,4 +1,4 @@
-import { explore, faq, login, mentorProfile, partnerForm, signup, support } from './links';
+import { explore, login, mentorProfile, partnerForm, signup, support } from './links';
 
 describe('links', () => {
   it('sends each role to its own sign-up', () => {
@@ -24,11 +24,5 @@ describe('links', () => {
     expect(mentorProfile('../login?x=1')).toBe(
       'https://app.edufurther.org/mentors/..%2Flogin%3Fx%3D1',
     );
-  });
-
-  it('keeps FAQ on a page that has one', () => {
-    expect(faq('mentor')).toBe('#faq');
-    expect(faq('home')).toBe('/mentees#faq');
-    expect(faq('partner')).toBe('/mentees#faq');
   });
 });

@@ -3,7 +3,7 @@ import { PRIVACY, TERMS, type PageKey } from '@/lib/links';
 export type PageCopy = {
   title: string;
   description: string;
-  /** Still being built: a holding page stands in, kept out of search and with no FAQ yet. */
+  /** Still being built: a holding page stands in, kept out of search, and its FAQ link opens Home's. */
   soon?: boolean;
 };
 

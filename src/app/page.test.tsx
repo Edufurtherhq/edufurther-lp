@@ -22,6 +22,7 @@ const always = [
   'Every journey abroad is a story. Here’s how ours usually goes.',
   'Wherever you are in the story, there’s a place for you.',
   'Not ready to book? Start here.',
+  'The questions people ask first',
   'Your story starts with one conversation.',
 ];
 
@@ -41,6 +42,7 @@ describe('Home', () => {
       'What they said after the call.',
       always[2],
       always[3],
+      always[4],
     ]);
     expect(screen.getByText('Mentors across 10+ countries')).toBeInTheDocument();
     expect(main().getByRole('link', { name: /Meet our mentors/ })).toHaveAttribute(

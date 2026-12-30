@@ -15,18 +15,29 @@ export const cta = (id: string, target: Target) => ({
 /** The same, for a link to a free tool. */
 export const freeTool = (name: string) => ({ 'data-tool': name });
 
-/** Counts every press of either, from one listener on the page. */
+/** The same, for a question that opens. */
+export const faqQuestion = (index: number) => ({ 'data-faq': index });
+
+/** Counts every press of any of them, from one listener on the page. */
 export function watchCtas(): () => void {
   const report = (event: MouseEvent) => {
     // The middle button opens a new tab. The right one only opens a menu.
     if (event.type === 'auxclick' && event.button !== 1) return;
     const pressed =
-      event.target instanceof Element && event.target.closest('[data-cta], [data-tool]');
+      event.target instanceof Element &&
+      event.target.closest('[data-cta], [data-tool], [data-faq]');
     if (!pressed) return;
     const tool = pressed.getAttribute('data-tool');
     if (tool) return track('free_tool_clicked', { tool });
     const page = pageAt(window.location.pathname);
     if (!page) return;
+    const question = pressed.getAttribute('data-faq');
+    if (question) {
+      // Still closed at this point, so this press opens it. The middle button does not.
+      if (event.type === 'click' && !pressed.closest('details')?.open)
+        track('faq_opened', { page, index: Number(question) });
+      return;
+    }
     track('cta_clicked', {
       page,
       cta: pressed.getAttribute('data-cta')!,

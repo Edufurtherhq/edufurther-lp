@@ -17,6 +17,10 @@
   justify-content: space-between;
   gap: var(--space-6);
 }
+.split {
+  gap: clamp(var(--space-8), 6vw, 96px);
+  align-items: start;
+}
 .narrow > :first-child {
   max-width: 760px;
 }
@@ -37,6 +41,9 @@
 .action {
   --focus-ring-color: var(--mint-400);
   color: var(--white);
+}
+.subtle {
+  background: var(--surface-subtle);
 }
 .navy {
   background: var(--navy-900);
