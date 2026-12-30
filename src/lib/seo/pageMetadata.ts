@@ -29,7 +29,7 @@ export function metadataFor({ title: name, description, path, soon, image = 'hom
       title,
       description,
       url: path,
-      // Drawn once by scripts/render-og.mjs. Run it again when a title changes.
+      // Drawn once by scripts/render-og.mjs. Run it again when a title or a talk changes.
       images: [{ url: `/og/${image}.png`, ...OG_SIZE, alt: pageTitle(image) }],
     },
     twitter: { card: 'summary_large_image' },
