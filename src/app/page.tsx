@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Button } from '@/components/atoms/Button/Button';
 import { DoorCards } from '@/components/organisms/DoorCards/DoorCards';
+import { Faq } from '@/components/organisms/Faq/Faq';
 import { EndCtaMap } from '@/components/organisms/EndCtaMap/EndCtaMap';
 import { HomeHero } from '@/components/organisms/HomeHero/HomeHero';
 import { MentorGrid } from '@/components/organisms/MentorGrid/MentorGrid';
@@ -11,6 +12,7 @@ import { StoryChapters } from '@/components/organisms/StoryChapters/StoryChapter
 import { ToolCards } from '@/components/organisms/ToolCards/ToolCards';
 import { UniversityStrip } from '@/components/organisms/UniversityStrip/UniversityStrip';
 import { SiteLayout } from '@/components/templates/SiteLayout/SiteLayout';
+import { FAQS } from '@/content/faq';
 import { DOORS, HOME_SEARCH, HOME_STATS, WAY_IN } from '@/content/home';
 import { TOOLS } from '@/content/tools';
 import { cta } from '@/lib/analytics/ctaClicks';
@@ -111,6 +113,7 @@ export default async function HomePage() {
       >
         <ToolCards tools={TOOLS} />
       </Section>
+      <Faq page="home" {...FAQS.home} />
       <div className="site-wrap site-end">
         <EndCtaMap
           title={['Your story starts with', { text: 'one conversation.', tone: 'mint' }]}

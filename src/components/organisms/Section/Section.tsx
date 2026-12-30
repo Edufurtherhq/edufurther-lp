@@ -10,10 +10,14 @@ type SectionProps = Pick<
   SectionHeaderProps,
   'title' | 'titleWidth' | 'eyebrow' | 'lead' | 'leadAt'
 > & {
+  /** Lets a link lead here. */
+  id?: string;
   /** What it sits on. */
-  ground?: 'page' | 'navy' | 'action';
+  ground?: 'page' | 'subtle' | 'navy' | 'action';
   /** sm: a quieter part of the page, with less air. */
   size?: 'sm' | 'md' | 'lg';
+  /** split: the title in a column of its own, and the content across from it. */
+  layout?: 'stacked' | 'split';
   /** Beside the title where there is room. */
   aside?: ReactNode;
   /** Edge to edge, for a row that runs off both sides. */
@@ -23,6 +27,8 @@ type SectionProps = Pick<
 
 /** A titled band of a page. */
 export function Section({
+  id,
+  layout = 'stacked',
   ground = 'page',
   size = 'lg',
   leadAt = 'below',
@@ -31,9 +37,32 @@ export function Section({
   children,
   ...header
 }: SectionProps) {
-  const id = useId();
+  const titleId = useId();
+  const heading = (
+    <SectionHeader
+      {...header}
+      id={titleId}
+      leadAt={leadAt}
+      tone={ground === 'navy' || ground === 'action' ? 'dark' : 'light'}
+    />
+  );
+  const band = {
+    id,
+    'aria-labelledby': titleId,
+    className: cx(styles.section, styles[ground], styles[size]),
+  };
+  if (layout === 'split') {
+    return (
+      <section {...band}>
+        <div className={cx('site-wrap', styles.split)}>
+          {heading}
+          <div>{children}</div>
+        </div>
+      </section>
+    );
+  }
   return (
-    <section aria-labelledby={id} className={cx(styles.section, styles[ground], styles[size])}>
+    <section {...band}>
       <div
         className={cx(
           'site-wrap',
@@ -41,12 +70,7 @@ export function Section({
           leadAt === 'below' && size !== 'sm' && styles.narrow,
         )}
       >
-        <SectionHeader
-          {...header}
-          id={id}
-          leadAt={leadAt}
-          tone={ground === 'page' ? 'light' : 'dark'}
-        />
+        {heading}
         {aside}
       </div>
       <div className={bleed ? undefined : 'site-wrap'}>{children}</div>
