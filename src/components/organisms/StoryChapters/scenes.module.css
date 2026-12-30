@@ -347,9 +347,10 @@
     box-shadow: 0 0 0 18px transparent;
   }
 }
+/* No fainter: it can still be read while it waits. */
 @keyframes wake {
   from {
-    opacity: 0.35;
+    opacity: 0.5;
   }
 }
 @keyframes tick {
