@@ -82,6 +82,7 @@
   .banner {
     padding: var(--space-3) var(--space-4);
   }
+  /* Yes and no the same size, whatever their words. */
   .actions > * {
     flex: 1;
     white-space: nowrap;

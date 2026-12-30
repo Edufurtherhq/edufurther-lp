@@ -331,12 +331,15 @@
 /* One column: as drawn it would be taller than the screen, and mostly empty. */
 @media (max-width: 1000px) {
   .picture {
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 16 / 10;
+  }
+  .flip {
+    width: min(270px, 70%);
   }
 }
 @media (max-width: 640px) {
   .picture {
-    aspect-ratio: 4 / 4.6;
+    aspect-ratio: 5 / 4;
   }
   .note,
   .advice {
@@ -378,6 +381,12 @@
   }
 }
 
+/* Tall only where the column is narrow. */
+@media (max-width: 480px) {
+  .picture {
+    aspect-ratio: 4 / 4.6;
+  }
+}
 /* The smallest phones. */
 @media (max-width: 380px) {
   /* The whole search still fits on one line. */

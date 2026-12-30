@@ -1,6 +1,6 @@
 import { appUrl } from '@/lib/config/env';
 
-/** Every address a page links to. No component types a URL of its own. */
+/** Every address a page links to. No component types a URL of its own; the legal pages' text does. */
 export const ROLES = ['mentee', 'mentor', 'partner'] as const;
 export type Role = (typeof ROLES)[number];
 /** Partners have no account: they write to us instead. */
