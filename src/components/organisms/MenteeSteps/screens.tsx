@@ -6,6 +6,7 @@ import { Portrait } from '@/components/atoms/Portrait/Portrait';
 import { Rating } from '@/components/molecules/Rating/Rating';
 import type { DEMO_GUIDE, DEMO_MENTORS } from '@/content/mentees';
 import type { Mentor } from '@/lib/backend';
+import { join, studyOf } from '@/lib/mentors';
 import { motionDelay } from '@/lib/motion/delay';
 import { cx } from '@/lib/utils/cx';
 import styles from './screens.module.css';
@@ -13,7 +14,8 @@ import styles from './screens.module.css';
 /* The app, drawn. Each screen has six seconds, and rests on its last moment for anyone who
    asked for less motion. Amaka is made up. */
 
-type Person = (typeof DEMO_MENTORS)[number] & Pick<Mentor, 'photo' | 'focus'>;
+/** listed: what their live profile says. Nothing here stands in for it. */
+type Person = (typeof DEMO_MENTORS)[number] & { listed?: Mentor };
 type Guide = typeof DEMO_GUIDE & Person;
 
 /** Typed out from `start`, taking `lasts` seconds. */
@@ -77,20 +79,24 @@ export const PickScreen = ({ people }: { people: readonly Person[] }) => (
       </Typed>
     </span>
     <b className={styles.quiet}>{people.length} mentors match</b>
-    {people.map(({ handle, name, initials, photo, studies, rating }, i) => (
+    {people.map(({ handle, name, initials, listed }, i) => (
       <span
         key={handle}
         {...(i === 0 ? chosen(cx(styles.match, styles.hit), 3.8) : {})}
         {...(i > 0 && { className: styles.match })}
       >
-        <Avatar src={photo} initials={initials} alt="" />
+        <Avatar src={listed?.photo ?? null} initials={initials} alt="" />
         <span className={styles.person}>
           <b>{name}</b>
-          <span className={styles.studies}>{studies}</span>
+          {listed && (
+            <span className={styles.studies}>{join([studyOf(listed), listed.school], ' · ')}</span>
+          )}
         </span>
-        <b className={styles.rating}>
-          <Rating value={rating} size={16} />
-        </b>
+        {listed && listed.rating !== null && (
+          <b className={styles.rating}>
+            <Rating value={listed.rating} size={16} />
+          </b>
+        )}
       </span>
     ))}
   </div>
@@ -103,7 +109,7 @@ const CHOSEN = { day: 'Tue 13', time: '7:00 PM' };
 export const BookScreen = ({ guide }: { guide: Guide }) => (
   <div className={styles.screen}>
     <span className={styles.with}>
-      <Avatar src={guide.photo} initials={guide.initials} alt="" size={52} />
+      <Avatar src={guide.listed?.photo ?? null} initials={guide.initials} alt="" size={52} />
       <span className={styles.person}>
         <b className={styles.big}>Book with {guide.firstName}</b>
         <b className={styles.free}>Free first session · 30 min</b>
@@ -146,14 +152,14 @@ export const MeetScreen = ({ guide }: { guide: Guide }) => (
   <div className={cx(styles.screen, styles.call)}>
     <span className={styles.video}>
       <Portrait
-        src={guide.photo}
+        src={guide.listed?.photo ?? null}
         initials={guide.initials}
-        focus={guide.focus}
+        focus={guide.listed?.focus}
         sizes="(max-width: 1000px) 100vw, 640px"
         className={styles.them}
       />
       <span className={styles.caption}>
-        {guide.firstName} · {guide.school}
+        {join([guide.firstName, guide.listed?.school ?? null], ' · ')}
       </span>
       <b className={styles.you}>Amaka</b>
       <span className={cx('motion-loop motion-rise', styles.says)} style={motionDelay(2.4)}>

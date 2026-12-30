@@ -49,6 +49,13 @@ export function shownMentors(mentors: readonly Mentor[]): Mentor[] {
   }));
 }
 
+/** What is known of a line, joined. */
+export const join = (parts: (string | null)[], by: string) => parts.filter(Boolean).join(by);
+
+/** Their degree and field: "Ph.D, Chemistry". Empty when a profile has neither. */
+export const studyOf = ({ degree, field }: Pick<Mentor, 'degree' | 'field'>) =>
+  join([degree, field], ', ');
+
 /** A mentor in a row of faces. */
 export const toFaces = (mentors: readonly Mentor[]) =>
   mentors.map(({ handle, initials, photo }) => ({ id: handle, initials, src: photo }));

@@ -26,33 +26,19 @@ export const MENTEE_STEPS = {
 } as const satisfies Record<string, { icon: IconName; title: string; body: string }>;
 
 /**
- * Real mentors, in the drawn app as the design has them (owner, 26 Dec 2026). Only their
- * photos are live: one who leaves keeps their initials here until this list is changed.
+ * Real mentors, in the drawn app as the design has them (owner, 26 Dec 2026). Only who they
+ * are is kept here. Their photo, study, school and rating are live, and left out for one who
+ * is not listed.
  */
 export const DEMO_GUIDE = {
   handle: 'bukola-ogunyemi',
-  firstName: 'Bukola',
   name: 'Bukola Ogunyemi',
   initials: 'BO',
-  studies: 'PhD, Inorganic Chemistry · UT Knoxville',
-  rating: 5,
-  school: 'University of Tennessee, Knoxville',
+  firstName: 'Bukola',
   says: 'You can go from BSc straight to a PhD. Let’s map out your research proposal.',
 } as const;
 export const DEMO_MENTORS = [
   DEMO_GUIDE,
-  {
-    handle: 'chideraa-nwachukwu',
-    name: 'Chideraa Nwachukwu',
-    initials: 'CN',
-    studies: 'Chemistry · University of Utah',
-    rating: 4.7,
-  },
-  {
-    handle: 'joan-francis',
-    name: 'Joan Francis',
-    initials: 'JF',
-    studies: 'MSc, Data Science · Munster TU',
-    rating: 4.8,
-  },
+  { handle: 'chideraa-nwachukwu', name: 'Chideraa Nwachukwu', initials: 'CN' },
+  { handle: 'joan-francis', name: 'Joan Francis', initials: 'JF' },
 ] as const;

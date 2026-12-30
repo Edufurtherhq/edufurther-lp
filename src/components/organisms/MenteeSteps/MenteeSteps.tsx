@@ -9,19 +9,18 @@ import { BookScreen, MeetScreen, PickScreen, SignUpScreen } from './screens';
 
 /** How a mentee gets from sign-up to a first call. */
 export function MenteeSteps({ mentors }: { mentors: readonly Mentor[] }) {
-  const withPhoto = <T extends { handle: string }>(who: T) => {
-    const { photo = null, focus = null } =
-      mentors.find(({ handle }) => handle === who.handle) ?? {};
-    return { ...who, photo, focus };
-  };
-  const guide = withPhoto(DEMO_GUIDE);
+  const live = <T extends { handle: string }>(who: T) => ({
+    ...who,
+    listed: mentors.find(({ handle }) => handle === who.handle),
+  });
+  const guide = live(DEMO_GUIDE);
   return (
     <StepDemo
       title={MENTEE_STEPS_TITLE}
       address={APP_HOST}
       steps={[
         { ...MENTEE_STEPS.signUp, screen: <SignUpScreen /> },
-        { ...MENTEE_STEPS.pick, screen: <PickScreen people={DEMO_MENTORS.map(withPhoto)} /> },
+        { ...MENTEE_STEPS.pick, screen: <PickScreen people={DEMO_MENTORS.map(live)} /> },
         { ...MENTEE_STEPS.book, screen: <BookScreen guide={guide} /> },
         { ...MENTEE_STEPS.meet, screen: <MeetScreen guide={guide} /> },
       ]}
