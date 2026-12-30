@@ -12,6 +12,12 @@ export const Default: Story = {};
 export const Full: Story = {
   args: { eyebrow: 'The community', lead: 'Every mentor has a story.', align: 'center' },
 };
+export const LeadBeside: Story = {
+  args: { eyebrow: 'The community', lead: 'Every mentor has a story.', leadAt: 'beside' },
+};
+export const LeadInColumn: Story = {
+  args: { eyebrow: 'The community', lead: 'Every mentor has a story.', leadAt: 'column' },
+};
 export const PageTitle: Story = {
   args: {
     as: 'h1',

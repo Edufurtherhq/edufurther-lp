@@ -7,6 +7,8 @@ export type Tool = {
   tone: 'blue' | 'navy' | 'mint';
   /** Null until it is live: it then shows as coming soon and is not a link. */
   href: string | null;
+  /** What its link says once it is live. */
+  go?: string;
 };
 
 export const COMING_SOON = 'Coming soon';
@@ -18,6 +20,7 @@ export const TOOLS: readonly Tool[] = [
     icon: 'workspace_premium',
     tone: 'blue',
     href: null,
+    go: 'Find scholarships',
   },
   {
     name: 'Fundable',

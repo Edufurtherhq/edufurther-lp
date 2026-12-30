@@ -23,9 +23,9 @@ describe('Marquee', () => {
     mockReducedMotion(false);
     render(row);
     await userEvent.click(screen.getByRole('button', { name: 'Pause: Schools' }));
-    expect(screen.getByRole('group', { name: 'Schools' })).toHaveAttribute('data-paused');
+    expect(screen.getByRole('group', { name: 'Schools' })).toHaveAttribute('data-still');
     await userEvent.click(screen.getByRole('button', { name: 'Play: Schools' }));
-    expect(screen.getByRole('group', { name: 'Schools' })).not.toHaveAttribute('data-paused');
+    expect(screen.getByRole('group', { name: 'Schools' })).not.toHaveAttribute('data-still');
   });
 
   it('goes back to its start once focus leaves', () => {

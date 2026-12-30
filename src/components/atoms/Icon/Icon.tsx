@@ -6,7 +6,7 @@ import styles from './Icon.module.css';
 type IconProps = {
   name: IconName;
   /** px. DS sizes: 14 to 16 inline, 18 in chips, 20 in buttons, 24 and up standalone. */
-  size?: 14 | 16 | 18 | 20 | 24 | 28 | 32 | 40;
+  size?: 14 | 16 | 18 | 20 | 22 | 24 | 28 | 30 | 32 | 40;
   filled?: boolean;
   /**
    * Omit for a decorative icon (the default: hidden from assistive tech).

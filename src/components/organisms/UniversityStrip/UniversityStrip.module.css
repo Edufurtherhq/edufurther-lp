@@ -16,6 +16,7 @@
   display: inline-flex;
   flex: none;
   align-items: center;
+  min-height: var(--space-12);
   gap: 10px;
   color: var(--text-secondary);
   font-size: var(--text-p-lg);

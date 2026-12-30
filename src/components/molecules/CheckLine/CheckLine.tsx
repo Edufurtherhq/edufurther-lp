@@ -12,7 +12,7 @@ type CheckLineProps = {
 export function CheckLine({ plain, children }: CheckLineProps) {
   return (
     <p className={cx(styles.line, plain && styles.plain)}>
-      <Icon name="check_circle" size={20} className={styles.icon} />
+      <Icon name="check_circle" size={18} className={styles.icon} />
       {children}
     </p>
   );

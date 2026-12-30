@@ -4,7 +4,7 @@
   justify-content: space-between;
   gap: var(--space-10);
   height: 100%;
-  min-height: 280px;
+  min-height: 344px;
   padding: var(--space-8);
   border-radius: var(--radius-2xl);
 }
@@ -35,13 +35,19 @@
   gap: var(--space-2);
 }
 .name {
-  font-size: var(--text-h4);
-  font-weight: var(--weight-bold);
+  font-size: var(--text-card);
+  font-weight: var(--weight-semibold);
   letter-spacing: var(--ls-h4);
-  line-height: 1.1;
+  line-height: var(--lh-h4);
 }
 .body {
   font-size: var(--text-p-md);
+}
+.navy .body {
+  color: var(--ink-300);
+}
+.mint .body {
+  color: var(--text-secondary);
 }
 .go {
   display: inline-flex;
@@ -53,9 +59,4 @@
 }
 a.card:hover .go {
   text-decoration: underline;
-}
-@media (max-width: 1000px) {
-  .card {
-    min-height: 0;
-  }
 }

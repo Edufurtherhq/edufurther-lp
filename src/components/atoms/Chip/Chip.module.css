@@ -31,15 +31,28 @@
   background: var(--surface-brand-subtle);
   color: var(--blue-700);
 }
+.soft,
+.photo {
+  font-size: var(--text-note);
+  font-weight: var(--weight-semibold);
+}
 .soft {
-  background: var(--surface-accent-subtle);
-  color: var(--navy-900);
+  padding: 6px var(--space-3) 6px 10px;
+  background: var(--mint-wash);
+  color: var(--mint-ink);
 }
 .alert {
   background: var(--red-600);
   color: var(--white);
 }
+.alarm {
+  padding: 6px var(--space-3);
+  background: var(--alarm-tint);
+  color: var(--alarm-ink);
+}
 .photo {
+  gap: var(--space-1);
+  padding: 6px 10px 6px var(--space-2);
   background: var(--navy-veil);
   color: var(--white);
 }
@@ -57,7 +70,8 @@
   color: var(--navy-900);
 }
 /* Solid: mint on tinted blue is under 4.5:1. */
-.soon-on-blue {
+.soon-on-blue,
+.mint-on-navy {
   background: var(--navy-900);
   color: var(--mint-400);
 }

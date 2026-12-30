@@ -5,6 +5,3 @@
   font-weight: var(--weight-semibold);
   font-variant-numeric: tabular-nums;
 }
-.star {
-  color: var(--rating-star);
-}

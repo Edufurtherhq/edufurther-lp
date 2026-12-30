@@ -319,9 +319,6 @@
   .speaking {
     animation: speak 1.8s ease-in-out 2;
   }
-  .step {
-    animation: wake 0.4s ease var(--motion-delay) both;
-  }
   .box {
     animation: tick 0.4s ease var(--motion-delay) both;
   }
@@ -329,7 +326,7 @@
     animation: flip 1s cubic-bezier(0.6, 0, 0.3, 1) 1.8s both;
   }
   /* Starts over when seen: it may have run already, off screen. */
-  [data-inview='false'] :is(.tab, .speaking, .step, .box, .sides) {
+  [data-inview='false'] :is(.tab, .speaking, .box, .sides) {
     animation-name: none;
   }
 }
@@ -345,11 +342,6 @@
   }
   to {
     box-shadow: 0 0 0 18px transparent;
-  }
-}
-@keyframes wake {
-  from {
-    opacity: 0.35;
   }
 }
 @keyframes tick {

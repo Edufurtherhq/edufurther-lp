@@ -28,15 +28,16 @@
   position: relative;
 }
 .bubble {
+  --motion-speed: 8s;
   position: absolute;
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  max-width: 250px;
+  max-width: 278px;
   padding: 14px;
-  border-radius: 18px;
+  border-radius: var(--radius-bubble);
   background: var(--white);
-  box-shadow: var(--shadow-lift);
+  box-shadow: var(--shadow-bubble);
   line-height: 1.4;
 }
 .asks {
@@ -45,8 +46,8 @@
   border-bottom-left-radius: var(--radius-md);
 }
 .answers {
-  /* Mostly above the map, clear of the faces on it. */
-  bottom: calc(100% - var(--space-8));
+  --drift: 8px;
+  top: -30px;
   right: -18px;
   border-top-right-radius: var(--radius-md);
   background: var(--navy-900);
@@ -68,25 +69,20 @@
     grid-template-columns: minmax(0, 1fr);
   }
   .map {
-    margin: var(--space-12) var(--space-3) var(--space-10);
+    margin: var(--space-6) var(--space-3) var(--space-10);
   }
 }
 @media (max-width: 640px) {
-  /* The map is small here: the bubbles sit above and below it. */
-  .map {
-    margin-block: 128px 112px;
-  }
   .bubble {
-    max-width: 236px;
-    font-size: var(--text-p-xs);
+    max-width: 228px;
+    font-size: var(--text-note);
   }
   .asks {
-    top: calc(100% - var(--space-2));
-    bottom: auto;
+    bottom: calc(var(--space-12) * -1);
     left: calc(var(--space-2) * -1);
   }
   .answers {
     right: calc(var(--space-2) * -1);
-    bottom: calc(100% - var(--space-1));
+    top: calc(var(--space-11) * -1);
   }
 }

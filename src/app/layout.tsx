@@ -21,7 +21,7 @@ export const viewport: Viewport = {
 // Never read headers() or cookies() here: it would make every page dynamic.
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={fontVariables}>
+    <html lang="en" data-scroll-behavior="smooth" className={fontVariables}>
       <body>
         <AnalyticsRoot />
         {children}

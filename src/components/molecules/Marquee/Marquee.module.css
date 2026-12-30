@@ -40,9 +40,6 @@
 .reverse {
   animation-direction: reverse;
 }
-.marquee[data-paused] .track {
-  animation-play-state: paused;
-}
 /* The row, not its button, or Play would seem to do nothing. Only a real pointer:
    a phone keeps :hover on whatever was tapped last. */
 @media (hover: hover) {

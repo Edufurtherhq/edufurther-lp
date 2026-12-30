@@ -1,8 +1,7 @@
 'use client';
 
-import { useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { PauseButton } from '@/components/atoms/PauseButton/PauseButton';
-import { useInView } from '@/lib/motion/useInView';
+import { useRef, type CSSProperties, type ReactNode } from 'react';
+import { Looping } from '@/components/atoms/Looping/Looping';
 import { useReducedMotion } from '@/lib/motion/useReducedMotion';
 import { cx } from '@/lib/utils/cx';
 import styles from './Marquee.module.css';
@@ -34,10 +33,8 @@ export function Marquee({
   fade = true,
   children,
 }: MarqueeProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref);
   const reduced = useReducedMotion();
-  const [paused, setPaused] = useState(false);
+  const paused = useRef(false);
   // The browser can scroll the clipped row (focus, find in page, a dragged selection).
   // Left there, the loop would show its empty end.
   const viewport = useRef<HTMLDivElement>(null);
@@ -46,13 +43,14 @@ export function Marquee({
     if (el && !reduced && !el.querySelector(':focus-visible')) el.scrollLeft = 0;
   };
   return (
-    <div
-      ref={ref}
+    <Looping
+      label={label}
       {...(reduced ? {} : { role: 'group', 'aria-label': label })}
       className={cx(styles.marquee, styles[gap])}
-      data-inview={inView ?? undefined}
-      data-paused={paused || undefined}
-      data-motion=""
+      onPausedChange={(now) => {
+        paused.current = now;
+        if (!now) settle();
+      }}
     >
       <div
         ref={viewport}
@@ -63,12 +61,14 @@ export function Marquee({
         }}
         onBlur={settle}
         // While paused, what the visitor searched for or dragged to stays in view.
-        onScroll={paused ? undefined : settle}
+        onScroll={() => {
+          if (!paused.current) settle();
+        }}
         // A row that scrolls must be reachable by keyboard; one that moves need not be.
         {...(reduced ? { tabIndex: 0, role: 'group', 'aria-label': label } : {})}
       >
         <div
-          className={cx(styles.track, reverse && styles.reverse, 'motion-marquee')}
+          className={cx(styles.track, reverse && styles.reverse, 'motion-loop motion-marquee')}
           style={{ '--motion-speed': `${speed}s` } as CSSProperties}
         >
           <div className={styles.set}>{children}</div>
@@ -78,14 +78,6 @@ export function Marquee({
           </div>
         </div>
       </div>
-      <PauseButton
-        label={label}
-        paused={paused}
-        onToggle={() => {
-          if (paused) settle();
-          setPaused(!paused);
-        }}
-      />
-    </div>
+    </Looping>
   );
 }

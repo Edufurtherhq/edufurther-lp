@@ -1,7 +1,7 @@
 .section {
   position: relative;
   display: grid;
-  gap: clamp(var(--space-8), 4vw, var(--space-14));
+  gap: var(--section-gap);
   padding-block: var(--section-pad);
   /* Not hidden: that would stop anything inside from sticking to the screen. */
   overflow: clip;
@@ -17,8 +17,21 @@
   justify-content: space-between;
   gap: var(--space-6);
 }
-.top > :first-child {
+.narrow > :first-child {
   max-width: 760px;
+}
+/* The story sits lower in its band. */
+.navy.lg {
+  padding-block: clamp(88px, 11vw, 150px) clamp(var(--space-16), 8vw, 110px);
+}
+.md {
+  gap: var(--space-10);
+  padding-block: clamp(72px, 9vw, 120px);
+}
+.sm {
+  --lead-width: 520px;
+  gap: var(--space-8);
+  padding-block: var(--space-16);
 }
 .navy,
 .action {
@@ -31,5 +44,6 @@
 .action {
   --focus-ring-color: var(--white);
   background:
-    radial-gradient(circle at 92% 0, var(--mint-glow), transparent 440px), var(--action-primary);
+    radial-gradient(circle at calc(100% - 150px) 110px, var(--mint-glow), transparent 307px),
+    var(--action-primary);
 }

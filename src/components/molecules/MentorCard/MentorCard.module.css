@@ -45,15 +45,14 @@
 }
 .area {
   display: flex;
-  margin-top: auto;
   padding: 0 var(--space-1);
 }
 .name {
   overflow-wrap: anywhere;
-  font-size: var(--text-h5);
-  font-weight: var(--weight-bold);
-  letter-spacing: var(--ls-h5);
-  line-height: var(--lh-h5);
+  font-size: var(--text-card);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--ls-h4);
+  line-height: var(--lh-h4);
 }
 .study {
   color: var(--text-secondary);
@@ -82,6 +81,8 @@
 .compact .name {
   min-width: 0;
   font-size: var(--text-p-md);
+  font-weight: var(--weight-bold);
+  line-height: var(--lh-p);
 }
 .line {
   color: var(--text-tertiary);
@@ -105,6 +106,12 @@
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .feature:hover {
     transform: translateY(-6px);
+  }
+  .feature .portrait {
+    transition: transform var(--duration-slow) var(--ease-standard);
+  }
+  .feature:hover .portrait {
+    transform: scale(1.05);
   }
 }
 @media (max-width: 640px) {

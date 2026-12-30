@@ -44,12 +44,12 @@ export function SearchForm({
   return (
     <form role="search" action={explore()} className={styles.bar} onSubmit={search}>
       <label className={styles.part}>
-        <Icon name="search" size={24} className={styles.icon} />
+        <Icon name="search" size={22} className={styles.icon} />
         <span className="sr-only">{label}</span>
         <Input bare type="search" name="q" placeholder={placeholder} enterKeyHint="search" />
       </label>
       <label className={styles.part}>
-        <Icon name="public" size={24} className={styles.icon} />
+        <Icon name="public" size={22} className={styles.icon} />
         <span className="sr-only">{countryLabel}</span>
         <Select bare name="country" options={[{ value: '', label: anyCountry }, ...COUNTRIES]} />
       </label>
