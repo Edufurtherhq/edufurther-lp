@@ -32,7 +32,7 @@ export function RouteMap({
   return (
     <Looping
       label="Map"
-      className={cx(styles.map, styles[tone])}
+      className={styles[tone]}
       style={{ '--shape': `${MAP.width} / ${MAP.height}` } as CSSProperties}
       buttonClassName={styles.pause}
     >

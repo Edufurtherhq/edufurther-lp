@@ -20,9 +20,10 @@
   stroke-width: 1.2;
 }
 
+/* Drawn with 900, which is shorter than the outline of an E and leaves gaps in it. */
 @keyframes draw {
   0% {
-    stroke-dashoffset: 900;
+    stroke-dashoffset: 1600;
     stroke-opacity: 0.12;
   }
   45%,
@@ -31,14 +32,14 @@
     stroke-opacity: 0.32;
   }
   100% {
-    stroke-dashoffset: -900;
+    stroke-dashoffset: -1600;
     stroke-opacity: 0.12;
   }
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
   .text {
-    stroke-dasharray: 900;
+    stroke-dasharray: 1600;
     animation: draw 9s ease-in-out infinite;
   }
 }

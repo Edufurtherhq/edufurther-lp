@@ -48,7 +48,7 @@
   place-items: center;
   width: 60px;
   height: 60px;
-  border-radius: 18px;
+  border-radius: var(--radius-bubble);
   background: var(--icon-ground);
 }
 .outline .icon,

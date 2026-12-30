@@ -66,11 +66,12 @@
   /* A number that fills its tile: sized by the tile (cqi), so "1,000+" fits any column. */
   --text-stat: clamp(1.5rem, 28cqi, 4.75rem);
 
-  /* Bigger corners than the app's cards, and how one lifts under a pointer. */
   /* Notes, tabs and panels inside a drawn scene. */
   --radius-note: 12px;
   --radius-tab: 14px;
   --radius-prop: 22px;
+  /* Bigger corners than the app's cards, and how one lifts under a pointer. */
+  --radius-bubble: 18px;
   --radius-photo: 20px;
   --radius-panel: 24px;
   --radius-card: 28px;

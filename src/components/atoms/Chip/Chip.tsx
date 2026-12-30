@@ -8,7 +8,7 @@ import styles from './Chip.module.css';
 type ChipProps = {
   /**
    * mint: outlined topic on navy. dark: solid navy. blue: soft blue.
-   * white: outlined. mint-on-navy: the same, in mint.
+   * white: outlined. mint-on-navy: mint words on solid navy.
    * soft: pale mint, on white. photo: see-through navy, over a photo.
    * soon, soon-on-dark, soon-on-blue: "Coming soon". live: a mint pill on navy.
    * alert: solid red. alarm: the same said softly, on navy.
@@ -30,7 +30,7 @@ type ChipProps = {
   /** sm: a caption on a picture. */
   size?: 'sm';
   icon?: IconName;
-  /** A still dot, in the colour of the words. */
+  /** A still dot, in the colour of the words. live has its own, but for size sm. */
   dot?: boolean;
   children: ReactNode;
 };

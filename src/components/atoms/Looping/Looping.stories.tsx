@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { LiveDot } from '../LiveDot/LiveDot';
 import { Looping } from './Looping';
 
 const meta = {
@@ -7,7 +6,7 @@ const meta = {
   args: {
     label: 'Example',
     style: { position: 'relative', width: 240, height: 120 },
-    children: <LiveDot />,
+    children: <p className="motion-loop motion-float">Drifting</p>,
   },
 } satisfies Meta<typeof Looping>;
 export default meta;

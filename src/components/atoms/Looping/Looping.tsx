@@ -1,10 +1,10 @@
 'use client';
 
-import { useRef, useState, type ComponentProps } from 'react';
+import { useRef, useState, type ComponentPropsWithoutRef } from 'react';
 import { useInView } from '@/lib/motion/useInView';
 import { PauseButton } from '../PauseButton/PauseButton';
 
-type LoopingProps = ComponentProps<'div'> & {
+type LoopingProps = ComponentPropsWithoutRef<'div'> & {
   /** What moves, e.g. "Map". Names its button. */
   label: string;
   /** Moves the button from the bottom right corner. */

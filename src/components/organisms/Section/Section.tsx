@@ -34,7 +34,13 @@ export function Section({
   const id = useId();
   return (
     <section aria-labelledby={id} className={cx(styles.section, styles[ground], styles[size])}>
-      <div className={cx('site-wrap', styles.top, leadAt === 'below' && styles.narrow)}>
+      <div
+        className={cx(
+          'site-wrap',
+          styles.top,
+          leadAt === 'below' && size !== 'sm' && styles.narrow,
+        )}
+      >
         <SectionHeader
           {...header}
           id={id}
