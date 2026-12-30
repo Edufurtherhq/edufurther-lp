@@ -2,6 +2,8 @@ import type { Mentor } from '@/lib/backend';
 
 /** How many mentor cards a page shows. */
 export const MENTORS_SHOWN = 8;
+/** How far the turn moves each day: as many as the smallest group of faces on a page. */
+const TURN = 4;
 const DAY_MS = 86_400_000;
 const FREE_WITHIN_DAYS = 14;
 
@@ -25,7 +27,7 @@ export function inTurn(listed: readonly Listed[], now = Date.now()): Mentor[] {
     (nextFree === 'unknown' || Date.parse(nextFree) <= until);
   const active = listed.filter(isActive);
   const others = listed.filter((one) => !isActive(one));
-  const first = active.length && (Math.floor(now / DAY_MS) * MENTORS_SHOWN) % active.length;
+  const first = active.length && (Math.floor(now / DAY_MS) * TURN) % active.length;
   return [
     ...active.slice(first),
     ...active.slice(0, first),

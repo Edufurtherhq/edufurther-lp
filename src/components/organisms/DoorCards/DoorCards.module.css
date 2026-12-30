@@ -88,6 +88,11 @@
   margin-top: auto;
 }
 .link {
+  --focus-ring-color: var(--words);
+  --focus-ring-offset: 0;
+  --card-ring-inset: 6px;
+  --card-ring-radius: var(--radius-panel);
+
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -100,21 +105,6 @@
 .link,
 .link:hover {
   color: inherit;
-}
-/* The whole card is the target, and shows the focus. */
-.link::before {
-  content: '';
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-}
-.link:focus-visible {
-  outline: none;
-}
-.link:focus-visible::before {
-  inset: 6px;
-  outline: var(--focus-ring-width) solid var(--words);
-  border-radius: var(--radius-panel);
 }
 @media (hover: hover) {
   .card:hover {

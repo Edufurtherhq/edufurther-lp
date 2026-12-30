@@ -19,37 +19,20 @@
   min-width: 0;
   scroll-snap-align: start;
 }
-.end,
-.end:hover {
-  color: var(--white);
-}
 .end {
   display: grid;
   gap: var(--space-4);
   place-content: center;
+  justify-items: center;
   width: min(300px, 100%);
-  height: 100%;
-  min-height: 200px;
   padding: var(--space-6);
   border-radius: var(--radius-card);
   background: var(--navy-900);
+  color: var(--white);
   font-size: var(--text-h6);
   font-weight: var(--weight-semibold);
   line-height: var(--lh-h6);
   text-align: center;
-}
-.end span {
-  justify-self: center;
-  padding: 10px var(--space-5);
-  border-radius: var(--radius-pill);
-  background: var(--action-primary-on-dark);
-  color: var(--action-primary-on-dark-label);
-  font-size: var(--text-p-md);
-}
-@media (hover: hover) {
-  .end:hover span {
-    background: var(--mint-200);
-  }
 }
 @media (max-width: 640px) {
   .row {

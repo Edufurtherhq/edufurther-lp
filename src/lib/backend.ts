@@ -57,12 +57,7 @@ const number = (v: unknown): number | null =>
 /** Worth asking again later. Any other refusal is an answer: this read is not to be had. */
 const isPassing = (status: number) => status >= 500 || status === 408 || status === 429;
 
-type ReadOptions = {
-  /** The page can do without it: a failure never holds the page back. */
-  optional?: boolean;
-};
-
-async function read(path: string, { optional }: ReadOptions = {}): Promise<unknown> {
+async function read(path: string): Promise<unknown> {
   const api = backend();
   if (!api) return null;
   let failure: string;
@@ -82,8 +77,7 @@ async function read(path: string, { optional }: ReadOptions = {}): Promise<unkno
     failure = String(error);
   }
   // Thrown, it makes Next keep serving the page it has.
-  if (passing && !optional && keepsLastPage())
-    throw new Error(`Backend read failed: ${path}: ${failure}`);
+  if (passing && keepsLastPage()) throw new Error(`Backend read failed: ${path}: ${failure}`);
   console.error(`Backend read failed, left off the page: ${path}: ${failure}`);
   return null;
 }
@@ -213,13 +207,19 @@ function opening(words: string | null): string | null {
   return `${line.slice(0, INTRO_MAX + 1).replace(/\s\S*$/, '')}…`;
 }
 
-/** Only a mentor's own profile has their words, so ask for no more mentors than a page shows. */
-export const readStories = (mentors: readonly Mentor[]): Promise<MentorStory[]> =>
-  Promise.all(
-    mentors.map(async (mentor) => {
-      const profile = await read(`/mentors/${encodeURIComponent(mentor.handle)}`, {
-        optional: true,
-      });
-      return { ...mentor, intro: isRow(profile) ? opening(text(profile.about_me)) : null };
-    }),
+/**
+ * Only a mentor's own profile has their words, so ask for no more mentors than a page shows.
+ * One profile that will not answer shows without them. When half will not, the backend is in
+ * trouble, and the last good page is better than one without anybody's.
+ */
+export async function readStories(mentors: readonly Mentor[]): Promise<MentorStory[]> {
+  const profiles = await Promise.allSettled(
+    mentors.map(({ handle }) => read(`/mentors/${encodeURIComponent(handle)}`)),
   );
+  const failures = profiles.filter((profile) => profile.status === 'rejected');
+  if (failures.length > 0 && failures.length * 2 >= mentors.length) throw failures[0]!.reason;
+  return mentors.map((mentor, i) => {
+    const profile = profiles[i]!.status === 'fulfilled' ? profiles[i]!.value : null;
+    return { ...mentor, intro: isRow(profile) ? opening(text(profile.about_me)) : null };
+  });
+}

@@ -1,5 +1,5 @@
 import { cx } from '@/lib/utils/cx';
-import { Icon } from '../Icon/Icon';
+import { IconButton } from '../IconButton/IconButton';
 import styles from './PauseButton.module.css';
 
 type PauseButtonProps = {
@@ -17,13 +17,11 @@ type PauseButtonProps = {
  */
 export function PauseButton({ label, paused, onToggle, className }: PauseButtonProps) {
   return (
-    <button
-      type="button"
+    <IconButton
+      icon={paused ? 'play_arrow' : 'pause'}
+      label={`${paused ? 'Play' : 'Pause'}: ${label}`}
       className={cx(styles.toggle, paused && styles.paused, className)}
-      aria-label={`${paused ? 'Play' : 'Pause'}: ${label}`}
       onClick={onToggle}
-    >
-      <Icon name={paused ? 'play_arrow' : 'pause'} size={20} />
-    </button>
+    />
   );
 }

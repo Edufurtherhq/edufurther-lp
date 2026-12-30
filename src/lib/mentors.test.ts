@@ -51,12 +51,16 @@ describe('who comes first', () => {
     expect(order(listed, now).at(-1)).toBe('busy');
   });
 
-  it('keeps one order all day, changes it the next, and gives every active mentor a turn', () => {
-    const listed = Array.from({ length: 20 }, (_, i) => one(`m${i}`));
-    const shown = (at: number) => order(listed, at).slice(0, MENTORS_SHOWN);
-    expect(shown(now + DAY / 4)).toEqual(shown(now));
-    expect(shown(now + DAY).filter((m) => shown(now).includes(m))).toEqual([]);
-    const week = Array.from({ length: 5 }, (_, day) => shown(now + day * DAY)).flat();
-    expect(new Set(week).size).toBe(20);
-  });
+  // 8, 16 and 24: a turn as long as the row would never move the first of these.
+  it.each([8, 10, 16, 24])(
+    'with %i active: one order all day, other faces the next, and everyone leads in time',
+    (active) => {
+      const listed = Array.from({ length: active }, (_, i) => one(`m${i}`));
+      const faces = (at: number) => order(listed, at).slice(0, 4);
+      expect(faces(now + DAY / 4)).toEqual(faces(now));
+      expect(faces(now + DAY).filter((m) => faces(now).includes(m))).toEqual([]);
+      const week = Array.from({ length: 7 }, (_, day) => faces(now + day * DAY)).flat();
+      expect(new Set(week).size).toBe(active);
+    },
+  );
 });

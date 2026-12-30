@@ -1,3 +1,4 @@
+import { Button } from '@/components/atoms/Button/Button';
 import { MentorCard } from '@/components/molecules/MentorCard/MentorCard';
 import { cta } from '@/lib/analytics/ctaClicks';
 import type { MentorStory } from '@/lib/backend';
@@ -16,10 +17,16 @@ export function MentorRow({ mentors }: { mentors: readonly MentorStory[] }) {
           <MentorCard variant="story" mentor={mentor} />
         </li>
       ))}
-      <li>
-        <a href={explore()} className={styles.end} {...cta('mentor_row_end', 'explore')}>
-          There are more mentors to meet <span>See all mentors</span>
-        </a>
+      <li className={styles.end}>
+        <p>There are more mentors to meet</p>
+        <Button
+          variant="primary-on-dark"
+          size="pill"
+          href={explore()}
+          {...cta('mentor_row_end', 'explore')}
+        >
+          See all mentors
+        </Button>
       </li>
     </ul>
   );

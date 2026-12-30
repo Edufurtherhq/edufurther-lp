@@ -17,6 +17,7 @@ describe('MentorCard', () => {
     const { rerender } = render(<MentorCard mentor={stories[0]!} variant="story" />);
     const card = screen.getByRole('article');
     expect(card).toHaveTextContent("Master's, Public Health · Alder University");
+    expect(card).toHaveTextContent('United Kingdom');
     expect(card).toHaveTextContent('I moved from Enugu to Leeds');
     expect(card).toHaveTextContent('Alder Global Scholarship 2025');
     expect(card).toHaveTextContent('103 sessions held');

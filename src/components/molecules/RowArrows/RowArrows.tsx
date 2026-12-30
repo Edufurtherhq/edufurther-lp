@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Icon } from '@/components/atoms/Icon/Icon';
+import { IconButton } from '@/components/atoms/IconButton/IconButton';
 import { prefersReducedMotion } from '@/lib/motion/useReducedMotion';
 import { cx } from '@/lib/utils/cx';
 import styles from './RowArrows.module.css';
@@ -50,24 +50,22 @@ export function RowArrows({ rowId, label }: RowArrowsProps) {
   return (
     <div className={styles.arrows}>
       {/* aria-disabled, not disabled: that would drop the keyboard's place at the last card. */}
-      <button
-        type="button"
+      <IconButton
+        icon="arrow_forward"
+        iconSize={22}
+        label={`Previous ${label}`}
         className={cx(styles.arrow, styles.back)}
-        aria-label={`Previous ${label}`}
         aria-disabled={ends.first}
         onClick={() => move(-1)}
-      >
-        <Icon name="arrow_forward" size={22} />
-      </button>
-      <button
-        type="button"
+      />
+      <IconButton
+        icon="arrow_forward"
+        iconSize={22}
+        label={`Next ${label}`}
         className={styles.arrow}
-        aria-label={`Next ${label}`}
         aria-disabled={ends.last}
         onClick={() => move(1)}
-      >
-        <Icon name="arrow_forward" size={22} />
-      </button>
+      />
     </div>
   );
 }

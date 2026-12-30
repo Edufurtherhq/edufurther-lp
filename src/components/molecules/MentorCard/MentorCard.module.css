@@ -7,20 +7,6 @@
 .link:hover {
   color: var(--text-primary);
 }
-.link::after {
-  content: '';
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  border-radius: inherit;
-}
-.link:focus-visible {
-  outline: none;
-}
-.link:focus-visible::after {
-  outline: var(--focus-ring-width) solid var(--focus-ring-color);
-  outline-offset: var(--focus-ring-offset);
-}
 .photo {
   position: relative;
   overflow: hidden;
@@ -45,9 +31,6 @@
     box-shadow var(--duration-slow) var(--ease-standard),
     border-color var(--duration-slow) var(--ease-standard);
 }
-.story .link::after {
-  border-radius: var(--radius-card);
-}
 .story .photo {
   grid-row: 1 / 3;
   min-height: 310px;
@@ -58,10 +41,12 @@
   position: absolute;
   inset: 0;
 }
+/* On the photo. On phones it is a line of the words instead. */
 .place {
   position: absolute;
-  inset: auto 10px 10px;
-  display: flex;
+  bottom: calc(var(--space-3) + 10px);
+  left: calc(var(--space-3) + 10px);
+  max-width: 180px;
 }
 .words {
   display: grid;
@@ -123,6 +108,8 @@
 }
 
 .compact {
+  --card-ring-radius: var(--radius-2xl);
+
   gap: 6px;
 }
 .compact .photo {
@@ -189,7 +176,7 @@
     min-height: 128px;
   }
   .place {
-    display: none;
+    position: static;
   }
   .words {
     align-content: start;

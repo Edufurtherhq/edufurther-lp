@@ -208,10 +208,18 @@ describe('readStories', () => {
     expect((await readStories([amaka]))[0]!.intro).toBeNull();
   });
 
-  it('never holds a live page back: the mentor shows without their words', async () => {
+  it('shows one mentor without their words, but keeps the last page when half are missing', async () => {
     vi.stubEnv('NODE_ENV', 'production');
-    answer({}, 502);
-    expect(await readStories([amaka])).toEqual([{ ...amaka, intro: null }]);
+    const said = () => new Response(JSON.stringify({ about_me: 'Hello.' }));
+    const down = () => new Response('', { status: 502 });
+    const intros = async () => (await readStories([amaka, amaka, amaka])).map((m) => m.intro);
+    fetchMock.mockResolvedValueOnce(said()).mockResolvedValueOnce(down());
+    fetchMock.mockResolvedValueOnce(said());
+    expect(await intros()).toEqual(['Hello.', null, 'Hello.']);
+    fetchMock.mockResolvedValueOnce(said()).mockResolvedValueOnce(down());
+    fetchMock.mockResolvedValueOnce(down());
+    await expect(intros()).rejects.toThrow('Backend read failed: /mentors/amaka-example');
+    expect(await readStories([])).toEqual([]);
   });
 });
 

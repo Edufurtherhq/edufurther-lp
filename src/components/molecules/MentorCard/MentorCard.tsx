@@ -35,7 +35,7 @@ export function MentorCard({ mentor, variant }: MentorCardProps) {
     <h3 className={styles.name}>
       <a
         href={mentorProfile(mentor.handle)}
-        className={styles.link}
+        className={cx('card-link', styles.link)}
         {...cta('mentor_card', 'profile')}
       >
         {mentor.name}
@@ -52,13 +52,6 @@ export function MentorCard({ mentor, variant }: MentorCardProps) {
           sizes={SIZES[variant]}
           className={styles.portrait}
         />
-        {variant === 'story' && country && (
-          <span className={styles.place}>
-            <Chip tone="photo" icon="location_on">
-              {country}
-            </Chip>
-          </span>
-        )}
       </div>
       {variant === 'story' ? (
         <>
@@ -69,6 +62,13 @@ export function MentorCard({ mentor, variant }: MentorCardProps) {
                 {study}
                 {study && school && ' · '}
                 {school && <b>{school}</b>}
+              </p>
+            )}
+            {country && (
+              <p className={styles.place}>
+                <Chip tone="photo" icon="location_on">
+                  {country}
+                </Chip>
               </p>
             )}
           </div>

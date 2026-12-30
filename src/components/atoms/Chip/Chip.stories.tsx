@@ -11,6 +11,7 @@ export const Blue: Story = {};
 export const Dark: Story = { args: { tone: 'dark' } };
 export const MintOnNavy: Story = { args: { tone: 'mint-on-navy' } };
 export const WithIcon: Story = { args: { icon: 'school' } };
+export const Quiet: Story = { args: { tone: 'quiet', children: '+2 more' } };
 export const Soft: Story = { args: { tone: 'soft', icon: 'forum' } };
 export const Photo: Story = { args: { tone: 'photo', icon: 'location_on', children: 'Ireland' } };
 export const Alert: Story = { args: { tone: 'alert', dot: true, children: 'Free intro call' } };
