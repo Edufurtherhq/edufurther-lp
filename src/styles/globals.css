@@ -89,18 +89,21 @@ textarea::placeholder {
   padding-bottom: var(--space-16);
 }
 
-/* Cards side by side: three then one, or four then two. :where, so a component's own
+/* Side by side: two or three then one, or four then two. :where, so a component's own
    rule wins whichever stylesheet loads first. */
-:where(.cols-3, .cols-4) {
+:where(.cols-2, .cols-3, .cols-4) {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-6);
+}
+:where(.cols-2) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 :where(.cols-4) {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 @media (max-width: 1000px) {
-  :where(.cols-3) {
+  :where(.cols-2, .cols-3) {
     grid-template-columns: minmax(0, 1fr);
   }
   :where(.cols-4) {

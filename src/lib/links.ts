@@ -31,11 +31,6 @@ export function explore({ q, country }: { q?: string; country?: string } = {}): 
 }
 export const partnerForm = (): string => `${PATHS.partner}#form`;
 
-/** Whose questions a page's FAQ link opens. Only Mentees and Mentors have their own. */
-export const faqPage = (from: PageKey): Role => (from === 'mentor' ? 'mentor' : 'mentee');
-export const faq = (from: PageKey): string =>
-  faqPage(from) === from ? '#faq' : `${PATHS[faqPage(from)]}#faq`;
-
 /**
  * An address that is not EduFurther's: it opens in a new tab. The app is ours, and stays in
  * this one (owner, 30 Dec 2026).

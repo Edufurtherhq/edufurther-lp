@@ -27,18 +27,17 @@ describe('Footer', () => {
     expect(link).not.toHaveAttribute('target');
   });
 
-  it('has no FAQ link while the page with the answers is still to come', () => {
-    render(<Footer active="home" />);
-    expect(screen.queryByRole('link', { name: 'FAQ' })).toBeNull();
-  });
-
-  it('opens the FAQ of the page you are on', () => {
+  it('opens the FAQ of the page you are on, or the general one', () => {
     PAGES.mentee.soon = false;
-    PAGES.mentor.soon = false;
-    const { rerender } = render(<Footer active="mentor" />);
-    expect(screen.getByRole('link', { name: 'FAQ' })).toHaveAttribute('href', '#faq');
-    rerender(<Footer active="partner" />);
-    expect(screen.getByRole('link', { name: 'FAQ' })).toHaveAttribute('href', '/mentees#faq');
+    PAGES.mentor.soon = true;
+    const hrefs = (['home', 'mentee', 'mentor', 'partner'] as const).map((page) => {
+      const { unmount } = render(<Footer active={page} />);
+      const href = screen.getByRole('link', { name: 'FAQ' }).getAttribute('href');
+      unmount();
+      return href;
+    });
+    // Mentors has questions of its own, but its page is still to come.
+    expect(hrefs).toEqual(['/#faq', '/mentees#faq', '/#faq', '/#faq']);
   });
 
   it('has the log-in the nav drops on phones', () => {
