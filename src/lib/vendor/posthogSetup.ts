@@ -1,11 +1,11 @@
 import type { CaptureResult, PostHog, PostHogConfig } from 'posthog-js/dist/module.slim';
 import { readCampaign } from '@/lib/campaign';
-import { pageAt } from '@/lib/links';
+import { isSitePath } from '@/lib/links';
 import type { VendorAnalytics } from './analytics';
 
 /** Our own pages by path, anything else by site only. Never a query or a fragment. */
 export function scrubUrl(value: string): string {
-  if (value.startsWith('/')) return pageAt(value) ? value : '/(other)';
+  if (value.startsWith('/')) return isSitePath(value) ? value : '/(other)';
   if (!URL.canParse(value)) return value;
   const { origin, pathname } = new URL(value);
   return origin === window.location.origin ? origin + scrubUrl(pathname) : origin;

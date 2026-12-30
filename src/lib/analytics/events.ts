@@ -11,7 +11,7 @@ export type AnalyticsEvents = {
     page: PageKey;
     /** A stable id, such as hero_find_mentor. */
     cta: string;
-    target: 'signup_mentee' | 'signup_mentor' | 'explore' | 'page' | 'profile';
+    target: 'signup_mentee' | 'signup_mentor' | 'explore' | 'page' | 'profile' | 'email';
   };
   search_started: { page: PageKey; has_query: boolean; country: string | null };
   free_tool_clicked: { tool: string };

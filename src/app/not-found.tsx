@@ -1,8 +1,10 @@
 import { Button } from '@/components/atoms/Button/Button';
 import { MessagePage } from '@/components/templates/MessagePage/MessagePage';
+import { SOON } from '@/content/soon';
 import { explore, pagePath } from '@/lib/links';
+import { fullTitle } from '@/lib/seo/pageMetadata';
 
-export const metadata = { title: 'Page not found · EduFurther' };
+export const metadata = { title: fullTitle('Page not found') };
 
 export default function NotFound() {
   return (
@@ -13,7 +15,7 @@ export default function NotFound() {
     >
       <Button href={pagePath('home')}>Go to Home</Button>
       <Button variant="secondary-outlined" href={explore()}>
-        Browse mentors
+        {SOON.mentee.action}
       </Button>
     </MessagePage>
   );

@@ -55,6 +55,10 @@ export const SOCIAL = [
   { label: 'X', href: 'https://x.com/EduFurther' },
 ] as const;
 
+/** An address of this site: one of the four pages, or a legal one. */
+export const isSitePath = (path: string): boolean =>
+  pageAt(path) !== undefined || LEGAL.some(({ href }) => href === path);
+
 /** The app links to both at edufurther.org, so these addresses never change. */
 export const PRIVACY = '/privacy';
 export const TERMS = '/terms';

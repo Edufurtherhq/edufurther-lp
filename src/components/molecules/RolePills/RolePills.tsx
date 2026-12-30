@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { track } from '@/lib/analytics/events';
-import { pagePath, ROLES, type PageKey, type Role } from '@/lib/links';
+import { pageAt, pagePath, ROLES, type PageKey, type Role } from '@/lib/links';
 import { rememberRole } from '@/lib/rememberedRole';
 import { cx } from '@/lib/utils/cx';
 import styles from './RolePills.module.css';
@@ -21,7 +21,9 @@ type RolePillsProps = {
 export function RolePills({ label, active, tone = 'light', className }: RolePillsProps) {
   const choose = (role: Role) => {
     rememberRole(role);
-    if (role !== active) track('audience_switched', { from: active, to: role });
+    // Counted from the four pages only: a legal page shows Home's nav, but is not Home.
+    const from = pageAt(window.location.pathname);
+    if (from && role !== from) track('audience_switched', { from, to: role });
   };
   return (
     <nav aria-label={label} className={cx(styles.nav, styles[tone], className)}>

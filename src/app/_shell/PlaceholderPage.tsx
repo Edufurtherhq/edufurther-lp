@@ -8,7 +8,7 @@ import { explore, signup, support, type Role } from '@/lib/links';
 const NEXT = {
   mentee: { href: explore(), target: 'explore' },
   mentor: { href: signup('mentor'), target: 'signup_mentor' },
-  partner: { href: support(), target: 'page' },
+  partner: { href: support(), target: 'email' },
 } as const;
 
 /** Holds each address until its page ships (PRs L6 to L8). */
