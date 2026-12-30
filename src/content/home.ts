@@ -92,9 +92,12 @@ export const HOME_STATS: readonly StatItem[] = [
   STATS.rating,
 ];
 
+/** On every way to the app's list of mentors. */
+export const FIND_YOUR_MENTOR = 'Find your mentor';
+
 export const HOME_SEARCH: SearchFormProps = {
   label: 'School, programme or topic',
   placeholder: 'Search by school, programme or area of guidance',
   countryLabel: 'Preferred study destination',
-  cta: 'Find your mentor',
+  cta: FIND_YOUR_MENTOR,
 };

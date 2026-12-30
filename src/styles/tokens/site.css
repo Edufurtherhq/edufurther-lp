@@ -78,6 +78,8 @@
   --radius-panel: 24px;
   --radius-card: 28px;
   --radius-end: 32px;
+  /* Past its place and back. */
+  --ease-spring: cubic-bezier(0.2, 1.5, 0.4, 1);
   --shadow-lift: 0 24px 48px rgba(16, 25, 40, 0.12);
   --shadow-map: 0 30px 70px rgba(0, 60, 160, 0.12);
   --shadow-bubble: 0 18px 40px rgba(16, 25, 40, 0.14);

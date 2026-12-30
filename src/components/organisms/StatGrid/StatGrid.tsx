@@ -1,11 +1,12 @@
 import { StatTile, type StatTileProps } from '@/components/molecules/StatTile/StatTile';
 import { atLeast, MINIMUMS, statFigure, type SiteStats, type StatKey } from '@/lib/format';
 import { cx } from '@/lib/utils/cx';
+import { Section, type SectionProps } from '../Section/Section';
 import styles from './StatGrid.module.css';
 
 export type StatItem = { key: StatKey; label: string; source?: string };
 
-type StatGridProps = {
+type StatGridProps = Pick<SectionProps, 'title' | 'titleWidth' | 'ground' | 'size'> & {
   stats: SiteStats | null;
   items: readonly StatItem[];
   variant?: StatTileProps['variant'];
@@ -13,8 +14,7 @@ type StatGridProps = {
 
 const STAGGER_SECONDS = 0.12;
 
-/** The numbers worth showing. A section with none of them has nothing to say, and hides too. */
-export const shownStats = (stats: SiteStats | null, items: readonly StatItem[]) =>
+const shownStats = (stats: SiteStats | null, items: readonly StatItem[]) =>
   atLeast(
     MINIMUMS.tiles,
     items.flatMap((item) => {
@@ -23,21 +23,24 @@ export const shownStats = (stats: SiteStats | null, items: readonly StatItem[]) 
     }),
   );
 
-export function StatGrid({ stats, items, variant }: StatGridProps) {
+/** The numbers worth showing, under a title. With none of them it has nothing to say, and hides. */
+export function StatGrid({ stats, items, variant, ...section }: StatGridProps) {
   const tiles = shownStats(stats, items);
   if (tiles.length === 0) return null;
   return (
-    <ul className={cx('cols-4', styles.grid)} data-count={tiles.length}>
-      {tiles.map(({ key, ...tile }, i) => (
-        <li key={key}>
-          <StatTile
-            {...tile}
-            variant={variant}
-            star={key === 'averageRating'}
-            delay={i * STAGGER_SECONDS}
-          />
-        </li>
-      ))}
-    </ul>
+    <Section {...section}>
+      <ul className={cx('cols-4', styles.grid)} data-count={tiles.length}>
+        {tiles.map(({ key, ...tile }, i) => (
+          <li key={key}>
+            <StatTile
+              {...tile}
+              variant={variant}
+              star={key === 'averageRating'}
+              delay={i * STAGGER_SECONDS}
+            />
+          </li>
+        ))}
+      </ul>
+    </Section>
   );
 }

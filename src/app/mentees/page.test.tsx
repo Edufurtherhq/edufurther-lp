@@ -46,6 +46,13 @@ describe('Mentees', () => {
     expect(screen.getByText(/^450\+ sessions held/)).toBeInTheDocument();
   });
 
+  it('offers to book now only the mentors with a free time', async () => {
+    vi.mocked(readMentors).mockResolvedValue([{ ...mentors[1]!, nextFree: null }, mentors[0]!]);
+    render(await MenteesPage());
+    const [asked] = vi.mocked(readStories).mock.lastCall!;
+    expect(asked.map(({ handle }) => handle)).toEqual([mentors[0]!.handle]);
+  });
+
   it('hides what could not be read, title and all', async () => {
     await show(false);
     expect(titles()).not.toContain('Mentors you can book now');

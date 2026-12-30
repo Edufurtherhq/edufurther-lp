@@ -7,14 +7,13 @@ import { HomeHero } from '@/components/organisms/HomeHero/HomeHero';
 import { MentorRow } from '@/components/organisms/MentorRow/MentorRow';
 import { ReviewMarquee } from '@/components/organisms/ReviewMarquee/ReviewMarquee';
 import { Section } from '@/components/organisms/Section/Section';
-import { shownStats, StatGrid } from '@/components/organisms/StatGrid/StatGrid';
+import { StatGrid } from '@/components/organisms/StatGrid/StatGrid';
 import { StoryChapters } from '@/components/organisms/StoryChapters/StoryChapters';
 import { ToolCards } from '@/components/organisms/ToolCards/ToolCards';
 import { UniversityStrip } from '@/components/organisms/UniversityStrip/UniversityStrip';
 import { SiteLayout } from '@/components/templates/SiteLayout/SiteLayout';
 import { FAQS } from '@/content/faq';
 import { DOORS, HOME_SEARCH, HOME_STATS, WAY_IN } from '@/content/home';
-import { TOOLS } from '@/content/tools';
 import { cta } from '@/lib/analytics/ctaClicks';
 import { readMentors, readReviews, readSchools, readStats, readStories } from '@/lib/backend';
 import { figureText, statFigure } from '@/lib/format';
@@ -65,16 +64,14 @@ export default async function HomePage() {
       >
         <DoorCards doors={doors} />
       </Section>
-      {shownStats(stats, HOME_STATS).length > 0 && (
-        <Section
-          ground="action"
-          size="md"
-          titleWidth={16}
-          title={['A growing community with', { text: 'big conversations.', tone: 'mint' }]}
-        >
-          <StatGrid stats={stats} items={HOME_STATS} />
-        </Section>
-      )}
+      <StatGrid
+        ground="action"
+        size="md"
+        titleWidth={16}
+        title={['A growing community with', { text: 'big conversations.', tone: 'mint' }]}
+        stats={stats}
+        items={HOME_STATS}
+      />
       <MentorRow
         mentors={stories}
         eyebrow="The community"
@@ -93,24 +90,18 @@ export default async function HomePage() {
       />
       <UniversityStrip heading="Our mentors study and work at" schools={schools} />
       <ReviewMarquee reviews={reviews} />
-      <ToolCards
-        tools={TOOLS}
-        lead="Sometimes you need a conversation. Sometimes you need the right resource to get started."
-      />
+      <ToolCards lead="Sometimes you need a conversation. Sometimes you need the right resource to get started." />
       <Faq page="home" {...FAQS.home} />
-      <div className="site-wrap site-end">
-        <EndCtaMap
-          title={['Your story starts with', { text: 'one conversation.', tone: 'mint' }]}
-          lead="Find someone who’s been there. Ask the questions. Take your next step."
-          people={toFaces(mentors)}
-          search={HOME_SEARCH}
-        >
-          Studied abroad?{' '}
-          <Link href={pagePath('mentor')} {...cta('end_become_mentor', 'page')}>
-            {WAY_IN.mentor}
-          </Link>
-        </EndCtaMap>
-      </div>
+      <EndCtaMap
+        title={['Your story starts with', { text: 'one conversation.', tone: 'mint' }]}
+        people={toFaces(mentors)}
+        search={HOME_SEARCH}
+      >
+        Studied abroad?{' '}
+        <Link href={pagePath('mentor')} {...cta('end_become_mentor', 'page')}>
+          {WAY_IN.mentor}
+        </Link>
+      </EndCtaMap>
     </SiteLayout>
   );
 }

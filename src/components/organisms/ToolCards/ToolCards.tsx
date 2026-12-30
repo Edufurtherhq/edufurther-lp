@@ -1,7 +1,7 @@
 import { Chip } from '@/components/atoms/Chip/Chip';
 import { Icon } from '@/components/atoms/Icon/Icon';
 import { SmartLink } from '@/components/atoms/SmartLink/SmartLink';
-import { COMING_SOON, type Tool } from '@/content/tools';
+import { COMING_SOON, TOOLS, type Tool } from '@/content/tools';
 import { freeTool } from '@/lib/analytics/ctaClicks';
 import { cx } from '@/lib/utils/cx';
 import { Section } from '../Section/Section';
@@ -38,7 +38,7 @@ function ToolCard({ name, body, icon, tone, href, go = 'Try it free' }: Tool) {
 }
 
 /** Our free tools, for someone not ready to book. */
-export function ToolCards({ tools, lead }: { tools: readonly Tool[]; lead: string }) {
+export function ToolCards({ tools = TOOLS, lead }: { tools?: readonly Tool[]; lead: string }) {
   return (
     <Section size="sm" eyebrow="Free resources" title="Not ready to book? Start here." lead={lead}>
       <ul className="cols-3">

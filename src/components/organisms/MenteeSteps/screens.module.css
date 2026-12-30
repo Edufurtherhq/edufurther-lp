@@ -171,13 +171,8 @@
   font-weight: var(--weight-bold);
 }
 .tick {
-  display: grid;
-  place-items: center;
-  width: var(--space-7);
-  height: var(--space-7);
-  border-radius: var(--radius-full);
-  background: var(--surface-accent-subtle);
-  color: var(--green-700);
+  --tile-ground: var(--surface-accent-subtle);
+  --tile-ink: var(--green-700);
 }
 
 .call {

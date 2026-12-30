@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import { FIND_YOUR_MENTOR } from '@/content/home';
 import { SearchForm } from './SearchForm';
 
 const meta = {
@@ -7,7 +8,7 @@ const meta = {
     label: 'School, programme or topic',
     placeholder: 'Search by school, programme or area of guidance',
     countryLabel: 'Preferred study destination',
-    cta: 'Find your mentor',
+    cta: FIND_YOUR_MENTOR,
   },
 } satisfies Meta<typeof SearchForm>;
 export default meta;

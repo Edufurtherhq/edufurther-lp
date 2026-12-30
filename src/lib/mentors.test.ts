@@ -29,7 +29,9 @@ describe('who comes first', () => {
   const now = Date.parse('2026-12-30T12:00:00Z');
   const inDays = (days: number) => new Date(now + days * DAY).toISOString();
   const one = (handle: string, nextFree: string | null = inDays(2), photo = amaka.photo) => ({
-    mentor: { ...amaka, handle, photo },
+    ...amaka,
+    handle,
+    photo,
     nextFree,
   });
   const order = (...args: Parameters<typeof inTurn>) => inTurn(...args).map((m) => m.handle);

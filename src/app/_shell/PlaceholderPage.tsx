@@ -2,18 +2,17 @@ import { Button } from '@/components/atoms/Button/Button';
 import { MessagePage } from '@/components/templates/MessagePage/MessagePage';
 import { EMAILS } from '@/content/emails';
 import { PAGES } from '@/content/pages';
-import { SOON } from '@/content/soon';
+import { SOON, type SoonPage } from '@/content/soon';
 import { cta } from '@/lib/analytics/ctaClicks';
-import { explore, signup, support, type Role } from '@/lib/links';
+import { signup, support } from '@/lib/links';
 
 const NEXT = {
-  mentee: { href: explore(), target: 'explore' },
   mentor: { href: signup('mentor'), target: 'signup_mentor' },
   partner: { href: support(EMAILS.partner), target: 'email' },
 } as const;
 
-/** Holds each address until its page ships (PRs L6 to L8). */
-export function PlaceholderPage({ page }: { page: Role }) {
+/** Holds each address until its page ships (PRs L8 and L9). */
+export function PlaceholderPage({ page }: { page: SoonPage }) {
   const { lead, action } = SOON[page];
   const { href, target } = NEXT[page];
   return (

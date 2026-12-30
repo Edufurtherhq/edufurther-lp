@@ -1,0 +1,13 @@
+.tile {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--tile-size);
+  height: var(--tile-size);
+  border-radius: var(--tile-radius, var(--radius-lg));
+  background: var(--tile-ground, var(--surface-muted));
+  color: var(--tile-ink, var(--text-secondary));
+}
+.round {
+  border-radius: var(--radius-full);
+}

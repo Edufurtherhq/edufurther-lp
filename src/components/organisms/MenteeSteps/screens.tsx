@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { Avatar } from '@/components/atoms/Avatar/Avatar';
 import { Icon } from '@/components/atoms/Icon/Icon';
+import { IconTile } from '@/components/atoms/IconTile/IconTile';
 import { Logo } from '@/components/atoms/Logo/Logo';
 import { Portrait } from '@/components/atoms/Portrait/Portrait';
 import { Rating } from '@/components/molecules/Rating/Rating';
@@ -142,7 +143,7 @@ export const BookScreen = ({ guide }: { guide: Guide }) => (
       Book for {CHOSEN.time}, {CHOSEN.day}
     </span>
     <span className={cx('motion-loop motion-rise', styles.toast)} style={motionDelay(4.6)}>
-      <Icon name="check" size={18} className={styles.tick} />
+      <IconTile name="check" size={28} iconSize={18} round className={styles.tick} />
       Session booked. Reminder set.
     </span>
   </div>

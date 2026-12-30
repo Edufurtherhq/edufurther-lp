@@ -11,3 +11,6 @@ export const STATS = {
 
 /** Beside the faces in a hero, while the numbers are too small to show. */
 export const PROOF_IN_WORDS = 'Mentors who’ve navigated the journey';
+
+/** What it costs to start, under a hero's buttons. */
+export const FREE_TO_START = 'Free to sign up. Your first session is free.';

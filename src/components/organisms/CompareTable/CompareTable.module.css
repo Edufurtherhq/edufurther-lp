@@ -3,6 +3,8 @@
   gap: clamp(var(--space-10), 5vw, var(--space-16));
 }
 .frame {
+  --us-width: 27%;
+
   position: relative;
 }
 /* The blue behind the last column, one piece from its head to its foot. */
@@ -10,7 +12,7 @@
   content: '';
   position: absolute;
   inset: 0 0 0 auto;
-  width: 27%;
+  width: var(--us-width);
   border-radius: var(--radius-card);
   background: linear-gradient(var(--action-primary), var(--blue-600));
   box-shadow:
@@ -33,7 +35,7 @@
   width: 26%;
 }
 .last {
-  width: 27%;
+  width: var(--us-width);
 }
 .cell {
   --arrive-from: 18px;
@@ -56,6 +58,8 @@
   font-weight: var(--weight-bold);
 }
 .other {
+  --tile-ink: currentcolor;
+
   color: var(--text-tertiary);
 }
 .cell.us {
@@ -66,33 +70,11 @@
 .from {
   display: none;
 }
-.sign,
-.dash,
 .tick {
-  display: grid;
-  flex: none;
-  place-items: center;
-}
-.sign {
-  width: 34px;
-  height: 34px;
-  border-radius: var(--radius-lg);
-  background: var(--surface-muted);
-  color: var(--text-secondary);
-}
-.dash {
-  width: var(--space-6);
-  height: var(--space-6);
-  border-radius: var(--radius-full);
-  background: var(--surface-muted);
-}
-.tick {
-  width: 26px;
-  height: 26px;
-  border-radius: var(--radius-full);
-  background: var(--mint-400);
-  color: var(--navy-900);
-  transition: scale var(--duration-slow) cubic-bezier(0.2, 1.5, 0.4, 1);
+  --tile-ground: var(--mint-400);
+  --tile-ink: var(--navy-900);
+
+  transition: scale var(--duration-slow) var(--ease-spring);
 }
 @media (hover: hover) {
   .row:hover .cell:not(.us) {
@@ -159,8 +141,10 @@
     flex: none;
     width: 60px;
     font-size: var(--text-message-meta);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+  }
+  /* The blue says it to the eye. */
+  .us .from {
+    display: contents;
   }
 }
 @media (max-width: 640px) {

@@ -7,11 +7,11 @@ import { ProofPill } from '@/components/molecules/ProofPill/ProofPill';
 import { RouteMap } from '@/components/molecules/RouteMap/RouteMap';
 import { SectionHeader } from '@/components/molecules/SectionHeader/SectionHeader';
 import { WAY_IN } from '@/content/home';
-import { PROOF_IN_WORDS, STATS } from '@/content/stats';
-import { TALKS } from '@/content/talks';
+import { FREE_TO_START, PROOF_IN_WORDS, STATS } from '@/content/stats';
+import { MAP_ORIGIN, TALKS } from '@/content/talks';
 import { cta } from '@/lib/analytics/ctaClicks';
 import type { Mentor } from '@/lib/backend';
-import { figureText, statFigure, type SiteStats } from '@/lib/format';
+import { figureText, statFigure, statText, type SiteStats } from '@/lib/format';
 import { pagePath } from '@/lib/links';
 import { toFaces, toTravellers } from '@/lib/mentors';
 import { motionDelay } from '@/lib/motion/delay';
@@ -26,10 +26,9 @@ type HomeHeroProps = {
 
 /** What the faces stand for: our numbers, or plain words while they are too small to show. */
 function proof(stats: SiteStats | null) {
-  const members = statFigure(stats, STATS.members.key);
   const rating = statFigure(stats, STATS.rating.key);
   const said = [
-    members && `${figureText(members)} ${STATS.members.label}`,
+    statText(stats, STATS.members),
     rating && `${figureText(rating)}/5 ${STATS.rating.label}`,
   ].filter(Boolean);
   return said.join(' · ') || PROOF_IN_WORDS;
@@ -70,11 +69,11 @@ export function HomeHero({ stats, mentors }: HomeHeroProps) {
             </Button>
           </div>
           <div className="motion-rise" style={motionDelay(1.05)}>
-            <CheckLine>Free to sign up. Your first session is free.</CheckLine>
+            <CheckLine>{FREE_TO_START}</CheckLine>
           </div>
         </div>
         <div className={cx('motion-rise', styles.map)} style={motionDelay(0.3)}>
-          <RouteMap people={toTravellers(mentors)} origin="Amaka, in Lagos">
+          <RouteMap people={toTravellers(mentors)} origin={MAP_ORIGIN}>
             {/* A scene, not real people. */}
             <div aria-hidden="true">
               <div className={cx('motion-loop motion-float', styles.bubble, styles.asks)}>

@@ -61,6 +61,12 @@ export const DEMO_MENTORS = [
   { handle: 'joan-francis', name: 'Joan Francis', initials: 'JF' },
 ] as const;
 
+/** Where students look now. On phones each answer is labelled with the short name. */
+export const COMPARED_WITH = [
+  { key: 'google', name: 'Google', short: 'Google', icon: 'search' },
+  { key: 'groups', name: 'WhatsApp / Telegram', short: 'Groups', icon: 'groups' },
+] as const;
+
 /** The same five moments, three ways. `us` is the last column. */
 export const COMPARED = [
   {

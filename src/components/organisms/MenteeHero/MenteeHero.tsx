@@ -1,12 +1,12 @@
 import { useId } from 'react';
-import { Star } from '@/components/atoms/Star/Star';
 import { CheckLine } from '@/components/molecules/CheckLine/CheckLine';
 import { ProofPill } from '@/components/molecules/ProofPill/ProofPill';
+import { Rating } from '@/components/molecules/Rating/Rating';
 import { SectionHeader } from '@/components/molecules/SectionHeader/SectionHeader';
 import { MENTEE_SEARCH } from '@/content/mentees';
-import { PROOF_IN_WORDS, STATS } from '@/content/stats';
+import { FREE_TO_START, PROOF_IN_WORDS, STATS } from '@/content/stats';
 import type { Mentor } from '@/lib/backend';
-import { figureText, statFigure, type SiteStats } from '@/lib/format';
+import { statFigure, statText, type SiteStats } from '@/lib/format';
 import { toFaces } from '@/lib/mentors';
 import { motionDelay, typedBy } from '@/lib/motion/delay';
 import { cx } from '@/lib/utils/cx';
@@ -21,16 +21,15 @@ const TYPED = typedBy(TITLE.join(' '));
 
 /** Our numbers, or plain words while they are too small to show. */
 function Proof({ stats }: { stats: SiteStats | null }) {
-  const sessions = statFigure(stats, STATS.sessions.key);
+  const sessions = statText(stats, STATS.sessions);
   const rating = statFigure(stats, STATS.rating.key);
   if (!sessions && !rating) return PROOF_IN_WORDS;
   return (
     <>
-      {sessions && `${figureText(sessions)} ${STATS.sessions.label}${rating ? ' ·' : ''}`}
+      {sessions && (rating ? `${sessions} ·` : sessions)}
       {rating && (
         <span className={styles.rated}>
-          {sessions ? 'rated' : 'Rated'} {figureText(rating)}
-          <Star /> by mentees
+          <Rating value={rating.value} said={sessions ? 'rated' : 'Rated'} /> by mentees
         </span>
       )}
     </>
@@ -62,7 +61,7 @@ export function MenteeHero({ stats, mentors }: MenteeHeroProps) {
           <SearchForm {...MENTEE_SEARCH} />
         </div>
         <div className="motion-rise" style={motionDelay(TYPED + 0.4)}>
-          <CheckLine>Free to sign up. Your first session is free.</CheckLine>
+          <CheckLine>{FREE_TO_START}</CheckLine>
         </div>
       </div>
     </section>

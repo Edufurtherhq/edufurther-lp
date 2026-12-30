@@ -126,6 +126,7 @@ describe('readMentors', () => {
         rating: 4.8,
         reviews: 3,
         sessions: 9,
+        nextFree: null,
       },
     ]);
   });

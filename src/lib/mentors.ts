@@ -7,11 +7,10 @@ const TURN = 4;
 const DAY_MS = 86_400_000;
 const FREE_WITHIN_DAYS = 14;
 
-/**
- * A listed mentor, and when they can next be booked. Null: nothing free. 'unknown': the backend
- * is still working it out, as it does for a few minutes after each booking.
- */
-export type Listed = { mentor: Mentor; nextFree: string | null };
+/** Can be booked in the next two weeks, or was just booked and is still being worked out. */
+export const isFreeSoon = ({ nextFree }: Pick<Mentor, 'nextFree'>, now = Date.now()) =>
+  nextFree !== null &&
+  (nextFree === 'unknown' || Date.parse(nextFree) <= now + FREE_WITHIN_DAYS * DAY_MS);
 
 /**
  * Who comes first (owner, 30 Dec 2026): mentors with a photo and a free time in the next two
@@ -19,21 +18,17 @@ export type Listed = { mentor: Mentor; nextFree: string | null };
  * leaves them. One just booked keeps their place. Then the others with a photo, then those
  * without one, each in the order given.
  */
-export function inTurn(listed: readonly Listed[], now = Date.now()): Mentor[] {
-  const until = now + FREE_WITHIN_DAYS * DAY_MS;
-  const isActive = ({ mentor, nextFree }: Listed) =>
-    mentor.photo !== null &&
-    nextFree !== null &&
-    (nextFree === 'unknown' || Date.parse(nextFree) <= until);
+export function inTurn(listed: readonly Mentor[], now = Date.now()): Mentor[] {
+  const isActive = (mentor: Mentor) => mentor.photo !== null && isFreeSoon(mentor, now);
   const active = listed.filter(isActive);
   const others = listed.filter((one) => !isActive(one));
   const first = active.length && (Math.floor(now / DAY_MS) * TURN) % active.length;
   return [
     ...active.slice(first),
     ...active.slice(0, first),
-    ...others.filter(({ mentor }) => mentor.photo),
-    ...others.filter(({ mentor }) => !mentor.photo),
-  ].map(({ mentor }) => mentor);
+    ...others.filter(({ photo }) => photo),
+    ...others.filter(({ photo }) => !photo),
+  ];
 }
 
 /**

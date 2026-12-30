@@ -1,4 +1,5 @@
 import { RouteMap } from '@/components/molecules/RouteMap/RouteMap';
+import { MAP_ORIGIN } from '@/content/talks';
 import type { Mentor } from '@/lib/backend';
 import { toTravellers } from '@/lib/mentors';
 import { cx } from '@/lib/utils/cx';
@@ -23,7 +24,7 @@ export function MeetGlobe({ mentors }: { mentors: readonly Mentor[] }) {
           support for where you are and where you want to go.
         </p>
         <div className={styles.globe}>
-          <RouteMap tone="globe" people={toTravellers(mentors)} origin="Amaka, in Lagos" />
+          <RouteMap tone="globe" people={toTravellers(mentors)} origin={MAP_ORIGIN} />
         </div>
       </div>
     </Section>

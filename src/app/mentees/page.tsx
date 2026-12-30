@@ -6,36 +6,33 @@ import { MenteeHero } from '@/components/organisms/MenteeHero/MenteeHero';
 import { MenteeSteps } from '@/components/organisms/MenteeSteps/MenteeSteps';
 import { MentorRow } from '@/components/organisms/MentorRow/MentorRow';
 import { ReviewMarquee } from '@/components/organisms/ReviewMarquee/ReviewMarquee';
-import { Section } from '@/components/organisms/Section/Section';
-import { shownStats, StatGrid } from '@/components/organisms/StatGrid/StatGrid';
+import { StatGrid } from '@/components/organisms/StatGrid/StatGrid';
 import { ToolCards } from '@/components/organisms/ToolCards/ToolCards';
 import { SiteLayout } from '@/components/templates/SiteLayout/SiteLayout';
 import { FAQS } from '@/content/faq';
+import { FIND_YOUR_MENTOR } from '@/content/home';
 import { MENTEE_SEARCH, MENTEE_STATS } from '@/content/mentees';
-import { TOOLS } from '@/content/tools';
 import { readMentors, readReviews, readStats, readStories } from '@/lib/backend';
-import { shownMentors, toFaces } from '@/lib/mentors';
+import { isFreeSoon, shownMentors, toFaces } from '@/lib/mentors';
 import { pageMetadata } from '@/lib/seo/pageMetadata';
 
 export const metadata = pageMetadata('mentee');
 
 export default async function MenteesPage() {
   const [stats, mentors, reviews] = await Promise.all([readStats(), readMentors(), readReviews()]);
-  const stories = await readStories(shownMentors(mentors));
+  const stories = await readStories(shownMentors(mentors.filter((mentor) => isFreeSoon(mentor))));
   return (
     <SiteLayout active="mentee">
       <MenteeHero stats={stats} mentors={mentors} />
       <MeetGlobe mentors={mentors} />
-      {shownStats(stats, MENTEE_STATS).length > 0 && (
-        <Section
-          ground="fade"
-          size="sm"
-          titleWidth={20}
-          title="A growing community with big conversations."
-        >
-          <StatGrid stats={stats} items={MENTEE_STATS} />
-        </Section>
-      )}
+      <StatGrid
+        ground="fade"
+        size="sm"
+        titleWidth={20}
+        title="A growing community with big conversations."
+        stats={stats}
+        items={MENTEE_STATS}
+      />
       <MentorRow
         size="sm"
         mentors={stories}
@@ -45,19 +42,13 @@ export default async function MenteesPage() {
       <MenteeSteps mentors={mentors} />
       <ReviewMarquee reviews={reviews} rows={2} />
       <CompareTable mentors={mentors} />
-      <ToolCards
-        tools={TOOLS}
-        lead="Free tools to plan your applications, built for students applying abroad."
-      />
+      <ToolCards lead="Free tools to plan your applications, built for students applying abroad." />
       <Faq page="mentee" {...FAQS.mentee} />
-      <div className="site-wrap site-end">
-        <EndCtaMap
-          title={['You don’t have to figure it all out', { text: 'alone.', tone: 'mint' }]}
-          lead="Find someone who’s been there. Ask the questions. Take your next step."
-          people={toFaces(mentors)}
-          search={{ ...MENTEE_SEARCH, cta: 'Find your mentor' }}
-        />
-      </div>
+      <EndCtaMap
+        title={['You don’t have to figure it all out', { text: 'alone.', tone: 'mint' }]}
+        people={toFaces(mentors)}
+        search={{ ...MENTEE_SEARCH, cta: FIND_YOUR_MENTOR }}
+      />
     </SiteLayout>
   );
 }
