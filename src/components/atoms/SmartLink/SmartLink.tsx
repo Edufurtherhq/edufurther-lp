@@ -20,7 +20,9 @@ export function SmartLink({ href, children, ...rest }: SmartLinkProps) {
   return (
     <a {...rest} href={href} {...(outside ? { target: '_blank', rel: 'noopener' } : {})}>
       {children}
-      {outside && <span className="sr-only"> (opens in a new tab)</span>}
+      {/* The space sits outside the span: at its start it is dropped from the name. */}
+      {outside && ' '}
+      {outside && <span className="sr-only">(opens in a new tab)</span>}
     </a>
   );
 }
