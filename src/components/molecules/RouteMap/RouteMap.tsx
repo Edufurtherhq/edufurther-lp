@@ -89,7 +89,7 @@ export function RouteMap({
                 <Avatar src={who.photo} initials={who.initials} alt="" className={styles.face} />
                 <span className={styles.label}>
                   <Chip tone="white" size="sm">
-                    {who.label ?? who.country}
+                    {who.country}
                   </Chip>
                 </span>
               </span>

@@ -15,10 +15,7 @@ const point = ([lon, lat]: readonly [number, number]): Point => ({
 export const ORIGIN = point(LAGOS);
 
 /** Someone to put on the map, by the country they studied in. */
-export type Traveller = Pick<Mentor, 'handle' | 'initials' | 'photo' | 'country'> & {
-  /** Under their photo. Their country, without one. */
-  label?: string | null;
-};
+export type Traveller = Pick<Mentor, 'handle' | 'initials' | 'photo' | 'country'>;
 export type Stop = { at: Point; who?: Traveller };
 
 /** Closer than this, two photos would cover each other. */
