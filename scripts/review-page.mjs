@@ -60,6 +60,8 @@ const DEFAULTS = {
   outDir: '.review',
   height: 900,
   budgets: { lcpMs: 2500, cls: 0.1, jsKb: 250, totalKb: 1000 },
+  // One width takes about ten seconds. A page whose thread is stuck answers nothing and has no limit of its own.
+  hungMs: 90_000,
   // What --states answers with a 500 (set "stateRoutes" for an API elsewhere). Only the browser's own requests can be forced.
   stateRoutes: ['**/api/**', '**/graphql'],
   // Paths whose console noise is not yours. Kept short on purpose.
@@ -271,7 +273,11 @@ function makeWeightTracker(page) {
 /** A guard against a page whose focus never wraps, far above any real page. */
 const MAX_STOPS = 1000;
 
+/** What the review is doing now, so a page that stops answering says where. */
+let step = '';
+
 async function reviewWidth(width) {
+  step = 'opening the page';
   const result = {
     width,
     url: new URL(route, cfg.baseUrl).toString(),
@@ -377,6 +383,7 @@ async function reviewWidth(width) {
 
   // ---- screenshot. Look at it. A green report with an unreadable page is
   // still a broken page, and no scan sees "the heading overlaps the card".
+  step = 'the screenshot';
   mkdirSync(outDir, { recursive: true });
   const slug = route.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'root';
   const suffix = FORCE_STATES ? '-states' : '';
@@ -385,6 +392,7 @@ async function reviewWidth(width) {
   result.screenshot = shotPath;
 
   // ---- horizontal overflow, and the element responsible
+  step = 'the overflow check';
   result.overflow = await page.evaluate(() => {
     const doc = document.documentElement;
     const over = doc.scrollWidth - doc.clientWidth;
@@ -405,6 +413,7 @@ async function reviewWidth(width) {
   });
 
   // ---- keyboard focus-order trace, driven from here so Tab actually fires
+  step = 'the focus trace';
   await page.evaluate(() => {
     document.body.setAttribute('tabindex', '-1');
     document.body.focus();
@@ -431,6 +440,7 @@ async function reviewWidth(width) {
       result.focusIssues.push(`focus trace stopped at ${MAX_STOPS} stops; the rest is unchecked`);
       break;
     }
+    step = `focus stop ${i + 1}, after ${result.focusStops.at(-1) ?? 'the top of the page'}`;
     await page.keyboard.press('Tab');
     const stop = await page.evaluate(() => {
       const el = document.activeElement;
@@ -497,6 +507,7 @@ async function reviewWidth(width) {
   }
 
   // ---- axe
+  step = 'the accessibility scan';
   if (AxeBuilder) {
     try {
       // Mid-fade, any text is too faint. Contrast is read once it has arrived.
@@ -517,6 +528,7 @@ async function reviewWidth(width) {
   }
 
   // ---- vitals + weight
+  step = 'vitals and weight';
   result.vitals = await page.evaluate(() => ({
     lcp: window.__vitals?.lcp ?? null,
     cls: window.__vitals?.cls ?? null,
@@ -546,7 +558,25 @@ async function reviewWidth(width) {
 
 const results = [];
 for (const width of cfg.widths) {
-  results.push(await reviewWidth(Number(width)));
+  const review = reviewWidth(Number(width));
+  // Once the browser is closed on a stuck page, its review rejects with nobody waiting.
+  review.catch(() => {});
+  let timer;
+  const hung = new Promise((resolve) => {
+    timer = setTimeout(resolve, cfg.hungMs, null);
+  });
+  const result = await Promise.race([review, hung]);
+  clearTimeout(timer);
+  if (!result) {
+    results.push({
+      width: Number(width),
+      url: new URL(route, cfg.baseUrl).toString(),
+      forced: 0,
+      fatal: `the page stopped answering for ${cfg.hungMs / 1000}s, during ${step}`,
+    });
+    break;
+  }
+  results.push(result);
 }
 await browser.close();
 

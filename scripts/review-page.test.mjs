@@ -47,6 +47,7 @@ const PAGES = {
     fetch('/slow')</script>`,
   ),
   '/noisy': page(`<img alt="" width="1" height="1" src="/noisy-vendor.png">`),
+  '/stuck': page(`<a href="/ok">Home</a> <button onfocus="while (true) {}">Go</button>`),
   '/fetches': page(`<p>Loading</p><script>fetch('/api/x')</script>`),
 };
 
@@ -138,6 +139,12 @@ test('--states fails when it forced nothing, and passes when it did', async () =
   const { code, result } = await review('/fetches', { args: ['--states'] });
   assert.equal(code, 0, JSON.stringify(result));
   assert.ok(result.forced > 0);
+});
+
+test('a page that stops answering fails and says where, instead of holding the run', async () => {
+  const { code, result } = await review('/stuck', { config: { hungMs: 6000 } });
+  assert.equal(code, 1);
+  assert.match(result.fatal, /stopped answering for 6s, during focus stop 2, after a "Home"/);
 });
 
 test('--json reports a page that will not load instead of crashing', async () => {
