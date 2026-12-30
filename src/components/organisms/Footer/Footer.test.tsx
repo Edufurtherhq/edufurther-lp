@@ -1,5 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { PAGES } from '@/content/pages';
+import { EMAILS } from '@/content/emails';
+import { support } from '@/lib/links';
 import { Footer } from './Footer';
 
 const soon = { mentee: PAGES.mentee.soon, mentor: PAGES.mentor.soon };
@@ -14,8 +16,15 @@ describe('Footer', () => {
     for (const link of screen.getAllByRole('link')) {
       expect(link.getAttribute('href')).toMatch(/^(\/|https:|mailto:)/);
     }
-    expect(screen.queryByRole('link', { name: /Scholarship Finder/ })).toBeNull();
-    expect(screen.getAllByText('Coming soon')).toHaveLength(3);
+    expect(screen.queryByRole('link', { name: /Fundable/ })).toBeNull();
+    expect(screen.getAllByText('Coming soon')).toHaveLength(2);
+  });
+
+  it('opens the live tool in this tab: it is ours', () => {
+    render(<Footer active="home" />);
+    const link = screen.getByRole('link', { name: 'Scholarship Finder' });
+    expect(link).toHaveAttribute('href', 'https://scholarships.edufurther.org');
+    expect(link).not.toHaveAttribute('target');
   });
 
   it('has no FAQ link while the page with the answers is still to come', () => {
@@ -49,12 +58,15 @@ describe('Footer', () => {
     }
   });
 
-  it('names the support address in full', () => {
-    render(<Footer active="home" />);
-    expect(screen.getByRole('link', { name: 'support@edufurther.org' })).toHaveAttribute(
-      'href',
-      'mailto:support@edufurther.org',
-    );
+  it('names the support address in full, and starts the email that fits the page', () => {
+    for (const page of ['home', 'mentor'] as const) {
+      const { unmount } = render(<Footer active={page} />);
+      expect(screen.getByRole('link', { name: 'support@edufurther.org' })).toHaveAttribute(
+        'href',
+        support(EMAILS[page]),
+      );
+      unmount();
+    }
   });
 
   it('keeps the big wordmark from screen readers', () => {

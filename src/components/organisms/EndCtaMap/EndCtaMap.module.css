@@ -17,6 +17,7 @@
 .more {
   color: var(--ink-300);
   font-size: var(--text-pill);
+  text-align: center;
 }
 .more a {
   color: var(--mint-400);

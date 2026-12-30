@@ -11,3 +11,8 @@
 .face + .face {
   margin-left: -10px;
 }
+@media (max-width: 380px) {
+  .few .face:nth-child(n + 3) {
+    display: none;
+  }
+}

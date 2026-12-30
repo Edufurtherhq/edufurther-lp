@@ -14,7 +14,7 @@ export function ProofPill({ people, tone = 'light', children }: ProofPillProps) 
   return (
     <div className={cx(styles.pill, styles[tone])}>
       {people.length > 0 && (
-        <AvatarStack people={people} ring={tone === 'light' ? 'white' : 'navy'} />
+        <AvatarStack people={people} ring={tone === 'light' ? 'white' : 'navy'} fewOnPhones />
       )}
       <span className={styles.text}>{children}</span>
     </div>

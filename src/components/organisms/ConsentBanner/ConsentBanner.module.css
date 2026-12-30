@@ -67,10 +67,7 @@
   inset: -10px 0;
 }
 .actions {
-  display: flex;
-  flex-wrap: wrap;
   justify-content: flex-end;
-  gap: var(--space-3);
 }
 
 /* Focus never lands behind the card (WCAG 2.4.11), and the footer clears it. */
@@ -85,6 +82,7 @@
   .banner {
     padding: var(--space-3) var(--space-4);
   }
+  /* Yes and no the same size, whatever their words. */
   .actions > * {
     flex: 1;
     white-space: nowrap;

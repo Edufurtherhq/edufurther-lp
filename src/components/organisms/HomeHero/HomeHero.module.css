@@ -19,11 +19,6 @@
   gap: var(--space-6);
   min-width: 0;
 }
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-}
 .map {
   position: relative;
 }
@@ -64,6 +59,15 @@
   margin-left: auto;
 }
 
+/* A small map: the bubbles sit mostly outside it, or they hide the mentors on it. */
+@media (min-width: 1001px) and (max-width: 1240px) {
+  .asks {
+    bottom: -76px;
+  }
+  .answers {
+    top: -76px;
+  }
+}
 @media (max-width: 1000px) {
   .columns {
     grid-template-columns: minmax(0, 1fr);
@@ -73,16 +77,19 @@
   }
 }
 @media (max-width: 640px) {
+  .map {
+    margin-block: 90px 84px;
+  }
   .bubble {
     max-width: 228px;
     font-size: var(--text-note);
   }
   .asks {
-    bottom: calc(var(--space-12) * -1);
+    bottom: -88px;
     left: calc(var(--space-2) * -1);
   }
   .answers {
     right: calc(var(--space-2) * -1);
-    top: calc(var(--space-11) * -1);
+    top: -106px;
   }
 }

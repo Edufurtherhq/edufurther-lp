@@ -39,7 +39,7 @@ export function StoryChapters() {
                   lead={body}
                 />
                 {id === 'full-circle' && (
-                  <div className={styles.actions}>
+                  <div className={cx('button-row', styles.actions)}>
                     <Button
                       variant="primary-on-dark"
                       href={pagePath('mentor')}

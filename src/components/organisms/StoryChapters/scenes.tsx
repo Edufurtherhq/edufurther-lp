@@ -35,11 +35,30 @@ function Scene({ label, ground, children }: SceneProps) {
 const place = (start: number, at: Partial<Record<string, string>> = {}) =>
   ({ ...motionDelay(start), ...at }) as CSSProperties;
 
+/** An `inset`, and another for phones, where the drawn one would cover its neighbours. */
+const spot = (at: string, onPhones: string) => ({ '--at': at, '--at-phone': onPhones });
+
 const NOTES = [
-  { school: 'Bristol', look: styles.lemon, at: { left: '8%', top: '12%', '--lean': '-6deg' } },
-  { school: 'Toronto', look: styles.mint, at: { left: '66%', top: '6%', '--lean': '5deg' } },
-  { school: 'Erciyes', look: styles.sky, at: { left: '14%', top: '70%', '--lean': '-3deg' } },
-  { school: 'Malaya', look: styles.rose, at: { left: '70%', top: '68%', '--lean': '7deg' } },
+  {
+    school: 'Bristol',
+    look: styles.lemon,
+    at: { ...spot('12% auto auto 8%', '6% auto auto 5%'), '--lean': '-6deg' },
+  },
+  {
+    school: 'Toronto',
+    look: styles.mint,
+    at: { ...spot('6% auto auto 66%', '4% 5% auto auto'), '--lean': '5deg' },
+  },
+  {
+    school: 'Erciyes',
+    look: styles.sky,
+    at: { ...spot('70% auto auto 14%', 'auto auto 15% 6%'), '--lean': '-3deg' },
+  },
+  {
+    school: 'Malaya',
+    look: styles.rose,
+    at: { ...spot('68% auto auto 70%', 'auto 6% 17% auto'), '--lean': '7deg' },
+  },
 ];
 
 export function QuestionScene() {
@@ -79,10 +98,22 @@ const TABS = [
   { title: 'Best countries for Nigerians', lean: 18 },
 ];
 const ADVICE = [
-  { said: '“Apply early!”', start: 0, at: { left: '8%', top: '14%' } },
-  { said: '“Wait for funding first”', start: -1.5, at: { right: '8%', top: '22%' } },
-  { said: '“You need an agent”', start: -3, at: { left: '12%', bottom: '14%' } },
-  { said: '“Don’t use an agent”', start: -2.2, at: { right: '10%', bottom: '18%' } },
+  { said: '“Apply early!”', start: 0, at: spot('14% auto auto 8%', '17% auto auto 4%') },
+  {
+    said: '“Wait for funding first”',
+    start: -1.5,
+    at: spot('22% 8% auto auto', '17% 4% auto auto'),
+  },
+  {
+    said: '“You need an agent”',
+    start: -3,
+    at: spot('auto auto 14% 12%', 'auto auto 9% 5%'),
+  },
+  {
+    said: '“Don’t use an agent”',
+    start: -2.2,
+    at: spot('auto 10% 18% auto', 'auto 5% 22% auto'),
+  },
 ];
 
 export function NoiseScene() {

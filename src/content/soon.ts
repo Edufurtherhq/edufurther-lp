@@ -11,7 +11,7 @@ export const SOON: Record<Role, { lead: string; action: string }> = {
     action: 'Apply to mentor',
   },
   partner: {
-    lead: 'We’re still putting this page together. Tell us about your organisation and what you’d like to share with students, and we’ll write back.',
+    lead: 'We’re still putting this page together. Tell us about your organisation and share how you’d like to collaborate or partner with us.',
     action: 'Email us',
   },
 };
