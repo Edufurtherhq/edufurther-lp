@@ -1,11 +1,12 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useId, useRef, useState } from 'react';
 import { Button } from '@/components/atoms/Button/Button';
 import { Icon } from '@/components/atoms/Icon/Icon';
 import { CONSENT_COPY as C } from '@/content/consent';
 import type { ConsentMethod } from '@/lib/analytics/consent';
-import { PRIVACY_URL } from '@/lib/links';
+import { PRIVACY } from '@/lib/links';
 import styles from './ConsentBanner.module.css';
 
 type ConsentBannerProps = {
@@ -65,9 +66,9 @@ export function ConsentBanner({ onAnswer, takeFocus }: ConsentBannerProps) {
             {open ? C.less : C.more}
           </button>
           <span aria-hidden="true">·</span>
-          <a href={PRIVACY_URL} className={styles.link}>
+          <Link href={PRIVACY} className={styles.link}>
             {C.privacy}
-          </a>
+          </Link>
         </span>
       </p>
       <p id={`${id}-more`} hidden={!open}>

@@ -166,7 +166,7 @@ jobs:
       - name: Review pages
         run: |
           failed=""
-          for route in / /mentees /mentors /partners; do
+          for route in / /mentees /mentors /partners /privacy /terms; do
             node scripts/review-page.mjs "$route" || failed="$failed $route"
           done
           if [ -n "$failed" ]; then echo "failed:$failed"; exit 1; fi
