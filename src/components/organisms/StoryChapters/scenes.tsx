@@ -1,38 +1,55 @@
 import type { CSSProperties, ReactNode } from 'react';
-import { AnimatedText } from '@/components/atoms/AnimatedText/AnimatedText';
 import { Avatar } from '@/components/atoms/Avatar/Avatar';
 import { Chip } from '@/components/atoms/Chip/Chip';
 import { Icon } from '@/components/atoms/Icon/Icon';
-import { Rating } from '@/components/molecules/Rating/Rating';
+import { Looping } from '@/components/atoms/Looping/Looping';
+import { Star } from '@/components/atoms/Star/Star';
 import { motionDelay } from '@/lib/motion/delay';
 import { cx } from '@/lib/utils/cx';
 import styles from './scenes.module.css';
 
-/* Drawn scenes for the story. Each plays once, inside five seconds, and rests on its
-   last frame, which is also all that anyone who asked for less motion sees. */
+/* Drawn scenes for the story. Each keeps moving, with a button that stops it, and shows
+   its whole picture to anyone who asked for less motion. Amaka and Tobi are made up, and
+   the words beside each scene tell the story without them. */
 
-function Scene({ ground, children }: { ground: 'white' | 'night' | 'blue'; children: ReactNode }) {
-  return <div className={cx('motion-rise', styles.scene, styles[ground])}>{children}</div>;
+type SceneProps = {
+  label: string;
+  ground: 'white' | 'night' | 'lit' | 'blue';
+  children: ReactNode;
+};
+
+function Scene({ label, ground, children }: SceneProps) {
+  return (
+    <Looping
+      label={label}
+      className={cx(styles.scene, styles[ground])}
+      buttonClassName={styles.stop}
+    >
+      <div aria-hidden="true" className={styles.picture}>
+        {children}
+      </div>
+    </Looping>
+  );
 }
-/** Where something sits and how far it leans, over its own start time. */
-const place = (delay: number, at: Partial<Record<string, string>>) =>
-  ({ ...motionDelay(delay), ...at }) as CSSProperties;
+/** Where something sits, how it leans, and how far into its loop it starts. */
+const place = (start: number, at: Partial<Record<string, string>> = {}) =>
+  ({ ...motionDelay(start), ...at }) as CSSProperties;
 
 const NOTES = [
   { school: 'Bristol', look: styles.lemon, at: { left: '8%', top: '12%', '--lean': '-6deg' } },
-  { school: 'Toronto', look: styles.mint, at: { right: '8%', top: '7%', '--lean': '5deg' } },
-  { school: 'Erciyes', look: styles.sky, at: { left: '12%', bottom: '11%', '--lean': '-3deg' } },
-  { school: 'Malaya', look: styles.rose, at: { right: '9%', bottom: '14%', '--lean': '7deg' } },
+  { school: 'Toronto', look: styles.mint, at: { left: '66%', top: '6%', '--lean': '5deg' } },
+  { school: 'Erciyes', look: styles.sky, at: { left: '14%', top: '70%', '--lean': '-3deg' } },
+  { school: 'Malaya', look: styles.rose, at: { left: '70%', top: '68%', '--lean': '7deg' } },
 ];
 
 export function QuestionScene() {
   return (
-    <Scene ground="white">
+    <Scene label="Late-night search" ground="white">
       {NOTES.map(({ school, look, at }, i) => (
         <span
           key={school}
-          className={cx('motion-rise', styles.note, look)}
-          style={place(0.4 + i * 0.2, at)}
+          className={cx('motion-loop motion-float', styles.note, look)}
+          style={place(i * -1.4, at)}
         >
           <Icon name="school" size={16} />
           {school}
@@ -40,14 +57,12 @@ export function QuestionScene() {
       ))}
       <div className={styles.search}>
         <span className={styles.who}>
-          <Avatar initials="AO" alt="" size={34} />
+          <Avatar initials="AO" alt="" size={30} />
           Amaka, 22 · Lagos
         </span>
         <span className={styles.query}>
-          <Icon name="search" size={24} />
-          <span>
-            <AnimatedText by="char" text="how do I study abroad for free?" delay={1.4} />
-          </span>
+          <Icon name="search" size={22} className={styles.glass} />
+          <span className={cx('motion-loop', styles.typed)}>how do I study abroad for free?</span>
         </span>
         <span className={styles.time}>11:48 PM · 4th search tonight</span>
       </div>
@@ -56,50 +71,42 @@ export function QuestionScene() {
 }
 
 const TABS = [
-  'Top 50 fully funded scholarships',
-  'Do I need IELTS? (2027)',
-  'Reddit: MSc with a 2:1?',
-  'Agent fees explained',
-  'Visa interview horror stories',
-  'Best countries for Nigerians',
+  { title: 'Top 50 fully funded scholarships', lean: -18 },
+  { title: 'Do I need IELTS? (2027)', lean: -10 },
+  { title: 'Reddit: MSc with a 2:1?', lean: -4 },
+  { title: 'Agent fees explained', lean: 4 },
+  { title: 'Visa interview horror stories', lean: 10 },
+  { title: 'Best countries for Nigerians', lean: 18 },
 ];
-const LEANS = [-18, -10, -4, 4, 10, 18];
 const ADVICE = [
-  { said: '“Apply early!”', at: { left: '6%', top: '16%' } },
-  { said: '“Wait for funding first”', at: { right: '6%', top: '22%' } },
-  { said: '“You need an agent”', at: { left: '7%', bottom: '10%' } },
-  { said: '“Don’t use an agent”', at: { right: '6%', bottom: '16%' } },
+  { said: '“Apply early!”', start: 0, at: { left: '8%', top: '14%' } },
+  { said: '“Wait for funding first”', start: -1.5, at: { right: '8%', top: '22%' } },
+  { said: '“You need an agent”', start: -3, at: { left: '12%', bottom: '14%' } },
+  { said: '“Don’t use an agent”', start: -2.2, at: { right: '10%', bottom: '18%' } },
 ];
 
 export function NoiseScene() {
   return (
-    <Scene ground="night">
+    <Scene label="Open tabs" ground="night">
       <div className={styles.tabs}>
-        {TABS.map((tab, i) => (
+        {TABS.map(({ title, lean }, i) => (
           <span
-            key={tab}
-            className={styles.tab}
-            style={place(0.4 + i * 0.25, {
-              '--lean': `${LEANS[i]}deg`,
-              '--lift': `${40 - i * 16}px`,
-            })}
+            key={title}
+            className={cx('motion-loop', styles.tab)}
+            style={place(i * -0.4, { '--lean': `${lean}deg`, '--i': `${i}` })}
           >
             <i className={styles.favicon} />
-            <span className={styles.tabName}>{tab}</span>
+            <b className={styles.tabName}>{title}</b>
           </span>
         ))}
       </div>
-      {ADVICE.map(({ said, at }, i) => (
-        <span
-          key={said}
-          className={cx('motion-rise', styles.advice)}
-          style={place(1.8 + i * 0.4, at)}
-        >
+      {ADVICE.map(({ said, start, at }) => (
+        <span key={said} className={cx('motion-loop', styles.advice)} style={place(start, at)}>
           {said}
         </span>
       ))}
       <span className={styles.open}>
-        <Chip tone="alert" icon="tab">
+        <Chip tone="alarm" icon="tab">
           47 tabs open
         </Chip>
       </span>
@@ -109,26 +116,23 @@ export function NoiseScene() {
 
 export function CallScene() {
   return (
-    <Scene ground="night">
+    <Scene label="Intro call" ground="lit">
       <div className={styles.call}>
-        <span className={styles.speaking}>
+        <span className={cx('motion-loop', styles.speaking)}>
           <Avatar initials="TF" alt="" size={104} tone="blue" />
         </span>
         <span className={styles.self}>
-          <Avatar initials="AO" alt="" size={44} />
+          <Avatar initials="AO" alt="" size={42} />
         </span>
         <span className={styles.onCall}>
-          <Chip tone="alert">Free intro call</Chip>
+          <Chip tone="alert" dot>
+            Free intro call
+          </Chip>
         </span>
         <span className={styles.caption}>
           <b className={styles.speaker}>Tobi · MSc, University of Bristol</b>
-          <span>
-            <AnimatedText
-              by="char"
-              text="I applied to the same programme two years ago. Here’s what actually worked."
-              delay={1}
-              step={0.035}
-            />
+          <span className={cx('motion-loop', styles.said)}>
+            I applied to the same programme two years ago. Here’s what actually worked.
           </span>
         </span>
       </div>
@@ -145,22 +149,24 @@ const PLAN = [
 
 export function PlanScene() {
   return (
-    <Scene ground="white">
+    <Scene label="Amaka’s plan" ground="white">
       <div className={styles.plan}>
         <span className={styles.planTop}>
           <b className={styles.planName}>Amaka’s plan</b>
           <span className={styles.after}>After 1 session</span>
         </span>
-        {PLAN.map((step, i) => (
-          <span key={step} className={styles.step} style={motionDelay(0.8 + i * 0.7)}>
-            <span className={styles.box}>
-              <Icon name="check" size={16} />
+        <div className={styles.steps}>
+          {PLAN.map((step, i) => (
+            <span key={step} className={cx('motion-loop', styles.step)} style={place(i * 0.7)}>
+              <span className={cx('motion-loop', styles.box)}>
+                <Icon name="check" size={16} className={cx('motion-loop', styles.tick)} />
+              </span>
+              {step}
             </span>
-            {step}
-          </span>
-        ))}
+          ))}
+        </div>
         <span className={styles.progress}>
-          <span className={cx('motion-fill', styles.done)} />
+          <span className={cx('motion-loop', styles.done)} />
         </span>
       </div>
     </Scene>
@@ -169,26 +175,27 @@ export function PlanScene() {
 
 export function CircleScene() {
   return (
-    <Scene ground="blue">
+    <Scene label="Mentee to mentor" ground="blue">
       <div className={styles.flip}>
-        <div className={styles.sides}>
+        <div className={cx('motion-loop', styles.sides)}>
           <div className={styles.face}>
             <Avatar initials="AO" alt="" size={72} />
             <b className={styles.name}>Amaka</b>
             <Chip tone="blue">Mentee · Lagos</Chip>
-            <span>Looking for: MSc, funded</span>
+            <span className={styles.wants}>Looking for: MSc, funded</span>
           </div>
           <div className={cx(styles.face, styles.back)}>
             <Avatar initials="AO" alt="" size={72} />
             <b className={styles.name}>Amaka</b>
-            <Chip tone="dark">Mentor · MSc, University of Bristol</Chip>
+            <Chip tone="mint-on-navy">Mentor · MSc, University of Bristol</Chip>
             <span className={styles.rating}>
-              <Rating value={5} /> · 12 sessions held
+              <Star size={16} />
+              5.0 · 12 sessions held
             </span>
           </div>
         </div>
       </div>
-      <span className={cx('motion-rise', styles.toast)} style={motionDelay(3.2)}>
+      <span className={cx('motion-loop', styles.toast)}>
         <Icon name="event_available" size={18} className={styles.toastIcon} />
         <span>
           <b>New request</b> from a student in Accra

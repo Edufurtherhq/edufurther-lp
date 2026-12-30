@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
 import { Button } from '@/components/atoms/Button/Button';
-import { InView } from '@/components/atoms/InView/InView';
 import { SectionHeader } from '@/components/molecules/SectionHeader/SectionHeader';
 import { STORY, WAY_IN } from '@/content/home';
 import { cta } from '@/lib/analytics/ctaClicks';
@@ -19,7 +18,7 @@ const SCENES: Record<(typeof STORY)[number]['id'], ReactNode> = {
 };
 const chapters = STORY.map((chapter, i) => ({ ...chapter, number: `0${i + 1}` }));
 
-/** One student's story in five chapters, each with a drawn scene that plays once when seen. */
+/** One student's story in five chapters, each with a drawn scene. */
 export function StoryChapters() {
   return (
     <div className={styles.story}>
@@ -27,8 +26,8 @@ export function StoryChapters() {
       <div className={styles.list}>
         {chapters.map(({ id, number, name, title, body }) => (
           <article key={id} aria-labelledby={id} className={styles.chapter}>
-            <InView once className={styles.words}>
-              <div className={cx('motion-rise', styles.copy)}>
+            <div className={cx('motion-arrive', styles.words)}>
+              <div className={styles.copy}>
                 {/* The rail's links land here, so a keyboard carries on from the chapter. */}
                 <SectionHeader
                   as="h3"
@@ -59,13 +58,8 @@ export function StoryChapters() {
                   </div>
                 )}
               </div>
-            </InView>
-            {/* Amaka and Tobi are made up, and the words tell the story without them. */}
-            <div aria-hidden="true">
-              <InView once threshold={0.35}>
-                {SCENES[id]}
-              </InView>
             </div>
+            <div className={cx('motion-arrive', styles.scene)}>{SCENES[id]}</div>
           </article>
         ))}
       </div>
