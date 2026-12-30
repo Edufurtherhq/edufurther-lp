@@ -7,6 +7,7 @@ import { ProofPill } from '@/components/molecules/ProofPill/ProofPill';
 import { RouteMap } from '@/components/molecules/RouteMap/RouteMap';
 import { SectionHeader } from '@/components/molecules/SectionHeader/SectionHeader';
 import { HERO_STATS, WAY_IN } from '@/content/home';
+import { TALKS } from '@/content/talks';
 import { cta } from '@/lib/analytics/ctaClicks';
 import type { Mentor } from '@/lib/backend';
 import { figureText, statFigure, type SiteStats } from '@/lib/format';
@@ -32,6 +33,8 @@ function proof(stats: SiteStats | null) {
   ].filter(Boolean);
   return said.join(' · ') || 'Mentors who’ve navigated the journey';
 }
+
+const { asks, answers } = TALKS.home;
 
 export function HomeHero({ stats, mentors }: HomeHeroProps) {
   const id = useId();
@@ -75,22 +78,20 @@ export function HomeHero({ stats, mentors }: HomeHeroProps) {
             <div aria-hidden="true">
               <div className={cx('motion-loop motion-float', styles.bubble, styles.asks)}>
                 <p className={styles.who}>
-                  <Avatar initials="AO" alt="" size={30} />
-                  Student · Lagos
+                  <Avatar initials={asks.initials} alt="" size={30} />
+                  {asks.who}
                 </p>
-                <p>Which schools actually fund international students?</p>
+                <p>{asks.says}</p>
               </div>
               <div className={cx('motion-loop motion-float', styles.bubble, styles.answers)}>
                 <p className={styles.who}>
-                  <Avatar initials="TF" alt="" size={30} tone="blue" />
-                  Mentor · Bristol
+                  <Avatar initials={answers.initials} alt="" size={30} tone="blue" />
+                  {answers.who}
                   <Chip tone="live" size="sm">
                     Live
                   </Chip>
                 </p>
-                <p>
-                  Let’s look at your profile first. I’ll share the shortlist that worked for me.
-                </p>
+                <p>{answers.says}</p>
               </div>
             </div>
           </RouteMap>

@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { PAGES } from '@/content/pages';
+import { TALKS } from '@/content/talks';
 import type { PageKey } from '@/lib/links';
 import { OG_SIZE, pageMetadata, pageTitle } from './pageMetadata';
 
@@ -10,6 +11,10 @@ describe.each(pages)('metadata: %s', (page) => {
     expect(PAGES[page].description.length).toBeLessThanOrEqual(155);
     expect(pageTitle(page).length).toBeLessThanOrEqual(70);
     expect(pageTitle(page).match(/EduFurther/g)).toHaveLength(1);
+  });
+
+  it('ends its title in the words its share image picks out', () => {
+    expect(PAGES[page].title.endsWith(TALKS[page].mint)).toBe(true);
   });
 
   it('has a share image of the size it claims', () => {
