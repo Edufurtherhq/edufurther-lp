@@ -40,6 +40,15 @@ describe('Footer', () => {
     );
   });
 
+  it('has help a visitor can read without logging in, in a new tab', () => {
+    render(<Footer active="home" />);
+    for (const name of [/^Help desk/, /^Community guidelines/, /^Who can mentor/]) {
+      const link = screen.getByRole('link', { name });
+      expect(link).toHaveAttribute('target', '_blank');
+      expect(link.getAttribute('href')).not.toContain('app.edufurther.org');
+    }
+  });
+
   it('names the support address in full', () => {
     render(<Footer active="home" />);
     expect(screen.getByRole('link', { name: 'support@edufurther.org' })).toHaveAttribute(

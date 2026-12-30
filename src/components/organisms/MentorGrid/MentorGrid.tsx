@@ -1,5 +1,6 @@
 import { MentorCard } from '@/components/molecules/MentorCard/MentorCard';
 import type { Mentor } from '@/lib/backend';
+import { MENTORS_SHOWN } from '@/lib/mentors';
 import { cx } from '@/lib/utils/cx';
 import styles from './MentorGrid.module.css';
 
@@ -7,7 +8,7 @@ import styles from './MentorGrid.module.css';
 export function MentorGrid({ mentors }: { mentors: readonly Mentor[] }) {
   return (
     <ul className={cx('cols-4', styles.grid)}>
-      {mentors.slice(0, 4).map((mentor) => (
+      {mentors.slice(0, MENTORS_SHOWN).map((mentor) => (
         <li key={mentor.handle}>
           <MentorCard mentor={mentor} />
         </li>
