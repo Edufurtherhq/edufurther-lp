@@ -46,6 +46,50 @@
   background: var(--surface-card);
   box-shadow: var(--shadow-map);
 }
+/* On whatever it is put on. Its pins reach past its edge. */
+.globe {
+  position: relative;
+}
+.globe .panel {
+  position: relative;
+  aspect-ratio: var(--shape);
+}
+.globe .drawing {
+  overflow: visible;
+}
+.halo {
+  fill: none;
+  stroke: var(--map-coast);
+  stroke-dasharray: 1 6;
+  stroke-width: 0.7;
+}
+.sea {
+  fill: var(--white);
+  fill-opacity: 0.8;
+  stroke: var(--ink-900);
+  stroke-width: 0.8;
+}
+.lines {
+  fill: none;
+  stroke: var(--ink-300);
+  stroke-width: 0.45;
+}
+.globe .land {
+  fill: none;
+  stroke: var(--ink-900);
+  stroke-dasharray: none;
+}
+.globe .route {
+  stroke-opacity: 1;
+}
+.globe .ping {
+  fill: var(--mint-400);
+  stroke: none;
+}
+.globe .origin {
+  fill: var(--navy-900);
+  stroke: none;
+}
 /* Fills its parent, and fades behind the words in the middle of it. */
 .dark {
   position: absolute;
@@ -127,7 +171,7 @@
   position: absolute;
   transform: translate(-50%, -50%);
 }
-.pin {
+.stand {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -165,5 +209,10 @@
   }
   .face {
     transform: scale(0.77);
+  }
+  /* The globe is as wide as the screen, so there is room for the schools. */
+  .globe .label {
+    display: block;
+    scale: 0.8;
   }
 }

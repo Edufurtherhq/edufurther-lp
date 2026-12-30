@@ -35,11 +35,13 @@ h1,
 h2,
 h3,
 p,
+ol,
 ul {
   margin: 0;
 }
 
 /* Every list here is laid out, none is prose. */
+ol,
 ul {
   padding: 0;
   list-style: none;

@@ -1,6 +1,6 @@
 import { PLACES } from '@/content/places';
 import { mentors } from '@/test/people';
-import { onBox, ORIGIN, route, stops } from './routeMap';
+import { GLOBE, globeStops, onBox, route, stops, WORLD } from './routeMap';
 
 const [amaka, kofi, noor] = mentors;
 
@@ -43,6 +43,42 @@ describe('stops', () => {
 it('bends every route towards the top of the map', () => {
   for (const { at } of stops([], 9)) {
     const [, bend] = route(at).match(/Q[\d.-]+ ([\d.-]+)/)!;
-    expect(Number(bend)).toBeLessThan((ORIGIN.y + at.y) / 2);
+    expect(Number(bend)).toBeLessThan((WORLD.origin.y + at.y) / 2);
   }
+});
+
+describe('globeStops', () => {
+  const from = (country: string, school: string | null = country) => ({
+    ...amaka!,
+    handle: `${country}-${school}`,
+    country,
+    school,
+  });
+  const pins = (people: Parameters<typeof globeStops>[0]) =>
+    globeStops(people).map(({ label }) => label);
+
+  it('stands mentors from west to east, under their own schools', () => {
+    expect(
+      pins(['Malaysia', 'Ireland', 'Türkiye', 'United States', 'Germany'].map((c) => from(c))),
+    ).toEqual(['United States', 'Ireland', 'Germany', 'Türkiye', 'Malaysia']);
+  });
+
+  it('names a school once, and shows new countries before a second from one', () => {
+    const states = ['Alder', 'Birch', 'Cedar', 'Dogwood', 'Elder'].map((school) =>
+      from('United States', school),
+    );
+    const found = pins([...states, from('United States', 'Alder'), from('Ireland'), from('India')]);
+    expect(found).toHaveLength(5);
+    expect(found).toEqual(expect.arrayContaining(['Ireland', 'India', 'Alder', 'Birch', 'Cedar']));
+  });
+
+  it('draws every route with too few mentors, and leaves out those it cannot place', () => {
+    const none = [from('Atlantis'), from('Ireland', null), { ...from('India'), photo: null }];
+    expect(globeStops(none).filter((stop) => stop.who)).toEqual([]);
+    expect(globeStops(none)).toHaveLength(5);
+  });
+
+  it('draws the route as it is in the design', () => {
+    expect(route({ x: 120, y: 120 }, GLOBE)).toBe('M278.3 421.1 Q265.4 235.7 120.0 120.0');
+  });
 });

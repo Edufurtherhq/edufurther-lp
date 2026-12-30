@@ -1,0 +1,304 @@
+.screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+  padding: var(--space-5);
+  background: var(--white);
+  color: var(--text-primary);
+}
+.signUp {
+  justify-content: center;
+  gap: var(--space-4);
+}
+.title {
+  display: block;
+  font-size: var(--text-h5);
+  letter-spacing: var(--ls-h5);
+}
+.quiet {
+  color: var(--text-tertiary);
+}
+.google {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: var(--button-h-large);
+  border: var(--border-hairline) solid var(--ink-500);
+  border-radius: var(--radius-md);
+  font-weight: var(--weight-bold);
+}
+.or {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--text-tertiary);
+  font-size: var(--text-p-xs);
+}
+.or::before,
+.or::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border-subtle);
+}
+.field {
+  display: grid;
+  gap: 6px;
+  font-size: var(--text-note);
+}
+.box {
+  display: flex;
+  align-items: center;
+  height: var(--button-h-large);
+  padding-inline: 14px;
+  border: var(--border-hairline) solid var(--ink-500);
+  border-radius: var(--radius-md);
+  font-size: var(--text-p-sm);
+}
+.typed {
+  white-space: nowrap;
+}
+.go {
+  display: grid;
+  place-items: center;
+  min-height: var(--button-h-pill);
+  border-radius: var(--radius-md);
+  background: var(--action-primary);
+  color: var(--white);
+  font-weight: var(--weight-bold);
+}
+.last {
+  margin-top: auto;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-emphasis) solid var(--action-primary);
+  border-radius: var(--radius-pill);
+  font-weight: var(--weight-semibold);
+}
+.glass {
+  color: var(--text-tertiary);
+}
+.match {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: var(--border-hairline) solid var(--border-subtle);
+  border-radius: var(--radius-note);
+}
+.hit {
+  border-color: var(--action-primary);
+  background: var(--surface-brand-subtle);
+}
+.person {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.studies {
+  overflow: hidden;
+  color: var(--text-tertiary);
+  font-size: var(--text-p-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: var(--text-note);
+}
+
+.with {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.big {
+  font-size: var(--text-p-md);
+}
+.free {
+  color: var(--green-700);
+  font-size: var(--text-p-xs);
+}
+.days,
+.times {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+.times {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.day,
+.time {
+  display: grid;
+  justify-items: center;
+  padding-block: 10px;
+  border: var(--border-hairline) solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  font-size: var(--text-p-xs);
+  font-weight: var(--weight-semibold);
+}
+.time {
+  font-size: var(--text-note);
+}
+.picked {
+  border-color: var(--navy-900);
+  background: var(--navy-900);
+  color: var(--white);
+}
+.toast {
+  position: absolute;
+  right: var(--space-4);
+  bottom: 84px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: var(--space-3) 14px;
+  border: var(--border-hairline) solid var(--border-subtle);
+  border-radius: var(--radius-note);
+  background: var(--white);
+  box-shadow: var(--shadow-menu);
+  font-size: var(--text-note);
+  font-weight: var(--weight-bold);
+}
+.tick {
+  display: grid;
+  place-items: center;
+  width: var(--space-7);
+  height: var(--space-7);
+  border-radius: var(--radius-full);
+  background: var(--surface-accent-subtle);
+  color: var(--green-700);
+}
+
+.call {
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--navy-900);
+}
+.video {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  border-radius: var(--radius-2xl);
+  background: var(--navy-card);
+  font-size: var(--text-note);
+  font-weight: var(--weight-semibold);
+}
+.them {
+  position: absolute;
+  inset: 0;
+}
+.caption {
+  position: absolute;
+  bottom: var(--space-3);
+  left: var(--space-3);
+  padding: 6px 10px;
+  border-radius: var(--radius-lg);
+  background: var(--navy-veil);
+  color: var(--white);
+  font-size: var(--text-p-xs);
+}
+.you {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  display: grid;
+  place-items: center;
+  width: 120px;
+  height: 84px;
+  border: var(--border-emphasis) solid var(--ink-700);
+  border-radius: var(--radius-note);
+  background: var(--ink-800);
+  color: var(--white);
+}
+.says {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  max-width: 250px;
+  padding: 10px var(--space-3);
+  border-radius: var(--radius-note) var(--radius-note) var(--radius-note) var(--radius-xs);
+  background: var(--white);
+}
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-3);
+}
+.control {
+  display: grid;
+  place-items: center;
+  width: var(--space-11);
+  height: var(--space-11);
+  border-radius: var(--radius-full);
+  background: var(--ink-700);
+  color: var(--white);
+}
+.control:last-child {
+  background: var(--red-600);
+}
+
+@media (max-width: 640px) {
+  .signUp {
+    gap: var(--space-2);
+  }
+  .google {
+    height: var(--button-h-medium);
+  }
+  /* Over the button, clear of the time just chosen and of the pause button. */
+  .toast {
+    right: auto;
+    bottom: var(--space-4);
+    left: var(--space-4);
+  }
+  .you {
+    width: 84px;
+    height: 60px;
+  }
+  .says {
+    max-width: calc(100% - 84px - var(--space-9));
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .pressed {
+    animation: press 1.2s ease var(--motion-delay) backwards;
+  }
+  .hit {
+    animation: choose 0.4s ease var(--motion-delay) backwards;
+  }
+  .picked {
+    animation: pick 0.4s ease var(--motion-delay) backwards;
+  }
+}
+@keyframes press {
+  20%,
+  70% {
+    background: var(--action-primary-pressed);
+  }
+}
+@keyframes choose {
+  from {
+    border-color: var(--border-subtle);
+    background: var(--white);
+  }
+}
+@keyframes pick {
+  from {
+    border-color: var(--border-subtle);
+    background: var(--white);
+    color: var(--text-primary);
+  }
+}

@@ -6,7 +6,10 @@ import {
 import { cx } from '@/lib/utils/cx';
 import styles from './Section.module.css';
 
-type SectionProps = Pick<SectionHeaderProps, 'title' | 'titleWidth' | 'eyebrow' | 'lead'> & {
+type SectionProps = Pick<
+  SectionHeaderProps,
+  'title' | 'titleWidth' | 'lit' | 'eyebrow' | 'lead'
+> & {
   /** Lets a link lead here: focus moves to the title. */
   id?: string;
   /** What it sits on. */

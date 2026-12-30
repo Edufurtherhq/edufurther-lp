@@ -3,17 +3,21 @@ import { Avatar } from '@/components/atoms/Avatar/Avatar';
 import { Chip } from '@/components/atoms/Chip/Chip';
 import { Looping } from '@/components/atoms/Looping/Looping';
 import { motionDelay } from '@/lib/motion/delay';
-import { MAP, onBox, ORIGIN, route, stops, type Traveller } from '@/lib/routeMap';
+import type { Mentor } from '@/lib/backend';
+import { GLOBE, globeStops, onBox, route, stops, WORLD, type Traveller } from '@/lib/routeMap';
 import { cx } from '@/lib/utils/cx';
 import styles from './RouteMap.module.css';
 
 type RouteMapProps = {
-  /** Mentors to pin where they studied. Those without a photo are left out. */
-  people?: readonly Traveller[];
-  /** How many routes to draw. */
+  /** Mentors to pin where they studied. Those without a photo are left out, and on a globe those without a school. */
+  people?: readonly (Traveller & Partial<Pick<Mentor, 'school'>>)[];
+  /** How many routes to draw on a flat map. A globe has five. */
   routes?: number;
-  /** light: a white card. dark: a faint backdrop that fills its parent, for words on top. */
-  tone?: 'light' | 'dark';
+  /**
+   * light: a white card. dark: a faint backdrop that fills its parent, for words on top.
+   * globe: the round one, whose pins say the school.
+   */
+  tone?: 'light' | 'dark' | 'globe';
   /** The label on Lagos. */
   origin?: string;
   /** On top of the map. It stops with the map too. */
@@ -28,25 +32,38 @@ export function RouteMap({
   origin,
   children,
 }: RouteMapProps) {
-  const found = stops(people, routes);
+  const globe = tone === 'globe';
+  const map = globe ? GLOBE : WORLD;
+  const found = globe
+    ? globeStops(people.map((who) => ({ ...who, school: who.school ?? null })))
+    : stops(people, routes);
   return (
     <Looping
       label="Map"
       className={styles[tone]}
-      style={{ '--shape': `${MAP.width} / ${MAP.height}` } as CSSProperties}
+      style={{ '--shape': `${map.width} / ${map.height}` } as CSSProperties}
       buttonClassName={styles.pause}
     >
       <div aria-hidden="true" className={styles.panel}>
         <svg
           className={styles.drawing}
-          viewBox={`0 ${MAP.top} ${MAP.width} ${MAP.height}`}
+          viewBox={`0 ${map.top} ${map.width} ${map.height}`}
           preserveAspectRatio={tone === 'dark' ? 'xMidYMid slice' : undefined}
           focusable="false"
         >
-          {/* Its own file: 40 KB of coastline, fetched once and kept out of every page. */}
-          <use href="/map/world.svg#land" className={styles.land} />
+          {/* Their own files: 40 KB of coastline each, fetched once and kept out of every page. */}
+          {globe ? (
+            <>
+              <circle cx={320} cy={320} r={304} className={styles.halo} />
+              <circle cx={320} cy={320} r={280} className={styles.sea} />
+              <use href="/map/globe.svg#lines" className={styles.lines} />
+              <use href="/map/globe.svg#land" className={styles.land} />
+            </>
+          ) : (
+            <use href="/map/world.svg#land" className={styles.land} />
+          )}
           {found.map(({ at, who }, i) => {
-            const line = route(at);
+            const line = route(at, map);
             return (
               <g key={line} style={motionDelay(i * 0.9)}>
                 <path d={line} className={cx('motion-loop', styles.route)} />
@@ -67,30 +84,43 @@ export function RouteMap({
               </g>
             );
           })}
-          <circle cx={ORIGIN.x} cy={ORIGIN.y} r={18} className={cx('motion-loop', styles.ping)} />
-          <circle cx={ORIGIN.x} cy={ORIGIN.y} r={7} className={styles.origin} />
+          <circle
+            cx={map.origin.x}
+            cy={map.origin.y}
+            r={18}
+            className={cx('motion-loop', styles.ping)}
+          />
+          <circle cx={map.origin.x} cy={map.origin.y} r={7} className={styles.origin} />
         </svg>
         {/* Under the pins, so it never covers a face. */}
         {origin && (
-          <span className={styles.you} style={onBox(ORIGIN)}>
+          <span className={styles.you} style={onBox(map.origin, map)}>
             <Chip tone="dark" size="sm">
               {origin}
             </Chip>
           </span>
         )}
         {found.map(
-          ({ at, who }, i) =>
+          ({ at, who, label }, i) =>
             who && (
               <span
                 key={who.handle}
                 className={styles.pin}
-                style={{ ...onBox(at), ...motionDelay(0.6 + i * 0.15) }}
+                style={{ ...onBox(at, map), ...motionDelay(0.6 + i * 0.15) }}
               >
-                <Avatar src={who.photo} initials={who.initials} alt="" className={styles.face} />
-                <span className={styles.label}>
-                  <Chip tone="white" size="sm">
-                    {who.country}
-                  </Chip>
+                <span className={cx(styles.stand, globe && 'motion-loop motion-float')}>
+                  <Avatar
+                    src={who.photo}
+                    initials={who.initials}
+                    alt=""
+                    size={globe ? 52 : 44}
+                    className={styles.face}
+                  />
+                  <span className={styles.label}>
+                    <Chip tone="white" size="sm">
+                      {label}
+                    </Chip>
+                  </span>
                 </span>
               </span>
             ),

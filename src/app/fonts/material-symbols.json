@@ -6,7 +6,9 @@
     "arrow_forward",
     "calculate",
     "calendar_month",
+    "call_end",
     "campaign",
+    "chat",
     "check",
     "check_circle",
     "chevron_left",
@@ -24,6 +26,7 @@
     "handshake",
     "help",
     "location_on",
+    "mic",
     "pause",
     "person_add",
     "play_arrow",
@@ -40,5 +43,5 @@
     "waving_hand",
     "workspace_premium"
   ],
-  "sha256": "4d7c65f0f2557e851cbd6263d79c0656607af28070fe3217d67fffc3fe9b1cac"
+  "sha256": "8049019c082eaedf38c4a8576b8c01a554d0495099b1cb191d165ba13741c63f"
 }
