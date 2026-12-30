@@ -30,11 +30,16 @@ export const GLOBE: Drawing = {
   origin: { x: 278.3, y: 421.1 },
   bend: 0.22,
 };
+/** How round it is, in its middle. */
+export const GLOBE_RADIUS = 280;
 
 /** Someone to put on the map, by the country they studied in. */
 export type Traveller = Pick<Mentor, 'handle' | 'initials' | 'photo' | 'country'>;
 /** The end of a route: a mentor and what their pin says, or a plain dot. */
 export type Stop = { at: Point; who?: Traveller; label?: string };
+
+/** Where to pin someone: nowhere without a photo, or from a country not on the map. */
+const placeOf = ({ photo, country }: Traveller) => (photo && country ? PLACES[country] : undefined);
 
 /** Closer than this, two photos would cover each other. */
 const APART = 110;
@@ -48,7 +53,7 @@ export function stops(people: readonly Traveller[], count: number): Stop[] {
   const found: Stop[] = [];
   const clear = (at: Point, taken: Point[]) => !taken.some((other) => near(at, other));
   for (const who of people) {
-    const place = who.photo && who.country ? PLACES[who.country] : undefined;
+    const place = placeOf(who);
     if (!place || found.length === count) continue;
     const at = point(place);
     if (clear(at, [WORLD.origin, ...found.map((s) => s.at)]))
@@ -59,40 +64,51 @@ export function stops(people: readonly Traveller[], count: number): Stop[] {
   return [...found, ...dots.map((at) => ({ at }))].slice(0, count);
 }
 
-/** Where the globe has room for a pin, from the west round to the east. */
-const GLOBE_PINS: readonly Point[] = [
-  { x: 60, y: 300 },
-  { x: 120, y: 120 },
-  { x: 330, y: 86 },
-  { x: 500, y: 170 },
-  { x: 600, y: 430 },
-];
-/** Which way someone went from Lagos: north is 0, and west comes before it. */
-const heading = (country: string) => {
-  const [lon, lat] = PLACES[country]!;
-  return Math.atan2(lon - LAGOS[0], lat - LAGOS[1]);
-};
+/** Where the globe has room for a pin, from the west round to the east, and how far east that is. */
+const GLOBE_PINS = [
+  { at: { x: 60, y: 300 }, lon: -85 },
+  { at: { x: 120, y: 120 }, lon: -50 },
+  { at: { x: 330, y: 86 }, lon: 0 },
+  { at: { x: 500, y: 170 }, lon: 45 },
+  { at: { x: 600, y: 430 }, lon: 100 },
+] as const;
+
+/**
+ * A pin each for people given from west to east: in that order, and as near as can be to
+ * where they studied.
+ */
+function seats([lon, ...rest]: readonly number[], from = 0): { off: number; pins: number[] } {
+  if (lon === undefined) return { off: 0, pins: [] };
+  return GLOBE_PINS.slice(from, GLOBE_PINS.length - rest.length)
+    .map((pin, i) => {
+      const next = seats(rest, from + i + 1);
+      return { off: Math.abs(pin.lon - lon) + next.off, pins: [from + i, ...next.pins] };
+    })
+    .reduce((best, one) => (one.off < best.off ? one : best));
+}
 
 /**
  * The same for the globe, whose pins say the school. No two share one, and those from
- * different countries come first. They stand in the order they lie from west to east, so
+ * different countries come first. They stand from west to east as their countries do, so
  * nobody is on the wrong side of anybody.
  */
 export function globeStops(people: readonly (Traveller & Pick<Mentor, 'school'>)[]): Stop[] {
   const schools = new Set<string>();
-  const known = people.filter(({ photo, country, school }) => {
-    if (!photo || !country || !PLACES[country] || !school || schools.has(school)) return false;
-    schools.add(school);
-    return true;
+  const known = people.flatMap((who) => {
+    const place = placeOf(who);
+    if (!place || !who.school || schools.has(who.school)) return [];
+    schools.add(who.school);
+    return [{ who, label: who.school, lon: place[0] }];
   });
-  const isFirst = (who: Traveller, i: number) =>
-    known.findIndex(({ country }) => country === who.country) === i;
-  const chosen = [...known.filter(isFirst), ...known.filter((who, i) => !isFirst(who, i))]
+  const isFirst = ({ who }: (typeof known)[number], i: number) =>
+    known.findIndex((other) => other.who.country === who.country) === i;
+  const chosen = [...known.filter(isFirst), ...known.filter((one, i) => !isFirst(one, i))]
     .slice(0, GLOBE_PINS.length)
-    .toSorted((a, b) => heading(a.country!) - heading(b.country!));
-  return GLOBE_PINS.map((at, i) => {
-    const who = chosen[i];
-    return who ? { at, who, label: who.school! } : { at };
+    .toSorted((a, b) => a.lon - b.lon);
+  const { pins } = seats(chosen.map(({ lon }) => lon));
+  return GLOBE_PINS.map(({ at }, pin) => {
+    const one = chosen[pins.indexOf(pin)];
+    return one ? { at, who: one.who, label: one.label } : { at };
   });
 }
 

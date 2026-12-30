@@ -1,5 +1,6 @@
 import { createEvent, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { renderToString } from 'react-dom/server';
 import { mockIntersection } from '@/test/intersection';
 import { StepDemo } from './StepDemo';
 
@@ -43,6 +44,23 @@ it('moves on when a step has had its time, and from the last back to the first',
     return current();
   });
   expect(seen).toEqual(['Two', 'Three', 'One']);
+});
+
+it('shows a step chosen while stopped as it ends, and plays it once started again', async () => {
+  show();
+  await userEvent.click(screen.getByRole('button', { name: 'Pause: How it works' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Two' }));
+  const drawnNow = drawn()[0]!.parentElement!;
+  expect(drawnNow).toHaveClass('rest');
+  await userEvent.click(screen.getByRole('button', { name: 'Play: How it works' }));
+  expect(drawnNow).not.toHaveClass('rest');
+});
+
+it('waits for React before it starts to move on', () => {
+  const html = renderToString(
+    <StepDemo title="In three steps" address="app.example.org" steps={steps} />,
+  );
+  expect(html).not.toContain('motion-fill');
 });
 
 it('can be stopped', async () => {

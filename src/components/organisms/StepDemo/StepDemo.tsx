@@ -4,11 +4,13 @@ import { useId, useState, type ReactNode } from 'react';
 import { Icon } from '@/components/atoms/Icon/Icon';
 import type { IconName } from '@/components/atoms/Icon/iconNames';
 import { Looping } from '@/components/atoms/Looping/Looping';
+import { ProgressTrack } from '@/components/atoms/ProgressTrack/ProgressTrack';
 import { AppWindow } from '@/components/molecules/AppWindow/AppWindow';
 import {
   SectionHeader,
   type SectionHeaderProps,
 } from '@/components/molecules/SectionHeader/SectionHeader';
+import { useHydrated } from '@/lib/useHydrated';
 import { cx } from '@/lib/utils/cx';
 import styles from './StepDemo.module.css';
 
@@ -20,8 +22,9 @@ export type DemoStep = {
   screen: ReactNode;
 };
 
+const LABEL = 'How it works';
+
 type StepDemoProps = Pick<SectionHeaderProps, 'title'> & {
-  id?: string;
   /** In the window's address bar. */
   address: string;
   steps: readonly DemoStep[];
@@ -34,24 +37,26 @@ type StepDemoProps = Pick<SectionHeaderProps, 'title'> & {
  * someone points at it or is on it with a keyboard, and any step can be chosen. With reduced
  * motion it moves only when a step is chosen.
  */
-export function StepDemo({ id, title, address, steps, children }: StepDemoProps) {
-  const ownId = useId();
-  const titleId = id ?? ownId;
+export function StepDemo({ title, address, steps, children }: StepDemoProps) {
+  const titleId = useId();
+  const isLive = useHydrated();
   const [current, setCurrent] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  /** The step chosen while paused, which shows its last moment. */
+  const [rested, setRested] = useState<number | null>(null);
   return (
     <section aria-labelledby={titleId} className={styles.section}>
       <Looping
-        label="How it works"
+        label={LABEL}
+        onPausedChange={(paused) => {
+          setIsPaused(paused);
+          setRested(null);
+        }}
         className={cx('site-wrap cols-2', styles.demo)}
         buttonClassName={styles.pause}
       >
         <div className={styles.words}>
-          <SectionHeader
-            id={titleId}
-            jumpTarget={id !== undefined}
-            eyebrow="How it works"
-            title={title}
-          />
+          <SectionHeader id={titleId} eyebrow={LABEL} title={title} />
           <ol className={styles.steps}>
             {steps.map((step, i) => {
               const isOn = i === current;
@@ -67,7 +72,10 @@ export function StepDemo({ id, title, address, steps, children }: StepDemoProps)
                         type="button"
                         className={cx('card-link', styles.show)}
                         aria-current={isOn ? 'step' : undefined}
-                        onClick={() => setCurrent(i)}
+                        onClick={() => {
+                          setCurrent(i);
+                          if (isPaused && !isOn) setRested(i);
+                        }}
                       >
                         {step.title}
                       </button>
@@ -75,15 +83,19 @@ export function StepDemo({ id, title, address, steps, children }: StepDemoProps)
                     <div className={styles.more}>
                       <p className={styles.body}>{step.body}</p>
                     </div>
-                    <span className={styles.track}>
-                      {isOn && (
-                        <span
-                          className={cx('motion-loop motion-fill', styles.bar)}
-                          // Its end is what moves the demo on, so whatever holds it holds that too.
-                          onAnimationEnd={() => setCurrent((i + 1) % steps.length)}
-                        />
-                      )}
-                    </span>
+                    {/* Its end is what moves the demo on, so whatever holds it holds that too. It
+                        waits for React, or it could end with nobody listening. */}
+                    <ProgressTrack
+                      className={styles.track}
+                      bar={
+                        isOn && isLive
+                          ? {
+                              className: cx('motion-loop motion-fill', styles.bar),
+                              onAnimationEnd: () => setCurrent((i + 1) % steps.length),
+                            }
+                          : null
+                      }
+                    />
                   </div>
                 </li>
               );
@@ -98,7 +110,11 @@ export function StepDemo({ id, title, address, steps, children }: StepDemoProps)
               <div
                 key={step.title}
                 hidden={i !== current}
-                className={cx('motion-loop motion-rise', styles.screen)}
+                className={cx(
+                  'motion-loop motion-rise',
+                  styles.screen,
+                  i === rested && styles.rest,
+                )}
               >
                 {step.screen}
               </div>

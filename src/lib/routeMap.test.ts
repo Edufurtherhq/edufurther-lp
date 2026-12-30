@@ -63,6 +63,23 @@ describe('globeStops', () => {
     ).toEqual(['United States', 'Ireland', 'Germany', 'Türkiye', 'Malaysia']);
   });
 
+  it('keeps the south in its place too', () => {
+    expect(
+      pins(['Malaysia', 'South Africa', 'Brazil', 'United States', 'France'].map((c) => from(c))),
+    ).toEqual(['United States', 'Brazil', 'France', 'South Africa', 'Malaysia']);
+  });
+
+  it('puts too few mentors where they studied, not all in the west', () => {
+    expect(pins([from('Malaysia')])).toEqual([...Array(4).fill(undefined), 'Malaysia']);
+    expect(pins([from('Ireland'), from('United States')])).toEqual([
+      'United States',
+      undefined,
+      'Ireland',
+      undefined,
+      undefined,
+    ]);
+  });
+
   it('names a school once, and shows new countries before a second from one', () => {
     const states = ['Alder', 'Birch', 'Cedar', 'Dogwood', 'Elder'].map((school) =>
       from('United States', school),

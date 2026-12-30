@@ -99,7 +99,8 @@ textarea::placeholder {
   gap: var(--space-6);
 }
 :where(.cols-2) {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* --cols: when they are not equal. */
+  grid-template-columns: var(--cols, repeat(2, minmax(0, 1fr)));
 }
 :where(.cols-4) {
   grid-template-columns: repeat(4, minmax(0, 1fr));

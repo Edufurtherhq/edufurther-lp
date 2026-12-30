@@ -3,7 +3,9 @@ import { Avatar } from '@/components/atoms/Avatar/Avatar';
 import { Icon } from '@/components/atoms/Icon/Icon';
 import { Logo } from '@/components/atoms/Logo/Logo';
 import { Portrait } from '@/components/atoms/Portrait/Portrait';
-import { Star } from '@/components/atoms/Star/Star';
+import { Rating } from '@/components/molecules/Rating/Rating';
+import type { DEMO_GUIDE, DEMO_MENTORS } from '@/content/mentees';
+import type { Mentor } from '@/lib/backend';
 import { motionDelay } from '@/lib/motion/delay';
 import { cx } from '@/lib/utils/cx';
 import styles from './screens.module.css';
@@ -11,14 +13,8 @@ import styles from './screens.module.css';
 /* The app, drawn. Each screen has six seconds, and rests on its last moment for anyone who
    asked for less motion. Amaka is made up. */
 
-type Person = {
-  handle: string;
-  name: string;
-  initials: string;
-  photo: string | null;
-  studies: string;
-  rating: string;
-};
+type Person = (typeof DEMO_MENTORS)[number] & Pick<Mentor, 'photo' | 'focus'>;
+type Guide = typeof DEMO_GUIDE & Person;
 
 /** Typed out from `start`, taking `lasts` seconds. */
 function Typed({ start, lasts, children }: { start: number; lasts: number; children: string }) {
@@ -93,8 +89,7 @@ export const PickScreen = ({ people }: { people: readonly Person[] }) => (
           <span className={styles.studies}>{studies}</span>
         </span>
         <b className={styles.rating}>
-          <Star size={16} />
-          {rating}
+          <Rating value={rating} size={16} />
         </b>
       </span>
     ))}
@@ -103,13 +98,14 @@ export const PickScreen = ({ people }: { people: readonly Person[] }) => (
 
 const DAYS = ['Mon 12', 'Tue 13', 'Wed 14', 'Thu 15'];
 const TIMES = ['9:00 AM', '11:30 AM', '4:00 PM', '7:00 PM', '8:30 PM', '9:00 PM'];
+const CHOSEN = { day: 'Tue 13', time: '7:00 PM' };
 
-export const BookScreen = ({ who }: { who: Person }) => (
+export const BookScreen = ({ guide }: { guide: Guide }) => (
   <div className={styles.screen}>
     <span className={styles.with}>
-      <Avatar src={who.photo} initials={who.initials} alt="" size={52} />
+      <Avatar src={guide.photo} initials={guide.initials} alt="" size={52} />
       <span className={styles.person}>
-        <b className={styles.big}>Book with {who.name.split(' ')[0]}</b>
+        <b className={styles.big}>Book with {guide.firstName}</b>
         <b className={styles.free}>Free first session · 30 min</b>
       </span>
     </span>
@@ -117,7 +113,7 @@ export const BookScreen = ({ who }: { who: Person }) => (
     <span className={styles.days}>
       {DAYS.map((day) => {
         const [name, date] = day.split(' ');
-        const look = day === 'Tue 13' ? chosen(cx(styles.day, styles.picked), 1.7) : undefined;
+        const look = day === CHOSEN.day ? chosen(cx(styles.day, styles.picked), 1.7) : undefined;
         return (
           <span key={day} className={styles.day} {...look}>
             {name} <b className={styles.big}>{date}</b>
@@ -128,7 +124,7 @@ export const BookScreen = ({ who }: { who: Person }) => (
     <b className={cx('eyebrow', styles.quiet)}>Pick a time · Lagos (WAT)</b>
     <span className={styles.times}>
       {TIMES.map((time) => {
-        const look = time === '7:00 PM' ? chosen(cx(styles.time, styles.picked), 3.1) : undefined;
+        const look = time === CHOSEN.time ? chosen(cx(styles.time, styles.picked), 3.1) : undefined;
         return (
           <span key={time} className={styles.time} {...look}>
             {time}
@@ -137,7 +133,7 @@ export const BookScreen = ({ who }: { who: Person }) => (
       })}
     </span>
     <span {...chosen(cx(styles.go, styles.last, styles.pressed), 4.3)}>
-      Book for 7:00 PM, Tue 13
+      Book for {CHOSEN.time}, {CHOSEN.day}
     </span>
     <span className={cx('motion-loop motion-rise', styles.toast)} style={motionDelay(4.6)}>
       <Icon name="check" size={18} className={styles.tick} />
@@ -146,22 +142,22 @@ export const BookScreen = ({ who }: { who: Person }) => (
   </div>
 );
 
-export const MeetScreen = ({ who }: { who: Person }) => (
+export const MeetScreen = ({ guide }: { guide: Guide }) => (
   <div className={cx(styles.screen, styles.call)}>
     <span className={styles.video}>
       <Portrait
-        src={who.photo}
-        initials={who.initials}
-        focus={{ x: 0.5, y: 0.25 }}
+        src={guide.photo}
+        initials={guide.initials}
+        focus={guide.focus}
         sizes="(max-width: 1000px) 100vw, 640px"
         className={styles.them}
       />
       <span className={styles.caption}>
-        {who.name.split(' ')[0]} · University of Tennessee, Knoxville
+        {guide.firstName} · {guide.school}
       </span>
       <b className={styles.you}>Amaka</b>
       <span className={cx('motion-loop motion-rise', styles.says)} style={motionDelay(2.4)}>
-        You can go from BSc straight to a PhD. Let’s map out your research proposal.
+        {guide.says}
       </span>
     </span>
     <span className={styles.controls}>

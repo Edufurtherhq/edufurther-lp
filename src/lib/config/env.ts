@@ -81,9 +81,12 @@ export function photoFolder(env: Env = process.env): string | null {
   return `${httpsOrigin(raw, 'PHOTO_STORAGE_URL')}/storage/v1/object/public/profile-images/`;
 }
 
+/** Where the app lives. Also what the drawn browser windows show, on staging too. */
+export const APP_HOST = 'app.edufurther.org';
+
 /** The app that sign-up and log-in links open. A preview must name one, or its links would open production. */
 export function appUrl(raw = process.env.NEXT_PUBLIC_APP_URL, env: Env = process.env): string {
   if (!raw && env.VERCEL_ENV === 'preview')
     throw new Error('NEXT_PUBLIC_APP_URL is not set for this Vercel environment.');
-  return httpsOrigin(raw || 'https://app.edufurther.org', 'NEXT_PUBLIC_APP_URL');
+  return httpsOrigin(raw || `https://${APP_HOST}`, 'NEXT_PUBLIC_APP_URL');
 }

@@ -18,7 +18,10 @@ export const OneMentor: Story = { args: { people: people.slice(0, 1) } };
 export const Globe: Story = {
   args: {
     tone: 'globe',
-    people: people.map((who, i) => ({ ...who, school: `${schools[i] ?? 'Elder University'}` })),
+    people: people.map((who, i) => ({
+      ...who,
+      school: i % 4 ? schools[i]! : 'The Example University of Science, Technology and Arts',
+    })),
   },
   decorators: [(Drawn) => <div style={{ maxWidth: 740, padding: 48 }}>{Drawn()}</div>],
 };

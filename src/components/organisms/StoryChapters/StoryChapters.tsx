@@ -25,7 +25,7 @@ export function StoryChapters() {
       <StoryRail chapters={chapters.map(({ id, number, name }) => ({ id, number, name }))} />
       <div className={styles.list}>
         {chapters.map(({ id, number, name, title, body }) => (
-          <article key={id} aria-labelledby={id} className={styles.chapter}>
+          <article key={id} aria-labelledby={id} className={cx('cols-2', styles.chapter)}>
             <div className={cx('motion-arrive', styles.words)}>
               <div className={styles.copy}>
                 {/* The rail's links land here, so a keyboard carries on from the chapter. */}

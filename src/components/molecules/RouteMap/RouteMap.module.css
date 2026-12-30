@@ -35,24 +35,21 @@
   }
 }
 
-.light {
+/* The globe is on whatever it is put on, and its pins reach past its edge. */
+.light,
+.globe {
   position: relative;
 }
-.light .panel {
+.light .panel,
+.globe .panel {
   position: relative;
   aspect-ratio: var(--shape);
+}
+.light .panel {
   overflow: hidden;
   border-radius: var(--radius-card);
   background: var(--surface-card);
   box-shadow: var(--shadow-map);
-}
-/* On whatever it is put on. Its pins reach past its edge. */
-.globe {
-  position: relative;
-}
-.globe .panel {
-  position: relative;
-  aspect-ratio: var(--shape);
 }
 .globe .drawing {
   overflow: visible;
@@ -203,6 +200,16 @@
     animation: land 0.6s cubic-bezier(0.2, 1.5, 0.4, 1) var(--motion-delay) both;
   }
 }
+/* The globe is as wide as the screen here, so a long school name takes more lines rather
+   than running off the side. */
+@media (max-width: 1000px) {
+  .globe .label > * {
+    max-width: 130px;
+    border-radius: var(--radius-lg);
+    text-align: center;
+    white-space: normal;
+  }
+}
 @media (max-width: 640px) {
   .label {
     display: none;
@@ -210,9 +217,11 @@
   .face {
     transform: scale(0.77);
   }
-  /* The globe is as wide as the screen, so there is room for the schools. */
   .globe .label {
     display: block;
     scale: 0.8;
+  }
+  .globe .label > * {
+    max-width: 92px;
   }
 }

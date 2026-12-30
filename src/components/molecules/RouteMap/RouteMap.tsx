@@ -4,7 +4,16 @@ import { Chip } from '@/components/atoms/Chip/Chip';
 import { Looping } from '@/components/atoms/Looping/Looping';
 import { motionDelay } from '@/lib/motion/delay';
 import type { Mentor } from '@/lib/backend';
-import { GLOBE, globeStops, onBox, route, stops, WORLD, type Traveller } from '@/lib/routeMap';
+import {
+  GLOBE,
+  GLOBE_RADIUS,
+  globeStops,
+  onBox,
+  route,
+  stops,
+  WORLD,
+  type Traveller,
+} from '@/lib/routeMap';
 import { cx } from '@/lib/utils/cx';
 import styles from './RouteMap.module.css';
 
@@ -54,8 +63,8 @@ export function RouteMap({
           {/* Their own files: 40 KB of coastline each, fetched once and kept out of every page. */}
           {globe ? (
             <>
-              <circle cx={320} cy={320} r={304} className={styles.halo} />
-              <circle cx={320} cy={320} r={280} className={styles.sea} />
+              <circle cx="50%" cy="50%" r={GLOBE_RADIUS + 24} className={styles.halo} />
+              <circle cx="50%" cy="50%" r={GLOBE_RADIUS} className={styles.sea} />
               <use href="/map/globe.svg#lines" className={styles.lines} />
               <use href="/map/globe.svg#land" className={styles.land} />
             </>

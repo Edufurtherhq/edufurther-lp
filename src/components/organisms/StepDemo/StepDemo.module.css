@@ -4,8 +4,9 @@
   overflow: clip;
 }
 .demo {
+  --cols: minmax(0, 0.9fr) minmax(0, 1.1fr);
+
   position: relative;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   gap: clamp(var(--space-8), 6vw, 88px);
   align-items: center;
 }
@@ -98,17 +99,7 @@
   color: var(--text-tertiary);
 }
 .track {
-  display: block;
-  height: 3px;
   margin-top: var(--space-3);
-  overflow: hidden;
-  border-radius: var(--radius-pill);
-  background: var(--border-subtle);
-}
-.bar {
-  display: block;
-  height: 100%;
-  background: var(--action-primary);
 }
 .way {
   display: grid;
@@ -128,6 +119,11 @@
 .screen[hidden] {
   display: none;
 }
+/* Chosen while the demo is stopped, it has nothing to play from: it shows how it ends. */
+.screen.rest,
+.rest :global(.motion-loop) {
+  animation: none;
+}
 .pause {
   right: var(--site-gutter);
 }
@@ -141,11 +137,6 @@
   animation-play-state: paused;
 }
 
-@media (max-width: 1000px) {
-  .demo {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
 @media (max-width: 640px) {
   .screens {
     height: 430px;

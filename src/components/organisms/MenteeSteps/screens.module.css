@@ -113,8 +113,6 @@
 }
 .rating {
   display: flex;
-  align-items: center;
-  gap: 3px;
   font-size: var(--text-note);
 }
 
@@ -276,11 +274,9 @@
   .pressed {
     animation: press 1.2s ease var(--motion-delay) backwards;
   }
-  .hit {
-    animation: choose 0.4s ease var(--motion-delay) backwards;
-  }
+  .hit,
   .picked {
-    animation: pick 0.4s ease var(--motion-delay) backwards;
+    animation: choose 0.4s ease var(--motion-delay) backwards;
   }
 }
 @keyframes press {
@@ -290,12 +286,6 @@
   }
 }
 @keyframes choose {
-  from {
-    border-color: var(--border-subtle);
-    background: var(--white);
-  }
-}
-@keyframes pick {
   from {
     border-color: var(--border-subtle);
     background: var(--white);
