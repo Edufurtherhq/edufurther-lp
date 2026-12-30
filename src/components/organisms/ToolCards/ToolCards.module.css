@@ -1,0 +1,62 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-10);
+  height: 100%;
+  min-height: 344px;
+  padding: var(--space-8);
+  border-radius: var(--radius-2xl);
+}
+.blue,
+.blue:hover {
+  background: var(--action-primary);
+  color: var(--white);
+}
+.navy,
+.navy:hover {
+  background: var(--navy-900);
+  color: var(--white);
+}
+.mint,
+.mint:hover {
+  background: var(--surface-accent-subtle);
+  color: var(--navy-900);
+}
+.top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.words {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.name {
+  font-size: var(--text-card);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--ls-h4);
+  line-height: var(--lh-h4);
+}
+.body {
+  font-size: var(--text-p-md);
+}
+.navy .body {
+  color: var(--ink-300);
+}
+.mint .body {
+  color: var(--text-secondary);
+}
+.go {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: var(--space-2);
+  font-size: var(--text-p-md);
+  font-weight: var(--weight-bold);
+}
+a.card:hover .go {
+  text-decoration: underline;
+}

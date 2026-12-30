@@ -1,0 +1,95 @@
+/* This site's own tokens. Only a value edufurther-app has no token for goes here;
+   everything else comes from the synced files beside it (tokens.lock.json). */
+:root {
+  --site-gutter: clamp(var(--space-4), 4vw, var(--space-6));
+  --site-max: 1264px;
+  /* Air above and below a section, and between its parts, by how much it matters. */
+  --section-pad: clamp(88px, 11vw, 140px);
+  --section-gap: clamp(var(--space-8), 4vw, var(--space-14));
+
+  /* Section headings: bigger than any app heading, and fluid. */
+  --text-hero: clamp(2.75rem, 6vw, 5.25rem);
+  --text-section: clamp(2.5rem, 4.8vw, 4.25rem);
+  /* A chapter of the story, a step under its section's title. */
+  --text-chapter: clamp(2rem, 3.6vw, 3.25rem);
+  --text-chapter-lead: clamp(17px, 1.4vw, 19px);
+  /* A name on a card, the same on a phone. */
+  --text-card: 28px;
+  --text-door: clamp(1.5rem, 2.2vw, 1.875rem);
+  /* Small print in drawn scenes and on photos. */
+  --text-note: 13px;
+  --lh-section: 1;
+  --ls-section: -0.045em;
+  --ls-hero: -0.05em;
+  --ls-eyebrow: 0.08em;
+
+  /* The Mentee, Mentor and Partner pills, between the DS 14 and 16. */
+  --text-pill: 0.9375rem;
+
+  /* The search call to action, taller and rounder than the DS button. */
+  --button-h-pill: 52px;
+
+  /* Lines and tints on the navy sections (design literals). */
+  --navy-line: #2c4a63;
+  --mint-tint: rgba(103, 253, 176, 0.16);
+  --mint-glow: rgba(103, 253, 176, 0.25);
+  --mint-wash: #e8fff3;
+  --mint-ink: #15403a;
+  /* The app's token, in the gold this design draws. */
+  --rating-star: #dcb42e;
+  /* The faint grid behind a page's title. */
+  --grid-line: rgba(0, 100, 255, 0.07);
+  --navy-tint: rgba(9, 22, 35, 0.08);
+  /* Under words on a photo, and white on it still passes over a white picture. */
+  --navy-veil: rgba(9, 22, 35, 0.78);
+  /* Cards on navy. */
+  --navy-card: #13263b;
+  --navy-edge: #22384f;
+  /* The drawn story: its night, a lit wall, a second camera, and red said softly. */
+  --night: #0b1420;
+  --night-lit: #1c3552;
+  --night-camera: #2b4a6b;
+  --blue-deep: #003a99;
+  --note-lemon: #fff5cc;
+  --note-rose: #ffe4ec;
+  --alarm-tint: rgba(240, 68, 56, 0.16);
+  --alarm-ink: #fda29b;
+  /* A line across navy, as faint as it is drawn. */
+  --on-dark-line: rgba(255, 255, 255, 0.08);
+  --caption-veil: rgba(0, 0, 0, 0.55);
+
+  /* The route map. */
+  --map-land: #eef4ff;
+  --map-coast: #9db8e6;
+
+  /* A number that fills its tile: sized by the tile (cqi), so "1,000+" fits any column. */
+  --text-stat: clamp(1.5rem, 28cqi, 4.75rem);
+
+  /* Notes, tabs and panels inside a drawn scene. */
+  --radius-note: 12px;
+  --radius-tab: 14px;
+  --radius-prop: 22px;
+  /* Bigger corners than the app's cards, and how one lifts under a pointer. */
+  --radius-bubble: 18px;
+  --radius-photo: 20px;
+  --radius-panel: 24px;
+  --radius-card: 28px;
+  --radius-end: 32px;
+  --shadow-lift: 0 24px 48px rgba(16, 25, 40, 0.12);
+  --shadow-map: 0 30px 70px rgba(0, 60, 160, 0.12);
+  --shadow-bubble: 0 18px 40px rgba(16, 25, 40, 0.14);
+  --shadow-note: 0 8px 18px rgba(16, 25, 40, 0.08);
+  --shadow-scene: 0 30px 80px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --shadow-prop: 0 30px 60px rgba(0, 0, 0, 0.3);
+
+  --live-dot: #12b76a;
+  --shadow-pill: 0 1px 2px rgba(16, 25, 40, 0.06);
+}
+
+@media (max-width: 640px) {
+  :root {
+    --site-gutter: var(--space-5);
+    --text-section: 2.25rem;
+    --lh-section: 1.04;
+  }
+}

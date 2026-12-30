@@ -1,0 +1,4 @@
+/* Whole words, so a line never breaks inside one. */
+.piece {
+  display: inline-block;
+}

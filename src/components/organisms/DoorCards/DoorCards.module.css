@@ -1,0 +1,149 @@
+.grid {
+  gap: var(--space-5);
+}
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-height: 504px;
+  padding: var(--space-8);
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--ground);
+  color: var(--words);
+  --arrow-ground: var(--words);
+  --arrow: var(--ground);
+}
+.blue {
+  --ground: var(--action-primary);
+  --words: var(--white);
+  --icon-ground: var(--on-dark-fill-hover);
+}
+.mint {
+  --ground: var(--mint-400);
+  --words: var(--navy-900);
+  --icon-ground: var(--navy-tint);
+}
+.outline {
+  --ground: var(--white);
+  --words: var(--navy-900);
+  --icon-ground: var(--surface-brand-subtle);
+  box-shadow: inset 0 0 0 var(--border-control) var(--border-default);
+}
+/* The circle in the corner. It grows as the card lifts. */
+.card::after {
+  content: '';
+  position: absolute;
+  right: -90px;
+  bottom: -90px;
+  width: 240px;
+  height: 240px;
+  border-radius: var(--radius-full);
+  background: currentColor;
+  opacity: 0.06;
+}
+.icon {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: var(--radius-bubble);
+  background: var(--icon-ground);
+}
+.outline .icon,
+.outline::after {
+  color: var(--action-primary);
+}
+.words {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+/* As drawn, but for the text on blue: only pure white reaches 4.5:1 there. */
+.mint .who,
+.outline .who {
+  opacity: 0.75;
+}
+.title {
+  font-size: var(--text-door);
+  font-weight: var(--weight-bold);
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+}
+.body {
+  font-size: var(--text-p-md);
+  line-height: 1.55;
+}
+.mint .body {
+  color: var(--mint-ink);
+}
+.outline .body {
+  color: var(--text-secondary);
+}
+.checks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: auto;
+}
+.link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-5);
+  border-top: var(--border-hairline) solid color-mix(in srgb, currentColor 18%, transparent);
+  font-size: var(--text-p-md);
+  font-weight: var(--weight-bold);
+}
+.link,
+.link:hover {
+  color: inherit;
+}
+/* The whole card is the target, and shows the focus. */
+.link::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+}
+.link:focus-visible {
+  outline: none;
+}
+.link:focus-visible::before {
+  inset: 6px;
+  outline: var(--focus-ring-width) solid var(--words);
+  border-radius: var(--radius-panel);
+}
+@media (hover: hover) {
+  .card:hover {
+    box-shadow: var(--shadow-lift);
+  }
+  .outline:hover {
+    box-shadow:
+      inset 0 0 0 var(--border-control) var(--action-primary),
+      var(--shadow-lift);
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card,
+  .card::after,
+  .arrow {
+    transition: transform var(--duration-slow) var(--ease-standard);
+  }
+  .card:hover {
+    transform: translateY(-8px);
+  }
+  .card:hover::after {
+    transform: scale(1.6);
+  }
+  .card:hover .arrow {
+    transform: translateX(4px) rotate(-45deg);
+  }
+}
+@media (max-width: 1000px) {
+  .card {
+    min-height: 0;
+  }
+}

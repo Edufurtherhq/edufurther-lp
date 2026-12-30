@@ -1,0 +1,27 @@
+.dot {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: currentColor;
+}
+.green {
+  color: var(--live-dot);
+}
+.still {
+  width: 6px;
+  height: 6px;
+}
+.ring {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: currentColor;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ring {
+    display: none;
+  }
+}

@@ -1,0 +1,51 @@
+.header {
+  border-bottom: var(--border-hairline) solid var(--border-subtle);
+  background: var(--surface-page);
+}
+.wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 80px;
+  padding-block: var(--space-4);
+}
+
+/* 32px high where there is room. It shrinks before the button drops to its own row. */
+.logo {
+  display: block;
+  flex: 1 1 110px;
+  max-width: 240px;
+}
+.logo img {
+  width: 100%;
+  height: auto;
+}
+.actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+@media (max-width: 760px) {
+  .actions .login {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .wrap {
+    gap: var(--space-3);
+  }
+  .logo {
+    max-width: 180px;
+  }
+  .pills {
+    order: 3;
+    width: 100%;
+  }
+  .pills > ul {
+    flex: 1;
+  }
+}

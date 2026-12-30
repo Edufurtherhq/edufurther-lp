@@ -1,0 +1,8 @@
+/* The glyph is slightly wider than tall: it fills the width and centres. */
+.star {
+  display: block;
+  flex: none;
+  color: var(--rating-star);
+  width: var(--star-size);
+  height: var(--star-size);
+}

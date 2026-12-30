@@ -1,0 +1,87 @@
+.rail {
+  position: sticky;
+  top: var(--space-3);
+  z-index: 1;
+  padding: 6px var(--space-2) 10px;
+  border-radius: var(--radius-photo);
+  /* Drawn at 82%, where the names fall under 4.5:1 as a white scene passes behind. */
+  background: color-mix(in srgb, var(--navy-900) 92%, transparent);
+  backdrop-filter: blur(10px);
+  box-shadow: inset 0 0 0 var(--border-hairline) var(--on-dark-line);
+}
+.list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+.link,
+.link:hover {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--space-9);
+  padding-inline: 10px;
+  border-radius: var(--radius-note);
+  color: var(--ink-400);
+  font-size: var(--text-note);
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+.link:hover,
+.link[aria-current] {
+  color: var(--white);
+}
+.link:hover {
+  background: var(--on-dark-line);
+}
+@media (pointer: coarse) {
+  .link {
+    min-height: var(--touch-target-min);
+  }
+}
+.number {
+  color: var(--mint-400);
+  font-size: var(--text-p-xs);
+}
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* How far through the story the page is. Only where a browser can tie it to scrolling:
+   anywhere else it would sit there full. */
+.track {
+  display: none;
+}
+@supports (animation-timeline: view()) {
+  .track {
+    position: absolute;
+    right: 18px;
+    bottom: var(--space-2);
+    left: 18px;
+    display: block;
+    height: 3px;
+    overflow: hidden;
+    border-radius: var(--radius-pill);
+    background: var(--on-dark-hover);
+  }
+  .bar {
+    display: block;
+    height: 100%;
+    background: var(--mint-400);
+  }
+}
+
+/* Drawn at 640px, but until here the names would be cut off. */
+@media (max-width: 860px) {
+  .link {
+    justify-content: center;
+  }
+  /* Without its name to turn white, the current one needs another mark. */
+  .link[aria-current] {
+    background: var(--on-dark-hover);
+  }
+  .name {
+    display: none;
+  }
+}

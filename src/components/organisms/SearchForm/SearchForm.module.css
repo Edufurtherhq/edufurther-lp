@@ -1,0 +1,80 @@
+.bar {
+  /* White, whatever it sits on. */
+  --focus-ring-color: var(--border-focus);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  max-width: 780px;
+  padding: var(--space-2);
+  border: var(--border-hairline) solid var(--border-default);
+  border-radius: var(--radius-pill);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-menu);
+}
+.part {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+}
+/* The field fills its part of the bar, icon and all, so its ring does too. */
+.part :is(input, select) {
+  min-height: var(--space-12);
+  padding-left: 46px;
+  text-overflow: ellipsis;
+  border-radius: var(--radius-pill);
+}
+.part:first-child {
+  flex-grow: 1.4;
+}
+/* Wide enough for its first choice. The other hint gives way, as drawn. */
+.part:nth-child(2) {
+  flex: 0 0 284px;
+}
+.part + .part::before {
+  content: '';
+  position: absolute;
+  top: calc(50% - var(--space-7) / 2);
+  left: 0;
+  width: 1px;
+  height: var(--space-7);
+  background: var(--border-subtle);
+}
+.part + .part:has(:focus-visible)::before {
+  display: none;
+}
+.icon {
+  position: absolute;
+  top: calc(50% - 11px);
+  left: var(--space-4);
+  color: var(--text-tertiary);
+  pointer-events: none;
+}
+.go {
+  flex: none;
+}
+
+/* Drawn at 640px, where the two fields have no room left beside the button. */
+@media (max-width: 900px) {
+  .bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 6px;
+    border-radius: var(--radius-panel);
+  }
+  .part:nth-child(2) {
+    flex: none;
+  }
+  .part :is(input, select) {
+    border-radius: var(--radius-photo);
+  }
+  .part + .part::before {
+    top: 0;
+    width: 100%;
+    height: 1px;
+  }
+  .go {
+    margin-top: 6px;
+  }
+}

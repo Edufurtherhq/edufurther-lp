@@ -1,0 +1,108 @@
+/* Every shared animation, once. These are global classes, because a CSS module
+   renames any keyframe it mentions. One page's own keyframes stay in its module.
+
+   Everything rests at its final state: with reduced motion or in print, the content is
+   simply there. Anything that loops, or runs
+   past five seconds, sits in a <Looping> with motion-loop on it: its button stops it
+   (WCAG 2.2.2), and so does leaving the screen. */
+
+@keyframes ef-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@keyframes ef-word {
+  from {
+    opacity: 0;
+    transform: translateY(0.5em) rotate(4deg);
+    filter: blur(10px);
+  }
+}
+@keyframes ef-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+/* A bar filling from the left. */
+@keyframes ef-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+/* Drifts and comes back. On translate, so it leaves any lean alone. */
+@keyframes ef-float {
+  50% {
+    translate: 0 var(--drift, -8px);
+  }
+}
+@keyframes ef-ping {
+  from {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(3);
+  }
+}
+
+/* The same bar as a mark of how far a reader is. It moves only with the page, so it stays
+   with reduced motion. The part being read sets view-timeline: --reading. */
+@supports (animation-timeline: view()) {
+  .motion-reading {
+    transform-origin: 0 50%;
+    animation: ef-fill linear both;
+    animation-timeline: --reading;
+    animation-range: contain 0% contain 100%;
+  }
+}
+
+/* Rises as it is scrolled into view, and follows the page back. Without support it is
+   simply there. */
+@keyframes ef-arrive {
+  from {
+    transform: translateY(var(--arrive-from, 40px)) scale(var(--arrive-scale, 1));
+  }
+}
+@keyframes ef-appear {
+  from {
+    opacity: 0;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .motion-arrive {
+      animation:
+        ef-arrive linear both,
+        ef-appear linear both;
+      animation-timeline: view();
+      /* Solid once it is all on screen, so nobody has to scroll on to read it. */
+      animation-range:
+        entry 0% cover 40%,
+        entry 0% entry 90%;
+    }
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .motion-rise {
+    animation: ef-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--motion-delay, 0s) both;
+  }
+  .motion-word {
+    animation: ef-word 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) var(--motion-delay, 0s) both;
+  }
+  .motion-marquee {
+    animation: ef-marquee var(--motion-speed, 45s) linear infinite;
+  }
+  .motion-float {
+    animation: ef-float var(--motion-speed, 6s) ease-in-out var(--motion-delay, 0s) infinite;
+  }
+  .motion-ping {
+    animation: ef-ping 1.8s ease-out 2 both;
+  }
+  /* On whatever a <Looping> stops. */
+  [data-still] .motion-loop {
+    animation-play-state: paused;
+  }
+}

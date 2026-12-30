@@ -1,0 +1,45 @@
+.word {
+  position: relative;
+  max-width: var(--site-max);
+  margin: 0 auto;
+  height: clamp(90px, 17vw, 250px);
+  overflow: hidden;
+}
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.text {
+  fill: none;
+  font-family: var(--font-brand);
+  font-weight: var(--weight-bold);
+  letter-spacing: -8px;
+  stroke: var(--white);
+  stroke-opacity: 0.32;
+  stroke-width: 1.2;
+}
+
+/* Drawn with 900, which is shorter than the outline of an E and leaves gaps in it. */
+@keyframes draw {
+  0% {
+    stroke-dashoffset: 1600;
+    stroke-opacity: 0.12;
+  }
+  45%,
+  70% {
+    stroke-dashoffset: 0;
+    stroke-opacity: 0.32;
+  }
+  100% {
+    stroke-dashoffset: -1600;
+    stroke-opacity: 0.12;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .text {
+    stroke-dasharray: 1600;
+    animation: draw 9s ease-in-out infinite;
+  }
+}

@@ -1,0 +1,130 @@
+@import './tokens/colors.css';
+@import './tokens/typography.css';
+@import './tokens/spacing.css';
+@import './tokens/elevation.css';
+@import './tokens/fonts.css';
+@import './tokens/ours.css';
+@import './tokens/site.css';
+@import './motion.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--surface-page);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: var(--text-p-sm);
+  line-height: var(--lh-p);
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+/* Every list here is laid out, none is prose. */
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: var(--text-link);
+  text-decoration: none;
+}
+a:hover {
+  color: var(--text-link-hover);
+}
+
+::selection {
+  background: var(--selection);
+}
+
+input,
+textarea,
+select,
+button {
+  font: inherit;
+  color: inherit;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-placeholder);
+}
+
+/* One focus ring for everything that has no component-level treatment. */
+:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* The page's one column: as wide as the content gets, never touching the edges. */
+.site-wrap {
+  width: 100%;
+  max-width: var(--site-max);
+  margin-inline: auto;
+  padding-inline: var(--site-gutter);
+}
+
+/* Room under a page's last card, before the footer. */
+.site-end {
+  padding-bottom: var(--space-16);
+}
+
+/* Cards side by side: three then one, or four then two. :where, so a component's own
+   rule wins whichever stylesheet loads first. */
+:where(.cols-3, .cols-4) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+:where(.cols-4) {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (max-width: 1000px) {
+  :where(.cols-3) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :where(.cols-4) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* The small uppercase label above a title or a list. Each use sets its own colour. */
+.eyebrow {
+  font-size: var(--text-caption-sm);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--ls-caption-sm);
+  line-height: var(--lh-caption);
+  text-transform: uppercase;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

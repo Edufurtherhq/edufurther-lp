@@ -1,0 +1,48 @@
+.tile {
+  /* The number is sized by its own tile. */
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.plain {
+  height: 100%;
+  padding: var(--space-6) 0;
+  border-top: 2px solid var(--on-dark-border);
+  color: var(--white);
+}
+.card {
+  height: 100%;
+  padding: var(--space-7);
+  border: var(--border-hairline) solid var(--border-subtle);
+  border-radius: var(--radius-panel);
+  background: var(--surface-card);
+}
+.number {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-stat);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--ls-section);
+  line-height: 1;
+}
+.label {
+  font-size: var(--text-p-lg);
+  font-weight: var(--weight-semibold);
+}
+.card .label {
+  font-size: var(--text-p-md);
+  font-weight: var(--weight-bold);
+}
+.source {
+  color: var(--text-tertiary);
+}
+.plain .source {
+  color: inherit;
+}
+@media (max-width: 640px) {
+  .card {
+    padding: var(--space-5);
+  }
+}

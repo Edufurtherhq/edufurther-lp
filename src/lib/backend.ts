@@ -1,0 +1,166 @@
+import 'server-only';
+import { backend, keepsLastPage, photoFolder } from '@/lib/config/env';
+import { atLeast, MINIMUMS, type SiteStats } from '@/lib/format';
+
+/**
+ * Every read of the backend, on the server only. A visitor never sees an error:
+ * - down for a moment, while a live page is built again: the last good page stays up;
+ * - refused, too short, or down during a build: the answer is empty and its section hides.
+ */
+
+/** Pages are built again at most every ten minutes, as often as the backend counts. */
+const REVALIDATE_SECONDS = 600;
+const TIMEOUT_MS = 5000;
+
+export type Mentor = {
+  handle: string;
+  name: string;
+  initials: string;
+  photo: string | null;
+  /** The point of the photo to keep in view, 0 to 1 from the top left. */
+  focus: { x: number; y: number } | null;
+  country: string | null;
+  degree: string | null;
+  field: string | null;
+  school: string | null;
+  /** What they help with first. */
+  area: string | null;
+  /** Out of 5. Null when nobody has reviewed them yet. */
+  rating: number | null;
+  reviews: number;
+  sessions: number;
+};
+
+export type Review = {
+  id: string;
+  quote: string;
+  author: string;
+  mentorFirstName: string;
+  mentorSchool: string | null;
+  topic: string | null;
+};
+
+type Row = Record<string, unknown>;
+const isRow = (v: unknown): v is Row => typeof v === 'object' && v !== null && !Array.isArray(v);
+const rows = (body: unknown): Row[] =>
+  isRow(body) && Array.isArray(body.data) ? body.data.filter(isRow) : [];
+const text = (v: unknown): string | null => (typeof v === 'string' && v.trim()) || null;
+const number = (v: unknown): number | null =>
+  typeof v === 'number' && Number.isFinite(v) && v >= 0 ? v : null;
+
+/** Worth asking again later. Any other refusal is an answer: this read is not to be had. */
+const isPassing = (status: number) => status >= 500 || status === 408 || status === 429;
+
+async function read(path: string): Promise<unknown> {
+  const api = backend();
+  if (!api) return null;
+  let failure: string;
+  let passing = true;
+  try {
+    const response = await fetch(`${api.origin}/api/v1${path}`, {
+      headers: { 'X-EduFurther-Proxy-Secret': api.secret },
+      // Followed, a redirect would carry the secret to another address.
+      redirect: 'error',
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+      next: { revalidate: REVALIDATE_SECONDS },
+    });
+    if (response.ok) return await response.json();
+    failure = `HTTP ${response.status}`;
+    passing = isPassing(response.status);
+  } catch (error) {
+    failure = String(error);
+  }
+  // Thrown, it makes Next keep serving the page it has.
+  if (passing && keepsLastPage()) throw new Error(`Backend read failed: ${path}: ${failure}`);
+  console.error(`Backend read failed, its section is hidden: ${path}: ${failure}`);
+  return null;
+}
+
+export async function readStats(): Promise<SiteStats | null> {
+  const body = await read('/site/stats');
+  if (!isRow(body)) return null;
+  return {
+    communityMembers: number(body.community_members),
+    mentoringMinutes: number(body.mentoring_minutes),
+    sessionsHeld: number(body.sessions_held),
+    menteesHelped: number(body.mentees_helped),
+    averageRating: number(body.average_rating),
+    ratingCount: number(body.rating_count),
+    originCountries: number(body.origin_countries),
+    goalCountries: number(body.goal_countries),
+    mentorCountries: number(body.mentor_countries),
+    mentorUniversities: number(body.mentor_universities),
+  };
+}
+
+export async function readReviews(): Promise<readonly Review[]> {
+  const reviews = rows(await read('/site/reviews?limit=24')).flatMap((row): Review[] => {
+    const id = text(row.id);
+    const quote = text(row.quote);
+    const author = text(row.author);
+    const mentorFirstName = text(row.mentor_first_name);
+    if (!id || !quote || !author || !mentorFirstName) return [];
+    return [
+      {
+        id,
+        quote,
+        author,
+        mentorFirstName,
+        mentorSchool: text(row.mentor_institution),
+        topic: text(row.topic),
+      },
+    ];
+  });
+  return atLeast(MINIMUMS.reviews, reviews);
+}
+
+/** School names, one each. */
+export async function readSchools(): Promise<readonly string[]> {
+  const names = rows(await read('/mentor-schools?limit=20')).flatMap((row) => text(row.name) ?? []);
+  return atLeast(MINIMUMS.schools, [...new Set(names)]);
+}
+
+/** The backend uses ISO's formal names. Said the way people say it. */
+const EVERYDAY: Record<string, string> = { 'Korea, Republic of': 'South Korea' };
+
+function toMentor(row: Row, photos: string | null): Mentor[] {
+  const handle = text(row.slug);
+  const first = text(row.first_name);
+  if (!handle || !first || row.taking_bookings !== true) return [];
+  const last = text(row.last_name);
+  const country = text(row.primary_study_country);
+  // The optimizer allows the bare address only. Each photo has its own, so nothing is lost.
+  const avatar = text(row.avatar_url)?.split('?')[0];
+  const focus = isRow(row.avatar_focus) ? row.avatar_focus : {};
+  const x = number(focus.x);
+  const y = number(focus.y);
+  const [offering] = Array.isArray(row.offerings) ? row.offerings.filter(isRow) : [];
+  return [
+    {
+      handle,
+      name: last ? `${first} ${last}` : first,
+      initials: `${[...first][0]}${last ? [...last][0] : ''}`.toUpperCase(),
+      // The image optimizer refuses any other address, which would show a broken picture.
+      photo: avatar && photos && avatar.startsWith(photos) ? avatar : null,
+      focus: x !== null && y !== null ? { x, y } : null,
+      country: country && (EVERYDAY[country] ?? country),
+      degree: text(row.degree),
+      field: text(row.study_course),
+      school: text(row.institution),
+      area: text(offering?.display_name),
+      rating: number(row.session_value) || null,
+      reviews: number(row.review_count) ?? 0,
+      sessions: number(row.completed_sessions) ?? 0,
+    },
+  ];
+}
+
+/**
+ * Mentors who can be booked now, in the backend's order, those with a photo first.
+ * More than a page shows, because many can have neither a photo nor an open hour.
+ */
+export async function readMentors(): Promise<readonly Mentor[]> {
+  const photos = photoFolder();
+  const mentors = rows(await read('/mentors?limit=48')).flatMap((row) => toMentor(row, photos));
+  return [...mentors.filter((m) => m.photo), ...mentors.filter((m) => !m.photo)];
+}

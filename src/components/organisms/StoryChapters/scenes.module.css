@@ -1,0 +1,526 @@
+.scene {
+  position: relative;
+  /* Its layers stay in it, under the rail. */
+  isolation: isolate;
+  overflow: clip;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-scene);
+  color: var(--text-primary);
+  font-size: var(--text-note);
+}
+.picture {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Grows past its shape when a small phone needs more lines. */
+  aspect-ratio: 5 / 4;
+}
+.stop {
+  bottom: var(--space-2);
+}
+.white {
+  --focus-ring-color: var(--border-focus);
+  background: var(--white);
+}
+.night {
+  background: var(--night);
+  color: var(--white);
+}
+.lit {
+  background: radial-gradient(circle at 50% 35%, var(--night-lit), var(--night));
+  color: var(--white);
+}
+.blue {
+  background: linear-gradient(140deg, var(--action-primary), var(--blue-deep));
+}
+
+/* 1. The question */
+.note {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-radius: var(--radius-note);
+  box-shadow: var(--shadow-note);
+  color: var(--text-secondary);
+  font-weight: var(--weight-bold);
+  transform: rotate(var(--lean));
+}
+.lemon {
+  background: var(--note-lemon);
+}
+.mint {
+  background: var(--surface-accent-subtle);
+}
+.sky {
+  background: var(--surface-brand-subtle);
+}
+.rose {
+  background: var(--note-rose);
+}
+.search {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  max-width: 100%;
+  padding-inline: var(--space-6);
+}
+.who {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px 6px 6px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-muted);
+  font-weight: var(--weight-bold);
+}
+.query {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 420px;
+  max-width: 100%;
+  padding: var(--space-4) var(--space-5);
+  border: var(--border-hairline) solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  background: var(--white);
+  box-shadow: var(--shadow-lift);
+  font-size: var(--text-p-md);
+  font-weight: var(--weight-semibold);
+}
+.glass {
+  color: var(--text-tertiary);
+}
+.typed {
+  overflow: hidden;
+  white-space: nowrap;
+}
+.time {
+  color: var(--text-tertiary);
+  font-size: var(--text-p-xs);
+}
+
+/* 2. The noise */
+.tabs {
+  position: relative;
+  width: 62%;
+  height: 56%;
+}
+.tab {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px var(--space-4);
+  border-radius: var(--radius-tab);
+  background: var(--white);
+  box-shadow: var(--shadow-lift);
+  color: var(--text-primary);
+  transform: translate(-50%, -50%) rotate(var(--lean)) translateY(calc(var(--i) * -8px));
+}
+.favicon {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-full);
+  background: var(--border-subtle);
+}
+.tabName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.advice {
+  position: absolute;
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-hairline) solid var(--on-dark-fill-hover);
+  border-radius: var(--radius-note);
+  background: var(--on-dark-fill);
+  color: var(--ink-200);
+  font-weight: var(--weight-semibold);
+}
+.open {
+  position: absolute;
+  top: 18px;
+}
+
+/* 3. The conversation */
+.call {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(84%, 420px);
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-prop);
+  background: linear-gradient(160deg, var(--navy-card), var(--night));
+  box-shadow: var(--shadow-prop);
+}
+.speaking {
+  display: flex;
+  border-radius: var(--radius-full);
+}
+.self {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 114px;
+  height: 82px;
+  border: var(--border-emphasis) solid var(--on-dark-border);
+  border-radius: var(--radius-note);
+  background: linear-gradient(160deg, var(--night-camera), var(--navy-card));
+}
+.onCall {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+}
+.caption {
+  position: absolute;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  left: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: 10px var(--space-3);
+  border-radius: var(--radius-note);
+  background: var(--caption-veil);
+  line-height: 1.4;
+}
+.speaker {
+  color: var(--mint-400);
+  font-size: var(--text-message-meta);
+}
+
+/* 4. The plan */
+.plan {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: min(84% + 48px, 448px);
+  max-width: 100%;
+  padding: var(--space-6);
+  border-radius: var(--radius-prop);
+  background: var(--navy-900);
+  box-shadow: var(--shadow-lift);
+  color: var(--white);
+}
+.planTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.planName {
+  font-size: var(--text-p-lg);
+}
+.after {
+  color: var(--mint-400);
+  font-size: var(--text-p-xs);
+  font-weight: var(--weight-bold);
+}
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-pill);
+  font-weight: var(--weight-semibold);
+}
+.box {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 27px;
+  height: 27px;
+  border: 1.5px solid var(--action-primary);
+  border-radius: 7px;
+  background: var(--action-primary);
+}
+.progress {
+  height: 6px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--on-dark-hover);
+}
+.done {
+  display: block;
+  height: 100%;
+  background: var(--mint-400);
+  transform-origin: 0 50%;
+}
+
+/* 5. Full circle */
+.flip {
+  width: min(70%, 300px);
+  aspect-ratio: 3 / 3.4;
+  perspective: 1000px;
+}
+.sides {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  /* The end of the story: Amaka as a mentor. */
+  transform: rotateY(180deg);
+}
+.face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: var(--space-5);
+  border-radius: var(--radius-panel);
+  background: var(--white);
+  box-shadow: var(--shadow-prop);
+  text-align: center;
+  backface-visibility: hidden;
+}
+.back {
+  transform: rotateY(180deg);
+}
+.name {
+  font-size: var(--text-h6);
+}
+.wants {
+  color: var(--text-tertiary);
+}
+.rating {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--ink-600);
+}
+.toast {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 10px 14px;
+  border-radius: var(--radius-tab);
+  background: var(--white);
+  box-shadow: var(--shadow-bubble);
+}
+.toastIcon {
+  color: var(--action-primary);
+}
+
+@media (max-width: 640px) {
+  .picture {
+    aspect-ratio: 4 / 4.2;
+  }
+  .search {
+    padding-inline: var(--space-3);
+  }
+  .query {
+    padding-inline: var(--space-4);
+    font-size: var(--text-p-sm);
+  }
+  .self {
+    width: 84px;
+    height: 60px;
+  }
+  /* As drawn, the caption would cover the speaker's face: it takes more lines here. */
+  .call {
+    aspect-ratio: 1;
+  }
+  .speaking {
+    margin-bottom: 84px;
+    scale: 0.7;
+  }
+}
+
+/* The whole search still fits on one line. */
+@media (max-width: 380px) {
+  .query {
+    gap: var(--space-2);
+    padding-inline: var(--space-3);
+    font-size: var(--text-p-xs);
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .typed {
+    border-right: var(--border-emphasis) solid var(--action-primary);
+    animation: type 6s steps(31) infinite;
+  }
+  .tab {
+    animation: sway 5s ease-in-out var(--motion-delay) infinite;
+  }
+  .advice {
+    animation: mutter 4.5s ease-in-out var(--motion-delay) infinite;
+  }
+  .speaking {
+    animation: speak 1.8s ease-in-out infinite;
+  }
+  .said {
+    animation: say 7s steps(40) infinite;
+  }
+  .step {
+    animation: wake 8s ease var(--motion-delay) infinite both;
+  }
+  .box {
+    animation: fill 8s ease var(--motion-delay) infinite both;
+  }
+  .tick {
+    animation: tick 8s ease var(--motion-delay) infinite both;
+  }
+  .done {
+    animation: progress 8s ease infinite;
+  }
+  .sides {
+    animation: flip 8s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+  }
+  .toast {
+    animation: toast 8s ease infinite;
+  }
+}
+/* To the width of the words, so the caret ends beside them. */
+@keyframes type {
+  0%,
+  8% {
+    max-width: 0;
+  }
+  55%,
+  88% {
+    max-width: 15.2em;
+  }
+  100% {
+    max-width: 0;
+  }
+}
+@keyframes sway {
+  50% {
+    transform: translate(-50%, -50%) rotate(calc(var(--lean) * 1.4))
+      translateY(calc(var(--i) * -12px));
+  }
+}
+@keyframes mutter {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-10px);
+  }
+}
+@keyframes speak {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--action-primary) 55%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 18px transparent;
+  }
+}
+@keyframes say {
+  0%,
+  5% {
+    clip-path: inset(0 100% 0 0);
+  }
+  60%,
+  92% {
+    clip-path: inset(0);
+  }
+  100% {
+    clip-path: inset(0);
+    opacity: 0;
+  }
+}
+/* Drawn at 0.35, too faint to read while it waits. */
+@keyframes wake {
+  0%,
+  6%,
+  100% {
+    opacity: 0.5;
+  }
+  12%,
+  90% {
+    opacity: 1;
+  }
+}
+@keyframes fill {
+  0%,
+  6%,
+  100% {
+    border-color: var(--on-dark-border);
+    background: transparent;
+  }
+  12%,
+  90% {
+    border-color: var(--action-primary);
+    background: var(--action-primary);
+  }
+}
+@keyframes tick {
+  0%,
+  6%,
+  100% {
+    opacity: 0;
+  }
+  12%,
+  90% {
+    opacity: 1;
+  }
+}
+@keyframes progress {
+  0%,
+  100% {
+    transform: scaleX(0);
+  }
+  40%,
+  90% {
+    transform: scaleX(1);
+  }
+}
+@keyframes flip {
+  0%,
+  38% {
+    transform: rotateY(0);
+  }
+  50%,
+  88% {
+    transform: rotateY(180deg);
+  }
+  100% {
+    transform: rotateY(360deg);
+  }
+}
+@keyframes toast {
+  0%,
+  52% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  58%,
+  88% {
+    opacity: 1;
+    transform: none;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}

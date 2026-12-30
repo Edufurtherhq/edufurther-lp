@@ -1,0 +1,206 @@
+/* OURS — tokens the design does not have. Designs are drawn at rest; these
+   exist because the build needs them. Each is listed in
+   .claude/skills/project-conventions/references/design-divergence.md so a
+   redesign does not silently drop them. */
+:root {
+  /* Focus ring. DS components draw 2px --blue-500 at 2px offset; every custom
+     control uses the same. */
+  --focus-ring-color: var(--border-focus);
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+  /* Text fields (input, multi-line, select, the boxes that wrap one): the
+     border turns blue and grows 1px outward, 2px in all, the DS's focused-
+     field weight. Not a border plus a separate 2px outline, which drew two
+     rings and read too bold (owner, 2026-11-12). The outline stays, transparent,
+     so forced-colors mode still shows focus. */
+  --field-focus-shadow: 0 0 0 1px var(--border-focus);
+
+  /* Placeholder text. DS --text-placeholder (--ink-400) is 2.58:1 on white. */
+  --text-placeholder: var(--ink-500);
+
+  /* Skeleton fill (design draws --ink-100 blocks; named so it can change once). */
+  --skeleton-fill: var(--ink-100);
+  --skeleton-pulse-duration: 1.4s;
+
+  /* Modal overlay and lift, read off Modal.dc.html literals. */
+  --overlay-scrim: rgba(16, 25, 40, 0.48);
+  --overlay-scrim-sheet: rgba(16, 25, 40, 0.4);
+  /* Admin.dc.html side drawers: lighter, the list stays readable behind. */
+  --overlay-scrim-drawer: rgba(16, 25, 40, 0.32);
+  --shadow-modal: 0 24px 48px -12px rgba(16, 25, 40, 0.24), inset 0 0 0 1px var(--ink-100);
+  --shadow-popover: 0 8px 24px rgba(16, 24, 40, 0.12);
+  /* Floating match pill (Explore.dc.html: ink-tinted, stronger than --shadow-menu). */
+  --shadow-float: 0 10px 15px -3px rgba(16, 25, 40, 0.12), 0 4px 6px -2px rgba(16, 25, 40, 0.06);
+  /* Guest bottom action bar (AppShell guestNav=float), shadow cast upward. */
+  --shadow-bar-up: 0 -4px 12px rgba(16, 25, 40, 0.06);
+  /* Raised segment of a segmented control (PerformanceChart range switch). */
+  --shadow-control: 0 1px 2px rgba(16, 25, 40, 0.08);
+
+  /* Text over photos: the label tag's tint on MentorCard (design: 35% ink-900). */
+  --photo-tag-tint: rgba(16, 25, 40, 0.35);
+  --photo-tag-border: var(--white);
+  /* Top-of-photo gradient start (Design decisions §8: 45% ink-900 → 0 over the top 45%). */
+  --photo-scrim: rgba(16, 25, 40, 0.45);
+  /* A video preview's controls (Thank You Video.dc.html): the play disc's white
+     wash and the duration chip's ink-900 at 72%. The ring and shadow are ours:
+     ink-900 at 56% keeps the disc and its glyph 3:1 on a bright first frame. */
+  --video-play-fill: rgba(255, 255, 255, 0.16);
+  --video-play-ring: rgba(16, 25, 40, 0.56);
+  --video-chip-fill: rgba(16, 25, 40, 0.72);
+
+  /* Preview as user bar (AppShell.dc.html "View as user (admin)"): white
+     at low alpha on --ink-900, read off the design's literals. */
+  --on-dark-border: rgba(255, 255, 255, 0.28);
+  --on-dark-fill: rgba(255, 255, 255, 0.06);
+  --on-dark-fill-hover: rgba(255, 255, 255, 0.14);
+  --on-dark-hover: rgba(255, 255, 255, 0.12);
+  /* The bar's own height (AppShell.dc.html --ef-va-h: 40px, 48px on phones). */
+  --preview-bar-h: 40px;
+  --preview-bar-h-phone: 48px;
+  /* How far every sticky top edge moves down: the bar's height while it shows
+     (html[data-previewing], globals.css), 0 otherwise. Never read by the bar itself. */
+  --ef-va-h: 0px;
+  /* What is fixed or sticky along the bottom on phones (the tab bar, or the
+     guest bar): AppShell sets it, 0 otherwise. Floating UI sits above it. */
+  --bottom-chrome-h: 0px;
+
+  /* Cover colour swatch edge, so pale swatches read on white (Mentor Profile.dc.html). */
+  --swatch-edge: rgba(16, 25, 40, 0.08);
+
+  /* Plus tag. Gold with dark text — white on gold is ~2:1 (Design decisions: Explore). */
+  --plus-fill: #e3b42b;
+  --plus-text: #3d2a00;
+  /* Compact Plus / warning-note ground (design literal #fef6e7). */
+  --warning-subtle: #fef6e7;
+  --warning-text: var(--yellow-900);
+  /* The ring on that ground: the nav's "Set up" pill (AppShell.dc.html literal #f7d394). */
+  --warning-subtle-ring: #f7d394;
+  /* The nav's lock badge (AppShell.dc.html literal: 11px on a 16px line; no DS step). */
+  --text-nav-lock: 11px;
+  /* The one 16px line (no DS step): 12px small print and captions (Session
+     Join.dc.html), buttons' and tags' labels, the match pill and prompt, the
+     nav's 16px marks. Was --lh-nav-mark; general since decision 392. */
+  --lh-16: 16px;
+  /* Hover on a low-credits pill (AppShell.dc.html literal #fdeccb). */
+  --warning-subtle-hover: #fdeccb;
+  /* Mentor Profile.dc.html literal #fffbef: the gold tile behind award and
+     mentoring-time icons (with --yellow-900 glyphs). Not in the DS ramp. */
+  --gold-subtle: #fffbef;
+  /* "Needs attention" amber (Mentor Dashboard v2.dc.html, session quality
+     TIER.fair): AMBER_BG #fffbef is --gold-subtle, AMBER_TX is --yellow-900;
+     AMBER_BD and the ring are literals with no DS step. */
+  --attention-bg: var(--gold-subtle);
+  --attention-ink: var(--warning-text);
+  --attention-border: oklch(0.85 0.09 80);
+  --attention-ring: oklch(0.75 0.14 75);
+  /* The DS Notice copy: 12/18px (Notice.jsx), so 1.5, not --lh-p's 1.45. */
+  --lh-notice: 1.5;
+
+  /* Rating star (design literal #f3a218; DS ships star.svg with no token). */
+  --rating-star: #f3a218;
+
+  /* Topic chip height (the old compact button size; chips aren't buttons). */
+  --button-compact-h: 32px;
+  --touch-target-min: 44px;
+  /* CTA Hierarchy.dc.html: button heights by placement (large / medium / small). */
+  --button-h-large: 48px;
+  --button-h-medium: 40px;
+  --button-h-small: 32px;
+  /* SegmentedControl look="track" segment heights: PerformanceChart.dc.html 28px,
+     Admin Analytics.dc.html toggles 32px and time window 36px. */
+  --segment-h-sm: 28px;
+  --segment-h-md: 32px;
+  --segment-h-lg: 36px;
+  /* The inline error icon's line (a 16px glyph on an 18px line, every .dc.html field error). */
+  --lh-icon-inline: 18px;
+  /* TokenField.dc.html: the field and its chip mirror share a 20px line, so the caret lines up. */
+  --lh-token-field: 20px;
+  /* A field's error line (every .dc.html field error draws red-600; --text-danger is red-500). */
+  --text-field-error: var(--red-600);
+
+  /* Profile cover colours (Mentor Profile.dc.html, 2026-09-27): a light banner
+     and its paired dark colour for the photo circle. Picked per mentor by
+     lib/utils/cover.ts; values verbatim from the design. */
+  --cover-sky-bg: var(--blue-50);
+  --cover-sky-ink: var(--blue-700);
+  --cover-ice-bg: oklch(0.96 0.02 220);
+  --cover-ice-ink: oklch(0.42 0.09 230);
+  --cover-aqua-bg: oklch(0.95 0.03 195);
+  --cover-aqua-ink: oklch(0.42 0.08 200);
+  --cover-mint-bg: var(--green-50);
+  --cover-mint-ink: var(--green-900);
+  --cover-sage-bg: oklch(0.95 0.025 130);
+  --cover-sage-ink: oklch(0.4 0.08 135);
+  --cover-lemon-bg: oklch(0.97 0.04 100);
+  --cover-lemon-ink: oklch(0.42 0.08 95);
+  --cover-sand-bg: var(--warning-subtle);
+  --cover-sand-ink: var(--yellow-900);
+  --cover-peach-bg: oklch(0.95 0.03 55);
+  --cover-peach-ink: oklch(0.45 0.11 50);
+  --cover-blush-bg: oklch(0.95 0.025 20);
+  --cover-blush-ink: oklch(0.45 0.13 25);
+  --cover-rose-bg: oklch(0.95 0.025 350);
+  --cover-rose-ink: oklch(0.44 0.13 355);
+  --cover-lilac-bg: oklch(0.95 0.025 300);
+  --cover-lilac-ink: oklch(0.42 0.12 300);
+  --cover-mist-bg: var(--ink-100);
+  --cover-mist-ink: var(--ink-700);
+
+  /* Modal header icon (Modal.dc.html `tone`): a 48px disc with a 6px ring.
+     The rings are design literals; the discs and glyphs are DS ramps. */
+  --modal-icon-bg: var(--blue-50);
+  --modal-icon-ring: #f5f9ff;
+  --modal-icon-ink: var(--blue-500);
+  --modal-icon-danger-bg: var(--red-50);
+  --modal-icon-danger-ring: #fff6f5;
+  --modal-icon-danger-ink: var(--red-500);
+  --modal-icon-success-bg: var(--green-50);
+  --modal-icon-success-ring: #f3fbf6;
+  --modal-icon-success-ink: var(--green-700);
+
+  /* The profile header photo's initials (Mentor Profile.dc.html literals:
+     40px on the 112px photo, 26px on the phones' 72px; no DS step). */
+  --text-avatar-profile: 40px;
+  /* The DS Avatar 2xl's initials (64px): 24px at every width, no DS step. */
+  --text-avatar-2xl: 24px;
+
+  /* Wizard step number (Session Types.dc.html literal 11px; no DS step). */
+  --step-dot-text: 11px;
+  /* Messages' small print: a row's unread count, a bubble's time (Messages.dc.html literal 11px; no DS step). */
+  --text-message-meta: 11px;
+
+  /* Calendar booked-day fill (MonthPicker.dc.html `AMBER`, a literal with no
+     DS token; bookedStyle=soft, the saved default). */
+  --calendar-booked-bg: oklch(0.93 0.07 80);
+
+  /* Breakpoint, for reference: CSS media queries cannot read a var, so the
+     number 768px is repeated in modules. Keep them equal. */
+  --bp-mobile-max: 767px;
+
+  /* Fixed elements while a dialog locks scrolling (lib/utils/scrollLock): the
+     page is padded by the hidden scrollbar's width (--scroll-lock-gap, set on
+     <html>), which fixed elements don't get. These keep them where they were. */
+  --fixed-center-x: calc(50% - var(--scroll-lock-gap, 0px) / 2);
+  --fixed-edge-gap: var(--scroll-lock-gap, 0px);
+  /* Text a person types: 14px, and 16px on phones (below). Every input and
+     textarea uses this, never a p-size of its own. */
+  --text-field: var(--text-p-sm);
+}
+
+@media (max-width: 767px) {
+  :root {
+    --text-avatar-profile: 26px;
+    /* iOS Safari zooms the whole page into any field under 16px, which pushes
+       a sheet or card off the screen. One size for every text field, so no
+       field can miss it. */
+    --text-field: var(--text-p-md);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+  }
+}

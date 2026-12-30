@@ -1,0 +1,30 @@
+.scroll {
+  overflow-x: auto;
+  border: var(--border-hairline) solid var(--border-subtle);
+  border-radius: var(--radius-tab);
+}
+.table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+  font-size: var(--text-p-sm);
+}
+.table th,
+.table td {
+  padding: var(--space-3) var(--space-4);
+  text-align: left;
+  vertical-align: top;
+}
+.table th {
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+}
+.table thead {
+  background: var(--surface-brand-subtle);
+}
+.table tbody tr {
+  border-top: var(--border-hairline) solid var(--border-subtle);
+}
+.table tbody th {
+  width: 26%;
+}

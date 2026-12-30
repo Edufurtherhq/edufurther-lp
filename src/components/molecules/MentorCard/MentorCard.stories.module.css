@@ -1,0 +1,11 @@
+.four,
+.six {
+  display: grid;
+  gap: var(--space-6);
+}
+.four {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+}
+.six {
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
