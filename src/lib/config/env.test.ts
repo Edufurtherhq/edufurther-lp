@@ -112,4 +112,9 @@ describe('appUrl', () => {
     expect(appUrl('http://localhost:3001')).toBe('http://localhost:3001');
     expect(() => appUrl('http://example.com')).toThrow('https');
   });
+
+  it('never falls back to production on a preview', () => {
+    expect(() => appUrl('', { VERCEL_ENV: 'preview' })).toThrow('NEXT_PUBLIC_APP_URL');
+    expect(appUrl('', { VERCEL_ENV: 'production' })).toBe('https://app.edufurther.org');
+  });
 });

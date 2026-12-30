@@ -79,7 +79,9 @@ export function photoFolder(env: Env = process.env): string | null {
   return `${httpsOrigin(raw, 'PHOTO_STORAGE_URL')}/storage/v1/object/public/profile-images/`;
 }
 
-/** The app that sign-up and log-in links open. */
-export function appUrl(raw = process.env.NEXT_PUBLIC_APP_URL): string {
+/** The app that sign-up and log-in links open. A preview must name one, or its links would open production. */
+export function appUrl(raw = process.env.NEXT_PUBLIC_APP_URL, env: Env = process.env): string {
+  if (!raw && env.VERCEL_ENV === 'preview')
+    throw new Error('NEXT_PUBLIC_APP_URL is not set for this Vercel environment.');
   return httpsOrigin(raw || 'https://app.edufurther.org', 'NEXT_PUBLIC_APP_URL');
 }
