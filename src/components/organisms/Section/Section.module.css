@@ -18,15 +18,8 @@
   gap: var(--space-6);
 }
 .split {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(var(--space-8), 6vw, 96px);
   align-items: start;
-}
-@media (max-width: 1000px) {
-  .split {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 .narrow > :first-child {
   max-width: 760px;

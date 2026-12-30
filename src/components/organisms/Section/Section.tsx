@@ -6,74 +6,77 @@ import {
 import { cx } from '@/lib/utils/cx';
 import styles from './Section.module.css';
 
-type SectionProps = Pick<
-  SectionHeaderProps,
-  'title' | 'titleWidth' | 'eyebrow' | 'lead' | 'leadAt'
-> & {
-  /** Lets a link lead here. */
+type SectionProps = Pick<SectionHeaderProps, 'title' | 'titleWidth' | 'eyebrow' | 'lead'> & {
+  /** Lets a link lead here: focus moves to the title. */
   id?: string;
   /** What it sits on. */
   ground?: 'page' | 'subtle' | 'navy' | 'action';
   /** sm: a quieter part of the page, with less air. */
   size?: 'sm' | 'md' | 'lg';
-  /** split: the title in a column of its own, and the content across from it. */
-  layout?: 'stacked' | 'split';
-  /** Beside the title where there is room. */
-  aside?: ReactNode;
-  /** Edge to edge, for a row that runs off both sides. */
-  bleed?: boolean;
   children: ReactNode;
-};
+} & (
+    | {
+        layout?: 'stacked';
+        leadAt?: SectionHeaderProps['leadAt'];
+        /** Beside the title where there is room. */
+        aside?: ReactNode;
+        /** Edge to edge, for a row that runs off both sides. */
+        bleed?: boolean;
+      }
+    | {
+        /** The title in a column of its own, and the content across from it. */
+        layout: 'split';
+        leadAt?: never;
+        aside?: never;
+        bleed?: never;
+      }
+  );
 
 /** A titled band of a page. */
 export function Section({
   id,
-  layout = 'stacked',
   ground = 'page',
   size = 'lg',
+  layout = 'stacked',
   leadAt = 'below',
   aside,
   bleed,
   children,
   ...header
 }: SectionProps) {
-  const titleId = useId();
-  const heading = (
+  const ownId = useId();
+  const titleId = id ?? ownId;
+  const title = (
     <SectionHeader
       {...header}
       id={titleId}
+      jumpTarget={id !== undefined}
       leadAt={leadAt}
       tone={ground === 'navy' || ground === 'action' ? 'dark' : 'light'}
     />
   );
-  const band = {
-    id,
-    'aria-labelledby': titleId,
-    className: cx(styles.section, styles[ground], styles[size]),
-  };
-  if (layout === 'split') {
-    return (
-      <section {...band}>
-        <div className={cx('site-wrap', styles.split)}>
-          {heading}
+  return (
+    <section aria-labelledby={titleId} className={cx(styles.section, styles[ground], styles[size])}>
+      {layout === 'split' ? (
+        <div className={cx('site-wrap cols-2', styles.split)}>
+          {title}
           <div>{children}</div>
         </div>
-      </section>
-    );
-  }
-  return (
-    <section {...band}>
-      <div
-        className={cx(
-          'site-wrap',
-          styles.top,
-          leadAt === 'below' && size !== 'sm' && styles.narrow,
-        )}
-      >
-        {heading}
-        {aside}
-      </div>
-      <div className={bleed ? undefined : 'site-wrap'}>{children}</div>
+      ) : (
+        <>
+          <div
+            className={cx(
+              'site-wrap',
+              styles.top,
+              leadAt === 'below' && size !== 'sm' && styles.narrow,
+            )}
+          >
+            {title}
+            {aside}
+          </div>
+          <div className={bleed ? undefined : 'site-wrap'}>{children}</div>
+        </>
+      )}
     </section>
   );
 }

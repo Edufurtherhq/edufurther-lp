@@ -6,6 +6,7 @@
 }
 .email {
   font-weight: var(--weight-bold);
+  text-decoration: underline;
 }
 .list {
   border-top: var(--border-hairline) solid var(--border-subtle);
@@ -39,8 +40,10 @@
   letter-spacing: var(--ls-h6);
   line-height: var(--lh-h6);
 }
-/* Drawn, not read out: the browser already says open or closed. */
+/* Drawn, not read out: the browser already says open or closed. Older browsers drop the
+   silent form and use the plain one before it. */
 .question::after {
+  content: '+';
   content: '+' / '';
   display: flex;
   flex: none;
@@ -55,6 +58,7 @@
   line-height: 1;
 }
 details[open] > .question::after {
+  content: '\2212';
   content: '\2212' / '';
   border-color: var(--action-primary);
   background: var(--action-primary);
@@ -78,10 +82,10 @@ details[open] > .question::after {
   .question,
   .question::after {
     transition:
-      background-color 0.2s ease,
-      color 0.2s ease;
+      background-color var(--duration-base) var(--ease-standard),
+      color var(--duration-base) var(--ease-standard);
   }
   .answer {
-    animation: answer 0.35s ease both;
+    animation: answer 0.35s var(--ease-standard) both;
   }
 }

@@ -63,7 +63,7 @@ const DEFAULTS = {
   // What --states answers with a 500 (set "stateRoutes" for an API elsewhere). Only the browser's own requests can be forced.
   stateRoutes: ['**/api/**', '**/graphql'],
   // Paths whose console noise is not yours. Kept short on purpose.
-  ignoreConsole: ['favicon.ico', 'Download the React DevTools'],
+  ignoreConsole: ['Download the React DevTools'],
 };
 
 function die(msg, code = 2) {

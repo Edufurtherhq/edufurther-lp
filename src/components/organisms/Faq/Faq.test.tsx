@@ -11,7 +11,10 @@ const items = [
 it('is a named section a link can lead to, with the first answer open', () => {
   render(<Faq page="mentor" title="Before you apply" lead="Still wondering?" items={items} />);
   const section = screen.getByRole('region', { name: 'Before you apply' });
-  expect(section).toHaveAttribute('id', 'faq');
+  // The heading, so the jump takes a keyboard and a screen reader with it.
+  const heading = screen.getByRole('heading', { level: 2 });
+  expect(heading).toHaveAttribute('id', 'faq');
+  expect(heading).toHaveAttribute('tabindex', '-1');
   const answers = [...section.querySelectorAll('details')];
   expect(answers.map(({ open }) => open)).toEqual([true, false]);
   // One name between them is what makes the browser close the others.
