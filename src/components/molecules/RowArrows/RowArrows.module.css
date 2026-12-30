@@ -1,0 +1,35 @@
+.arrows {
+  display: flex;
+  gap: var(--space-3);
+}
+.arrow {
+  display: grid;
+  place-items: center;
+  width: var(--space-12);
+  height: var(--space-12);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--ink-100);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+/* One drawing for both ways. */
+.back > * {
+  transform: scaleX(-1);
+}
+.arrow[aria-disabled='true'] {
+  color: var(--text-disabled);
+  cursor: default;
+}
+@media (hover: hover) {
+  .arrow:not([aria-disabled='true']):hover {
+    background: var(--ink-200);
+  }
+}
+@media (max-width: 640px) {
+  .arrows {
+    display: none;
+  }
+}

@@ -1,38 +1,49 @@
 import { Chip } from '@/components/atoms/Chip/Chip';
+import { Icon } from '@/components/atoms/Icon/Icon';
 import { Portrait } from '@/components/atoms/Portrait/Portrait';
 import { Rating } from '@/components/molecules/Rating/Rating';
 import { cta } from '@/lib/analytics/ctaClicks';
-import type { Mentor } from '@/lib/backend';
+import type { Mentor, MentorStory } from '@/lib/backend';
 import { formatNumber } from '@/lib/format';
 import { mentorProfile } from '@/lib/links';
 import { cx } from '@/lib/utils/cx';
 import styles from './MentorCard.module.css';
 
-type MentorCardProps = {
-  mentor: Mentor;
-  /** feature: a tall photo, where they are and what they help with. compact: a row of many. */
-  variant?: 'feature' | 'compact';
-};
+type MentorCardProps =
+  /** story: their photo, then their own words and what they have done. */
+  | { variant: 'story'; mentor: MentorStory }
+  /** compact: one of many, small. */
+  | { variant: 'compact'; mentor: Mentor };
 
-// Matches the columns each is laid out in: 4, 2 then 1, and 6, 3 then one and a bit.
+// As wide as each is drawn: a square photo cropped to the card's height, and one of 6, of 3,
+// then most of the screen.
 const SIZES = {
-  feature: '(max-width: 640px) 90vw, (max-width: 1000px) 45vw, 290px',
+  story: '(max-width: 640px) 128px, 390px',
   compact: '(max-width: 640px) 70vw, (max-width: 1000px) 31vw, 200px',
 };
+const AREAS_SHOWN = 2;
 
 const count = (n: number, one: string) => `${formatNumber(n)} ${n === 1 ? one : `${one}s`}`;
 const join = (parts: (string | null)[], by: string) => parts.filter(Boolean).join(by);
 
 /** A mentor, linking to their profile in the app. What a profile leaves out is left out here. */
-export function MentorCard({ mentor, variant = 'feature' }: MentorCardProps) {
-  const { photo, initials, focus, name, country, degree, field, school, area } = mentor;
+export function MentorCard({ mentor, variant }: MentorCardProps) {
+  const { photo, initials, focus, country, degree, field, school } = mentor;
   const study = join([degree, field], ', ');
+  // The link is the name alone, stretched over the card, so it is read out short.
+  const name = (
+    <h3 className={styles.name}>
+      <a
+        href={mentorProfile(mentor.handle)}
+        className={styles.link}
+        {...cta('mentor_card', 'profile')}
+      >
+        {mentor.name}
+      </a>
+    </h3>
+  );
   return (
-    <a
-      href={mentorProfile(mentor.handle)}
-      className={cx(styles.card, styles[variant])}
-      {...cta('mentor_card', 'profile')}
-    >
+    <article className={cx(styles.card, styles[variant])}>
       <div className={styles.photo}>
         <Portrait
           src={photo}
@@ -41,7 +52,7 @@ export function MentorCard({ mentor, variant = 'feature' }: MentorCardProps) {
           sizes={SIZES[variant]}
           className={styles.portrait}
         />
-        {variant === 'feature' && country && (
+        {variant === 'story' && country && (
           <span className={styles.place}>
             <Chip tone="photo" icon="location_on">
               {country}
@@ -49,24 +60,24 @@ export function MentorCard({ mentor, variant = 'feature' }: MentorCardProps) {
           </span>
         )}
       </div>
-      {variant === 'feature' ? (
+      {variant === 'story' ? (
         <>
           <div className={styles.words}>
-            <h3 className={styles.name}>{name}</h3>
-            {(study || school) && <p className={styles.study}>{join([study, school], ' · ')}</p>}
+            {name}
+            {(study || school) && (
+              <p className={styles.study}>
+                {study}
+                {study && school && ' · '}
+                {school && <b>{school}</b>}
+              </p>
+            )}
           </div>
-          {area && (
-            <span className={styles.area}>
-              <Chip tone="soft" icon="forum">
-                {area}
-              </Chip>
-            </span>
-          )}
+          <Story mentor={mentor} />
         </>
       ) : (
         <>
           <div className={styles.top}>
-            <h3 className={styles.name}>{name}</h3>
+            {name}
             <Rating value={mentor.rating} />
           </div>
           {study && <p className={styles.line}>{study}</p>}
@@ -84,6 +95,50 @@ export function MentorCard({ mentor, variant = 'feature' }: MentorCardProps) {
           )}
         </>
       )}
-    </a>
+    </article>
+  );
+}
+
+/** Their words, what backs them up, and what to ask about. */
+function Story({ mentor: { intro, award, sessions, rating, areas } }: { mentor: MentorStory }) {
+  const more = areas.length - AREAS_SHOWN;
+  return (
+    <div className={styles.more}>
+      {intro && <p className={styles.intro}>{intro}</p>}
+      {(award || sessions > 0) && (
+        <ul className={styles.proof}>
+          {award && (
+            <li>
+              <Icon name="workspace_premium" size={18} className={styles.sign} />
+              {award}
+            </li>
+          )}
+          {sessions > 0 && (
+            <li>
+              <Icon name="forum" size={18} className={styles.sign} />
+              {count(sessions, 'session')} held
+              {rating !== null && <Rating value={rating} />}
+            </li>
+          )}
+        </ul>
+      )}
+      {areas.length > 0 && (
+        <div className={styles.areas}>
+          <p>Can help with</p>
+          <ul>
+            {areas.slice(0, AREAS_SHOWN).map((area) => (
+              <li key={area}>
+                <Chip tone="blue">{area}</Chip>
+              </li>
+            ))}
+            {more > 0 && (
+              <li>
+                <Chip tone="quiet">+{more} more</Chip>
+              </li>
+            )}
+          </ul>
+        </div>
+      )}
+    </div>
   );
 }

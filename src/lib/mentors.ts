@@ -1,7 +1,7 @@
 import type { Mentor } from '@/lib/backend';
 
 /** How many mentor cards a page shows. */
-export const MENTORS_SHOWN = 4;
+export const MENTORS_SHOWN = 8;
 const DAY_MS = 86_400_000;
 const FREE_WITHIN_DAYS = 14;
 
@@ -32,6 +32,19 @@ export function inTurn(listed: readonly Listed[], now = Date.now()): Mentor[] {
     ...others.filter(({ mentor }) => mentor.photo),
     ...others.filter(({ mentor }) => !mentor.photo),
   ].map(({ mentor }) => mentor);
+}
+
+/**
+ * The mentors a page shows, each leading with what the fewest of them help with. Nearly all
+ * help with documents, so in the backend's order every card would say the same.
+ */
+export function shownMentors(mentors: readonly Mentor[]): Mentor[] {
+  const shown = mentors.slice(0, MENTORS_SHOWN);
+  const helping = (area: string) => shown.filter(({ areas }) => areas.includes(area)).length;
+  return shown.map((mentor) => ({
+    ...mentor,
+    areas: mentor.areas.toSorted((a, b) => helping(a) - helping(b)),
+  }));
 }
 
 /** A mentor in a row of faces. */

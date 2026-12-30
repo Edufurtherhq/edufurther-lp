@@ -24,13 +24,18 @@ export type Mentor = {
   degree: string | null;
   field: string | null;
   school: string | null;
-  /** What they help with first. */
-  area: string | null;
+  /** What they help with, in the backend's order. */
+  areas: readonly string[];
+  /** The scholarship or funding they are proudest of. */
+  award: string | null;
   /** Out of 5. Null when nobody has reviewed them yet. */
   rating: number | null;
   reviews: number;
   sessions: number;
 };
+
+/** A mentor with the start of what they say about themselves. */
+export type MentorStory = Mentor & { intro: string | null };
 
 export type Review = {
   id: string;
@@ -52,7 +57,12 @@ const number = (v: unknown): number | null =>
 /** Worth asking again later. Any other refusal is an answer: this read is not to be had. */
 const isPassing = (status: number) => status >= 500 || status === 408 || status === 429;
 
-async function read(path: string): Promise<unknown> {
+type ReadOptions = {
+  /** The page can do without it: a failure never holds the page back. */
+  optional?: boolean;
+};
+
+async function read(path: string, { optional }: ReadOptions = {}): Promise<unknown> {
   const api = backend();
   if (!api) return null;
   let failure: string;
@@ -72,8 +82,9 @@ async function read(path: string): Promise<unknown> {
     failure = String(error);
   }
   // Thrown, it makes Next keep serving the page it has.
-  if (passing && keepsLastPage()) throw new Error(`Backend read failed: ${path}: ${failure}`);
-  console.error(`Backend read failed, its section is hidden: ${path}: ${failure}`);
+  if (passing && !optional && keepsLastPage())
+    throw new Error(`Backend read failed: ${path}: ${failure}`);
+  console.error(`Backend read failed, left off the page: ${path}: ${failure}`);
   return null;
 }
 
@@ -135,7 +146,7 @@ function toMentor(row: Row, photos: string | null): Mentor[] {
   const focus = isRow(row.avatar_focus) ? row.avatar_focus : {};
   const x = number(focus.x);
   const y = number(focus.y);
-  const [offering] = Array.isArray(row.offerings) ? row.offerings.filter(isRow) : [];
+  const offerings = Array.isArray(row.offerings) ? row.offerings.filter(isRow) : [];
   return [
     {
       handle,
@@ -148,7 +159,8 @@ function toMentor(row: Row, photos: string | null): Mentor[] {
       degree: text(row.degree),
       field: text(row.study_course),
       school: text(row.institution),
-      area: text(offering?.display_name),
+      areas: offerings.flatMap((one) => text(one.display_name) ?? []),
+      award: text(row.top_award),
       rating: number(row.session_value) || null,
       reviews: number(row.review_count) ?? 0,
       sessions: number(row.completed_sessions) ?? 0,
@@ -190,3 +202,24 @@ export async function readMentors(): Promise<readonly Mentor[]> {
     ),
   );
 }
+
+/** More than a card has room for. The rest is on the profile. */
+const INTRO_MAX = 280;
+
+/** On one line, and never cut inside a word. */
+function opening(words: string | null): string | null {
+  const line = words?.replace(/\s+/g, ' ');
+  if (!line || line.length <= INTRO_MAX) return line ?? null;
+  return `${line.slice(0, INTRO_MAX + 1).replace(/\s\S*$/, '')}…`;
+}
+
+/** Only a mentor's own profile has their words, so ask for no more mentors than a page shows. */
+export const readStories = (mentors: readonly Mentor[]): Promise<MentorStory[]> =>
+  Promise.all(
+    mentors.map(async (mentor) => {
+      const profile = await read(`/mentors/${encodeURIComponent(mentor.handle)}`, {
+        optional: true,
+      });
+      return { ...mentor, intro: isRow(profile) ? opening(text(profile.about_me)) : null };
+    }),
+  );
