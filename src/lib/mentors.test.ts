@@ -23,10 +23,15 @@ describe('who comes first', () => {
       one('busy', null),
       one('later', inDays(15)),
       one('soon', inDays(13)),
-      one('unreadable', 'soon'),
+      one('unreadable', 'someday'),
     ];
     expect(order(listed, now)).toEqual(['soon', 'busy', 'later', 'unreadable', 'bare']);
     expect(order([], now)).toEqual([]);
+  });
+
+  it('keeps the place of a mentor whose next free time is being worked out', () => {
+    const listed = [one('busy', null), one('booked', 'unknown'), one('soon')];
+    expect(order(listed, now).at(-1)).toBe('busy');
   });
 
   it('keeps one order all day, changes it the next, and gives every active mentor a turn', () => {

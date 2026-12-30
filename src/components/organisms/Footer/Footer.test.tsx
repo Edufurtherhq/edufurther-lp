@@ -32,12 +32,21 @@ describe('Footer', () => {
     expect(screen.getByRole('link', { name: 'FAQ' })).toHaveAttribute('href', '/mentees#faq');
   });
 
-  it.each([
-    ['Log in', 'https://app.edufurther.org/login'],
-    ['Help desk', 'https://app.edufurther.org/help'],
-  ])('opens the app from %s', (name, href) => {
+  it('has the log-in the nav drops on phones', () => {
     render(<Footer active="home" />);
-    expect(screen.getByRole('link', { name })).toHaveAttribute('href', href);
+    expect(screen.getByRole('link', { name: 'Log in' })).toHaveAttribute(
+      'href',
+      'https://app.edufurther.org/login',
+    );
+  });
+
+  it('has help a visitor can read without logging in, in a new tab', () => {
+    render(<Footer active="home" />);
+    for (const name of [/^Help desk/, /^Community guidelines/, /^Who can mentor/]) {
+      const link = screen.getByRole('link', { name });
+      expect(link).toHaveAttribute('target', '_blank');
+      expect(link.getAttribute('href')).not.toContain('app.edufurther.org');
+    }
   });
 
   it('names the support address in full', () => {

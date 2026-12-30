@@ -125,8 +125,32 @@ describe('readMentors', () => {
 
   it('puts a mentor with a free time soon before a newer one without', async () => {
     const next_available_at = new Date(Date.now() + 3_600_000).toISOString();
-    answer({ data: [mentor, { ...mentor, slug: 'free-example', next_available_at }] });
+    const none = { ...mentor, next_available_at: null, next_available_state: 'none' };
+    const free = {
+      ...mentor,
+      slug: 'free-example',
+      next_available_at,
+      next_available_state: 'open',
+    };
+    answer({ data: [none, free] });
     expect((await readMentors()).map((m) => m.handle)).toEqual(['free-example', 'amaka-example']);
+    answer({
+      data: [none, { ...free, next_available_at: null, next_available_state: 'refreshing' }],
+    });
+    expect((await readMentors()).map((m) => m.handle)).toEqual(['free-example', 'amaka-example']);
+  });
+
+  it('reads every page, and stops when a list never ends', async () => {
+    const page = (slug: string, next_cursor: string | null) =>
+      new Response(JSON.stringify({ data: [{ ...mentor, slug }], next_cursor }));
+    fetchMock.mockResolvedValueOnce(page('one', 'a+b')).mockResolvedValueOnce(page('two', null));
+    expect((await readMentors()).map((m) => m.handle)).toEqual(['one', 'two']);
+    expect(fetchMock.mock.calls[1]![0]).toBe(
+      'https://api.example.com/api/v1/mentors?limit=50&cursor=a%2Bb',
+    );
+    fetchMock.mockReset().mockImplementation(async () => page('again', 'same'));
+    await readMentors();
+    expect(fetchMock).toHaveBeenCalledTimes(10);
   });
 
   it('says new, not zero, for a mentor nobody has reviewed; and asks for the bare photo', async () => {

@@ -8,7 +8,7 @@ import { freeTool } from '@/lib/analytics/ctaClicks';
 import {
   faq,
   faqPage,
-  helpDesk,
+  HELP,
   LEGAL,
   login,
   SOCIAL,
@@ -57,8 +57,12 @@ export function Footer({ active }: { active: PageKey }) {
           <Column title="Get help">
             {/* The nav drops its own on phones. */}
             <Item href={login()}>Log in</Item>
-            <Item href={helpDesk()}>Help desk</Item>
             {!PAGES[faqPage(active)].soon && <Item href={faq(active)}>FAQ</Item>}
+            {HELP.map(({ label, href }) => (
+              <Item key={label} href={href}>
+                {label}
+              </Item>
+            ))}
             <Item href={support()}>
               {/* A narrow column breaks after the @, never mid-word. */}
               {emailName}@<wbr />

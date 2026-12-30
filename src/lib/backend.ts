@@ -156,15 +156,37 @@ function toMentor(row: Row, photos: string | null): Mentor[] {
   ];
 }
 
+/** When a mentor is next free, 'unknown' while the backend is still working it out. */
+const nextFree = (row: Row): string | null =>
+  row.next_available_state === 'refreshing' ? 'unknown' : text(row.next_available_at);
+
+/** The backend's most in one answer. The page count only stops a list that never ends. */
+const PAGE_SIZE = 50;
+const MOST_PAGES = 10;
+
+/** Every listed mentor, so an active one is never missed for having joined long ago. */
+async function mentorRows(): Promise<Row[]> {
+  const found: Row[] = [];
+  let next = '';
+  for (let page = 0; page < MOST_PAGES; page += 1) {
+    const body = await read(`/mentors?limit=${PAGE_SIZE}${next}`);
+    found.push(...rows(body));
+    const cursor = isRow(body) ? text(body.next_cursor) : null;
+    if (!cursor) break;
+    next = `&cursor=${encodeURIComponent(cursor)}`;
+  }
+  return found;
+}
+
 /**
- * Mentors who take bookings, the active ones first and in turn (`inTurn`).
- * More than a page shows, because many can have neither a photo nor an open hour.
+ * Mentors who take bookings, the active ones first and in turn (`inTurn`). More than a page
+ * shows, because many can have neither a photo nor an open hour.
  */
 export async function readMentors(): Promise<readonly Mentor[]> {
   const photos = photoFolder();
   return inTurn(
-    rows(await read('/mentors?limit=48')).flatMap((row) =>
-      toMentor(row, photos).map((mentor) => ({ mentor, nextFree: text(row.next_available_at) })),
+    (await mentorRows()).flatMap((row) =>
+      toMentor(row, photos).map((mentor) => ({ mentor, nextFree: nextFree(row) })),
     ),
   );
 }

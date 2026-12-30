@@ -20,8 +20,6 @@ export const pageAt = (path: string): PageKey | undefined =>
   (Object.keys(PATHS) as PageKey[]).find((page) => PATHS[page] === path);
 export const signup = (role: SignupRole): string => `${appUrl()}/signup?role=${role}`;
 export const login = (): string => `${appUrl()}/login`;
-/** The app's Help centre is for members: anyone signed out logs in first, then lands on it. */
-export const helpDesk = (): string => `${appUrl()}/help`;
 export const mentorProfile = (handle: string): string =>
   `${appUrl()}/mentors/${encodeURIComponent(handle)}`;
 /** The app's list of mentors, already searched. Country is a two-letter code. */
@@ -51,6 +49,17 @@ export function isOutside(href: string): boolean {
 
 export const SUPPORT_EMAIL = 'support@edufurther.org';
 export const support = (): string => `mailto:${SUPPORT_EMAIL}`;
+
+/**
+ * Help anyone can read signed out. The app's own Help centre is for members, so these open the
+ * ProductLift portal until there are public help pages here (owner, 19 Dec 2026).
+ */
+const HELP_PORTAL = 'https://edufurther.productlift.dev';
+export const HELP = [
+  { label: 'Help desk', href: `${HELP_PORTAL}/t/knowledge-base` },
+  { label: 'Community guidelines', href: `${HELP_PORTAL}/p/community-guidelines-X4vAou` },
+  { label: 'Who can mentor', href: `${HELP_PORTAL}/p/who-can-mentor-on-edufurther-Fux7Pn` },
+] as const;
 
 export const SOCIAL = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/company/edufurther' },
