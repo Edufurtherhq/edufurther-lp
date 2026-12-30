@@ -23,6 +23,7 @@
     "fact_check",
     "flight_takeoff",
     "forum",
+    "groups",
     "handshake",
     "help",
     "location_on",
@@ -31,6 +32,7 @@
     "person_add",
     "play_arrow",
     "public",
+    "remove",
     "schedule",
     "school",
     "science",
@@ -43,5 +45,5 @@
     "waving_hand",
     "workspace_premium"
   ],
-  "sha256": "8049019c082eaedf38c4a8576b8c01a554d0495099b1cb191d165ba13741c63f"
+  "sha256": "e72fc1869cac7613d001fe6d82a1ee02514968cbb251c19a6d2b1196d4021ea7"
 }

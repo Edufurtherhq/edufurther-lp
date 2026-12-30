@@ -53,7 +53,7 @@ export const Muted: Story = {
 /** Scroll it: the words darken one by one. */
 export const LitByScrolling: Story = {
   args: {
-    lit: true,
+    motion: 'lit',
     title: [
       'We connect ambitious students with people who can',
       { text: 'make it clearer.', tone: 'action' },

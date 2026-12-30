@@ -1,4 +1,22 @@
 import type { IconName } from '@/components/atoms/Icon/iconNames';
+import type { SearchFormProps } from '@/components/organisms/SearchForm/SearchForm';
+import type { StatItem } from '@/components/organisms/StatGrid/StatGrid';
+import { STATS } from './stats';
+
+export const MENTEE_SEARCH: SearchFormProps = {
+  label: 'School, program or topic',
+  placeholder: 'School, program or topic',
+  countryLabel: 'Country',
+  anyCountry: 'Any country',
+  cta: 'Find a mentor',
+};
+
+export const MENTEE_STATS: readonly StatItem[] = [
+  STATS.minutes,
+  STATS.mentees,
+  STATS.rating,
+  STATS.sessions,
+];
 
 export const MENTEE_STEPS_TITLE = 'From hello to a plan in four steps.';
 
@@ -42,3 +60,48 @@ export const DEMO_MENTORS = [
   { handle: 'chideraa-nwachukwu', name: 'Chideraa Nwachukwu', initials: 'CN' },
   { handle: 'joan-francis', name: 'Joan Francis', initials: 'JF' },
 ] as const;
+
+/** Where students look now. On phones each answer is labelled with the short name. */
+export const COMPARED_WITH = [
+  { key: 'google', name: 'Google', short: 'Google', icon: 'search' },
+  { key: 'groups', name: 'WhatsApp / Telegram', short: 'Groups', icon: 'groups' },
+] as const;
+
+/** The same five moments, three ways. `us` is the last column. */
+export const COMPARED = [
+  {
+    icon: 'help',
+    when: 'When you’re confused',
+    google: 'More links to read.',
+    groups: 'More opinions to consider.',
+    us: 'Someone to help you figure it out.',
+  },
+  {
+    icon: 'forum',
+    when: 'When you need advice',
+    google: 'Search for someone else’s answer.',
+    groups: 'Hope someone has been through it.',
+    us: 'Talk to someone who has.',
+  },
+  {
+    icon: 'edit_note',
+    when: 'When your SOP needs work',
+    google: 'Find another template.',
+    groups: 'Ask the group to review it.',
+    us: 'Get feedback from a mentor.',
+  },
+  {
+    icon: 'school',
+    when: 'When choosing a university',
+    google: 'Compare endless search results.',
+    groups: 'Collect recommendations.',
+    us: 'Learn from someone familiar with the journey.',
+  },
+  {
+    icon: 'explore',
+    when: 'When you need direction',
+    google: 'Figure out what applies to you.',
+    groups: 'Piece together different opinions.',
+    us: 'Get guidance around your next step.',
+  },
+] as const satisfies readonly { icon: IconName; [words: string]: string }[];

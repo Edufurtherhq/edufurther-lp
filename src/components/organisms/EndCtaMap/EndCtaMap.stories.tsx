@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import { FIND_YOUR_MENTOR } from '@/content/home';
 import { toFaces } from '@/lib/mentors';
 import { mentors } from '@/test/people';
 import { EndCtaMap } from './EndCtaMap';
@@ -7,13 +8,12 @@ const meta = {
   component: EndCtaMap,
   args: {
     title: ['Your story starts with', { text: 'one conversation.', tone: 'mint' }],
-    lead: 'Find someone who’s been there. Ask the questions. Take your next step.',
     people: toFaces(mentors),
     search: {
       label: 'School, programme or topic',
       placeholder: 'Search by school, programme or area of guidance',
       countryLabel: 'Preferred study destination',
-      cta: 'Find your mentor',
+      cta: FIND_YOUR_MENTOR,
     },
   },
 } satisfies Meta<typeof EndCtaMap>;

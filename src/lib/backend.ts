@@ -32,6 +32,11 @@ export type Mentor = {
   rating: number | null;
   reviews: number;
   sessions: number;
+  /**
+   * When they can next be booked. Null: nothing free. 'unknown': the backend is still working
+   * it out, as it does for a few minutes after each booking.
+   */
+  nextFree: string | null;
 };
 
 /** A mentor with the start of what they say about themselves. */
@@ -158,13 +163,10 @@ function toMentor(row: Row, photos: string | null): Mentor[] {
       rating: number(row.session_value) || null,
       reviews: number(row.review_count) ?? 0,
       sessions: number(row.completed_sessions) ?? 0,
+      nextFree: row.next_available_state === 'refreshing' ? 'unknown' : text(row.next_available_at),
     },
   ];
 }
-
-/** When a mentor is next free, 'unknown' while the backend is still working it out. */
-const nextFree = (row: Row): string | null =>
-  row.next_available_state === 'refreshing' ? 'unknown' : text(row.next_available_at);
 
 /** The backend's most in one answer. The page count only stops a list that never ends. */
 const PAGE_SIZE = 50;
@@ -190,11 +192,7 @@ async function mentorRows(): Promise<Row[]> {
  */
 export async function readMentors(): Promise<readonly Mentor[]> {
   const photos = photoFolder();
-  return inTurn(
-    (await mentorRows()).flatMap((row) =>
-      toMentor(row, photos).map((mentor) => ({ mentor, nextFree: nextFree(row) })),
-    ),
-  );
+  return inTurn((await mentorRows()).flatMap((row) => toMentor(row, photos)));
 }
 
 /** More than a card has room for. The rest is on the profile. */

@@ -114,6 +114,10 @@
   .motion-word {
     animation: ef-word 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) var(--motion-delay, 0s) both;
   }
+  /* One letter of a typed line. */
+  .motion-letter {
+    animation: ef-appear 0.01s linear var(--motion-delay, 0s) both;
+  }
   .motion-typed {
     animation: ef-type var(--motion-speed, 1.6s) steps(24) var(--motion-delay, 0s) both;
   }

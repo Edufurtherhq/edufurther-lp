@@ -10,7 +10,7 @@ type AvatarStackProps = {
   size?: AvatarSize;
   /** The ring matches the ground behind the stack, so the faces look cut out. */
   ring?: 'white' | 'navy';
-  /** Two faces on the smallest phones, so the words beside them take two lines, not four. */
+  /** Three faces on phones, two on the smallest, so the words beside them take two lines, not four. */
   fewOnPhones?: boolean;
 };
 

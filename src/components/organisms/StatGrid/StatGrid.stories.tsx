@@ -5,6 +5,8 @@ import { StatGrid } from './StatGrid';
 const meta = {
   component: StatGrid,
   args: {
+    title: 'A growing community with big conversations.',
+    ground: 'action',
     stats: siteStats,
     items: [
       { key: 'communityMembers', label: 'community members' },
@@ -13,7 +15,6 @@ const meta = {
       { key: 'averageRating', label: 'average mentor rating' },
     ],
   },
-  globals: { backgrounds: { value: 'action' } },
 } satisfies Meta<typeof StatGrid>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -27,6 +28,7 @@ export const Two: Story = {
 export const Cards: Story = {
   args: {
     variant: 'card',
+    ground: 'subtle',
     items: [
       {
         key: 'mentoringMinutes',
@@ -50,5 +52,4 @@ export const Cards: Story = {
       },
     ],
   },
-  globals: { backgrounds: { value: 'blue' } },
 };

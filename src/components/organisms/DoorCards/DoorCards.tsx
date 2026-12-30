@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ArrowCircle } from '@/components/atoms/ArrowCircle/ArrowCircle';
-import { Icon } from '@/components/atoms/Icon/Icon';
+import { IconTile } from '@/components/atoms/IconTile/IconTile';
 import { CheckLine } from '@/components/molecules/CheckLine/CheckLine';
 import { WAY_IN, type Door } from '@/content/home';
 import { cta } from '@/lib/analytics/ctaClicks';
@@ -14,9 +14,7 @@ export function DoorCards({ doors }: { doors: readonly Door[] }) {
     <ul className={cx('cols-3', styles.grid)}>
       {doors.map(({ to, tone, icon, who, title, body, checks }) => (
         <li key={to} className={cx(styles.card, styles[tone])}>
-          <span className={styles.icon}>
-            <Icon name={icon} size={30} />
-          </span>
+          <IconTile name={icon} size={60} iconSize={30} className={styles.icon} />
           <div className={styles.words}>
             <p className={cx('eyebrow', styles.who)}>{who}</p>
             <h3 className={styles.title}>{title}</h3>

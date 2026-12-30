@@ -1,8 +1,8 @@
 'use client';
 
 import { useId, useState, type ReactNode } from 'react';
-import { Icon } from '@/components/atoms/Icon/Icon';
 import type { IconName } from '@/components/atoms/Icon/iconNames';
+import { IconTile } from '@/components/atoms/IconTile/IconTile';
 import { Looping } from '@/components/atoms/Looping/Looping';
 import { ProgressTrack } from '@/components/atoms/ProgressTrack/ProgressTrack';
 import { AppWindow } from '@/components/molecules/AppWindow/AppWindow';
@@ -62,9 +62,7 @@ export function StepDemo({ title, address, steps, children }: StepDemoProps) {
               const isOn = i === current;
               return (
                 <li key={step.title} className={cx(styles.step, isOn && styles.on)}>
-                  <span className={styles.icon}>
-                    <Icon name={step.icon} size={22} />
-                  </span>
+                  <IconTile name={step.icon} size={44} iconSize={22} className={styles.icon} />
                   <div className={styles.text}>
                     <p className={cx('eyebrow', styles.number)}>Step {i + 1}</p>
                     <h3 className={styles.name}>
@@ -110,11 +108,8 @@ export function StepDemo({ title, address, steps, children }: StepDemoProps) {
               <div
                 key={step.title}
                 hidden={i !== current}
-                className={cx(
-                  'motion-loop motion-rise',
-                  styles.screen,
-                  i === rested && styles.rest,
-                )}
+                // Its short entrance always finishes, or a stop would leave it half faded in.
+                className={cx('motion-rise', styles.screen, i === rested && styles.rest)}
               >
                 {step.screen}
               </div>

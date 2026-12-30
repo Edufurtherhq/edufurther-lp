@@ -5,7 +5,12 @@ import { ToolCards } from './ToolCards';
 const [finder, fundable] = TOOLS;
 
 it('links a live tool, and only says so of one that is coming', () => {
-  render(<ToolCards tools={[{ ...finder!, href: 'https://tool.example' }, fundable!]} />);
+  render(
+    <ToolCards
+      tools={[{ ...finder!, href: 'https://tool.example' }, fundable!]}
+      lead="Free tools."
+    />,
+  );
   const link = screen.getByRole('link');
   expect(link).toHaveAttribute('href', 'https://tool.example');
   expect(link).toHaveAttribute('data-tool', 'Scholarship Finder');

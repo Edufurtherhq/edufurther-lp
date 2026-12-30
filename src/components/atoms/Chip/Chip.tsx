@@ -28,8 +28,8 @@ type ChipProps = {
     | 'live'
     | 'alert'
     | 'alarm';
-  /** sm: a caption on a picture. */
-  size?: 'sm';
+  /** sm: a caption on a picture. lg: heads a column. */
+  size?: 'sm' | 'lg';
   icon?: IconName;
   /** A still dot, in the colour of the words. live has its own, but for size sm. */
   dot?: boolean;
@@ -40,9 +40,9 @@ type ChipProps = {
 export function Chip({ tone, size, icon, dot, children }: ChipProps) {
   return (
     <span className={cx(styles.chip, styles[tone], size && styles[size])}>
-      {tone === 'live' && !size && <LiveDot />}
+      {tone === 'live' && size !== 'sm' && <LiveDot />}
       {dot && <LiveDot still />}
-      {icon && <Icon name={icon} size={16} />}
+      {icon && <Icon name={icon} size={size === 'lg' ? 18 : 16} />}
       {children}
     </span>
   );

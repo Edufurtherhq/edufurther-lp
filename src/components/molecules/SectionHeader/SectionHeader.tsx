@@ -1,6 +1,6 @@
 import { Fragment, type ReactNode } from 'react';
-import { AnimatedText } from '@/components/atoms/AnimatedText/AnimatedText';
-import { motionDelay } from '@/lib/motion/delay';
+import { AnimatedText, type TextMotion } from '@/components/atoms/AnimatedText/AnimatedText';
+import { motionDelay, typedBy } from '@/lib/motion/delay';
 import { cx } from '@/lib/utils/cx';
 import styles from './SectionHeader.module.css';
 
@@ -12,7 +12,7 @@ export type SectionHeaderProps = {
   /** Point the section's aria-labelledby at this. */
   id?: string;
   /**
-   * h1 is the page's own title, in the largest size, and arrives word by word.
+   * h1 is the page's own title, in the largest size.
    * h3 is a chapter within a section, a step smaller.
    */
   as?: 'h1' | 'h2' | 'h3';
@@ -23,8 +23,8 @@ export type SectionHeaderProps = {
   /** beside: across from the title, at its foot. column: the same, in a column of its own. */
   leadAt?: 'below' | 'beside' | 'column';
   align?: 'start' | 'center';
-  /** Its words darken one by one as the page is scrolled past them. */
-  lit?: boolean;
+  /** How its words come in. The page's own title arrives; others are simply there. */
+  motion?: TextMotion;
   /** Where the title breaks, in characters, where the design sets it. */
   titleWidth?: number;
   /** The ground it sits on. */
@@ -35,27 +35,25 @@ export function SectionHeader({
   title,
   id,
   as: Heading = 'h2',
+  motion = Heading === 'h1' ? 'arrive' : undefined,
   jumpTarget,
   eyebrow,
   lead,
   leadAt = 'below',
   align = 'start',
-  lit,
   titleWidth,
   tone = 'light',
 }: SectionHeaderProps) {
   const parts = typeof title === 'string' ? [title] : title;
   const texts = parts.map((part) => (typeof part === 'string' ? part : part.text));
   const isPageTitle = Heading === 'h1';
-  // Each part starts where the one before it ends.
-  const before = (i: number) => texts.slice(0, i).flatMap((text) => text.split(' ')).length;
   const words = (i: number) =>
-    isPageTitle || lit ? (
+    motion ? (
       <AnimatedText
         text={texts[i]!}
-        motion={lit ? 'lit' : 'arrive'}
-        delay={0.1}
-        after={before(i)}
+        motion={motion}
+        delay={motion === 'arrive' ? 0.1 : 0}
+        before={texts.slice(0, i).join(' ')}
       />
     ) : (
       texts[i]
@@ -98,7 +96,11 @@ export function SectionHeader({
       {lead && (
         <p
           className={cx(styles.lead, isPageTitle && 'motion-rise')}
-          style={isPageTitle ? motionDelay(0.8) : undefined}
+          style={
+            isPageTitle
+              ? motionDelay(motion === 'type' ? typedBy(texts.join(' ')) : 0.8)
+              : undefined
+          }
         >
           {lead}
         </p>

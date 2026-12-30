@@ -1,10 +1,6 @@
 .hero {
   padding-block: clamp(var(--space-14), 7vw, 96px) clamp(72px, 8vw, 112px);
   overflow: hidden;
-  background:
-    linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 48px 48px,
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 48px 48px,
-    var(--surface-brand-subtle);
 }
 .columns {
   display: grid;

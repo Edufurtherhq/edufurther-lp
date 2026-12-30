@@ -40,21 +40,15 @@
   }
 }
 .icon {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: var(--space-11);
-  height: var(--space-11);
-  border-radius: var(--radius-lg);
-  background: var(--surface-muted);
-  color: var(--text-tertiary);
+  --tile-ink: var(--text-tertiary);
+
   transition:
     background var(--duration-slow) var(--ease-standard),
     color var(--duration-slow) var(--ease-standard);
 }
 .on .icon {
-  background: var(--action-primary);
-  color: var(--white);
+  --tile-ground: var(--action-primary);
+  --tile-ink: var(--white);
 }
 .text {
   flex: 1;
@@ -120,7 +114,6 @@
   display: none;
 }
 /* Chosen while the demo is stopped, it has nothing to play from: it shows how it ends. */
-.screen.rest,
 .rest :global(.motion-loop) {
   animation: none;
 }

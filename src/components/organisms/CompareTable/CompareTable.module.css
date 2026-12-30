@@ -1,0 +1,186 @@
+.all {
+  display: grid;
+  gap: clamp(var(--space-10), 5vw, var(--space-16));
+}
+.frame {
+  --us-width: 27%;
+
+  position: relative;
+}
+/* The blue behind the last column, one piece from its head to its foot. */
+.frame::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: var(--us-width);
+  border-radius: var(--radius-card);
+  background: linear-gradient(var(--action-primary), var(--blue-600));
+  box-shadow:
+    var(--shadow-map),
+    0 0 0 6px var(--surface-brand-subtle);
+  transform-origin: 50% 0;
+}
+.table {
+  position: relative;
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: start;
+}
+.head th {
+  padding: var(--space-7) var(--space-6) var(--space-5);
+  text-align: start;
+}
+.first {
+  width: 26%;
+}
+.last {
+  width: var(--us-width);
+}
+.cell {
+  --arrive-from: 18px;
+
+  height: 92px;
+  padding: 22px var(--space-6);
+  border-top: var(--border-hairline) solid var(--border-subtle);
+  text-align: start;
+  line-height: 1.45;
+}
+.row:first-child .cell {
+  border-top-color: transparent;
+}
+.line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.when {
+  font-weight: var(--weight-bold);
+}
+.other {
+  --tile-ink: currentcolor;
+
+  color: var(--text-tertiary);
+}
+.cell.us {
+  border-top-color: var(--on-dark-fill);
+  color: var(--white);
+  font-weight: var(--weight-semibold);
+}
+.from {
+  display: none;
+}
+.tick {
+  --tile-ground: var(--mint-400);
+  --tile-ink: var(--navy-900);
+
+  transition: scale var(--duration-slow) var(--ease-spring);
+}
+@media (hover: hover) {
+  .row:hover .cell:not(.us) {
+    background: var(--surface-subtle);
+  }
+  .row:hover .tick {
+    scale: 1.12;
+  }
+}
+
+.way {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  padding: 22px var(--space-6);
+  border-radius: var(--radius-panel);
+  background: var(--surface-brand-subtle);
+}
+.people {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.say {
+  display: block;
+  font-size: var(--text-chapter-lead);
+}
+.free {
+  color: var(--text-secondary);
+}
+
+@media (max-width: 1000px) {
+  .frame::before,
+  .head {
+    display: none;
+  }
+  .table,
+  .table tbody {
+    display: grid;
+    gap: 14px;
+  }
+  .row {
+    display: grid;
+    overflow: hidden;
+    border: var(--border-hairline) solid var(--border-subtle);
+    border-radius: var(--radius-photo);
+  }
+  .row .cell {
+    height: auto;
+    padding: var(--space-4) var(--space-5);
+    border-top-color: var(--border-subtle);
+  }
+  .row .when {
+    border-top: 0;
+    background: var(--surface-subtle);
+  }
+  .row .us {
+    background: var(--action-primary);
+  }
+  .from {
+    display: block;
+    flex: none;
+    width: 60px;
+    font-size: var(--text-message-meta);
+  }
+  /* The blue says it to the eye. */
+  .us .from {
+    display: contents;
+  }
+}
+@media (max-width: 640px) {
+  .people {
+    align-items: flex-start;
+  }
+  .way > :last-child {
+    width: 100%;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .frame::before {
+      animation: unroll linear both;
+      animation-timeline: view();
+      /* Always ahead of the page's edge: the words on it are white. */
+      animation-range: entry 0% entry 90%;
+    }
+    .tick {
+      animation: pop linear both;
+      animation-timeline: view();
+      animation-range: entry 40% entry 100%;
+    }
+  }
+}
+@keyframes unroll {
+  from {
+    transform: scaleY(0.25);
+  }
+}
+@keyframes pop {
+  0% {
+    transform: scale(0) rotate(-45deg);
+  }
+  70% {
+    transform: scale(1.2);
+  }
+}
