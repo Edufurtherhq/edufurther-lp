@@ -2,6 +2,7 @@ import type { ComponentPropsWithoutRef, ReactNode } from 'react';
 import { Logo } from '@/components/atoms/Logo/Logo';
 import { SmartLink } from '@/components/atoms/SmartLink/SmartLink';
 import { RolePills } from '@/components/molecules/RolePills/RolePills';
+import { EMAILS } from '@/content/emails';
 import { PAGES } from '@/content/pages';
 import { COMING_SOON, TOOLS } from '@/content/tools';
 import { freeTool } from '@/lib/analytics/ctaClicks';
@@ -63,7 +64,7 @@ export function Footer({ active }: { active: PageKey }) {
                 {label}
               </Item>
             ))}
-            <Item href={support()}>
+            <Item href={support(EMAILS[active])}>
               {/* A narrow column breaks after the @, never mid-word. */}
               {emailName}@<wbr />
               {emailHost}

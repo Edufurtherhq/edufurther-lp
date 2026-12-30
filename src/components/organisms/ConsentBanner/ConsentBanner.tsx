@@ -7,6 +7,7 @@ import { Icon } from '@/components/atoms/Icon/Icon';
 import { CONSENT_COPY as C } from '@/content/consent';
 import type { ConsentMethod } from '@/lib/analytics/consent';
 import { PRIVACY } from '@/lib/links';
+import { cx } from '@/lib/utils/cx';
 import styles from './ConsentBanner.module.css';
 
 type ConsentBannerProps = {
@@ -74,7 +75,7 @@ export function ConsentBanner({ onAnswer, takeFocus }: ConsentBannerProps) {
       <p id={`${id}-more`} hidden={!open}>
         {C.body}
       </p>
-      <div className={styles.actions}>
+      <div className={cx('button-row', styles.actions)}>
         <Button variant="secondary-outlined" size="sm" onClick={() => onAnswer('decline')}>
           {C.decline}
         </Button>

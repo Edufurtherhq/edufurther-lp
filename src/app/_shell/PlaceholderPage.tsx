@@ -1,5 +1,6 @@
 import { Button } from '@/components/atoms/Button/Button';
 import { MessagePage } from '@/components/templates/MessagePage/MessagePage';
+import { EMAILS } from '@/content/emails';
 import { PAGES } from '@/content/pages';
 import { SOON } from '@/content/soon';
 import { cta } from '@/lib/analytics/ctaClicks';
@@ -8,7 +9,7 @@ import { explore, signup, support, type Role } from '@/lib/links';
 const NEXT = {
   mentee: { href: explore(), target: 'explore' },
   mentor: { href: signup('mentor'), target: 'signup_mentor' },
-  partner: { href: support(), target: 'email' },
+  partner: { href: support(EMAILS.partner), target: 'email' },
 } as const;
 
 /** Holds each address until its page ships (PRs L6 to L8). */

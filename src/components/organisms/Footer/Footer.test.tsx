@@ -1,5 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { PAGES } from '@/content/pages';
+import { EMAILS } from '@/content/emails';
+import { support } from '@/lib/links';
 import { Footer } from './Footer';
 
 const soon = { mentee: PAGES.mentee.soon, mentor: PAGES.mentor.soon };
@@ -56,12 +58,15 @@ describe('Footer', () => {
     }
   });
 
-  it('names the support address in full', () => {
-    render(<Footer active="home" />);
-    expect(screen.getByRole('link', { name: 'support@edufurther.org' })).toHaveAttribute(
-      'href',
-      'mailto:support@edufurther.org',
-    );
+  it('names the support address in full, and starts the email that fits the page', () => {
+    for (const page of ['home', 'mentor'] as const) {
+      const { unmount } = render(<Footer active={page} />);
+      expect(screen.getByRole('link', { name: 'support@edufurther.org' })).toHaveAttribute(
+        'href',
+        support(EMAILS[page]),
+      );
+      unmount();
+    }
   });
 
   it('keeps the big wordmark from screen readers', () => {

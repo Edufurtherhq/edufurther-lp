@@ -67,10 +67,7 @@
   inset: -10px 0;
 }
 .actions {
-  display: flex;
-  flex-wrap: wrap;
   justify-content: flex-end;
-  gap: var(--space-3);
 }
 
 /* Focus never lands behind the card (WCAG 2.4.11), and the footer clears it. */

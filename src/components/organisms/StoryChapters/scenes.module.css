@@ -378,8 +378,9 @@
   }
 }
 
-/* The whole search still fits on one line. */
+/* The smallest phones. */
 @media (max-width: 380px) {
+  /* The whole search still fits on one line. */
   .query {
     gap: var(--space-2);
     padding-inline: var(--space-3);

@@ -108,17 +108,17 @@ textarea::placeholder {
   }
 }
 
-/* A pair of buttons. On phones each takes the whole row, or shares it where both fit. */
+/* One or two buttons. On phones each takes the whole row, or shares it where both fit. */
 :where(.button-row) {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
 }
 @media (max-width: 640px) {
-  .button-row {
+  :where(.button-row) {
     align-self: stretch;
   }
-  .button-row > * {
+  :where(.button-row > *) {
     flex: 1 1 auto;
   }
 }

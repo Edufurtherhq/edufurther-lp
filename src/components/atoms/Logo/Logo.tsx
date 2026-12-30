@@ -20,7 +20,7 @@ type LogoProps = {
   markOnPhones?: boolean;
 };
 
-/** Served as it is: one small pre-sized PNG, so no image transformation is billed. */
+/** Served as it is: small pre-sized PNGs, so no image transformation is billed. */
 export function Logo({
   tone = 'default',
   height = 24,
@@ -47,8 +47,8 @@ export function Logo({
       <source
         media="(max-width: 760px)"
         srcSet={MARK.src}
-        width={MARK.width}
-        height={MARK.height}
+        width={Math.round((height * MARK.width) / MARK.height)}
+        height={height}
       />
       {image}
     </picture>

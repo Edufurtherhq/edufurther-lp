@@ -48,7 +48,13 @@ export function isOutside(href: string): boolean {
 }
 
 export const SUPPORT_EMAIL = 'support@edufurther.org';
-export const support = (): string => `mailto:${SUPPORT_EMAIL}`;
+export type EmailDraft = { subject: string; body: string };
+/** Opens an email to us, already started. The reader sees it, and can change all of it. */
+export const support = ({ subject, body }: EmailDraft): string =>
+  // Not URLSearchParams: mail apps show its "+" for a space. Lines end the way email's do.
+  `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
+    body.replace(/\n/g, '\r\n'),
+  )}`;
 
 /**
  * Help anyone can read signed out. The app's own Help centre is for members, so these open the
@@ -61,7 +67,7 @@ export const HELP = [
   { label: 'Who can mentor', href: `${HELP_PORTAL}/p/who-can-mentor-on-edufurther-Fux7Pn` },
 ] as const;
 
-/** The free tools that are live. */
+/** The Scholarship Finder's own address. */
 export const SCHOLARSHIP_FINDER = 'https://scholarships.edufurther.org';
 
 export const SOCIAL = [
