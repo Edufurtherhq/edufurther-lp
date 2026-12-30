@@ -1,6 +1,6 @@
 import { appUrl } from '@/lib/config/env';
 
-/** Every address a page links to. No component types a URL of its own. */
+/** Every address a page links to. No component types a URL of its own; the legal pages' text does. */
 export const ROLES = ['mentee', 'mentor', 'partner'] as const;
 export type Role = (typeof ROLES)[number];
 /** Partners have no account: they write to us instead. */
@@ -48,7 +48,13 @@ export function isOutside(href: string): boolean {
 }
 
 export const SUPPORT_EMAIL = 'support@edufurther.org';
-export const support = (): string => `mailto:${SUPPORT_EMAIL}`;
+export type EmailDraft = { subject: string; body: string };
+/** Opens an email to us, already started. The reader sees it, and can change all of it. */
+export const support = ({ subject, body }: EmailDraft): string =>
+  // Not URLSearchParams: mail apps show its "+" for a space. Lines end the way email's do.
+  `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
+    body.replace(/\n/g, '\r\n'),
+  )}`;
 
 /**
  * Help anyone can read signed out. The app's own Help centre is for members, so these open the
@@ -60,6 +66,9 @@ export const HELP = [
   { label: 'Community guidelines', href: `${HELP_PORTAL}/p/community-guidelines-X4vAou` },
   { label: 'Who can mentor', href: `${HELP_PORTAL}/p/who-can-mentor-on-edufurther-Fux7Pn` },
 ] as const;
+
+/** The Scholarship Finder's own address. */
+export const SCHOLARSHIP_FINDER = 'https://scholarships.edufurther.org';
 
 export const SOCIAL = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/company/edufurther' },

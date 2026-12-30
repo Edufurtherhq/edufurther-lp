@@ -4,6 +4,8 @@ import styles from './Logo.module.css';
 /** The wordmark's own size. */
 const WIDTH = 630;
 const HEIGHT = 84;
+/** The icon alone. */
+const MARK = { src: '/brand/edufurther-mark-256.png', width: 256, height: 110 };
 
 type LogoProps = {
   /** inverse: white, for navy grounds. */
@@ -14,11 +16,19 @@ type LogoProps = {
   alt?: string;
   /** Above the fold: fetched first, never lazy. */
   priority?: boolean;
+  /** On phones and small tablets the icon alone stands in for the wordmark. Only the one shown is fetched. */
+  markOnPhones?: boolean;
 };
 
-/** Served as it is: one small pre-sized PNG, so no image transformation is billed. */
-export function Logo({ tone = 'default', height = 24, alt = 'EduFurther', priority }: LogoProps) {
-  return (
+/** Served as it is: small pre-sized PNGs, so no image transformation is billed. */
+export function Logo({
+  tone = 'default',
+  height = 24,
+  alt = 'EduFurther',
+  priority,
+  markOnPhones,
+}: LogoProps) {
+  const image = (
     // eslint-disable-next-line @next/next/no-img-element -- pre-sized; the optimizer would only add cost
     <img
       src="/brand/edufurther-logo-630.png"
@@ -30,5 +40,17 @@ export function Logo({ tone = 'default', height = 24, alt = 'EduFurther', priori
       loading={priority ? 'eager' : 'lazy'}
       fetchPriority={priority ? 'high' : undefined}
     />
+  );
+  if (!markOnPhones) return image;
+  return (
+    <picture>
+      <source
+        media="(max-width: 760px)"
+        srcSet={MARK.src}
+        width={Math.round((height * MARK.width) / MARK.height)}
+        height={height}
+      />
+      {image}
+    </picture>
   );
 }

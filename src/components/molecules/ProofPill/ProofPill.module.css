@@ -27,3 +27,9 @@
   background: var(--on-dark-fill);
   color: var(--white);
 }
+
+@media (max-width: 340px) {
+  .text {
+    font-size: var(--text-p-xs);
+  }
+}

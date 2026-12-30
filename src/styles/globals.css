@@ -108,6 +108,21 @@ textarea::placeholder {
   }
 }
 
+/* One or two buttons. On phones each takes the whole row, or shares it where both fit. */
+:where(.button-row) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+@media (max-width: 640px) {
+  :where(.button-row) {
+    align-self: stretch;
+  }
+  :where(.button-row > *) {
+    flex: 1 1 auto;
+  }
+}
+
 /* The small uppercase label above a title or a list. Each use sets its own colour. */
 .eyebrow {
   font-size: var(--text-caption-sm);

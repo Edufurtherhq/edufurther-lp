@@ -10,8 +10,5 @@
   padding: var(--space-16) var(--site-gutter);
 }
 .actions {
-  display: flex;
-  flex-wrap: wrap;
   justify-content: center;
-  gap: var(--space-4);
 }

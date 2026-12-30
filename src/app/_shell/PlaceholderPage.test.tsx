@@ -1,11 +1,12 @@
 import { render, screen, within } from '@testing-library/react';
-import { ROLES } from '@/lib/links';
+import { EMAILS } from '@/content/emails';
+import { ROLES, support } from '@/lib/links';
 import { PlaceholderPage } from './PlaceholderPage';
 
 const next = {
   mentee: 'https://app.edufurther.org/explore',
   mentor: 'https://app.edufurther.org/signup?role=mentor',
-  partner: 'mailto:support@edufurther.org',
+  partner: support(EMAILS.partner),
 };
 
 it.each(ROLES)('gives a %s something to do until the page is ready', (page) => {

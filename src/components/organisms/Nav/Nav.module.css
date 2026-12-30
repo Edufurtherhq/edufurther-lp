@@ -30,6 +30,11 @@
 }
 
 @media (max-width: 760px) {
+  /* The icon alone, 32px high. */
+  .logo {
+    flex: none;
+    width: 74px;
+  }
   .actions .login {
     display: none;
   }
@@ -37,9 +42,6 @@
 @media (max-width: 640px) {
   .wrap {
     gap: var(--space-3);
-  }
-  .logo {
-    max-width: 180px;
   }
   .pills {
     order: 3;

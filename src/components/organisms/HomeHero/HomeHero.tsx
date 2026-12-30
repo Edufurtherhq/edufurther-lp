@@ -53,7 +53,7 @@ export function HomeHero({ stats, mentors }: HomeHeroProps) {
             ]}
             lead="EduFurther brings ambitious students together with people who’ve navigated the journey, and organisations working to make international education more accessible. Find guidance, share experience and discover opportunities to move forward."
           />
-          <div className={cx('motion-rise', styles.actions)} style={motionDelay(0.95)}>
+          <div className="button-row motion-rise" style={motionDelay(0.95)}>
             <Button href={pagePath('mentee')} {...cta('hero_find_mentor', 'page')}>
               {WAY_IN.mentee}
             </Button>
