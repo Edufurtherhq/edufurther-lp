@@ -14,8 +14,15 @@ describe('Footer', () => {
     for (const link of screen.getAllByRole('link')) {
       expect(link.getAttribute('href')).toMatch(/^(\/|https:|mailto:)/);
     }
-    expect(screen.queryByRole('link', { name: /Scholarship Finder/ })).toBeNull();
-    expect(screen.getAllByText('Coming soon')).toHaveLength(3);
+    expect(screen.queryByRole('link', { name: /Fundable/ })).toBeNull();
+    expect(screen.getAllByText('Coming soon')).toHaveLength(2);
+  });
+
+  it('opens the live tool in this tab: it is ours', () => {
+    render(<Footer active="home" />);
+    const link = screen.getByRole('link', { name: 'Scholarship Finder' });
+    expect(link).toHaveAttribute('href', 'https://scholarships.edufurther.org');
+    expect(link).not.toHaveAttribute('target');
   });
 
   it('has no FAQ link while the page with the answers is still to come', () => {

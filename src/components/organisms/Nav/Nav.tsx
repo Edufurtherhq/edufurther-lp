@@ -12,7 +12,7 @@ export function Nav({ active }: { active: PageKey }) {
     <header className={styles.header}>
       <div className={cx('site-wrap', styles.wrap)}>
         <Link href={pagePath('home')} aria-label="EduFurther home" className={styles.logo}>
-          <Logo height={32} alt="" priority />
+          <Logo height={32} alt="" priority markOnPhones />
         </Link>
         <RolePills label="Choose your page" active={active} className={styles.pills} />
         <div className={styles.actions}>

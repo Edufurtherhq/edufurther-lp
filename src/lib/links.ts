@@ -61,6 +61,9 @@ export const HELP = [
   { label: 'Who can mentor', href: `${HELP_PORTAL}/p/who-can-mentor-on-edufurther-Fux7Pn` },
 ] as const;
 
+/** The free tools that are live. */
+export const SCHOLARSHIP_FINDER = 'https://scholarships.edufurther.org';
+
 export const SOCIAL = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/company/edufurther' },
   { label: 'X', href: 'https://x.com/EduFurther' },

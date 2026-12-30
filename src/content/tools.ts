@@ -1,4 +1,5 @@
 import type { IconName } from '@/components/atoms/Icon/iconNames';
+import { SCHOLARSHIP_FINDER } from '@/lib/links';
 
 export type Tool = {
   name: string;
@@ -16,10 +17,10 @@ export const COMING_SOON = 'Coming soon';
 export const TOOLS: readonly Tool[] = [
   {
     name: 'Scholarship Finder',
-    body: 'Answer four questions and see scholarships that fit you, including ones that reopen soon.',
+    body: 'Answer a few questions and see scholarships that fit you, including ones that reopen soon.',
     icon: 'workspace_premium',
     tone: 'blue',
-    href: null,
+    href: SCHOLARSHIP_FINDER,
     go: 'Find scholarships',
   },
   {

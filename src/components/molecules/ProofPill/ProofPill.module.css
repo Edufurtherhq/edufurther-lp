@@ -27,3 +27,15 @@
   background: var(--on-dark-fill);
   color: var(--white);
 }
+
+/* Two faces leave the words room for two lines, not four. */
+@media (max-width: 380px) {
+  .pill > [aria-hidden] > :nth-child(n + 3) {
+    display: none;
+  }
+}
+@media (max-width: 340px) {
+  .text {
+    font-size: var(--text-p-xs);
+  }
+}

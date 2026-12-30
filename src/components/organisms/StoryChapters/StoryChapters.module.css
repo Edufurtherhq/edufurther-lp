@@ -32,9 +32,7 @@
   max-width: 470px;
 }
 .actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3) var(--space-6);
+  column-gap: var(--space-6);
 }
 
 /* Tabbed to from below, a link would stop under the rail. */

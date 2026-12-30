@@ -38,6 +38,7 @@
 /* 1. The question */
 .note {
   position: absolute;
+  inset: var(--at);
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -140,6 +141,7 @@
 }
 .advice {
   position: absolute;
+  inset: var(--at);
   padding: var(--space-2) var(--space-3);
   border: var(--border-hairline) solid var(--on-dark-fill-hover);
   border-radius: var(--radius-note);
@@ -326,12 +328,37 @@
   color: var(--action-primary);
 }
 
+/* One column: as drawn it would be taller than the screen, and mostly empty. */
+@media (max-width: 1000px) {
+  .picture {
+    aspect-ratio: 16 / 9;
+  }
+}
 @media (max-width: 640px) {
   .picture {
-    aspect-ratio: 4 / 4.2;
+    aspect-ratio: 4 / 4.6;
   }
+  .note,
+  .advice {
+    inset: var(--at-phone);
+  }
+  .advice {
+    padding: 6px 10px;
+    font-size: var(--text-p-xs);
+  }
+  /* Clear of the notes under it. */
   .search {
     padding-inline: var(--space-3);
+    margin-bottom: var(--space-7);
+  }
+  .plan {
+    max-width: calc(100% - var(--space-6));
+  }
+  .toast {
+    top: var(--space-3);
+    right: var(--space-3);
+    font-size: var(--text-p-xs);
+    white-space: nowrap;
   }
   .query {
     padding-inline: var(--space-4);
@@ -357,6 +384,16 @@
     gap: var(--space-2);
     padding-inline: var(--space-3);
     font-size: var(--text-p-xs);
+  }
+  .self {
+    width: 64px;
+    height: 50px;
+  }
+  .speaking {
+    margin-bottom: 68px;
+  }
+  .plan {
+    padding: var(--space-5) var(--space-4);
   }
 }
 
