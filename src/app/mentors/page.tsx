@@ -2,8 +2,11 @@ import { EndCtaRings } from '@/components/organisms/EndCtaRings/EndCtaRings';
 import { Faq } from '@/components/organisms/Faq/Faq';
 import { FitList } from '@/components/organisms/FitList/FitList';
 import { GoodCompany } from '@/components/organisms/GoodCompany/GoodCompany';
+import { MentorBenefits } from '@/components/organisms/MentorBenefits/MentorBenefits';
 import { MentorHero } from '@/components/organisms/MentorHero/MentorHero';
+import { MentorSteps } from '@/components/organisms/MentorSteps/MentorSteps';
 import { ReviewMarquee } from '@/components/organisms/ReviewMarquee/ReviewMarquee';
+import { SoundFamiliar } from '@/components/organisms/SoundFamiliar/SoundFamiliar';
 import { StatGrid } from '@/components/organisms/StatGrid/StatGrid';
 import { StoryMap } from '@/components/organisms/StoryMap/StoryMap';
 import { UniversityStrip } from '@/components/organisms/UniversityStrip/UniversityStrip';
@@ -40,8 +43,11 @@ export default async function MentorsPage() {
         stats={stats}
         items={MENTOR_STATS}
       />
+      <SoundFamiliar />
       <StoryMap />
       <FitList />
+      <MentorBenefits mentors={mentors} reviews={reviews} />
+      <MentorSteps />
       <GoodCompany listed={mentors} mentors={stories} />
       <UniversityStrip follows heading={OUR_SCHOOLS} schools={schools} />
       <ReviewMarquee

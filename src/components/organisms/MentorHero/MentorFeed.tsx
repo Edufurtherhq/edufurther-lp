@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
-import { Avatar } from '@/components/atoms/Avatar/Avatar';
 import { Chip } from '@/components/atoms/Chip/Chip';
 import type { IconName } from '@/components/atoms/Icon/iconNames';
 import { IconTile } from '@/components/atoms/IconTile/IconTile';
 import { Star } from '@/components/atoms/Star/Star';
+import { PersonRow } from '@/components/molecules/PersonRow/PersonRow';
 import { Rating } from '@/components/molecules/Rating/Rating';
 import { Turns } from '@/components/molecules/Turns/Turns';
 import { FEED, FEED_REVIEW } from '@/content/mentors';
@@ -82,20 +82,17 @@ export function MentorFeed({ mentor, review }: MentorFeedProps) {
     <div className={styles.frame}>
       <div className={styles.card}>
         {mentor && (
-          <div className={styles.top}>
-            <Avatar
-              src={mentor.photo}
-              initials={mentor.initials}
-              alt=""
-              size={48}
-              className={styles.face}
-            />
-            <div className={styles.who}>
-              <p className={styles.name}>{mentor.name}</p>
-              <p className={styles.study}>{studyAt(mentor)}</p>
-            </div>
+          <PersonRow
+            photo={mentor.photo}
+            initials={mentor.initials}
+            name={mentor.name}
+            study={studyAt(mentor)}
+            size={48}
+            className={styles.top}
+            faceClassName={styles.face}
+          >
             {isFreeSoon(mentor) && <Chip tone="live">Available</Chip>}
-          </div>
+          </PersonRow>
         )}
         {/* A scene, not real bookings. */}
         <div aria-hidden="true">

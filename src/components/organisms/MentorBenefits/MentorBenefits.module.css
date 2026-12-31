@@ -1,0 +1,107 @@
+.loop {
+  position: relative;
+}
+/* Under the cards: it would cover one. */
+.pause {
+  right: 0;
+  bottom: calc(-1 * var(--space-13));
+}
+.bento {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  grid-column: span 2;
+  gap: var(--space-3);
+  overflow: hidden;
+  padding: var(--space-8);
+  border: var(--border-hairline) solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--white);
+}
+.wide {
+  grid-column: span 3;
+}
+.label {
+  color: var(--action-primary);
+}
+.title {
+  font-size: var(--text-h5);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--ls-h5);
+  line-height: var(--lh-h5);
+}
+.body {
+  color: var(--text-secondary);
+}
+.wide .title {
+  font-size: var(--text-h4);
+  letter-spacing: var(--ls-h4);
+}
+.wide .body {
+  max-width: 420px;
+  color: var(--text-tertiary);
+  font-size: var(--text-p-md);
+}
+.scene {
+  margin-top: auto;
+  padding-top: var(--space-4);
+}
+.dark {
+  border-color: transparent;
+  background: var(--navy-900);
+  color: var(--white);
+}
+.dark .body {
+  color: var(--ink-300);
+}
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.paid {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: var(--border-hairline) solid var(--on-dark-hover);
+  border-radius: var(--radius-2xl);
+  background: var(--on-dark-fill);
+}
+.offer {
+  color: var(--ink-400);
+  font-size: var(--text-note);
+}
+.what {
+  font-size: var(--text-p-lg);
+}
+
+@media (max-width: 1000px) {
+  .card,
+  .wide {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 640px) {
+  .card {
+    padding: var(--space-6);
+  }
+}
+@media (hover: hover) {
+  .card {
+    transition:
+      box-shadow var(--duration-slow) var(--ease-standard),
+      transform var(--duration-slow) var(--ease-standard);
+  }
+  .card:hover {
+    box-shadow: var(--shadow-lift);
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card:hover {
+    transform: translateY(-4px);
+  }
+}

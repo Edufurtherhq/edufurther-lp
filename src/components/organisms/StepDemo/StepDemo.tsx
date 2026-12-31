@@ -25,6 +25,10 @@ export type DemoStep = {
 const LABEL = 'How it works';
 
 type StepDemoProps = Pick<SectionHeaderProps, 'title'> & {
+  /** Lets a link lead here: focus moves to the title. */
+  id?: string;
+  /** Can set --demo-pad, the air above and below, and --demo-eyebrow, the colour of its label. */
+  className?: string;
   /** In the window's address bar. */
   address: string;
   steps: readonly DemoStep[];
@@ -37,15 +41,16 @@ type StepDemoProps = Pick<SectionHeaderProps, 'title'> & {
  * someone points at it or is on it with a keyboard, and any step can be chosen. With reduced
  * motion it moves only when a step is chosen.
  */
-export function StepDemo({ title, address, steps, children }: StepDemoProps) {
-  const titleId = useId();
+export function StepDemo({ id, title, address, steps, className, children }: StepDemoProps) {
+  const ownId = useId();
+  const titleId = id ?? ownId;
   const isLive = useHydrated();
   const [current, setCurrent] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   /** The step chosen while paused, which shows its last moment. */
   const [rested, setRested] = useState<number | null>(null);
   return (
-    <section aria-labelledby={titleId} className={styles.section}>
+    <section aria-labelledby={titleId} className={cx(styles.section, className)}>
       <Looping
         label={LABEL}
         onPausedChange={(paused) => {
@@ -56,7 +61,7 @@ export function StepDemo({ title, address, steps, children }: StepDemoProps) {
         buttonClassName={styles.pause}
       >
         <div className={styles.words}>
-          <SectionHeader id={titleId} eyebrow={LABEL} title={title} />
+          <SectionHeader id={titleId} jumpTarget={id !== undefined} eyebrow={LABEL} title={title} />
           <ol className={styles.steps}>
             {steps.map((step, i) => {
               const isOn = i === current;

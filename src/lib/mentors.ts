@@ -51,18 +51,43 @@ export const busiest = (mentors: readonly Mentor[]): Mentor | null =>
     .toSorted((a, b) => b.sessions - a.sessions)[0] ?? null;
 
 /**
- * Something a mentee wrote about them. A review names its mentor only by first name and school,
- * so with two listed mentors who share both, nobody can say whose it is.
+ * What mentees wrote about them. A review names its mentor only by first name and school, so
+ * with two listed mentors who share both, nobody can say whose it is.
  */
-export function reviewOf(
+export function reviewsOf(
   { firstName, school }: Mentor,
   mentors: readonly Mentor[],
   reviews: readonly Review[],
-): Review | undefined {
+): readonly Review[] {
   const alike = mentors.filter((one) => one.firstName === firstName && one.school === school);
-  if (school === null || alike.length > 1) return undefined;
-  return reviews.find((one) => one.mentorFirstName === firstName && one.mentorSchool === school);
+  if (school === null || alike.length > 1) return [];
+  return reviews.filter((one) => one.mentorFirstName === firstName && one.mentorSchool === school);
 }
+
+/** The quickest to read first. */
+export const shortestFirst = (reviews: readonly Review[]) =>
+  reviews.toSorted((a, b) => a.quote.length - b.quote.length);
+
+/**
+ * The mentor with the most reviews to show, and those, the shortest first. Null: nobody has one.
+ * `shown` is already on the page: they come up again only when nobody else has a review.
+ */
+export const mostReviewed = (
+  mentors: readonly Mentor[],
+  reviews: readonly Review[],
+  shown: Mentor | null = null,
+) =>
+  mentors
+    .map((mentor) => ({
+      mentor,
+      reviews: shortestFirst(reviewsOf(mentor, mentors, reviews)),
+    }))
+    .filter((one) => one.reviews.length > 0)
+    .toSorted(
+      (a, b) =>
+        Number(a.mentor === shown) - Number(b.mentor === shown) ||
+        b.reviews.length - a.reviews.length,
+    )[0] ?? null;
 
 /** What is known of a line, joined. */
 export const join = (parts: (string | null)[], by: string) => parts.filter(Boolean).join(by);
@@ -89,7 +114,7 @@ export const toFaces = (mentors: readonly Mentor[]) =>
   mentors.map(({ handle, initials, photo }) => ({ id: handle, initials, src: photo }));
 
 /**
- * Those the route map can pin, and only what it draws: it runs in the browser. The pin says
+ * Those with a face and a country to pin, and only what a map draws: it runs in the browser. The pin says
  * the country on the flat map, whose school can be in another one, and the school on the globe.
  */
 export const toTravellers = (mentors: readonly Mentor[]) =>

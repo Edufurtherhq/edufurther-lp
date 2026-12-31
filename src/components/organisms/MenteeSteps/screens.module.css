@@ -36,24 +36,18 @@
   --search-radius: var(--radius-md);
 }
 .match {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
   padding: var(--space-3);
   border: var(--border-hairline) solid var(--border-subtle);
   border-radius: var(--radius-note);
+}
+.found {
+  --person-name: 1em;
+  --person-study: var(--text-p-xs);
 }
 .person {
   display: grid;
   flex: 1;
   min-width: 0;
-}
-.studies {
-  overflow: hidden;
-  color: var(--text-tertiary);
-  font-size: var(--text-p-xs);
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 .rating {
   display: flex;

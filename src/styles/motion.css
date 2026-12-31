@@ -193,3 +193,7 @@
   inherits: true;
   initial-value: 9;
 }
+/* --on: 0 until its turn, then 1. */
+.takes-turn {
+  --on: clamp(0, var(--told) - var(--i), 1);
+}

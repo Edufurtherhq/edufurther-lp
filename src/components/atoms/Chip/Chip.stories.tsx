@@ -9,6 +9,10 @@ type Story = StoryObj<typeof meta>;
 
 export const Blue: Story = {};
 export const Dark: Story = { args: { tone: 'dark' } };
+export const DarkWithIcon: Story = {
+  args: { tone: 'dark', size: 'lg', icon: 'record_voice_over', children: 'Coaching' },
+};
+export const Bright: Story = { args: { tone: 'bright', icon: 'diversity_3' } };
 export const MintOnNavy: Story = { args: { tone: 'mint-on-navy' } };
 export const WithIcon: Story = { args: { icon: 'school' } };
 export const Quiet: Story = { args: { tone: 'quiet', children: '+2 more' } };

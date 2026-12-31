@@ -13,10 +13,10 @@ export type SectionProps = Pick<
   /** Lets a link lead here: focus moves to the title. */
   id?: string;
   /**
-   * What it sits on. pale: light blue. grid: pale blue with a grid, down to the foot of what is in it.
+   * What it sits on. pale: light blue. night: navy, almost black. grid: pale blue with a grid, down to the foot of what is in it.
    * fade: that same grid, turning blue before the words start.
    */
-  ground?: 'page' | 'subtle' | 'pale' | 'navy' | 'action' | 'grid' | 'fade';
+  ground?: 'page' | 'subtle' | 'pale' | 'navy' | 'night' | 'action' | 'grid' | 'fade';
   /** sm: a quieter part of the page, with less air. */
   size?: 'sm' | 'md' | 'lg';
   children: ReactNode;
@@ -50,7 +50,7 @@ export type SectionProps = Pick<
       }
   );
 
-const ON_DARK: ReadonlySet<string> = new Set(['navy', 'action', 'fade']);
+const ON_DARK: ReadonlySet<string> = new Set(['navy', 'night', 'action', 'fade']);
 
 /** A titled band of a page. */
 export function Section({

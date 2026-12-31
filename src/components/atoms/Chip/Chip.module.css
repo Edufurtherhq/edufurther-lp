@@ -27,6 +27,13 @@
   background: var(--navy-900);
   color: var(--white);
 }
+.dark .glyph {
+  color: var(--mint-400);
+}
+.bright {
+  background: var(--mint-400);
+  color: var(--navy-900);
+}
 .blue {
   background: var(--surface-brand-subtle);
   color: var(--blue-700);

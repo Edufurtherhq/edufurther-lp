@@ -1,5 +1,13 @@
 import { amaka, mentors, reviews } from '@/test/people';
-import { busiest, inTurn, MENTORS_SHOWN, reviewOf, shownMentors, toTravellers } from './mentors';
+import {
+  busiest,
+  inTurn,
+  MENTORS_SHOWN,
+  mostReviewed,
+  reviewsOf,
+  shownMentors,
+  toTravellers,
+} from './mentors';
 
 it('sends the browser only the mentors it can pin, and only what it draws', () => {
   const sent = toTravellers(mentors);
@@ -40,7 +48,7 @@ describe('whose activity the Mentors page shows', () => {
   });
 
   it('shows a review only when the name and the school are both theirs', () => {
-    const find = (who: typeof amaka) => reviewOf(who, [who], reviews);
+    const find = (who: typeof amaka) => reviewsOf(who, [who], reviews)[0];
     expect(find(amaka)?.mentorFirstName).toBe('Amaka');
     expect(find({ ...amaka, school: 'Birch College' })).toBeUndefined();
     // The review's own mentor has no school either: that is not a match.
@@ -51,7 +59,19 @@ describe('whose activity the Mentors page shows', () => {
 
   it('shows no review when two mentors could be the one it is about', () => {
     const other = { ...amaka, handle: 'amaka-other' };
-    expect(reviewOf(amaka, [amaka, other], reviews)).toBeUndefined();
+    expect(reviewsOf(amaka, [amaka, other], reviews)).toEqual([]);
+    expect(mostReviewed([amaka, other], reviews)).toBeNull();
+  });
+
+  it('finds who has the most reviews, and puts the shortest first', () => {
+    const quiet = { ...amaka, handle: 'quiet', firstName: 'Quiet' };
+    const found = mostReviewed([quiet, amaka], reviews);
+    expect(found?.mentor).toBe(amaka);
+    const other = { ...amaka, handle: 'kofi', firstName: 'Kofi' };
+    expect(mostReviewed([amaka, other], reviews, amaka)?.mentor).toBe(other);
+    expect(mostReviewed([amaka, quiet], reviews, amaka)?.mentor).toBe(amaka);
+    const lengths = found!.reviews.map(({ quote }) => quote.length);
+    expect(lengths).toEqual(lengths.toSorted((a, b) => a - b));
   });
 });
 
