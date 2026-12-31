@@ -5,6 +5,7 @@ import type { IconName } from '@/components/atoms/Icon/iconNames';
 import { IconTile } from '@/components/atoms/IconTile/IconTile';
 import { Star } from '@/components/atoms/Star/Star';
 import { Rating } from '@/components/molecules/Rating/Rating';
+import { Turns } from '@/components/molecules/Turns/Turns';
 import { FEED, FEED_REVIEW } from '@/content/mentors';
 import type { Mentor, Review } from '@/lib/backend';
 import { formatNumber, plural } from '@/lib/format';
@@ -97,12 +98,8 @@ export function MentorFeed({ mentor, review }: MentorFeedProps) {
           </div>
         )}
         {/* A scene, not real bookings. */}
-        <div aria-hidden="true" className={styles.window}>
-          <div className={cx('motion-loop motion-step', styles.list)}>
-            {news}
-            {/* The first ones again, so it goes round without a jump. */}
-            <div className={styles.again}>{news.slice(0, 3)}</div>
-          </div>
+        <div aria-hidden="true">
+          <Turns items={news} inView={3} className={styles.window} />
         </div>
         {mentor && (
           <ul className={styles.numbers}>

@@ -2,11 +2,11 @@ import { Button } from '@/components/atoms/Button/Button';
 import { Icon } from '@/components/atoms/Icon/Icon';
 import { Looping } from '@/components/atoms/Looping/Looping';
 import { ButtonNote } from '@/components/molecules/ButtonNote/ButtonNote';
+import { Turns } from '@/components/molecules/Turns/Turns';
 import { FREE_TO_JOIN, LOOKING_FOR } from '@/content/mentors';
 import { cta } from '@/lib/analytics/ctaClicks';
 import { signup } from '@/lib/links';
 import { motionDelay } from '@/lib/motion/delay';
-import { cx } from '@/lib/utils/cx';
 import { EndCard } from '../EndCard/EndCard';
 import styles from './EndCtaRings.module.css';
 
@@ -28,16 +28,10 @@ export function EndCtaRings() {
           </div>
         }
         above={
-          <p aria-hidden="true" className={styles.search}>
+          <div aria-hidden="true" className={styles.search}>
             <Icon name="search" size={18} className={styles.glass} />
-            <span className={styles.window}>
-              <span className={cx('motion-loop motion-step', styles.list)}>
-                {[...LOOKING_FOR, LOOKING_FOR[0]].map((what, i) => (
-                  <span key={i}>{what}</span>
-                ))}
-              </span>
-            </span>
-          </p>
+            <Turns items={LOOKING_FOR} className={styles.window} />
+          </div>
         }
       >
         <ButtonNote note={FREE_TO_JOIN} align="center" tone="dark">

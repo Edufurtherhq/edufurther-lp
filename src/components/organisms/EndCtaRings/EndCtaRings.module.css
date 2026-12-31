@@ -46,16 +46,9 @@
 .glass {
   color: var(--mint-400);
 }
-.list {
-  --step: 1.3em;
-}
 .window {
-  height: 1.3em;
-  overflow: hidden;
-}
-.list,
-.list > * {
-  display: block;
+  --turn-h: 1.3em;
+
   white-space: nowrap;
 }
 @media (max-width: 640px) {

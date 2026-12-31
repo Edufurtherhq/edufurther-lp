@@ -1,0 +1,131 @@
+/* --screen-gap, --screen-at, --screen-ground, --screen-ink: where one screen differs. */
+.screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--screen-gap, 14px);
+  justify-content: var(--screen-at, flex-start);
+  height: 100%;
+  padding: var(--space-5);
+  background: var(--screen-ground, var(--white));
+  color: var(--screen-ink, var(--text-primary));
+}
+.title {
+  display: block;
+  font-size: var(--text-h5);
+  letter-spacing: var(--ls-h5);
+}
+.field {
+  display: grid;
+  gap: 6px;
+  font-size: var(--text-note);
+}
+.box {
+  display: flex;
+  align-items: center;
+  height: var(--button-h-large);
+  padding-inline: 14px;
+  border: var(--border-hairline) solid var(--ink-500);
+  border-radius: var(--radius-md);
+  font-size: var(--text-p-sm);
+}
+.typed {
+  white-space: nowrap;
+}
+.go {
+  display: grid;
+  place-items: center;
+  min-height: var(--button-h-pill);
+  border-radius: var(--radius-md);
+  background: var(--action-primary);
+  color: var(--white);
+  font-weight: var(--weight-bold);
+}
+.last {
+  margin-top: auto;
+}
+/* Over the border its owner drew. */
+.chosen.picked {
+  border-color: var(--action-primary);
+  background: var(--surface-brand-subtle);
+}
+
+.call {
+  --screen-gap: var(--space-3);
+  --screen-ground: var(--navy-900);
+}
+.video {
+  --video-radius: var(--radius-2xl);
+
+  flex: 1;
+  font-size: var(--text-note);
+  font-weight: var(--weight-semibold);
+}
+.self {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  display: grid;
+  place-items: center;
+  width: 120px;
+  height: 84px;
+  border: var(--border-emphasis) solid var(--ink-700);
+  border-radius: var(--radius-note);
+  background: var(--ink-800);
+  color: var(--white);
+}
+.says {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  max-width: 250px;
+}
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-3);
+}
+.control {
+  display: grid;
+  place-items: center;
+  width: var(--space-11);
+  height: var(--space-11);
+  border-radius: var(--radius-full);
+  background: var(--ink-700);
+  color: var(--white);
+}
+.control:last-child {
+  background: var(--red-600);
+}
+
+@media (max-width: 640px) {
+  .self {
+    width: 84px;
+    height: 60px;
+  }
+  .says {
+    max-width: calc(100% - 84px - var(--space-9));
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .pressed {
+    animation: press 1.2s ease var(--motion-delay) backwards;
+  }
+  .chosen {
+    animation: choose 0.4s ease var(--motion-delay) backwards;
+  }
+}
+@keyframes press {
+  20%,
+  70% {
+    background: var(--action-primary-pressed);
+  }
+}
+@keyframes choose {
+  from {
+    border-color: var(--border-subtle);
+    background: var(--white);
+    color: var(--text-primary);
+  }
+}
