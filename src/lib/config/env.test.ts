@@ -2,6 +2,7 @@ import {
   appUrl,
   backend,
   keepsLastPage,
+  menteesIntroOn,
   photoFolder,
   posthogHosts,
   siteIndexable,
@@ -117,4 +118,9 @@ describe('appUrl', () => {
     expect(() => appUrl('', { VERCEL_ENV: 'preview' })).toThrow('NEXT_PUBLIC_APP_URL');
     expect(appUrl('', { VERCEL_ENV: 'production' })).toBe('https://app.edufurther.org');
   });
+});
+
+it('opens Mentees with its question unless told not to', () => {
+  expect(menteesIntroOn({})).toBe(true);
+  expect(menteesIntroOn({ MENTEES_INTRO_ENABLED: 'false' })).toBe(false);
 });

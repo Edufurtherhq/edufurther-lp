@@ -5,6 +5,16 @@
   overflow: hidden;
   border-top: var(--border-hairline) solid var(--border-subtle);
 }
+.follows {
+  /* It takes back half of the air under what it follows. */
+  margin-top: calc(-1 * var(--space-8));
+  padding-block: 0 var(--space-16);
+  border-top: 0;
+}
+.way {
+  justify-content: center;
+  padding-top: var(--space-6);
+}
 .heading {
   padding-inline: var(--site-gutter);
   color: var(--text-tertiary);

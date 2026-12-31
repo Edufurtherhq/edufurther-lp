@@ -92,8 +92,11 @@ export const HOME_STATS: readonly StatItem[] = [
   STATS.rating,
 ];
 
-/** On every way to the app's list of mentors. */
+/** On the buttons that send someone looking for their own mentor to the app's list. */
 export const FIND_YOUR_MENTOR = 'Find your mentor';
+
+/** Over the schools, wherever they stand on their own. */
+export const OUR_SCHOOLS = 'Our mentors study and work at';
 
 export const HOME_SEARCH: SearchFormProps = {
   label: 'School, programme or topic',

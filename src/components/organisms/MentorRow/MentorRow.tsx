@@ -11,7 +11,7 @@ import styles from './MentorRow.module.css';
 /** For the arrows that move it, beside the title. */
 const ROW_ID = 'mentor-row';
 
-type MentorRowProps = Pick<SectionProps, 'eyebrow' | 'title' | 'lead' | 'size'> & {
+type MentorRowProps = Pick<SectionProps, 'eyebrow' | 'title' | 'lead' | 'leadWidth' | 'size'> & {
   mentors: readonly MentorStory[];
   /** A way on, beside the arrows. */
   action?: ReactNode;

@@ -14,9 +14,12 @@
   inset: 0 0 0 auto;
   width: var(--us-width);
   border-radius: var(--radius-card);
-  background: linear-gradient(var(--action-primary), var(--blue-600));
+  background: linear-gradient(
+    var(--action-primary),
+    color-mix(in srgb, var(--blue-600) 45%, var(--blue-700))
+  );
   box-shadow:
-    var(--shadow-map),
+    var(--shadow-glow),
     0 0 0 6px var(--surface-brand-subtle);
   transform-origin: 50% 0;
 }
@@ -32,7 +35,7 @@
   text-align: start;
 }
 .first {
-  width: 26%;
+  width: 25%;
 }
 .last {
   width: var(--us-width);
@@ -44,6 +47,7 @@
   padding: 22px var(--space-6);
   border-top: var(--border-hairline) solid var(--border-subtle);
   text-align: start;
+  font-size: var(--text-p-md);
   line-height: 1.45;
 }
 .row:first-child .cell {
@@ -126,7 +130,6 @@
   }
   .row .cell {
     height: auto;
-    padding: var(--space-4) var(--space-5);
     border-top-color: var(--border-subtle);
   }
   .row .when {
@@ -139,7 +142,7 @@
   .from {
     display: block;
     flex: none;
-    width: 60px;
+    width: 72px;
     font-size: var(--text-message-meta);
   }
   /* The blue says it to the eye. */

@@ -13,7 +13,7 @@ import { ToolCards } from '@/components/organisms/ToolCards/ToolCards';
 import { UniversityStrip } from '@/components/organisms/UniversityStrip/UniversityStrip';
 import { SiteLayout } from '@/components/templates/SiteLayout/SiteLayout';
 import { FAQS } from '@/content/faq';
-import { DOORS, HOME_SEARCH, HOME_STATS, WAY_IN } from '@/content/home';
+import { DOORS, HOME_SEARCH, HOME_STATS, OUR_SCHOOLS, WAY_IN } from '@/content/home';
 import { cta } from '@/lib/analytics/ctaClicks';
 import { readMentors, readReviews, readSchools, readStats, readStories } from '@/lib/backend';
 import { figureText, statFigure } from '@/lib/format';
@@ -88,7 +88,7 @@ export default async function HomePage() {
           </Button>
         }
       />
-      <UniversityStrip heading="Our mentors study and work at" schools={schools} />
+      <UniversityStrip heading={OUR_SCHOOLS} schools={schools} />
       <ReviewMarquee reviews={reviews} />
       <ToolCards lead="Sometimes you need a conversation. Sometimes you need the right resource to get started." />
       <Faq page="home" {...FAQS.home} />

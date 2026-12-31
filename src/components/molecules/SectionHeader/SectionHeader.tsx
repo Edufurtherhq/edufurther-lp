@@ -1,4 +1,4 @@
-import { Fragment, type ReactNode } from 'react';
+import { Fragment, type CSSProperties, type ReactNode } from 'react';
 import { AnimatedText, type TextMotion } from '@/components/atoms/AnimatedText/AnimatedText';
 import { motionDelay, typedBy } from '@/lib/motion/delay';
 import { cx } from '@/lib/utils/cx';
@@ -23,6 +23,8 @@ export type SectionHeaderProps = {
   lead?: ReactNode | readonly string[];
   /** beside: across from the title, at its foot. column: the same, in a column of its own. */
   leadAt?: 'below' | 'beside' | 'column';
+  /** px. Where the lead wraps, where the design sets it. A list of paragraphs has a width of its own. */
+  leadWidth?: number;
   align?: 'start' | 'center';
   /** How its words come in. The page's own title arrives; others are simply there. */
   motion?: TextMotion;
@@ -41,6 +43,7 @@ export function SectionHeader({
   eyebrow,
   lead,
   leadAt = 'below',
+  leadWidth,
   align = 'start',
   titleWidth,
   tone = 'light',
@@ -92,6 +95,7 @@ export function SectionHeader({
         styles[Heading],
         below && Boolean(lead) && styles.led,
       )}
+      style={leadWidth ? ({ '--lead-width': `${leadWidth}px` } as CSSProperties) : undefined}
     >
       {below ? heading : <div className={styles.header}>{heading}</div>}
       {Array.isArray(lead) ? (

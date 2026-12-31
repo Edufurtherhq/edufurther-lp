@@ -81,6 +81,10 @@ export function photoFolder(env: Env = process.env): string | null {
   return `${httpsOrigin(raw, 'PHOTO_STORAGE_URL')}/storage/v1/object/public/profile-images/`;
 }
 
+/** The Mentees page's opening. On unless this says false, so it can go without a code change. */
+export const menteesIntroOn = (env: Env = process.env): boolean =>
+  env.MENTEES_INTRO_ENABLED !== 'false';
+
 /** Where the app lives. Also what the drawn browser windows show, on staging too. */
 export const APP_HOST = 'app.edufurther.org';
 

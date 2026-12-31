@@ -19,8 +19,9 @@
     text-wrap: balance;
   }
 }
+/* --eyebrow-ink: where the design draws it in a colour. */
 .eyebrow {
-  color: var(--text-tertiary);
+  color: var(--eyebrow-ink, var(--text-tertiary));
 }
 .title {
   color: var(--text-primary);
@@ -44,6 +45,7 @@
 }
 .paragraphs .lead {
   font-size: var(--text-chapter-lead);
+  line-height: 1.55;
 }
 .center .lead {
   max-width: var(--lead-width, 620px);
@@ -58,7 +60,7 @@
   width: 100%;
 }
 .beside .lead {
-  max-width: 380px;
+  max-width: var(--lead-width, 380px);
   color: var(--text-secondary);
 }
 .column {
@@ -69,7 +71,8 @@
   width: 100%;
 }
 .column .lead {
-  max-width: none;
+  max-width: var(--lead-width, none);
+  color: var(--text-secondary);
   font-size: var(--text-p-lg);
 }
 .h1 {

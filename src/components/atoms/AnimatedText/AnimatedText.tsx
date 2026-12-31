@@ -11,6 +11,8 @@ type AnimatedTextProps = {
   motion?: TextMotion;
   /** Seconds before it starts. */
   delay?: number;
+  /** Seconds between one arriving word and the next. */
+  step?: number;
   /** What the same line says before this, so this waits its turn. */
   before?: string;
 };
@@ -28,6 +30,7 @@ export function AnimatedText({
   text,
   motion = 'arrive',
   delay = 0,
+  step = WORD_STEP,
   before = '',
 }: AnimatedTextProps) {
   const words = text.split(' ');
@@ -53,7 +56,7 @@ export function AnimatedText({
     return (
       <span
         className={cx(styles.piece, lit ? 'motion-lit' : 'motion-word')}
-        style={lit ? litFrom(wordsBefore + i) : motionDelay(delay + (wordsBefore + i) * WORD_STEP)}
+        style={lit ? litFrom(wordsBefore + i) : motionDelay(delay + (wordsBefore + i) * step)}
       >
         {word}
       </span>

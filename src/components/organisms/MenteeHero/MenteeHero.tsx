@@ -54,6 +54,9 @@ export function MenteeHero({ stats, mentors }: MenteeHeroProps) {
           motion="type"
           align="center"
           titleWidth={18}
+          leadWidth={700}
+          // The opening before it hands over to it.
+          jumpTarget
           title={[TITLE[0], { text: TITLE[1], tone: 'action' }]}
           lead="Whether you’re chasing a fully funded scholarship, preparing for graduate school or figuring out where to begin, connect with people who have walked the path you’re trying to take."
         />

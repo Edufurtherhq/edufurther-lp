@@ -108,18 +108,26 @@
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
+  /* --motion-wait: something in front of the page has to clear first. */
+  .motion-appear {
+    animation: ef-appear var(--motion-speed, 0.5s)
+      calc(var(--motion-delay, 0s) + var(--motion-wait, 0s)) both;
+  }
   .motion-rise {
-    animation: ef-rise 0.8s var(--ease-arrive) var(--motion-delay, 0s) both;
+    animation: ef-rise 0.8s var(--ease-arrive)
+      calc(var(--motion-delay, 0s) + var(--motion-wait, 0s)) both;
   }
   .motion-word {
-    animation: ef-word 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) var(--motion-delay, 0s) both;
+    animation: ef-word 0.9s cubic-bezier(0.2, 0.8, 0.2, 1)
+      calc(var(--motion-delay, 0s) + var(--motion-wait, 0s)) both;
   }
   /* One letter of a typed line. */
   .motion-letter {
-    animation: ef-appear 0.01s linear var(--motion-delay, 0s) both;
+    animation: ef-appear 0.01s linear calc(var(--motion-delay, 0s) + var(--motion-wait, 0s)) both;
   }
   .motion-typed {
-    animation: ef-type var(--motion-speed, 1.6s) steps(24) var(--motion-delay, 0s) both;
+    animation: ef-type var(--motion-speed, 1.6s) steps(24)
+      calc(var(--motion-delay, 0s) + var(--motion-wait, 0s)) both;
   }
   .motion-fill {
     transform-origin: 0 50%;
