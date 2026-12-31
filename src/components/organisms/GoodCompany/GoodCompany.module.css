@@ -1,0 +1,104 @@
+.parts,
+.row {
+  display: grid;
+  gap: var(--space-8);
+}
+.parts > *,
+.row > * {
+  min-width: 0;
+}
+.row {
+  gap: var(--space-6);
+}
+.arrows {
+  display: flex;
+  justify-content: flex-end;
+}
+.quotes {
+  display: grid;
+  gap: var(--space-5);
+  padding: clamp(var(--space-6), 3.5vw, var(--space-10));
+  border: var(--border-hairline) solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--surface-subtle);
+}
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+.from {
+  color: var(--action-primary-hover);
+}
+.slides {
+  display: grid;
+  grid-auto-columns: 100%;
+  grid-auto-flow: column;
+  gap: var(--space-10);
+  align-items: center;
+  /* Room for the mark that hangs off a photo. */
+  padding-bottom: 10px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.slides > li {
+  min-width: 0;
+  scroll-snap-align: start;
+}
+.quote {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(var(--space-5), 3vw, var(--space-10));
+  align-items: center;
+  margin: 0;
+}
+.photo {
+  position: relative;
+  width: clamp(96px, 10vw, 128px);
+}
+.portrait {
+  aspect-ratio: 1;
+  border-radius: var(--radius-card);
+}
+.mark {
+  position: absolute;
+  right: -10px;
+  bottom: -10px;
+  display: grid;
+  place-items: center;
+  width: var(--space-10);
+  height: var(--space-10);
+  border-radius: var(--radius-note);
+  background: var(--action-primary);
+  color: var(--white);
+}
+.said {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.words {
+  max-width: 62ch;
+  margin: 0;
+  font-size: var(--text-quote);
+  font-weight: var(--weight-medium);
+  letter-spacing: -0.01em;
+  line-height: 1.5;
+}
+.who {
+  color: var(--text-tertiary);
+}
+.who b {
+  color: var(--text-primary);
+}
+@media (max-width: 640px) {
+  .slides {
+    align-items: start;
+  }
+  .quote {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

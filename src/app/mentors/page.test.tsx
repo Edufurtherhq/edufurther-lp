@@ -1,0 +1,88 @@
+import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { FIT, MENTOR_QUOTES } from '@/content/mentors';
+import { readMentors, readReviews, readSchools, readStats, readStories } from '@/lib/backend';
+import { signup } from '@/lib/links';
+import { mockIntersection, mockReducedMotion, mockResize } from '@/test/intersection';
+import { mentors, reviews, schools, siteStats, stories } from '@/test/people';
+import MentorsPage from './page';
+
+vi.mock('@/lib/backend');
+
+beforeEach(() => {
+  mockIntersection();
+  mockReducedMotion(false);
+  mockResize();
+});
+afterEach(() => vi.unstubAllGlobals());
+
+const main = () => within(screen.getByRole('main'));
+const titles = () =>
+  main()
+    .getAllByRole('heading', { level: 2 })
+    .map((h) => h.textContent);
+const show = async (all: boolean) => {
+  vi.mocked(readStats).mockResolvedValue(all ? siteStats : null);
+  vi.mocked(readMentors).mockResolvedValue(all ? mentors : []);
+  vi.mocked(readStories).mockResolvedValue(all ? [...stories] : []);
+  vi.mocked(readSchools).mockResolvedValue(all ? [...schools] : []);
+  vi.mocked(readReviews).mockResolvedValue(all ? reviews : []);
+  render(await MentorsPage());
+};
+
+describe('Mentors', () => {
+  it('shows every section when everything can be read', async () => {
+    await show(true);
+    expect(
+      main().getByRole('heading', { level: 1, name: 'Be the person you wish you’d had.' }),
+    ).toBeInTheDocument();
+    expect(titles()).toEqual([
+      'Every conversation moves someone forward.',
+      'Your story is the map',
+      'Could you be a mentor?',
+      'You’ll be in good company.',
+      'Our mentors study and work at',
+      'Mentees remember who helped them.',
+      'Before you apply',
+      'Someone is applying to your program right now.',
+    ]);
+    expect(main().getByText(/^100\+ mentee community/)).toBeInTheDocument();
+    expect(main().getAllByRole('heading', { level: 3, name: /^You’/ })).toHaveLength(FIT.length);
+  });
+
+  it('keeps what does not need the backend, and hides the rest', async () => {
+    await show(false);
+    expect(titles()).toEqual([
+      'Your story is the map',
+      'Could you be a mentor?',
+      'You’ll be in good company.',
+      'Before you apply',
+      'Someone is applying to your program right now.',
+    ]);
+    expect(main().getByText(MENTOR_QUOTES[0].name)).toBeInTheDocument();
+    expect(main().queryByText(/sessions held/)).toBeNull();
+    expect(main().queryByRole('button', { name: 'Next mentors' })).toBeNull();
+  });
+
+  it('sends everyone who applies to the same place', async () => {
+    await show(true);
+    const apply = main().getAllByRole('link', { name: /^Apply|good fit/ });
+    expect(apply).toHaveLength(3);
+    apply.forEach((link) => expect(link).toHaveAttribute('href', signup('mentor')));
+  });
+
+  it('draws the activity around a real mentor, with a review that is theirs', async () => {
+    await show(true);
+    const [busy] = mentors;
+    expect(main().getByText(busy!.name, { selector: 'p' })).toBeInTheDocument();
+    expect(main().getAllByText('New review').length).toBeGreaterThan(0);
+    expect(main().queryByText('New booking')).toBeNull();
+  });
+
+  it('stops what moves in the opening', async () => {
+    await show(true);
+    const pause = main().getByRole('button', { name: 'Pause: Mentor activity' });
+    await userEvent.click(pause);
+    expect(pause.closest('[data-motion]')).toHaveAttribute('data-still');
+  });
+});

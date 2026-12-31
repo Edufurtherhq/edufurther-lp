@@ -1,4 +1,4 @@
-import type { Mentor } from '@/lib/backend';
+import type { Mentor, Review } from '@/lib/backend';
 
 /** How many mentor cards a page shows. */
 export const MENTORS_SHOWN = 8;
@@ -43,6 +43,20 @@ export function shownMentors(mentors: readonly Mentor[]): Mentor[] {
     areas: mentor.areas.toSorted((a, b) => helping(a) - helping(b)),
   }));
 }
+
+/** Who has held the most sessions, of those who can be booked. Null: nobody has held one. */
+export const busiest = (mentors: readonly Mentor[]): Mentor | null =>
+  mentors
+    .filter((mentor) => mentor.sessions > 0 && isFreeSoon(mentor))
+    .toSorted((a, b) => b.sessions - a.sessions)[0] ?? null;
+
+/** Something a mentee wrote about them. A review names its mentor only by first name and school. */
+export const reviewOf = ({ name, school }: Mentor, reviews: readonly Review[]) =>
+  school === null
+    ? undefined
+    : reviews.find(
+        (review) => review.mentorFirstName === name.split(' ')[0] && review.mentorSchool === school,
+      );
 
 /** What is known of a line, joined. */
 export const join = (parts: (string | null)[], by: string) => parts.filter(Boolean).join(by);

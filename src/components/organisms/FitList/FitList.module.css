@@ -1,0 +1,99 @@
+.section {
+  --focus-ring-color: var(--white);
+  --header-gap: var(--space-6);
+  --lead-size: var(--text-chapter-lead);
+  /* Greyer words are too faint on blue. */
+  --lead-ink: var(--white);
+
+  padding-block: clamp(88px, 11vw, 150px);
+  background:
+    radial-gradient(circle at calc(100% - 140px) 180px, var(--mint-glow), transparent 471px),
+    radial-gradient(circle at 140px calc(100% - 80px), var(--navy-glow), transparent 442px),
+    var(--action-primary);
+  color: var(--white);
+}
+.columns {
+  --cols: minmax(0, 5fr) minmax(0, 7fr);
+
+  gap: clamp(var(--space-10), 6vw, 96px);
+  align-items: start;
+}
+.side {
+  position: sticky;
+  top: 96px;
+  display: grid;
+  gap: var(--space-8);
+}
+.list {
+  display: grid;
+  gap: var(--space-4);
+}
+.row {
+  --arrive-scale: 0.97;
+
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: center;
+  padding: 26px var(--space-7) 26px var(--space-6);
+  border-radius: var(--radius-panel);
+  background: var(--on-dark-line);
+  box-shadow: inset 0 0 0 1px var(--on-dark-hover);
+  transition:
+    background-color 0.35s ease,
+    translate 0.35s var(--ease-arrive);
+}
+.icon {
+  --tile-radius: var(--radius-2xl);
+  --tile-ground: var(--mint-400);
+  --tile-ink: var(--navy-900);
+}
+.title {
+  font-size: var(--text-chapter-lead);
+  font-weight: var(--weight-bold);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.body {
+  max-width: 46ch;
+  margin-top: 6px;
+  font-size: var(--text-p-md);
+  line-height: 1.55;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .row:hover {
+    background: var(--on-dark-fill-hover);
+    translate: 6px;
+  }
+}
+@media (max-width: 1000px) {
+  .side {
+    position: static;
+  }
+}
+@media (max-width: 640px) {
+  .row {
+    gap: var(--space-4);
+    padding: 22px;
+  }
+  .row .icon {
+    width: var(--space-11);
+    height: var(--space-11);
+  }
+}
+/* Turns mint as its row comes up the page. */
+@supports (animation-timeline: view()) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .icon {
+      animation: fit-met linear both;
+      animation-timeline: view();
+      animation-range: entry 60% cover 45%;
+    }
+  }
+}
+@keyframes fit-met {
+  from {
+    background: var(--on-dark-hover);
+    color: var(--white);
+  }
+}

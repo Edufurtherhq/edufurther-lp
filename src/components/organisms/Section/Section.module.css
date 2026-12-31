@@ -53,6 +53,10 @@
 .subtle {
   background: var(--surface-subtle);
 }
+.pale {
+  --eyebrow-ink: var(--action-primary-hover);
+  background: var(--surface-brand-subtle);
+}
 .navy {
   background: var(--navy-900);
 }

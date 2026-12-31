@@ -1,5 +1,5 @@
-import { amaka, mentors } from '@/test/people';
-import { inTurn, MENTORS_SHOWN, shownMentors, toTravellers } from './mentors';
+import { amaka, mentors, reviews } from '@/test/people';
+import { busiest, inTurn, MENTORS_SHOWN, reviewOf, shownMentors, toTravellers } from './mentors';
 
 it('sends the browser only the mentors it can pin, and only what it draws', () => {
   const sent = toTravellers(mentors);
@@ -22,6 +22,29 @@ it('leads each mentor with what the fewest of those shown help with', () => {
     ['Schools', 'Documents'],
     ['Documents'],
   ]);
+});
+
+describe('whose activity the Mentors page shows', () => {
+  const held = (handle: string, sessions: number, nextFree = amaka.nextFree) => ({
+    ...amaka,
+    handle,
+    sessions,
+    nextFree,
+  });
+
+  it('is whoever held the most sessions, if they can be booked', () => {
+    const listed = [held('some', 5), held('most', 9), held('away', 40, null)];
+    expect(busiest(listed)?.handle).toBe('most');
+    expect(busiest([held('new', 0)])).toBeNull();
+    expect(busiest([])).toBeNull();
+  });
+
+  it('shows a review only when the name and the school are both theirs', () => {
+    expect(reviewOf(amaka, reviews)?.mentorFirstName).toBe('Amaka');
+    expect(reviewOf({ ...amaka, school: 'Birch College' }, reviews)).toBeUndefined();
+    // Neither says a school: that is not a match.
+    expect(reviewOf({ ...amaka, name: 'Noor Example', school: null }, reviews)).toBeUndefined();
+  });
 });
 
 describe('who comes first', () => {

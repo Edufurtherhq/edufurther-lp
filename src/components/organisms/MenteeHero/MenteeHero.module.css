@@ -13,9 +13,3 @@
   justify-content: center;
   width: 100%;
 }
-.rated {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  white-space: nowrap;
-}

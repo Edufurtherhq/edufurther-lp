@@ -24,6 +24,7 @@
     "explore",
     "fact_check",
     "flight_takeoff",
+    "format_quote",
     "forum",
     "groups",
     "handshake",
@@ -52,5 +53,5 @@
     "waving_hand",
     "workspace_premium"
   ],
-  "sha256": "e08fa50de5ebf2eb30bb55a5b4de60941895d49a0ab61d53c788deb4b20be18c"
+  "sha256": "1a5293b145d72b8939e26c4c23d62c1a01db1b1a88d29d014dee9ed457ba1073"
 }

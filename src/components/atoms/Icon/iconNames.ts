@@ -28,6 +28,7 @@ export const ICON_NAMES = [
   'explore',
   'fact_check',
   'flight_takeoff',
+  'format_quote',
   'forum',
   'groups',
   'handshake',

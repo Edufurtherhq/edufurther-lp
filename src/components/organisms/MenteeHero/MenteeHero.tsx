@@ -1,12 +1,12 @@
 import { useId } from 'react';
 import { CheckLine } from '@/components/molecules/CheckLine/CheckLine';
+import { ProofLine } from '@/components/molecules/ProofLine/ProofLine';
 import { ProofPill } from '@/components/molecules/ProofPill/ProofPill';
-import { Rating } from '@/components/molecules/Rating/Rating';
 import { SectionHeader } from '@/components/molecules/SectionHeader/SectionHeader';
 import { MENTEE_SEARCH } from '@/content/mentees';
-import { FREE_TO_START, PROOF_IN_WORDS, STATS } from '@/content/stats';
+import { FREE_TO_START, STATS } from '@/content/stats';
 import type { Mentor } from '@/lib/backend';
-import { statFigure, statText, type SiteStats } from '@/lib/format';
+import { statText, type SiteStats } from '@/lib/format';
 import { toFaces } from '@/lib/mentors';
 import { motionDelay, typedBy } from '@/lib/motion/delay';
 import { cx } from '@/lib/utils/cx';
@@ -19,23 +19,6 @@ const TITLE = ['Talk to someone who', 'already got in.'] as const;
 /** The rest follows once the title is typed. */
 const TYPED = typedBy(TITLE.join(' '));
 
-/** Our numbers, or plain words while they are too small to show. */
-function Proof({ stats }: { stats: SiteStats | null }) {
-  const sessions = statText(stats, STATS.sessions);
-  const rating = statFigure(stats, STATS.rating.key);
-  if (!sessions && !rating) return PROOF_IN_WORDS;
-  return (
-    <>
-      {sessions && (rating ? `${sessions} ·` : sessions)}
-      {rating && (
-        <span className={styles.rated}>
-          <Rating value={rating.value} said={sessions ? 'rated' : 'Rated'} /> by mentees
-        </span>
-      )}
-    </>
-  );
-}
-
 export function MenteeHero({ stats, mentors }: MenteeHeroProps) {
   const id = useId();
   return (
@@ -44,7 +27,7 @@ export function MenteeHero({ stats, mentors }: MenteeHeroProps) {
         {mentors.length > 0 && (
           <div className="motion-rise">
             <ProofPill people={toFaces(mentors)} size="lg">
-              <Proof stats={stats} />
+              <ProofLine claim={statText(stats, STATS.sessions)} stats={stats} />
             </ProofPill>
           </div>
         )}
