@@ -5,6 +5,7 @@ import { GoodCompany } from '@/components/organisms/GoodCompany/GoodCompany';
 import { MentorBenefits } from '@/components/organisms/MentorBenefits/MentorBenefits';
 import { MentorHero } from '@/components/organisms/MentorHero/MentorHero';
 import { MentorSteps } from '@/components/organisms/MentorSteps/MentorSteps';
+import { MentorToolkit } from '@/components/organisms/MentorToolkit/MentorToolkit';
 import { ReviewMarquee } from '@/components/organisms/ReviewMarquee/ReviewMarquee';
 import { SoundFamiliar } from '@/components/organisms/SoundFamiliar/SoundFamiliar';
 import { StatGrid } from '@/components/organisms/StatGrid/StatGrid';
@@ -48,6 +49,7 @@ export default async function MentorsPage() {
       <FitList />
       <MentorBenefits mentors={mentors} reviews={reviews} />
       <MentorSteps />
+      <MentorToolkit />
       <GoodCompany listed={mentors} mentors={stories} />
       <UniversityStrip follows heading={OUR_SCHOOLS} schools={schools} />
       <ReviewMarquee
