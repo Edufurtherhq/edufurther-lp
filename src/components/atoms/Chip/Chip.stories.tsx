@@ -24,6 +24,11 @@ export const Alarm: Story = {
   globals: { backgrounds: { value: 'navy' } },
 };
 export const WhiteSmall: Story = { args: { tone: 'white', size: 'sm' } };
+export const Outline: Story = { args: { tone: 'outline' } };
+export const OnDark: Story = {
+  args: { tone: 'on-dark', icon: 'school' },
+  globals: { backgrounds: { value: 'navy' } },
+};
 export const Soon: Story = { args: { tone: 'soon', children: 'Coming soon' } };
 export const Mint: Story = { args: { tone: 'mint' }, globals: { backgrounds: { value: 'navy' } } };
 export const SoonOnDark: Story = {

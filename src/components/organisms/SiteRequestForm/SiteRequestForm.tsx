@@ -35,7 +35,7 @@ const FAILURES = {
 type SiteRequestFormProps = {
   form: RequestForm;
   /** On its title, and on the one that takes its place once it is sent. */
-  titleId: string;
+  titleId?: string;
   /** Leaves it, once it is sent. Without one there is nowhere to go: it is part of a page. */
   onDone?: () => void;
   /** It was sent, or it is a new one again. */
@@ -54,9 +54,15 @@ async function errorsIn(response: Response): Promise<FieldErrors> {
  * One of our forms, from its first field to its thank you. What is typed stays through every
  * mistake and every failure.
  */
-export function SiteRequestForm({ form, titleId, onDone, onSentChange }: SiteRequestFormProps) {
+export function SiteRequestForm({
+  form,
+  titleId: givenId,
+  onDone,
+  onSentChange,
+}: SiteRequestFormProps) {
   const { kind, title, lead, groups, promise, send, sent } = form;
   const id = useId();
+  const titleId = givenId ?? `${id}-title`;
   const ref = useRef<HTMLFormElement>(null);
   const [phase, setPhase] = useState<'filling' | 'sending' | 'sent' | keyof typeof FAILURES>(
     'filling',
@@ -73,16 +79,16 @@ export function SiteRequestForm({ form, titleId, onDone, onSentChange }: SiteReq
     });
     const [first] =
       ref.current?.querySelectorAll<HTMLElement>(
-        'input[aria-invalid], select[aria-invalid], textarea[aria-invalid], [role="radiogroup"][aria-invalid] input',
+        'input[aria-invalid], textarea[aria-invalid], [role="radiogroup"][aria-invalid] input',
       ) ?? [];
     first?.focus();
   }
 
-  /** Another screen in the same place: the focus goes to its title. */
+  /** Another screen in the same place: the focus goes to its title, or to its first line. */
   function turnTo(next: 'filling' | 'sent') {
     flushSync(() => setPhase(next));
     onSentChange?.(next === 'sent');
-    document.getElementById(titleId)?.focus();
+    (document.getElementById(titleId) ?? ref.current?.querySelector('input'))?.focus();
   }
 
   function fail(why: keyof typeof FAILURES = 'failed') {
@@ -167,12 +173,19 @@ export function SiteRequestForm({ form, titleId, onDone, onSentChange }: SiteReq
     );
 
   return (
-    <form ref={ref} noValidate onSubmit={onSubmit} className={styles.form}>
+    <form
+      ref={ref}
+      noValidate
+      onSubmit={onSubmit}
+      className={cx(styles.form, !onDone && styles.onPage)}
+    >
       <div>
-        <h2 id={titleId} tabIndex={-1} className={styles.title}>
-          {title}
-        </h2>
-        <p className={styles.lead}>{lead}</p>
+        {title && (
+          <h2 id={titleId} tabIndex={-1} className={styles.title}>
+            {title}
+          </h2>
+        )}
+        {lead && <p className={styles.lead}>{lead}</p>}
         <div className={styles.notice}>
           <Notice tone="danger">
             {(phase === 'failed' || phase === 'too_many') && FAILURES[phase]}
@@ -214,7 +227,13 @@ export function SiteRequestForm({ form, titleId, onDone, onSentChange }: SiteReq
             {PRIVACY_POLICY.label}
           </SmartLink>
         </p>
-        <Button type="submit" size="pill" busy={phase === 'sending'}>
+        <Button
+          type="submit"
+          size="pill"
+          fullWidth={!onDone}
+          icon={onDone ? undefined : 'arrow_forward'}
+          busy={phase === 'sending'}
+        >
           {phase === 'sending' ? 'Sending…' : send}
         </Button>
       </div>

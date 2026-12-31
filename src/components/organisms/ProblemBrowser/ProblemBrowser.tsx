@@ -19,7 +19,7 @@ export function ProblemBrowser() {
       ground="navy"
       size="md"
       layout="split"
-      middle
+      align="middle"
       title={[
         'Ambition is easy.',
         { text: 'Knowing what to do next?', tone: 'muted' },

@@ -15,5 +15,9 @@
   font-weight: var(--weight-semibold);
 }
 .plain .icon {
-  color: inherit;
+  color: var(--tick, currentcolor);
+}
+.lg {
+  gap: 10px;
+  font-size: var(--text-p-lg);
 }

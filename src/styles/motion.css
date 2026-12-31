@@ -42,6 +42,12 @@
     translate: 0 var(--drift, -8px);
   }
 }
+/* A dashed line that moves along itself. Its dashes and gaps add up to 8 or 10. */
+@keyframes ef-flow {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
 /* A list that shows four things in turn, a --step at a time, with the first again at its end. */
 @keyframes ef-step {
   0%,
@@ -123,10 +129,13 @@
   }
 }
 
-/* A word that darkens as it is read past. Each says where in the scroll its turn is. */
+/*
+ * A word that darkens as it is read past. Each says where in the scroll its turn is.
+ * --lit-rest: its colour until then, on a dark ground.
+ */
 @keyframes ef-lit {
   from {
-    color: var(--ink-300);
+    color: var(--lit-rest, var(--ink-300));
   }
 }
 @supports (animation-timeline: view()) {
@@ -170,6 +179,9 @@
   }
   .motion-float {
     animation: ef-float var(--motion-speed, 6s) ease-in-out var(--motion-delay, 0s) infinite;
+  }
+  .motion-flow {
+    animation: ef-flow 3s linear infinite;
   }
   .motion-step {
     animation: ef-step var(--motion-speed, 12s) cubic-bezier(0.7, 0, 0.3, 1) infinite;

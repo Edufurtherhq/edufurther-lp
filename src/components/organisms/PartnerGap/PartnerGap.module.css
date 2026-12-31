@@ -1,0 +1,41 @@
+.section {
+  --cols: minmax(0, 1.5fr) minmax(0, 1fr);
+  --navy-pad: clamp(96px, 12vw, 160px);
+  --section-glow: radial-gradient(
+    circle at 140px calc(100% + 80px),
+    var(--blue-glow),
+    transparent 470px
+  );
+  --lit-rest: var(--ink-700);
+
+  /* Lines to read, not a title: smaller, and further apart. */
+  --text-section: clamp(2rem, 3.8vw, 3.5rem);
+  --lh-section: 1.12;
+  --ls-section: -0.035em;
+}
+.side {
+  display: grid;
+  gap: var(--space-6);
+}
+.noise {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.noise li {
+  padding: var(--space-2) 14px;
+  border: var(--border-hairline) dashed var(--ink-600);
+  border-radius: var(--radius-pill);
+  color: var(--ink-400);
+  font-size: var(--text-note);
+  font-weight: var(--weight-semibold);
+  text-decoration: line-through;
+  transform: rotate(-2deg);
+}
+.noise li:nth-child(even) {
+  transform: rotate(1.5deg);
+}
+.words {
+  color: var(--ink-300);
+  font-size: var(--text-p-lg);
+}
