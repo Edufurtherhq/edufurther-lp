@@ -1,4 +1,3 @@
-import { PAGES } from '@/content/pages';
 import { pagePath, type PageKey } from '@/lib/links';
 
 export type FaqSet = {
@@ -147,8 +146,8 @@ export const FAQS = {
 } as const satisfies Partial<Record<PageKey, FaqSet>>;
 
 /**
- * A page's own questions, or the general ones on Home while it has none to show. Always the
+ * A page's own questions, or the general ones on Home when it has none. Always the
  * full address: Privacy, Terms and the not-found page sit under "home" without being it.
  */
 export const faqHref = (from: PageKey): string =>
-  `${pagePath(from in FAQS && !PAGES[from].soon ? from : 'home')}#${FAQ_ID}`;
+  `${pagePath(from in FAQS ? from : 'home')}#${FAQ_ID}`;

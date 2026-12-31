@@ -1,13 +1,17 @@
 .stages {
   --cols: minmax(0, 0.95fr) minmax(0, 1.25fr);
+  --stay: 6s;
 
   position: relative;
   gap: clamp(var(--space-6), 3vw, var(--space-12));
 }
 .tabs {
-  display: flex;
-  flex-direction: column;
   gap: 10px;
+}
+@media (min-width: 1001px) {
+  .tabs {
+    flex-direction: column;
+  }
 }
 .tab {
   position: relative;
@@ -67,14 +71,7 @@
 .on .track {
   opacity: 1;
 }
-.bar {
-  --motion-speed: 6s;
-}
-.longer {
-  --motion-speed: 14s;
-}
 
-/* One over the other, so the stage keeps its size whichever is longest. */
 .stage {
   --grid-size: 40px;
 
@@ -86,20 +83,13 @@
 }
 .panel {
   display: grid;
-  grid-area: 1 / 1;
   grid-template-rows: auto 1fr;
   gap: var(--space-7);
   padding: clamp(var(--space-7), 3.4vw, var(--space-12));
   border-radius: var(--radius-end);
-  opacity: 0;
-  visibility: hidden;
 }
 .panel:focus-visible {
   outline-offset: calc(-1 * var(--space-1));
-}
-.shown {
-  opacity: 1;
-  visibility: visible;
 }
 .offer {
   display: grid;
@@ -109,10 +99,13 @@
 }
 .icon {
   --tile-radius: var(--radius-2xl);
-  --tile-ground: var(--action-primary);
-  --tile-ink: var(--white);
 
   margin-bottom: 6px;
+}
+.about {
+  display: none;
+  margin-bottom: 6px;
+  color: var(--text-secondary);
 }
 .eyebrow {
   color: var(--text-tertiary);
@@ -133,28 +126,21 @@
   bottom: var(--space-4);
 }
 @media (max-width: 1000px) {
-  .tabs {
-    flex-direction: row;
-    /* Room for the focus ring, which the row would cut off. */
-    padding: var(--space-1);
-    margin: calc(-1 * var(--space-1));
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
   .tab {
     flex: 0 0 min(78%, 300px);
   }
+  /* The tabs are too narrow for it here, so the stage says it. */
   .tab .says {
     display: none;
+  }
+  .offer .about {
+    display: block;
   }
   .scene {
     align-self: start;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .tabs {
-    scroll-behavior: smooth;
-  }
   .panel {
     transition:
       opacity 0.45s ease,

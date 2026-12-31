@@ -7,14 +7,7 @@
   margin-bottom: calc(-1 * var(--space-14));
 }
 .tabs {
-  position: relative;
-  display: flex;
   gap: var(--space-4);
-  /* Room for the focus ring, which the row would cut off. */
-  padding: var(--space-1);
-  margin: calc(-1 * var(--space-1));
-  overflow-x: auto;
-  scrollbar-width: none;
 }
 .tab {
   display: grid;
@@ -46,12 +39,6 @@
 .on .number {
   color: var(--mint-400);
 }
-.bar {
-  --motion-speed: 7s;
-}
-.longer {
-  --motion-speed: 14s;
-}
 
 .body {
   --cols: minmax(0, 4fr) minmax(0, 8fr);
@@ -59,22 +46,12 @@
   gap: clamp(var(--space-8), 5vw, 72px);
   align-items: center;
 }
-/* One over the other, so the window stays where it is whichever is longest. */
 .words {
   --text-chapter: clamp(1.75rem, 2.6vw, 2.4rem);
   --text-chapter-lead: 1.0625rem;
 
   display: grid;
   align-items: center;
-}
-.panel {
-  grid-area: 1 / 1;
-  opacity: 0;
-  visibility: hidden;
-}
-.shown {
-  opacity: 1;
-  visibility: visible;
 }
 .window {
   --window-shadow: var(--shadow-scene);
@@ -125,9 +102,6 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .tabs {
-    scroll-behavior: smooth;
-  }
   .panel {
     transform: translateY(14px);
     filter: blur(4px);

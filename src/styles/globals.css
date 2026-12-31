@@ -114,6 +114,13 @@ textarea::placeholder {
   }
 }
 
+/* Small labels one after another. */
+:where(.chip-row) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
 /* Closed to nothing, and open to whatever the one thing in it needs. With reduced motion
    nothing moves on by itself, so all of them are open. */
 .fold {

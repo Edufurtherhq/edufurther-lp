@@ -37,7 +37,7 @@ export function PartnerWays() {
             body={body}
             className={styles.card}
           >
-            <ul className={styles.tags}>
+            <ul className={cx('chip-row', styles.tags)}>
               {tags.map((tag) => (
                 <li key={tag}>
                   <Chip tone="outline">{tag}</Chip>

@@ -103,11 +103,6 @@
   letter-spacing: -0.02em;
   line-height: 1.15;
 }
-.facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
 /* One column: the opportunity, then two of them. */
 @media (max-width: 640px) {
   .scene {

@@ -16,8 +16,6 @@
 }
 .mark {
   --tile-radius: var(--radius-photo);
-  --tile-ground: var(--action-primary);
-  --tile-ink: var(--white);
 
   position: absolute;
   top: calc(-1 * var(--space-7));
@@ -31,17 +29,11 @@
   line-height: 1.4;
 }
 .who {
-  display: flex;
+  --person-study: var(--text-p-sm);
+
   flex-wrap: wrap;
-  gap: var(--space-3);
-  align-items: center;
 }
-.name {
-  display: grid;
-  flex: 1;
+/* The topic goes under the name before the name gets too narrow. */
+.who > :nth-child(2) {
   min-width: 180px;
-}
-.name > span {
-  color: var(--text-tertiary);
-  font-size: var(--text-p-sm);
 }

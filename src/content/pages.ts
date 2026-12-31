@@ -3,8 +3,6 @@ import { PRIVACY, TERMS, type PageKey } from '@/lib/links';
 export type PageCopy = {
   title: string;
   description: string;
-  /** Not finished: kept out of search, and its FAQ link opens Home's. */
-  soon?: boolean;
 };
 
 /** What search results and shared links say about each page. */

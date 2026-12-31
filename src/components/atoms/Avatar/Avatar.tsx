@@ -8,7 +8,7 @@ import styles from './Avatar.module.css';
 
 export type AvatarSize = 30 | 34 | 36 | 42 | 44 | 48 | 52 | 72 | 104;
 
-type AvatarProps = {
+export type AvatarProps = {
   src?: string | null;
   /** Shown when there is no photo, or it will not load. */
   initials: string;

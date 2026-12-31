@@ -113,8 +113,9 @@ export const StudentMentorScene = () => (
       name={STUDENT_MENTOR.name}
       study={STUDENT_MENTOR.study}
       size={52}
+      tone="blue"
     />
-    <span className={styles.topics}>
+    <span className="chip-row">
       {STUDENT_MENTOR.topics.map((topic) => (
         <Chip key={topic} tone="blue">
           {topic}

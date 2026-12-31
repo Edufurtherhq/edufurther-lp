@@ -12,6 +12,7 @@ import { cx } from '@/lib/utils/cx';
 import { DemoScreens } from '../StepDemo/DemoScreens';
 import { useSteps } from '../StepDemo/useSteps';
 import { useTabList } from '../StepDemo/useTabList';
+import tabStyles from '../StepDemo/tabList.module.css';
 import styles from './ToolTabs.module.css';
 
 /** The app's own menu, for a mentor. */
@@ -54,14 +55,19 @@ export function ToolTabs({ label, address, tools }: ToolTabsProps) {
 
   return (
     <Looping label={label} onPausedChange={onPausedChange} className={styles.tools}>
-      <div ref={tabs} {...list} aria-label={label} className={cx('holds', styles.tabs)}>
+      <div
+        ref={tabs}
+        {...list}
+        aria-label={label}
+        className={cx('holds', tabStyles.row, styles.tabs)}
+      >
         {tools.map(({ name }, i) => {
           const isOn = i === current;
           return (
             <button key={name} {...tab(i)} className={cx(styles.tab, isOn && styles.on)}>
               <ProgressTrack
                 tone="dark"
-                bar={barOf(i, cx(styles.bar, isChosen && styles.longer))}
+                bar={barOf(i, cx(tabStyles.bar, isChosen && tabStyles.longer))}
               />
               <span className={styles.name}>
                 <span aria-hidden="true" className={styles.number}>
@@ -79,7 +85,11 @@ export function ToolTabs({ label, address, tools }: ToolTabsProps) {
             <div
               key={name}
               {...panel(i)}
-              className={cx(styles.panel, i === current && styles.shown)}
+              className={cx(
+                tabStyles.panel,
+                styles.panel,
+                i === current && cx(tabStyles.shown, styles.shown),
+              )}
             >
               <SectionHeader
                 as="h3"

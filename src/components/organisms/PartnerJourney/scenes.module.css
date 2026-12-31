@@ -59,7 +59,7 @@
   gap: var(--space-4);
   padding: 22px;
   border: var(--border-hairline) solid var(--border-subtle);
-  border-radius: 22px;
+  border-radius: var(--radius-prop);
   background: var(--white);
   box-shadow: var(--shadow-map);
   font-size: var(--text-p-sm);
@@ -92,7 +92,7 @@
   color: var(--white);
   font-size: var(--text-caption-xs);
   font-weight: var(--weight-bold);
-  letter-spacing: 0.08em;
+  letter-spacing: var(--ls-eyebrow);
   line-height: 1;
   text-align: center;
   text-transform: uppercase;
@@ -140,18 +140,9 @@
 .bubble {
   --speech-text: var(--text-p-sm);
 }
-.mentor {
-  --avatar-ground: var(--action-primary);
-  --avatar-ink: var(--white);
-}
 .mentor .bubble {
   --speech-ground: var(--surface-brand-subtle);
   --speech-weight: var(--weight-regular);
-}
-.topics {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
 }
 .go {
   display: inline-flex;

@@ -49,10 +49,6 @@
     background var(--duration-slow) var(--ease-standard),
     color var(--duration-slow) var(--ease-standard);
 }
-.on .icon {
-  --tile-ground: var(--action-primary);
-  --tile-ink: var(--white);
-}
 .text {
   flex: 1;
   min-width: 0;

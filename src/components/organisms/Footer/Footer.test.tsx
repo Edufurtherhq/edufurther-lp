@@ -1,14 +1,7 @@
 import { render, screen } from '@testing-library/react';
-import { PAGES } from '@/content/pages';
 import { EMAILS } from '@/content/emails';
 import { support } from '@/lib/links';
 import { Footer } from './Footer';
-
-const soon = { mentee: PAGES.mentee.soon, mentor: PAGES.mentor.soon };
-afterEach(() => {
-  PAGES.mentee.soon = soon.mentee;
-  PAGES.mentor.soon = soon.mentor;
-});
 
 describe('Footer', () => {
   it('has no dead link: a tool with no address is text', () => {
@@ -28,16 +21,13 @@ describe('Footer', () => {
   });
 
   it('opens the FAQ of the page you are on, or the general one', () => {
-    PAGES.mentee.soon = false;
-    PAGES.mentor.soon = true;
     const hrefs = (['home', 'mentee', 'mentor', 'partner'] as const).map((page) => {
       const { unmount } = render(<Footer active={page} />);
       const href = screen.getByRole('link', { name: 'FAQ' }).getAttribute('href');
       unmount();
       return href;
     });
-    // Mentors has questions of its own, but its page is still to come.
-    expect(hrefs).toEqual(['/#faq', '/mentees#faq', '/#faq', '/#faq']);
+    expect(hrefs).toEqual(['/#faq', '/mentees#faq', '/mentors#faq', '/#faq']);
   });
 
   it('has the log-in the nav drops on phones', () => {

@@ -55,8 +55,6 @@
 }
 .mark {
   --tile-radius: var(--radius-note);
-  --tile-ground: var(--action-primary);
-  --tile-ink: var(--white);
 
   position: absolute;
   right: -10px;

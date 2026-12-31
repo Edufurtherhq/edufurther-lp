@@ -10,6 +10,7 @@ import { motionDelay } from '@/lib/motion/delay';
 import { cx } from '@/lib/utils/cx';
 import { useSteps } from '../StepDemo/useSteps';
 import { useTabList } from '../StepDemo/useTabList';
+import tabStyles from '../StepDemo/tabList.module.css';
 import styles from './StageTabs.module.css';
 
 type Stage = {
@@ -50,7 +51,12 @@ export function StageTabs({ label, eyebrow, stages }: StageTabsProps) {
       buttonClassName={styles.pause}
       className={cx('cols-2', styles.stages)}
     >
-      <div ref={tabs} {...list} aria-label={label} className={cx('holds', styles.tabs)}>
+      <div
+        ref={tabs}
+        {...list}
+        aria-label={label}
+        className={cx('holds', tabStyles.row, styles.tabs)}
+      >
         {stages.map(({ name, says }, i) => (
           <button key={name} {...tab(i)} className={cx(styles.tab, i === current && styles.on)}>
             <span aria-hidden="true" className={styles.number}>
@@ -65,18 +71,29 @@ export function StageTabs({ label, eyebrow, stages }: StageTabsProps) {
             <ProgressTrack
               tone="dark"
               className={styles.track}
-              bar={barOf(i, cx(styles.bar, isChosen && styles.longer))}
+              bar={barOf(i, cx(tabStyles.bar, isChosen && tabStyles.longer))}
             />
           </button>
         ))}
       </div>
       <div className={cx('own-grid holds', styles.stage)}>
-        {stages.map(({ name, icon, offer, scene }, i) => {
+        {stages.map(({ name, says, icon, offer, scene }, i) => {
           const isOn = i === current;
           return (
-            <div key={name} {...panel(i)} className={cx(styles.panel, isOn && styles.shown)}>
+            <div
+              key={name}
+              {...panel(i)}
+              className={cx(tabStyles.panel, styles.panel, isOn && tabStyles.shown)}
+            >
               <div className={styles.offer}>
-                <IconTile name={icon} size={52} iconSize={28} className={styles.icon} />
+                <IconTile
+                  name={icon}
+                  size={52}
+                  iconSize={28}
+                  tone="action"
+                  className={styles.icon}
+                />
+                <p className={styles.about}>{says}</p>
                 <p className={cx('eyebrow', styles.eyebrow)}>{eyebrow}</p>
                 <h3 className={styles.title}>{offer}</h3>
               </div>

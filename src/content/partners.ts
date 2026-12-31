@@ -6,25 +6,6 @@ const REPLY = 'The partnerships team replies by email.';
 export const BEFORE_YOU_WRITE = `${NO_ACCOUNT}. ${REPLY}`;
 export const SEND_A_REQUEST = 'Send a request';
 
-/** A scene, not real people: what they want to study, and how far along they are. */
-export const STUDENTS = [
-  { initials: 'AO', who: 'Amaka · Lagos', study: 'MSc, Data Science', stage: 'Applying' },
-  { initials: 'TB', who: 'Tunde · Ibadan', study: 'MPH, Public Health', stage: 'Shortlisting' },
-  { initials: 'ZM', who: 'Zainab · Kano', study: 'MEng, Civil Engineering', stage: 'Exploring' },
-  { initials: 'KA', who: 'Kofi · Accra', study: 'PhD, Chemistry', stage: 'Applying' },
-] as const;
-
-/** What a partner brings them. */
-export const OPPORTUNITY = {
-  label: 'Your opportunity',
-  name: 'Graduate Scholarship 2027',
-  facts: [
-    { icon: 'school', says: 'Master’s' },
-    { icon: 'science', says: 'STEM' },
-    { icon: 'event', says: 'Closes 15 Mar' },
-  ],
-} as const satisfies { label: string; name: string; facts: { icon: IconName; says: string }[] };
-
 /** Where each student is on the way, and what a partner can do for them there. */
 export const JOURNEY = {
   exploring: {
@@ -57,6 +38,45 @@ export const JOURNEY = {
   },
 } as const satisfies Record<string, { name: string; says: string; icon: IconName; offer: string }>;
 
+/** A scene, not real people: what they want to study, and how far along they are. */
+export const STUDENTS = [
+  {
+    initials: 'AO',
+    who: 'Amaka · Lagos',
+    study: 'MSc, Data Science',
+    stage: JOURNEY.applying.name,
+  },
+  {
+    initials: 'TB',
+    who: 'Tunde · Ibadan',
+    study: 'MPH, Public Health',
+    stage: JOURNEY.shortlisting.name,
+  },
+  {
+    initials: 'ZM',
+    who: 'Zainab · Kano',
+    study: 'MEng, Civil Engineering',
+    stage: JOURNEY.exploring.name,
+  },
+  { initials: 'KA', who: 'Kofi · Accra', study: 'PhD, Chemistry', stage: JOURNEY.applying.name },
+] as const;
+
+const DEGREE = 'Master’s';
+const DEADLINE = new Date('2027-03-15');
+const deadline = (locale: string, month: 'short' | 'long', year?: 'numeric') =>
+  DEADLINE.toLocaleDateString(locale, { day: 'numeric', month, year, timeZone: 'UTC' });
+
+/** What a partner brings them. */
+export const OPPORTUNITY = {
+  label: 'Your opportunity',
+  name: 'Graduate Scholarship 2027',
+  facts: [
+    { icon: 'school', says: DEGREE },
+    { icon: 'science', says: 'STEM' },
+    { icon: 'event', says: `Closes ${deadline('en-GB', 'short')}` },
+  ],
+} as const satisfies { label: string; name: string; facts: { icon: IconName; says: string }[] };
+
 /** The scholarship as the Scholarship Finder shows one. */
 export const LISTED = {
   title: 'Your scholarship matches',
@@ -64,8 +84,8 @@ export const LISTED = {
   by: 'Your university',
   facts: [
     ['Funding type', 'Fully funded'],
-    ['Degree', 'Master’s'],
-    ['Deadline', 'By March 15, 2027'],
+    ['Degree', DEGREE],
+    ['Deadline', `By ${deadline('en-US', 'long', 'numeric')}`],
   ],
   more: 'View details',
 } as const;

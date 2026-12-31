@@ -101,11 +101,6 @@
   color: var(--text-tertiary);
   font-size: var(--text-p-xs);
 }
-.areas ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
 
 .compact {
   --card-ring-radius: var(--radius-2xl);
