@@ -51,7 +51,8 @@ type MentorBenefitsProps = {
 
 /** What mentoring gives back. Everyone shown is a live mentor, and every quote a real review. */
 export function MentorBenefits({ mentors, reviews, paid }: MentorBenefitsProps) {
-  const best = mostReviewed(mentors, reviews, busiest(mentors));
+  const inOpening = busiest(mentors, reviews).map(({ mentor }) => mentor);
+  const best = mostReviewed(mentors, reviews, inOpening);
   const others = reviews.filter((one) => !best?.reviews.includes(one));
   return (
     <Section

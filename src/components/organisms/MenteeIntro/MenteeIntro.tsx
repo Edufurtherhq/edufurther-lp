@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, type AnimationEvent, type CSSProperties } from 'react';
+import { useEffect, useRef, type CSSProperties } from 'react';
 import { AnimatedText } from '@/components/atoms/AnimatedText/AnimatedText';
 import { Button } from '@/components/atoms/Button/Button';
 import { Logo } from '@/components/atoms/Logo/Logo';
@@ -8,6 +8,7 @@ import { ProgressTrack } from '@/components/atoms/ProgressTrack/ProgressTrack';
 import { motionDelay } from '@/lib/motion/delay';
 import { remembered } from '@/lib/remembered';
 import { useHydrated } from '@/lib/useHydrated';
+import { onItself } from '@/lib/motion/onItself';
 import { cx } from '@/lib/utils/cx';
 import styles from './MenteeIntro.module.css';
 import { CAPS, CONFETTI } from './pieces';
@@ -95,12 +96,6 @@ export function MenteeIntro() {
       dialog.close();
     };
   }, []);
-
-  /** Only its own leaving counts, not what moves inside it. */
-  const onItself =
-    (then: (dialog: HTMLDialogElement) => void) => (event: AnimationEvent<HTMLDialogElement>) => {
-      if (event.target === event.currentTarget) then(event.currentTarget);
-    };
 
   return (
     <dialog

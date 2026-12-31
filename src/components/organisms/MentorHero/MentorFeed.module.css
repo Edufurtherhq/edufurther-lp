@@ -10,6 +10,9 @@
   border-radius: var(--radius-frame);
 }
 .card {
+  /* One round of the list, and one mentor. */
+  --motion-speed: 16s;
+
   position: relative;
   padding: var(--space-5);
   border: var(--border-hairline) solid var(--on-dark-hover);
@@ -17,10 +20,18 @@
   background: var(--on-dark-fill);
   backdrop-filter: blur(8px);
 }
+/* What rolls past is cut off here. */
+.roll {
+  overflow: hidden;
+}
+.stack {
+  align-items: center;
+}
 .top {
   --person-ink: var(--ink-300);
 
-  padding: var(--space-1) var(--space-1) 18px;
+  margin-bottom: 14px;
+  padding: var(--space-1);
 }
 .face {
   border: 2px solid var(--mint-400);
@@ -30,8 +41,6 @@
   --turn-h: 108px;
   --turn-gap: 16px;
   --turn-pad: 6px var(--space-1);
-  --motion-speed: 16s;
-
   --turns-h: 356px;
 
   color: var(--text-primary);
@@ -109,13 +118,15 @@
   font-size: var(--text-p-xs);
   font-weight: var(--weight-bold);
 }
+.foot {
+  margin-top: 6px;
+  border-top: var(--border-hairline) solid var(--on-dark-hover);
+}
 .numbers {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
-  margin-top: 6px;
   padding: 14px var(--space-1) 0;
-  border-top: var(--border-hairline) solid var(--on-dark-hover);
   color: var(--ink-300);
   font-size: var(--text-p-xs);
 }
@@ -133,6 +144,34 @@
 @media screen and (prefers-reduced-motion: no-preference) {
   .news {
     animation: feed-ring 4s ease infinite;
+  }
+  /* It turns a little before the list is round, while the review is out of the window. */
+  .rolls {
+    transform: translateY(var(--rolled));
+    animation: feed-roll var(--motion-speed) var(--ease-standard) calc(-0.15 * var(--motion-speed))
+      infinite;
+  }
+  /* Stopped halfway, nobody would be there. */
+  [data-still] .rolls {
+    transform: none;
+  }
+}
+@property --rolled {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+/* On the same way up as the list, never faint. */
+@keyframes feed-roll {
+  0% {
+    --rolled: 110%;
+  }
+  3%,
+  97% {
+    --rolled: 0%;
+  }
+  100% {
+    --rolled: -110%;
   }
 }
 @keyframes feed-ring {

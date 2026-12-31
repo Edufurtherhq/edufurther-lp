@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { renderToString } from 'react-dom/server';
+import { fireAnimation } from '@/test/animation';
 import { forgetConsent, storeConsent } from '@/test/consent';
 import { mockDialog, playing } from '@/test/dialog';
 
@@ -36,9 +37,6 @@ async function arrive() {
   );
   return { MenteeIntro, unmount, dialog: container.querySelector('dialog')! };
 }
-/** jsdom has no AnimationEvent. */
-const animation = (on: Element, name: 'Start' | 'End') =>
-  fireEvent(on, new Event(`webkitAnimation${name}`, { bubbles: true }));
 
 const closeFromOutside = () => {
   const dialog = document.querySelector('dialog')!;
@@ -55,12 +53,12 @@ describe('MenteeIntro', () => {
       /What if someone could help you.* get into grad school abroad\?/,
     );
 
-    animation(screen.getByText('school abroad?'), 'Start');
+    fireAnimation(screen.getByText('school abroad?'), 'Start');
     expect(dialog.open).toBe(true);
-    animation(dialog, 'Start');
+    fireAnimation(dialog, 'Start');
     expect(dialog.open).toBe(false);
     expect(screen.getByRole('heading', { level: 1 })).toHaveFocus();
-    animation(dialog, 'End');
+    fireAnimation(dialog, 'End');
     expect(dialog).toHaveAttribute('data-intro', 'over');
   });
 
@@ -78,7 +76,7 @@ describe('MenteeIntro', () => {
     expect(dialog.hasAttribute('data-keyed')).toBe(how === 'any key');
     // 1 s of 3.5 had gone. Both jump the same way, so the title still waits for it to clear.
     expect([leaving, waiting].map((a) => a!.currentTime)).toEqual([3500, 3500]);
-    animation(dialog, 'Start');
+    fireAnimation(dialog, 'Start');
     expect(screen.getByRole('heading', { level: 1 })).toHaveFocus();
   });
 

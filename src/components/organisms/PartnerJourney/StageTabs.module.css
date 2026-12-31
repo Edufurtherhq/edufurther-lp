@@ -75,7 +75,6 @@
 .stage {
   --grid-size: 40px;
 
-  display: grid;
   min-height: 620px;
   overflow: hidden;
   border-radius: var(--radius-end);
