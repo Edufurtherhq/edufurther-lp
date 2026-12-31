@@ -8,7 +8,8 @@
   gap: var(--space-7);
   padding: clamp(var(--space-8), 4vw, var(--space-14));
   /* For the mark, which stands on its edge. */
-  margin-top: var(--space-7);
+  padding-top: var(--space-14);
+  margin: var(--space-7) 0 0;
   border-radius: var(--radius-end);
   background: var(--white);
   box-shadow: var(--shadow-map);
