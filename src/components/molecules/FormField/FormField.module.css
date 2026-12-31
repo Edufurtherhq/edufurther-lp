@@ -5,13 +5,17 @@
   text-align: left;
 }
 .label {
-  color: var(--text-primary);
-  font-size: var(--text-p-md);
+  color: var(--label-ink, var(--text-primary));
+  font-size: var(--label-size, var(--text-p-md));
+  font-weight: var(--label-weight, var(--weight-medium));
+}
+.optional {
+  color: var(--text-tertiary);
   font-weight: var(--weight-medium);
 }
 .hint,
 .error {
-  font-size: var(--text-p-sm);
+  font-size: var(--label-size, var(--text-p-sm));
 }
 .hint {
   color: var(--text-tertiary);

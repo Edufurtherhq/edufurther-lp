@@ -1,0 +1,102 @@
+.profile {
+  display: grid;
+  gap: 14px;
+  padding: var(--space-5);
+  border: var(--border-hairline) solid var(--border-subtle);
+  border-radius: var(--radius-bubble);
+  box-shadow: var(--shadow-note);
+}
+.rated {
+  display: grid;
+  justify-items: end;
+  font-weight: var(--weight-bold);
+}
+.count {
+  color: var(--text-tertiary);
+  font-size: var(--text-p-xs);
+  font-weight: var(--weight-regular);
+  white-space: nowrap;
+}
+/* One review at a time. */
+.quotes {
+  --turn-h: 72px;
+
+  border-top: var(--border-hairline) solid var(--border-subtle);
+}
+.quote {
+  display: flex;
+  align-items: center;
+  height: var(--turn-h);
+  color: var(--text-secondary);
+}
+.quote span {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.community {
+  position: relative;
+  container-type: inline-size;
+  height: 230px;
+  overflow: hidden;
+  border-radius: var(--radius-bubble);
+  background: radial-gradient(
+    circle at 50% 48%,
+    var(--surface-brand-subtle),
+    var(--surface-subtle) 70%
+  );
+}
+.lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: var(--blue-300);
+  stroke-dasharray: 5 7;
+}
+.core {
+  position: absolute;
+  z-index: 1;
+  top: 48%;
+  left: 50%;
+  display: flex;
+  border-radius: var(--radius-pill);
+  translate: -50% -50%;
+}
+.place {
+  position: absolute;
+  top: var(--top);
+  /* On a phone the names would run off the sides. */
+  left: clamp(52px, var(--left), calc(100% - 52px));
+  width: max-content;
+  translate: -50% -50%;
+}
+.country {
+  --pin-gap: -6px;
+}
+/* On a phone there is no room for three across, so the middle ones go, and a long name takes
+   two lines. */
+@container (width < 340px) {
+  .middle {
+    display: none;
+  }
+  .country > * {
+    max-width: 100px;
+    border-radius: var(--radius-lg);
+    text-align: center;
+    white-space: normal;
+  }
+}
+
+.window {
+  --turns-h: 166px;
+  --turn-h: 52px;
+  --turn-gap: 10px;
+
+  mask-image: linear-gradient(transparent, black 18%, black 82%, transparent);
+}
+.milestone {
+  --toast-icon: var(--green-600);
+}

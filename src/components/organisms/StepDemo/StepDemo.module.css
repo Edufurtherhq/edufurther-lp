@@ -1,5 +1,5 @@
 .section {
-  padding-block: var(--space-16);
+  padding-block: var(--demo-pad, var(--space-16));
   background: var(--surface-subtle);
   overflow: clip;
 }
@@ -12,7 +12,7 @@
 }
 .words {
   /* A step darker than drawn: the drawn blue is too faint for text this small on grey. */
-  --eyebrow-ink: var(--action-primary-hover);
+  --eyebrow-ink: var(--demo-eyebrow, var(--action-primary-hover));
 
   display: grid;
   gap: var(--space-6);
@@ -99,26 +99,8 @@
   margin-top: var(--space-3);
 }
 .way {
-  display: grid;
-  justify-items: start;
-  gap: var(--space-2);
   padding-left: var(--space-5);
   color: var(--text-tertiary);
-}
-.screens {
-  position: relative;
-  height: 500px;
-}
-.screen {
-  position: absolute;
-  inset: 0;
-}
-.screen[hidden] {
-  display: none;
-}
-/* Chosen while the demo is stopped, it has nothing to play from: it shows how it ends. */
-.rest :global(.motion-loop) {
-  animation: none;
 }
 .pause {
   right: var(--site-gutter);
@@ -134,13 +116,8 @@
 }
 
 @media (max-width: 640px) {
-  .screens {
-    height: 430px;
-  }
   .way {
-    justify-items: stretch;
     padding-left: 0;
-    text-align: center;
   }
 }
 /* Nothing moves on by itself, so every step says all it has to say. */

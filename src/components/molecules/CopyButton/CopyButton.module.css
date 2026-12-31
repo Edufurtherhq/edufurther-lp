@@ -1,6 +1,7 @@
+/* --copy-parts: contents, where a row lays out the button and its message itself. */
 .wrap {
   position: relative;
-  display: inline-flex;
+  display: var(--copy-parts, inline-flex);
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);

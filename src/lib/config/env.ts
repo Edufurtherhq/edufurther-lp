@@ -1,3 +1,5 @@
+import type { RequestKind } from '@/lib/siteRequests';
+
 /**
  * The one place this site reads its environment. Server settings come in
  * through `env`, so in the browser they are simply missing. A NEXT_PUBLIC_ name
@@ -84,6 +86,15 @@ export function photoFolder(env: Env = process.env): string | null {
 /** The Mentees page's opening. On unless this says false, so it can go without a code change. */
 export const menteesIntroOn = (env: Env = process.env): boolean =>
   env.MENTEES_INTRO_ENABLED !== 'false';
+
+/** The forms that can be switched off, each with the part of the page it is in. Server only. */
+const SWITCHES = {
+  nomination: 'NOMINATIONS_ENABLED',
+  paid_interest: 'PAID_TEASER_ENABLED',
+} as const satisfies Record<RequestKind, string>;
+/** Off unless its setting says true: each goes on once a test of it has arrived. */
+export const formOn = (kind: RequestKind, env: Env = process.env): boolean =>
+  env[SWITCHES[kind]] === 'true';
 
 /** Where the app lives. Also what the drawn browser windows show, on staging too. */
 export const APP_HOST = 'app.edufurther.org';

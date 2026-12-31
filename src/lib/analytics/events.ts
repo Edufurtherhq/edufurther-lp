@@ -1,4 +1,5 @@
 import type { PageKey, Role } from '@/lib/links';
+import type { RequestKind } from '@/lib/siteRequests';
 
 /**
  * Everything this site measures. No name, email, search text or other personal
@@ -15,7 +16,7 @@ export type AnalyticsEvents = {
   };
   search_started: { page: PageKey; has_query: boolean; country: string | null };
   free_tool_clicked: { tool: string };
-  site_request_submitted: { kind: 'partner' | 'nomination' | 'paid_interest' };
+  site_request_submitted: { kind: RequestKind };
   faq_opened: { page: PageKey; index: number };
 };
 

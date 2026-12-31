@@ -41,7 +41,7 @@ export function HomeHero({ stats, mentors }: HomeHeroProps) {
   return (
     <section aria-labelledby={id} className={cx('grid-ground', styles.hero)}>
       <div className={cx('site-wrap', styles.columns)}>
-        <div className={styles.words}>
+        <div className="hero-words">
           {mentors.length > 0 && (
             <div className="motion-rise">
               <ProofPill people={toFaces(mentors)}>{proof(stats)}</ProofPill>

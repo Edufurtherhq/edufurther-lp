@@ -1,24 +1,13 @@
+import { mockBackend } from '@/test/backend';
 import { amaka } from '@/test/people';
 import { readMentors, readReviews, readSchools, readStats, readStories } from './backend';
 
 const PHOTOS = 'https://files.example.com/storage/v1/object/public/profile-images/';
-const fetchMock = vi.fn();
+const { fetch: fetchMock, logged } = mockBackend({
+  PHOTO_STORAGE_URL: 'https://files.example.com',
+});
 const answer = (body: unknown, status = 200) =>
   fetchMock.mockResolvedValue(new Response(JSON.stringify(body), { status }));
-const logged = vi.spyOn(console, 'error').mockImplementation(() => {});
-
-beforeEach(() => {
-  vi.stubGlobal('fetch', fetchMock);
-  vi.stubEnv('BACKEND_URL', 'https://api.example.com');
-  vi.stubEnv('EDGE_PROXY_SECRET', 'test-only');
-  vi.stubEnv('PHOTO_STORAGE_URL', 'https://files.example.com');
-});
-afterEach(() => {
-  vi.unstubAllGlobals();
-  vi.unstubAllEnvs();
-  fetchMock.mockReset();
-  logged.mockClear();
-});
 
 const mentor = {
   slug: 'amaka-example',
@@ -113,6 +102,7 @@ describe('readMentors', () => {
     expect(await readMentors()).toEqual([
       {
         handle: 'amaka-example',
+        firstName: 'Amaka',
         name: 'Amaka Example',
         initials: 'AE',
         photo: `${PHOTOS}a.webp`,

@@ -1,0 +1,22 @@
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.who {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.name {
+  font-size: var(--person-name, var(--text-p-md));
+}
+.study {
+  color: var(--person-ink, var(--text-tertiary));
+  font-size: var(--person-study, var(--text-note));
+}
+.cut {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

@@ -155,8 +155,10 @@
   box-shadow: var(--shadow-prop);
 }
 .speaking {
+  --motion-speed: 1.8s;
+  --glow-to: 18px;
+
   display: flex;
-  border-radius: var(--radius-full);
 }
 .self {
   position: absolute;
@@ -287,16 +289,6 @@
   position: absolute;
   top: 22px;
   right: 22px;
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: 10px 14px;
-  border-radius: var(--radius-tab);
-  background: var(--white);
-  box-shadow: var(--shadow-bubble);
-}
-.toastIcon {
-  color: var(--action-primary);
 }
 
 /* One column: as drawn it would be taller than the screen, and mostly empty. */
@@ -382,9 +374,6 @@
   .advice {
     animation: mutter 4.5s ease-in-out var(--motion-delay) infinite;
   }
-  .speaking {
-    animation: speak 1.8s ease-in-out infinite;
-  }
   .said {
     animation: say 7s steps(40) infinite;
   }
@@ -429,15 +418,6 @@
   50% {
     opacity: 1;
     transform: translateY(-10px);
-  }
-}
-@keyframes speak {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--action-primary) 55%, transparent);
-  }
-  50% {
-    box-shadow: 0 0 0 18px transparent;
   }
 }
 @keyframes say {

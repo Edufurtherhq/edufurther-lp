@@ -3,6 +3,8 @@
 :root {
   --site-gutter: clamp(var(--space-4), 4vw, var(--space-6));
   --site-max: 1264px;
+  /* From the edge of the screen to the page's column. */
+  --site-edge: max(var(--site-gutter), calc((100% - var(--site-max)) / 2 + var(--site-gutter)));
   /* Air above and below a section, and between its parts, by how much it matters. */
   --section-pad: clamp(88px, 11vw, 140px);
   --section-gap: clamp(var(--space-8), 4vw, var(--space-14));
@@ -14,14 +16,19 @@
   --text-section: clamp(2.5rem, 4.8vw, 4.25rem);
   /* A chapter of the story, a step under its section's title. */
   --text-chapter: clamp(2rem, 3.6vw, 3.25rem);
+  /* A few lines that fill the screen as they are read. */
+  --text-story: clamp(2rem, 4.4vw, 3.9rem);
   /* A section's last line, before the next one starts. */
   --text-closing: clamp(1.75rem, 3.4vw, 3rem);
   --text-closing-sm: clamp(1.5rem, 2.6vw, 2.25rem);
   /* The line the page zooms into. */
   --text-zoom: clamp(2.75rem, 7.4vw, 7rem);
   --text-chapter-lead: clamp(17px, 1.4vw, 19px);
+  /* A mentor's own words. */
+  --text-quote: clamp(17px, 1.45vw, 21px);
   /* A name on a card, the same on a phone. */
   --text-card: 28px;
+  --text-dialog: 1.375rem;
   --text-door: clamp(1.5rem, 2.2vw, 1.875rem);
   /* Small print in drawn scenes and on photos. */
   --text-note: 13px;
@@ -62,8 +69,13 @@
   --note-rose: #ffe4ec;
   --alarm-tint: rgba(240, 68, 56, 0.16);
   --alarm-ink: #fda29b;
-  /* A line across navy, as faint as it is drawn. */
+  /* A line across navy, as faint as it is drawn, and a grid on it, fainter still. */
   --on-dark-line: rgba(255, 255, 255, 0.08);
+  --on-dark-grid: rgba(255, 255, 255, 0.04);
+  /* Light in a dark corner, and the ring around what just came in. */
+  --blue-glow: rgba(0, 100, 255, 0.42);
+  --navy-glow: rgba(9, 22, 35, 0.35);
+  --mint-ring: rgba(103, 253, 176, 0.55);
   --caption-veil: rgba(0, 0, 0, 0.55);
 
   /* A drawn desktop: the three buttons of a window, a file nobody else has, and marks on a page. */
@@ -91,10 +103,14 @@
   --radius-panel: 24px;
   --radius-card: 28px;
   --radius-end: 32px;
+  --radius-frame: 36px;
   /* Fast, then settles. */
   --ease-arrive: cubic-bezier(0.2, 0.7, 0.2, 1);
   /* Past its place and back. */
   --ease-spring: cubic-bezier(0.2, 1.5, 0.4, 1);
+  --shadow-panel: 0 16px 36px rgba(16, 25, 40, 0.08);
+  /* Deeper than the app's --shadow-modal, as drawn. */
+  --shadow-dialog: 0 40px 90px rgba(9, 22, 35, 0.35);
   --shadow-lift: 0 24px 48px rgba(16, 25, 40, 0.12);
   --shadow-map: 0 30px 70px rgba(0, 60, 160, 0.12);
   /* The one blue panel that is the answer. */
@@ -108,9 +124,10 @@
   --shadow-pill: 0 1px 2px rgba(16, 25, 40, 0.06);
 }
 
-/* .own-grid: with a line or a size of its own, which it sets where the class is. */
+/* .own-grid and .navy-grid: with a line and a size of their own, set where the class is. */
 :root,
-.own-grid {
+.own-grid,
+.navy-grid {
   --grid:
     linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / var(--grid-size) var(--grid-size),
     linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / var(--grid-size)
@@ -121,6 +138,7 @@
   :root {
     --site-gutter: var(--space-5);
     --text-section: 2.25rem;
+    --text-story: 1.75rem;
     --text-opening: clamp(2.125rem, 10.4vw, 2.5rem);
     --lh-section: 1.04;
   }

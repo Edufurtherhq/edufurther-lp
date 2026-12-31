@@ -6,7 +6,7 @@ import { usePhoto } from '@/lib/usePhoto';
 import { cx } from '@/lib/utils/cx';
 import styles from './Avatar.module.css';
 
-export type AvatarSize = 30 | 34 | 36 | 42 | 44 | 52 | 72 | 104;
+export type AvatarSize = 30 | 34 | 36 | 42 | 44 | 48 | 52 | 72 | 104;
 
 type AvatarProps = {
   src?: string | null;
@@ -17,14 +17,24 @@ type AvatarProps = {
   size?: AvatarSize;
   /** Behind the initials. */
   tone?: 'mint' | 'blue';
+  /** Light comes and goes around them. Put it in a Looping. --glow-ink, --glow-to: its colour and reach. */
+  speaks?: boolean;
   className?: string;
 };
 
-export function Avatar({ src, initials, alt, size = 44, tone = 'mint', className }: AvatarProps) {
+export function Avatar({
+  src,
+  initials,
+  alt,
+  size = 44,
+  tone = 'mint',
+  speaks,
+  className,
+}: AvatarProps) {
   const { photo, onError } = usePhoto(src);
   return (
     <span
-      className={cx(styles.avatar, styles[tone], className)}
+      className={cx(styles.avatar, styles[tone], speaks && 'motion-loop motion-glow', className)}
       style={{ '--avatar-size': `${size}px` } as CSSProperties}
       {...(!photo && (alt ? { role: 'img', 'aria-label': alt } : { 'aria-hidden': true }))}
     >

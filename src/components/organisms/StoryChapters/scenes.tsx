@@ -7,6 +7,7 @@ import { ProgressTrack } from '@/components/atoms/ProgressTrack/ProgressTrack';
 import { Star } from '@/components/atoms/Star/Star';
 import { DrawnSearch } from '@/components/molecules/DrawnSearch/DrawnSearch';
 import { TickBox } from '@/components/atoms/TickBox/TickBox';
+import { Toast } from '@/components/molecules/Toast/Toast';
 import { motionDelay } from '@/lib/motion/delay';
 import { cx } from '@/lib/utils/cx';
 import styles from './scenes.module.css';
@@ -151,8 +152,8 @@ export function CallScene() {
   return (
     <Scene label="Intro call" ground="lit">
       <div className={styles.call}>
-        <span className={cx('motion-loop', styles.speaking)}>
-          <Avatar initials="TF" alt="" size={104} tone="blue" />
+        <span className={styles.speaking}>
+          <Avatar initials="TF" alt="" size={104} tone="blue" speaks />
         </span>
         <span className={styles.self}>
           <Avatar initials="AO" alt="" size={42} />
@@ -228,12 +229,9 @@ export function CircleScene() {
           </div>
         </div>
       </div>
-      <span className={cx('motion-loop', styles.toast)}>
-        <Icon name="event_available" size={18} className={styles.toastIcon} />
-        <span>
-          <b>New request</b> from a student in Accra
-        </span>
-      </span>
+      <Toast size="sm" icon="event_available" className={cx('motion-loop', styles.toast)}>
+        <b>New request</b> from a student in Accra
+      </Toast>
     </Scene>
   );
 }

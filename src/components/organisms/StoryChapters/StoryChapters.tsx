@@ -3,6 +3,7 @@ import { Button } from '@/components/atoms/Button/Button';
 import { SectionHeader } from '@/components/molecules/SectionHeader/SectionHeader';
 import { STORY, WAY_IN } from '@/content/home';
 import { cta } from '@/lib/analytics/ctaClicks';
+import { twoDigits } from '@/lib/format';
 import { pagePath } from '@/lib/links';
 import { cx } from '@/lib/utils/cx';
 import { CallScene, CircleScene, NoiseScene, PlanScene, QuestionScene } from './scenes';
@@ -16,7 +17,7 @@ const SCENES: Record<(typeof STORY)[number]['id'], ReactNode> = {
   plan: <PlanScene />,
   'full-circle': <CircleScene />,
 };
-const chapters = STORY.map((chapter, i) => ({ ...chapter, number: `0${i + 1}` }));
+const chapters = STORY.map((chapter, i) => ({ ...chapter, number: twoDigits(i + 1) }));
 
 /** One student's story in five chapters, each with a drawn scene. */
 export function StoryChapters() {

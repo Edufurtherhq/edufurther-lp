@@ -119,6 +119,16 @@ textarea::placeholder {
   background: var(--grid), var(--surface-brand-subtle);
 }
 
+/* The same on navy, a little wider. --ground-light: what glows over it. */
+.navy-grid {
+  --focus-ring-color: var(--mint-400);
+  --grid-line: var(--on-dark-grid);
+  --grid-size: 56px;
+
+  background: var(--ground-light, none), var(--grid), var(--navy-900);
+  color: var(--white);
+}
+
 /* One or two buttons. On phones each takes the whole row, or shares it where both fit. */
 :where(.button-row) {
   display: flex;
@@ -132,6 +142,29 @@ textarea::placeholder {
   :where(.button-row > *) {
     flex: 1 1 auto;
   }
+}
+
+/* A hero's pill, title, words and buttons. */
+:where(.hero-words) {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+/* A row that scrolls sideways and stops at each item. Each use sets how wide those are. */
+:where(.scroll-row) {
+  display: grid;
+  grid-auto-flow: column;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+:where(.scroll-row > li) {
+  min-width: 0;
+  scroll-snap-align: start;
 }
 
 /* A link that covers its card, which is position: relative and shows the focus. Each card

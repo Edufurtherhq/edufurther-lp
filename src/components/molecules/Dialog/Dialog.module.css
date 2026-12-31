@@ -1,0 +1,66 @@
+.dialog {
+  width: min(600px, calc(100vw - var(--space-8)));
+  max-width: none;
+  max-height: min(760px, calc(100dvh - var(--space-8)));
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-panel);
+  margin: auto;
+  background: var(--white);
+  box-shadow: var(--shadow-dialog);
+  color: var(--text-primary);
+}
+.dialog::backdrop {
+  background: var(--overlay-scrim);
+  backdrop-filter: blur(3px);
+}
+/* --close-room: what a title keeps free at its end for the button. */
+.panel {
+  --close-room: var(--space-13);
+
+  position: relative;
+  padding: var(--space-7);
+}
+.close {
+  position: absolute;
+  z-index: 1;
+  top: var(--space-5);
+  right: var(--space-5);
+  background: var(--surface-muted);
+  color: var(--text-secondary);
+}
+/* The page stays where it was, and keeps the width its scrollbar had. */
+:global(html):has(.dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+@media (max-width: 640px) {
+  .panel {
+    padding: var(--space-5);
+  }
+  .close {
+    top: var(--space-3);
+    right: var(--space-3);
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .dialog[open] {
+    animation: dialog-in 0.4s var(--ease-arrive);
+  }
+  .dialog[open]::backdrop {
+    animation: dialog-veil 0.3s ease;
+  }
+}
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(4%) scale(0.97);
+  }
+}
+@keyframes dialog-veil {
+  from {
+    opacity: 0;
+  }
+}

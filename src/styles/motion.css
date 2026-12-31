@@ -42,6 +42,38 @@
     translate: 0 var(--drift, -8px);
   }
 }
+/* A list that shows four things in turn, a --step at a time, with the first again at its end. */
+@keyframes ef-step {
+  0%,
+  20% {
+    transform: none;
+  }
+  25%,
+  45% {
+    transform: translateY(calc(-1 * var(--step)));
+  }
+  50%,
+  70% {
+    transform: translateY(calc(-2 * var(--step)));
+  }
+  75%,
+  95% {
+    transform: translateY(calc(-3 * var(--step)));
+  }
+  100% {
+    transform: translateY(calc(-4 * var(--step)));
+  }
+}
+/* Light that spreads and comes back. */
+@keyframes ef-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--glow-ink, var(--action-primary)) 55%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 var(--glow-to, 12px) transparent;
+  }
+}
 @keyframes ef-ping {
   from {
     opacity: 0.6;
@@ -139,6 +171,12 @@
   .motion-float {
     animation: ef-float var(--motion-speed, 6s) ease-in-out var(--motion-delay, 0s) infinite;
   }
+  .motion-step {
+    animation: ef-step var(--motion-speed, 12s) cubic-bezier(0.7, 0, 0.3, 1) infinite;
+  }
+  .motion-glow {
+    animation: ef-glow var(--motion-speed, 3s) ease-in-out infinite;
+  }
   .motion-ping {
     animation: ef-ping 1.8s ease-out 2 both;
   }
@@ -146,4 +184,16 @@
   [data-still] .motion-loop {
     animation-play-state: paused;
   }
+}
+
+/* How much of a drawn conversation has been said: whoever holds it counts, and each line in it
+   waits for its own turn. Past the last of them at rest. */
+@property --told {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 9;
+}
+/* --on: 0 until its turn, then 1. */
+.takes-turn {
+  --on: clamp(0, var(--told) - var(--i), 1);
 }

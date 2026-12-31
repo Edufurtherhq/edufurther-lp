@@ -26,6 +26,7 @@ export const Page: Story = {
 };
 export const Split: Story = { args: { ground: 'subtle', layout: 'split', eyebrow: undefined } };
 export const Navy: Story = { args: { ground: 'navy', title: 'What they said after the call.' } };
+export const NavyGrid: Story = { args: { ground: 'navy-grid' } };
 export const Action: Story = {
   args: {
     ground: 'action',

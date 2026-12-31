@@ -13,10 +13,11 @@ export type SectionProps = Pick<
   /** Lets a link lead here: focus moves to the title. */
   id?: string;
   /**
-   * What it sits on. grid: pale blue with a grid, down to the foot of what is in it.
+   * What it sits on. pale: light blue. night: navy, almost black. grid: pale blue with a grid, down to the foot of what is in it.
    * fade: that same grid, turning blue before the words start.
+   * navy-grid: navy with a grid, and blue light in the middle.
    */
-  ground?: 'page' | 'subtle' | 'navy' | 'action' | 'grid' | 'fade';
+  ground?: 'page' | 'subtle' | 'pale' | 'navy' | 'night' | 'action' | 'grid' | 'navy-grid' | 'fade';
   /** sm: a quieter part of the page, with less air. */
   size?: 'sm' | 'md' | 'lg';
   children: ReactNode;
@@ -29,6 +30,8 @@ export type SectionProps = Pick<
         /** Edge to edge, for a row that runs off both sides. */
         bleed?: boolean;
         middle?: never;
+        sticky?: never;
+        under?: never;
         foot?: never;
       }
     | {
@@ -36,6 +39,10 @@ export type SectionProps = Pick<
         layout: 'split';
         /** The two columns are centred on each other. */
         middle?: boolean;
+        /** The title stays on screen while a longer list goes by, in a column a little narrower. */
+        sticky?: boolean;
+        /** Under the title: the way on. */
+        under?: ReactNode;
         /** Under both columns. */
         foot?: ReactNode;
         leadAt?: never;
@@ -44,7 +51,7 @@ export type SectionProps = Pick<
       }
   );
 
-const ON_DARK: ReadonlySet<string> = new Set(['navy', 'action', 'fade']);
+const ON_DARK: ReadonlySet<string> = new Set(['navy', 'night', 'navy-grid', 'action', 'fade']);
 
 /** A titled band of a page. */
 export function Section({
@@ -56,6 +63,8 @@ export function Section({
   aside,
   bleed,
   middle,
+  sticky,
+  under,
   foot,
   children,
   ...header
@@ -80,12 +89,27 @@ export function Section({
         styles[size],
         Boolean(foot) && styles.footed,
         ground === 'grid' && 'grid-ground',
+        ground === 'navy-grid' && 'navy-grid',
       )}
     >
       {layout === 'split' ? (
         <>
-          <div className={cx('site-wrap cols-2', styles.split, middle && styles.middle)}>
-            {title}
+          <div
+            className={cx(
+              'site-wrap cols-2',
+              styles.split,
+              middle && styles.middle,
+              sticky && styles.sticky,
+            )}
+          >
+            {under ? (
+              <div className={styles.side}>
+                {title}
+                {under}
+              </div>
+            ) : (
+              title
+            )}
             <div>{children}</div>
           </div>
           {foot && <div className="site-wrap">{foot}</div>}

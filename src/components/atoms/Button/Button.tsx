@@ -7,11 +7,13 @@ import { SmartLink } from '../SmartLink/SmartLink';
 import styles from './Button.module.css';
 
 type Common = {
-  /** dark: navy, and always with an arrow in a mint circle. */
+  /** quiet: a grey pill beside something else. done: the same, for a moment. dark: navy, and always with an arrow in a mint circle. */
   variant?:
     | 'primary'
     | 'secondary'
     | 'secondary-outlined'
+    | 'quiet'
+    | 'done'
     | 'text'
     | 'text-on-dark'
     | 'primary-on-dark'

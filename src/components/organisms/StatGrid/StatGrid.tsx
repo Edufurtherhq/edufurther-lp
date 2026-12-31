@@ -6,7 +6,10 @@ import styles from './StatGrid.module.css';
 
 export type StatItem = { key: StatKey; label: string; source?: string };
 
-type StatGridProps = Pick<SectionProps, 'title' | 'titleWidth' | 'ground' | 'size'> & {
+type StatGridProps = Pick<
+  SectionProps,
+  'eyebrow' | 'title' | 'titleWidth' | 'lead' | 'leadAt' | 'ground' | 'size'
+> & {
   stats: SiteStats | null;
   items: readonly StatItem[];
   variant?: StatTileProps['variant'];

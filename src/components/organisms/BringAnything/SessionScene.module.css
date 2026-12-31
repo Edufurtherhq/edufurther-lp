@@ -95,11 +95,6 @@
   width: 100%;
   aspect-ratio: 16 / 10;
 }
-/* 0 until its turn, then 1. The list they are in counts: --told. */
-.says,
-.task {
-  --on: clamp(0, var(--told) - var(--i), 1);
-}
 .says {
   --speech-ground: var(--surface-brand-subtle);
 
@@ -117,9 +112,6 @@
   position: absolute;
   top: 0;
   left: 0;
-  fill: var(--navy-900);
-  stroke: var(--white);
-  stroke-width: 1.5;
   translate: 58cqw 88cqh;
 }
 
@@ -187,13 +179,6 @@
   .over {
     display: none;
   }
-}
-
-/* How many have been said, or ticked. Past the last of them at rest. */
-@property --told {
-  syntax: '<number>';
-  inherits: true;
-  initial-value: 9;
 }
 
 /* One session, start to finish, every 18 seconds. */

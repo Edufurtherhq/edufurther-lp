@@ -10,6 +10,7 @@ const drawing = (ground: string, skin: string, top: string) =>
 
 export const amaka: Mentor = {
   handle: 'amaka-example',
+  firstName: 'Amaka',
   name: 'Amaka Example',
   initials: 'AE',
   photo: drawing('#d9e8d4', '#7a4b32', '#24505c'),
@@ -31,6 +32,7 @@ export const mentors: readonly Mentor[] = [
   {
     ...amaka,
     handle: 'kofi-example',
+    firstName: 'Kofi',
     name: 'Kofi Example-Longsurname',
     initials: 'KE',
     photo: drawing('#f3dcc4', '#5b3726', '#8a3b2e'),
@@ -46,6 +48,7 @@ export const mentors: readonly Mentor[] = [
   {
     ...amaka,
     handle: 'noor-example',
+    firstName: 'Noor',
     name: 'Noor Example',
     initials: 'NE',
     photo: null,
@@ -61,6 +64,7 @@ export const mentors: readonly Mentor[] = [
   {
     ...amaka,
     handle: 'sam-example',
+    firstName: 'Sam',
     name: 'Sam Example',
     initials: 'SE',
     photo: drawing('#d5dff2', '#c99572', '#3b3f73'),

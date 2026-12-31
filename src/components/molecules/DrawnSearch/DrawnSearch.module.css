@@ -17,6 +17,9 @@
 .quiet {
   border: var(--border-hairline) solid var(--border-subtle);
 }
+.small {
+  gap: 6px;
+}
 .glass {
   color: var(--text-tertiary);
 }

@@ -6,6 +6,12 @@ export function formatNumber(value: number, decimals: 0 | 1 = 0): string {
   });
 }
 
+/** "01", for a chapter or a tool. */
+export const twoDigits = (n: number) => String(n).padStart(2, '0');
+
+/** "session" for one, "sessions" for any other number. */
+export const plural = (n: number, one: string) => (n === 1 ? one : `${one}s`);
+
 /** A number ready to show: "19k+" is 19 with "k+" after it. */
 export type Figure = { value: number; decimals: 0 | 1; suffix: string };
 export const figureText = ({ value, decimals, suffix }: Figure): string =>

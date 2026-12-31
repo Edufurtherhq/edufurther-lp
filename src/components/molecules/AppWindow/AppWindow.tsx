@@ -5,6 +5,7 @@ import { cx } from '@/lib/utils/cx';
 import styles from './AppWindow.module.css';
 
 type AppWindowProps = {
+  /** Can set --window-shadow. */
   className?: string;
   children: ReactNode;
 } & (
