@@ -8,7 +8,7 @@ import { Section } from '../Section/Section';
 import styles from './PartnerVoice.module.css';
 
 /** What a partner looks for, as students say it. */
-const LOOKED_FOR = /scholarship|fully funded|requirement/i;
+const LOOKED_FOR = /scholarship|fully funded/i;
 
 /** What a student learned about that from a mentor, in their words. With no such review it is not there. */
 export function PartnerVoice({ reviews }: { reviews: readonly Review[] }) {
