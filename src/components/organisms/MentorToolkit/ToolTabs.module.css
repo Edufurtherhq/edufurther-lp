@@ -106,7 +106,8 @@
 }
 .here {
   background: var(--surface-brand-subtle);
-  color: var(--action-primary);
+  /* blue-500 is under 4.5:1 on this ground. */
+  color: var(--blue-600);
 }
 
 /* While someone reads or looks, it stays. The screen plays on. */
