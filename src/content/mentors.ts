@@ -227,3 +227,35 @@ export const MENTOR_STEPS = {
     body: 'Once your profile is live, students can discover you, request a session and start learning from your experience.',
   },
 } as const satisfies Record<string, { icon: IconName; title: string; body: string }>;
+
+/**
+ * What the app gives a mentor. A page of links for their bios was drawn too: it comes when the
+ * app has one (PRD, open question 6).
+ */
+export const TOOLKIT = {
+  workspace: {
+    name: 'Your workspace',
+    title: 'Your entire mentoring world, at a glance.',
+    body: 'See your upcoming sessions, booking requests, mentee activity and mentoring progress without having to piece things together across different platforms.',
+  },
+  bookings: {
+    name: 'Bookings and sessions',
+    title: 'Manage your mentoring sessions on your terms.',
+    body: 'Receive booking requests, review the details and accept or decline based on your availability. Create different sessions to offer the kind of support that works best for you.',
+  },
+  calendar: {
+    name: 'Your calendar. Your rules.',
+    title: 'Make time for mentoring without losing control of your schedule.',
+    body: 'Connect your calendar, set your available hours and block out dates when you’re unavailable. Keep your availability up to date so mentees can book sessions that actually work for you.',
+  },
+  messages: {
+    name: 'Messaging',
+    title: 'Stay connected with your mentees.',
+    body: 'Use built-in messaging to communicate with mentees, exchange information, clarify session details and keep important conversations in one place.',
+  },
+  video: {
+    name: 'Video sessions',
+    title: 'Meet, mentor and keep track.',
+    body: 'Meet your mentees through built-in video sessions and automatically keep track of attendance. Spend less time coordinating calls and more time having meaningful conversations.',
+  },
+} as const satisfies Record<string, { name: string; title: string; body: string }>;
