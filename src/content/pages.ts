@@ -15,7 +15,6 @@ export const PAGES: Record<PageKey, PageCopy> = {
       'Talk one to one with someone who has already got into the school or scholarship you want. Your first session is free.',
   },
   mentee: {
-    soon: true,
     title: 'Find a grad school mentor',
     description:
       'Get help with school choice, scholarships, SOPs, interviews and visas from someone who has done it. Your first session is free.',

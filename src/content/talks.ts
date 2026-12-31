@@ -1,5 +1,8 @@
 import type { PageKey } from '@/lib/links';
 
+/** Whose journey the maps draw. */
+export const MAP_ORIGIN = 'Amaka, in Lagos';
+
 type Line = { initials: string; who: string; says: string };
 export type Talk = {
   asks: Line;

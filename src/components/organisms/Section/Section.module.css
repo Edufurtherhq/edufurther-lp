@@ -21,6 +21,9 @@
   gap: clamp(var(--space-8), 6vw, 96px);
   align-items: start;
 }
+.middle {
+  align-items: center;
+}
 .narrow > :first-child {
   max-width: 760px;
 }
@@ -37,8 +40,13 @@
   gap: var(--space-8);
   padding-block: var(--space-16);
 }
+/* A last line of its own, well clear of the columns. */
+.footed {
+  gap: clamp(var(--space-14), 7vw, 96px);
+}
 .navy,
-.action {
+.action,
+.fade {
   --focus-ring-color: var(--mint-400);
   color: var(--white);
 }
@@ -53,6 +61,36 @@
   background:
     radial-gradient(circle at calc(100% - 150px) 110px, var(--mint-glow), transparent 307px),
     var(--action-primary);
+}
+.grid {
+  gap: var(--space-6);
+  padding-bottom: 0;
+}
+.fade {
+  --focus-ring-color: var(--white);
+  --turned: 340px;
+  --part: var(--surface-brand-subtle);
+  padding-top: var(--turned);
+  /* Slow, then quick, then slow, or it shows a line where it starts and where it stops. */
+  background: linear-gradient(
+    var(--surface-brand-subtle),
+    color-mix(in srgb, var(--action-primary) 4%, var(--part)) 50px,
+    color-mix(in srgb, var(--action-primary) 13%, var(--part)) 100px,
+    color-mix(in srgb, var(--action-primary) 27%, var(--part)) 150px,
+    color-mix(in srgb, var(--action-primary) 43%, var(--part)) 200px,
+    color-mix(in srgb, var(--action-primary) 62%, var(--part)) 245px,
+    color-mix(in srgb, var(--action-primary) 80%, var(--part)) 285px,
+    color-mix(in srgb, var(--action-primary) 92%, var(--part)) 315px,
+    var(--action-primary) var(--turned)
+  );
+}
+.fade::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 300px;
+  background: var(--grid);
+  mask-image: linear-gradient(black, transparent);
 }
 /* Under the title there, so its buttons can take the whole row. */
 @media (max-width: 640px) {

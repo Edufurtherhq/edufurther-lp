@@ -1,6 +1,5 @@
 import { Button } from '@/components/atoms/Button/Button';
 import { MessagePage } from '@/components/templates/MessagePage/MessagePage';
-import { SOON } from '@/content/soon';
 import { explore, pagePath } from '@/lib/links';
 import { fullTitle } from '@/lib/seo/pageMetadata';
 
@@ -15,7 +14,7 @@ export default function NotFound() {
     >
       <Button href={pagePath('home')}>Go to Home</Button>
       <Button variant="secondary-outlined" href={explore()}>
-        {SOON.mentee.action}
+        Browse mentors
       </Button>
     </MessagePage>
   );

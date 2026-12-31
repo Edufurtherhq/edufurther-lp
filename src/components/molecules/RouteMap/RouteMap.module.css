@@ -35,16 +35,68 @@
   }
 }
 
-.light {
+/* The globe is on whatever it is put on, and its pins reach past its edge. */
+.light,
+.globe {
   position: relative;
 }
-.light .panel {
+.light .panel,
+.globe .panel {
   position: relative;
   aspect-ratio: var(--shape);
+}
+.light .panel {
   overflow: hidden;
   border-radius: var(--radius-card);
   background: var(--surface-card);
   box-shadow: var(--shadow-map);
+}
+.globe .drawing {
+  overflow: visible;
+}
+.halo {
+  fill: none;
+  stroke: var(--map-coast);
+  stroke-dasharray: 1 6;
+  stroke-width: 0.7;
+}
+.sea {
+  fill: var(--white);
+  fill-opacity: 0.8;
+  stroke: var(--ink-900);
+  stroke-width: 0.8;
+}
+.lines {
+  fill: none;
+  stroke: var(--ink-300);
+  stroke-width: 0.45;
+}
+.globe .land {
+  fill: none;
+  stroke: var(--ink-900);
+  stroke-dasharray: none;
+}
+.globe .route {
+  stroke-opacity: 1;
+}
+.globe .ping {
+  fill: var(--mint-400);
+  stroke: none;
+}
+.globe .origin {
+  fill: var(--navy-900);
+  stroke: none;
+}
+.globe .label {
+  white-space: nowrap;
+}
+.globe .label > * {
+  color: var(--text-primary);
+}
+/* Its dot is bigger here. */
+.globe .you {
+  transform: translate(-50%, var(--space-6));
+  white-space: nowrap;
 }
 /* Fills its parent, and fades behind the words in the middle of it. */
 .dark {
@@ -127,7 +179,7 @@
   position: absolute;
   transform: translate(-50%, -50%);
 }
-.pin {
+.stand {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -156,7 +208,17 @@
     animation: ping 2.4s ease-out infinite;
   }
   .pin {
-    animation: land 0.6s cubic-bezier(0.2, 1.5, 0.4, 1) var(--motion-delay) both;
+    animation: land 0.6s var(--ease-spring) var(--motion-delay) both;
+  }
+}
+/* The globe is as wide as the screen here, so a long school name takes more lines rather
+   than running off the side. */
+@media (max-width: 1000px) {
+  .globe .label > * {
+    max-width: 130px;
+    border-radius: var(--radius-lg);
+    text-align: center;
+    white-space: normal;
   }
 }
 @media (max-width: 640px) {
@@ -165,5 +227,12 @@
   }
   .face {
     transform: scale(0.77);
+  }
+  .globe .label {
+    display: block;
+    scale: 0.8;
+  }
+  .globe .label > * {
+    max-width: 92px;
   }
 }

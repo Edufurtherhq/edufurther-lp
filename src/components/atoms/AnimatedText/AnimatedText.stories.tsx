@@ -9,3 +9,4 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Words: Story = {};
+export const Typed: Story = { args: { motion: 'type' } };

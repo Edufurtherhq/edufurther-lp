@@ -9,8 +9,8 @@
   view-timeline: --reading block;
 }
 .chapter {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  --cols: minmax(0, 0.9fr) minmax(0, 1.1fr);
+
   gap: clamp(var(--space-8), 5vw, 80px);
   align-items: center;
   min-height: calc(min(86vh, 760px) + 2 * var(--section-gap));
@@ -42,7 +42,6 @@
 
 @media (max-width: 1000px) {
   .chapter {
-    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-7);
     min-height: 0;
   }

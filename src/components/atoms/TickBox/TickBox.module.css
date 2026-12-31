@@ -1,0 +1,28 @@
+/* A number, so a scene can move it. */
+@property --done {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
+.box {
+  --fill: calc(var(--done) * 100%);
+
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 27px;
+  height: 27px;
+  border: 1.5px solid
+    color-mix(in srgb, var(--action-primary) var(--fill), var(--tick-line, var(--ink-500)));
+  border-radius: 7px;
+  background: color-mix(
+    in srgb,
+    var(--action-primary) var(--fill),
+    var(--tick-ground, transparent)
+  );
+}
+.check {
+  color: var(--white);
+  opacity: var(--done);
+}

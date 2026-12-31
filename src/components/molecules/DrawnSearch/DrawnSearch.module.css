@@ -1,0 +1,44 @@
+/* A share of the words, whatever their width, so the caret stays beside the last one typed. */
+@property --typed {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 100%;
+}
+.search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--search-pad, var(--space-3) var(--space-5));
+  border: var(--border-emphasis) solid var(--action-primary);
+  border-radius: var(--search-radius, var(--radius-pill));
+  background: var(--white);
+  font-size: var(--search-text, var(--text-p-md));
+}
+.quiet {
+  border: var(--border-hairline) solid var(--border-subtle);
+}
+.glass {
+  color: var(--text-tertiary);
+}
+.query {
+  white-space: nowrap;
+}
+.caret {
+  position: relative;
+  clip-path: inset(0 calc(100% - var(--typed) - 5px) 0 0);
+}
+.caret::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 calc(var(--typed) + 3px);
+  width: var(--border-emphasis);
+  background: var(--action-primary);
+}
+/* The smallest phones: the whole search still fits on one line. */
+@media (max-width: 380px) {
+  .search {
+    gap: var(--space-2);
+    padding-inline: var(--space-3);
+    font-size: var(--text-p-xs);
+  }
+}

@@ -3,7 +3,7 @@ import { cx } from '@/lib/utils/cx';
 import type { IconName } from './iconNames';
 import styles from './Icon.module.css';
 
-type IconProps = {
+export type IconProps = {
   name: IconName;
   /** px. DS sizes: 14 to 16 inline, 18 in chips, 20 in buttons, 24 and up standalone. */
   size?: 14 | 16 | 18 | 20 | 22 | 24 | 28 | 30 | 32 | 40;

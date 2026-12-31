@@ -2,30 +2,43 @@ import { Marquee } from '@/components/molecules/Marquee/Marquee';
 import { ReviewCard } from '@/components/molecules/ReviewCard/ReviewCard';
 import type { Review } from '@/lib/backend';
 import { atLeast, MINIMUMS } from '@/lib/format';
+import { cx } from '@/lib/utils/cx';
+import { Section } from '../Section/Section';
 import styles from './ReviewMarquee.module.css';
 
 type ReviewMarqueeProps = {
   reviews: readonly Review[];
   rows?: 1 | 2;
+  /** Where they come from, under them. */
+  source?: string;
 };
 
-/** Reviews passing by, in one row or two going opposite ways. */
-export function ReviewMarquee({ reviews, rows = 1 }: ReviewMarqueeProps) {
+/** What mentees said, passing by in one row or two going opposite ways. */
+export function ReviewMarquee({ reviews, rows = 1, source }: ReviewMarqueeProps) {
   // Two rows need enough for each, or the same few people pass twice over.
   const second = atLeast(MINIMUMS.reviews, rows === 2 ? reviews.filter((_, i) => i % 2 === 1) : []);
   const first = second.length > 0 ? reviews.filter((_, i) => i % 2 === 0) : reviews;
   if (reviews.length === 0) return null;
   const cards = (list: readonly Review[]) => list.map((r) => <ReviewCard key={r.id} review={r} />);
   return (
-    <div className={styles.rows}>
-      <Marquee label="What mentees said" speed={70} fade={false}>
-        {cards(first)}
-      </Marquee>
-      {second.length > 0 && (
-        <Marquee label="More of what mentees said" speed={80} reverse fade={false}>
-          {cards(second)}
+    <Section
+      ground="navy"
+      size="sm"
+      bleed
+      eyebrow="Straight from mentees"
+      title={['What they said', { text: 'after the call.', tone: 'mint' }]}
+    >
+      <div className={styles.rows}>
+        <Marquee label="What mentees said" speed={70} fade={false}>
+          {cards(first)}
         </Marquee>
-      )}
-    </div>
+        {second.length > 0 && (
+          <Marquee label="More of what mentees said" speed={80} reverse fade={false}>
+            {cards(second)}
+          </Marquee>
+        )}
+      </div>
+      {source && <p className={cx('site-wrap', styles.source)}>{source}</p>}
+    </Section>
   );
 }

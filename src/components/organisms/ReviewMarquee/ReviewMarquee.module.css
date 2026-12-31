@@ -1,6 +1,12 @@
+/* As far apart as the cards are side by side: each row has its own room for a focus ring. */
 .rows {
   display: grid;
-  gap: var(--space-5);
+  gap: var(--space-1);
+}
+.source {
+  margin-top: var(--space-8);
+  color: var(--ink-400);
+  font-size: var(--text-p-xs);
 }
 /* Cards in a row are one height, whatever their quotes. */
 .rows figure {

@@ -35,11 +35,13 @@ h1,
 h2,
 h3,
 p,
+ol,
 ul {
   margin: 0;
 }
 
 /* Every list here is laid out, none is prose. */
+ol,
 ul {
   padding: 0;
   list-style: none;
@@ -97,7 +99,8 @@ textarea::placeholder {
   gap: var(--space-6);
 }
 :where(.cols-2) {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* --cols: when they are not equal. */
+  grid-template-columns: var(--cols, repeat(2, minmax(0, 1fr)));
 }
 :where(.cols-4) {
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -109,6 +112,11 @@ textarea::placeholder {
   :where(.cols-4) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+/* The faint blue grid behind a page's opening. */
+.grid-ground {
+  background: var(--grid), var(--surface-brand-subtle);
 }
 
 /* One or two buttons. On phones each takes the whole row, or shares it where both fit. */

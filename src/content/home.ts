@@ -2,6 +2,7 @@ import type { SearchFormProps } from '@/components/organisms/SearchForm/SearchFo
 import type { StatItem } from '@/components/organisms/StatGrid/StatGrid';
 import type { IconName } from '@/components/atoms/Icon/iconNames';
 import type { Role } from '@/lib/links';
+import { STATS } from './stats';
 
 /** What each way in is called, on every button that leads there. */
 export const WAY_IN = {
@@ -84,21 +85,22 @@ export const STORY = [
   },
 ] as const;
 
-const MEMBERS = { key: 'communityMembers', label: 'community members' } as const;
-const RATING = { key: 'averageRating', label: 'average mentor rating' } as const;
-
 export const HOME_STATS: readonly StatItem[] = [
-  MEMBERS,
-  { key: 'mentoringMinutes', label: 'mentoring minutes' },
-  { key: 'sessionsHeld', label: 'sessions held' },
-  RATING,
+  STATS.members,
+  STATS.minutes,
+  STATS.sessions,
+  STATS.rating,
 ];
-/** The two beside the faces in the hero. */
-export const HERO_STATS = { members: MEMBERS, rating: RATING };
+
+/** On the buttons that send someone looking for their own mentor to the app's list. */
+export const FIND_YOUR_MENTOR = 'Find your mentor';
+
+/** Over the schools, wherever they stand on their own. */
+export const OUR_SCHOOLS = 'Our mentors study and work at';
 
 export const HOME_SEARCH: SearchFormProps = {
   label: 'School, programme or topic',
   placeholder: 'Search by school, programme or area of guidance',
   countryLabel: 'Preferred study destination',
-  cta: 'Find your mentor',
+  cta: FIND_YOUR_MENTOR,
 };

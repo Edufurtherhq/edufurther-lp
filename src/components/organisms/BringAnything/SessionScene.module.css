@@ -1,0 +1,315 @@
+.session {
+  --cols: minmax(0, 7fr) minmax(0, 5fr);
+  --notes-pad: clamp(var(--space-6), 3vw, var(--space-8));
+
+  position: relative;
+}
+/* Beside the last note, which leaves it room. */
+.session .stop {
+  right: var(--notes-pad);
+  bottom: var(--notes-pad);
+}
+
+/* The draft, on the mentee's own screen */
+.shared {
+  position: relative;
+  overflow: hidden;
+  border: var(--border-hairline) solid var(--border-subtle);
+  border-radius: var(--radius-photo);
+  background: var(--white);
+  box-shadow: var(--shadow-lift);
+}
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  padding: 14px var(--space-5);
+  border-bottom: var(--border-hairline) solid var(--border-subtle);
+}
+.file {
+  color: var(--action-primary);
+}
+.live {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+  color: var(--green-700);
+  font-size: var(--text-p-xs);
+  font-weight: var(--weight-semibold);
+}
+.sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: var(--space-5);
+  padding: var(--space-7) var(--space-6) var(--space-8);
+}
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: var(--text-secondary);
+  font-family: var(--font-document);
+  font-size: var(--text-pill);
+  line-height: 1.7;
+}
+.kind {
+  color: var(--text-tertiary);
+  font-family: var(--font-brand);
+}
+.cut {
+  background: var(--surface-danger-subtle);
+  color: var(--text-secondary);
+  text-decoration: line-through;
+}
+.added {
+  display: inline-block;
+  background: var(--green-50);
+  color: var(--green-700);
+}
+.marked {
+  background: var(--mark-yellow);
+}
+.lines {
+  display: grid;
+  gap: 10px;
+  padding-top: var(--space-1);
+}
+.lines i {
+  width: 94%;
+  height: 10px;
+  border-radius: var(--radius-sm);
+  background: var(--border-subtle);
+}
+.lines i:last-child {
+  width: 62%;
+}
+.advice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+.video {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+}
+/* 0 until its turn, then 1. The list they are in counts: --told. */
+.says,
+.task {
+  --on: clamp(0, var(--told) - var(--i), 1);
+}
+.says {
+  --speech-ground: var(--surface-brand-subtle);
+
+  opacity: var(--on);
+  transform: translateY(calc((1 - var(--on)) * 10px));
+}
+/* The size of the page, so the pointer can move by parts of it without laying it out again. */
+.over {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  pointer-events: none;
+}
+.pointer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  fill: var(--navy-900);
+  stroke: var(--white);
+  stroke-width: 1.5;
+  translate: 58cqw 88cqh;
+}
+
+/* What they leave with, on their own paper */
+.notes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--notes-pad);
+  border-radius: var(--radius-photo);
+  background: var(--note-lemon);
+  box-shadow: var(--shadow-lift);
+}
+.mine {
+  display: block;
+  color: var(--text-secondary);
+}
+.weeks {
+  font-size: var(--text-h5);
+  letter-spacing: var(--ls-h5);
+}
+.task {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+  border-bottom: var(--border-hairline) solid var(--navy-tint);
+  line-height: 1.35;
+}
+.tick {
+  --done: var(--on);
+  --tick-ground: var(--white);
+}
+.what {
+  flex: 1;
+}
+.when {
+  color: var(--text-secondary);
+  font-size: var(--text-p-xs);
+  white-space: nowrap;
+}
+.next {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--space-11);
+  padding-right: var(--space-14);
+  margin-top: auto;
+}
+.date {
+  color: var(--action-primary);
+}
+.time {
+  display: block;
+}
+
+@media (max-width: 640px) {
+  .sheet {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--space-5);
+  }
+  .live {
+    margin-left: 0;
+  }
+  .over {
+    display: none;
+  }
+}
+
+/* How many have been said, or ticked. Past the last of them at rest. */
+@property --told {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 9;
+}
+
+/* One session, start to finish, every 18 seconds. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .cut,
+  .added,
+  .marked,
+  .advice,
+  .pointer,
+  .tasks {
+    animation: cut 18s infinite;
+  }
+  .added {
+    animation-name: added;
+  }
+  .marked {
+    animation-name: marked;
+  }
+  .advice {
+    animation-name: advise;
+  }
+  .pointer {
+    animation-name: point;
+    animation-timing-function: ease-in-out;
+  }
+  .tasks {
+    animation-name: note;
+  }
+}
+@keyframes cut {
+  0%,
+  18% {
+    background: transparent;
+    color: inherit;
+    text-decoration-color: transparent;
+  }
+  22% {
+    background: var(--surface-danger-subtle);
+    color: var(--text-secondary);
+    text-decoration-color: currentcolor;
+  }
+}
+@keyframes added {
+  0%,
+  24% {
+    clip-path: inset(0 100% 0 0);
+  }
+  32%,
+  100% {
+    clip-path: inset(0);
+  }
+}
+@keyframes marked {
+  0%,
+  45% {
+    background: transparent;
+  }
+  49% {
+    background: var(--mark-yellow);
+  }
+}
+@keyframes advise {
+  0%,
+  10%,
+  100% {
+    --told: 0;
+  }
+  14%,
+  40% {
+    --told: 1;
+  }
+  44%,
+  95% {
+    --told: 2;
+  }
+}
+/* To the words being changed, just after the mentor speaks. */
+@keyframes point {
+  0%,
+  12% {
+    translate: 50cqw 78cqh;
+  }
+  17%,
+  22% {
+    translate: 44cqw 30cqh;
+  }
+  32%,
+  44% {
+    translate: 46cqw 40cqh;
+  }
+  49%,
+  52% {
+    translate: 22cqw 68cqh;
+  }
+}
+/* Each is ticked in turn, and all are cleared together. */
+@keyframes note {
+  0%,
+  52%,
+  100% {
+    --told: 0;
+  }
+  55%,
+  62% {
+    --told: 1;
+  }
+  65%,
+  72% {
+    --told: 2;
+  }
+  75%,
+  82% {
+    --told: 3;
+  }
+  85%,
+  96% {
+    --told: 4;
+  }
+}

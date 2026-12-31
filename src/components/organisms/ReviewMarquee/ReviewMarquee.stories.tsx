@@ -6,7 +6,6 @@ const meta = {
   component: ReviewMarquee,
   args: { reviews },
   parameters: { layout: 'fullscreen' },
-  globals: { backgrounds: { value: 'navy' } },
 } satisfies Meta<typeof ReviewMarquee>;
 export default meta;
 type Story = StoryObj<typeof meta>;

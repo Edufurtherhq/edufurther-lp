@@ -1,7 +1,8 @@
 import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { askConsentAgain, resetConsentForTests } from '@/lib/analytics/consentStore';
+import { askConsentAgain } from '@/lib/analytics/consentStore';
 import { resetEventsForTests } from '@/lib/analytics/events';
+import { forgetConsent, storeConsent } from '@/test/consent';
 import { AnalyticsRoot } from './AnalyticsRoot';
 
 const vendor = vi.hoisted(() => ({ send: vi.fn(), setGranted: vi.fn() }));
@@ -13,8 +14,7 @@ beforeEach(() => vi.stubEnv('NEXT_PUBLIC_POSTHOG_KEY', 'phc_test'));
 afterEach(() => {
   vi.unstubAllEnvs();
   vi.clearAllMocks();
-  document.cookie = 'ef_consent=; Max-Age=0; Path=/';
-  resetConsentForTests();
+  forgetConsent();
   resetEventsForTests();
   nav.path = '/mentees';
 });
@@ -64,7 +64,7 @@ it.each([
 });
 
 it('respects a no given in the app, and lets it be changed', async () => {
-  document.cookie = 'ef_consent=2026-11-22.0.1766800000000.settings; Path=/';
+  storeConsent('settings');
   await show();
   expect(banner()).toBeNull();
   act(askConsentAgain);
@@ -83,7 +83,7 @@ it('passes on a no even when it was not on here, for another tab may have said y
 it('picks up an answer given in the app or another tab', async () => {
   await show();
   await press('Allow analytics');
-  document.cookie = 'ef_consent=2026-11-22.0.1766800000000.settings; Path=/';
+  storeConsent('settings');
   await act(async () => void window.dispatchEvent(new Event('focus')));
   expect(vendor.setGranted).toHaveBeenLastCalledWith(false);
   expect(banner()).toBeNull();

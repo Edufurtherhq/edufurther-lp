@@ -50,25 +50,15 @@
 
 /* How far through the story the page is. Only where a browser can tie it to scrolling:
    anywhere else it would sit there full. */
-.track {
-  display: none;
+.rail .track {
+  position: absolute;
+  right: 18px;
+  bottom: var(--space-2);
+  left: 18px;
 }
-@supports (animation-timeline: view()) {
-  .track {
-    position: absolute;
-    right: 18px;
-    bottom: var(--space-2);
-    left: 18px;
-    display: block;
-    height: 3px;
-    overflow: hidden;
-    border-radius: var(--radius-pill);
-    background: var(--on-dark-hover);
-  }
-  .bar {
-    display: block;
-    height: 100%;
-    background: var(--mint-400);
+@supports not (animation-timeline: view()) {
+  .rail .track {
+    display: none;
   }
 }
 

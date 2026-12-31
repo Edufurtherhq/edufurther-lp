@@ -6,11 +6,17 @@ import {
 import { cx } from '@/lib/utils/cx';
 import styles from './Section.module.css';
 
-type SectionProps = Pick<SectionHeaderProps, 'title' | 'titleWidth' | 'eyebrow' | 'lead'> & {
+export type SectionProps = Pick<
+  SectionHeaderProps,
+  'title' | 'titleWidth' | 'motion' | 'eyebrow' | 'lead' | 'leadWidth'
+> & {
   /** Lets a link lead here: focus moves to the title. */
   id?: string;
-  /** What it sits on. */
-  ground?: 'page' | 'subtle' | 'navy' | 'action';
+  /**
+   * What it sits on. grid: pale blue with a grid, down to the foot of what is in it.
+   * fade: that same grid, turning blue before the words start.
+   */
+  ground?: 'page' | 'subtle' | 'navy' | 'action' | 'grid' | 'fade';
   /** sm: a quieter part of the page, with less air. */
   size?: 'sm' | 'md' | 'lg';
   children: ReactNode;
@@ -22,15 +28,23 @@ type SectionProps = Pick<SectionHeaderProps, 'title' | 'titleWidth' | 'eyebrow' 
         aside?: ReactNode;
         /** Edge to edge, for a row that runs off both sides. */
         bleed?: boolean;
+        middle?: never;
+        foot?: never;
       }
     | {
         /** The title in a column of its own, and the content across from it. */
         layout: 'split';
+        /** The two columns are centred on each other. */
+        middle?: boolean;
+        /** Under both columns. */
+        foot?: ReactNode;
         leadAt?: never;
         aside?: never;
         bleed?: never;
       }
   );
+
+const ON_DARK: ReadonlySet<string> = new Set(['navy', 'action', 'fade']);
 
 /** A titled band of a page. */
 export function Section({
@@ -41,6 +55,8 @@ export function Section({
   leadAt = 'below',
   aside,
   bleed,
+  middle,
+  foot,
   children,
   ...header
 }: SectionProps) {
@@ -52,23 +68,36 @@ export function Section({
       id={titleId}
       jumpTarget={id !== undefined}
       leadAt={leadAt}
-      tone={ground === 'navy' || ground === 'action' ? 'dark' : 'light'}
+      tone={ON_DARK.has(ground) ? 'dark' : 'light'}
     />
   );
   return (
-    <section aria-labelledby={titleId} className={cx(styles.section, styles[ground], styles[size])}>
+    <section
+      aria-labelledby={titleId}
+      className={cx(
+        styles.section,
+        styles[ground],
+        styles[size],
+        Boolean(foot) && styles.footed,
+        ground === 'grid' && 'grid-ground',
+      )}
+    >
       {layout === 'split' ? (
-        <div className={cx('site-wrap cols-2', styles.split)}>
-          {title}
-          <div>{children}</div>
-        </div>
+        <>
+          <div className={cx('site-wrap cols-2', styles.split, middle && styles.middle)}>
+            {title}
+            <div>{children}</div>
+          </div>
+          {foot && <div className="site-wrap">{foot}</div>}
+        </>
       ) : (
         <>
           <div
             className={cx(
               'site-wrap',
               styles.top,
-              leadAt === 'below' && size !== 'sm' && styles.narrow,
+              // Words to read as you scroll are a paragraph, and take the width of one.
+              leadAt === 'below' && size !== 'sm' && header.motion !== 'lit' && styles.narrow,
             )}
           >
             {title}

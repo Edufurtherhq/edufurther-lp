@@ -11,22 +11,28 @@ const tiles = () => screen.queryAllByRole('listitem').map((li) => li.querySelect
 
 describe('StatGrid', () => {
   it('shows each number as it is worded', () => {
-    render(<StatGrid stats={siteStats} items={items} />);
+    render(<StatGrid title="Our numbers" stats={siteStats} items={items} />);
     expect(tiles().map((n) => n?.textContent)).toEqual(['1,000+', '450+', '4.7']);
   });
 
   it('drops a number under its minimum', () => {
-    render(<StatGrid stats={{ ...siteStats, sessionsHeld: 99 }} items={items} />);
+    render(
+      <StatGrid title="Our numbers" stats={{ ...siteStats, sessionsHeld: 99 }} items={items} />,
+    );
     expect(tiles()).toHaveLength(2);
     expect(screen.queryByText('sessions held')).not.toBeInTheDocument();
   });
 
   it('hides when one number is left, or none could be read', () => {
     const { container, rerender } = render(
-      <StatGrid stats={{ ...siteStats, sessionsHeld: 99, averageRating: null }} items={items} />,
+      <StatGrid
+        title="Our numbers"
+        stats={{ ...siteStats, sessionsHeld: 99, averageRating: null }}
+        items={items}
+      />,
     );
     expect(container).toBeEmptyDOMElement();
-    rerender(<StatGrid stats={null} items={items} />);
+    rerender(<StatGrid title="Our numbers" stats={null} items={items} />);
     expect(container).toBeEmptyDOMElement();
   });
 });

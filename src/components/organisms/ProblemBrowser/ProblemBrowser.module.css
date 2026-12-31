@@ -1,0 +1,92 @@
+.browser {
+  position: relative;
+}
+/* In the window's own bar, clear of what is being searched. */
+.browser .stop {
+  top: var(--space-1);
+  right: var(--space-2);
+  bottom: auto;
+}
+.page {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(var(--space-5), 3vw, var(--space-8));
+  background: var(--white);
+  color: var(--text-primary);
+}
+.search {
+  --search-text: var(--text-chapter-lead);
+
+  min-height: var(--button-h-pill);
+  margin-bottom: var(--space-4);
+  font-weight: var(--weight-medium);
+}
+.asked {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 10px var(--space-4);
+  border-radius: var(--radius-lg);
+  color: var(--text-secondary);
+  font-weight: var(--weight-medium);
+}
+.found {
+  margin-left: auto;
+  color: var(--ink-600);
+  font-size: var(--text-p-xs);
+  white-space: nowrap;
+}
+.need {
+  color: var(--mint-400);
+}
+@media (max-width: 1000px) {
+  .found {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .search {
+    --search-text: var(--text-p-sm);
+  }
+  .asked {
+    padding-inline: var(--space-2);
+  }
+}
+
+@media (max-width: 380px) {
+  .page {
+    padding: var(--space-4) var(--space-3);
+  }
+}
+
+/* One pass of the five questions. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .search {
+    animation: search 24s steps(25, end) infinite;
+  }
+  .asked {
+    animation: ask 24s var(--motion-delay) infinite;
+  }
+}
+@keyframes search {
+  0%,
+  100% {
+    --typed: 0%;
+  }
+  10%,
+  94% {
+    --typed: 100%;
+  }
+}
+@keyframes ask {
+  3%,
+  15.5% {
+    background: var(--surface-brand-subtle);
+    color: var(--text-primary);
+  }
+  1%,
+  16.6% {
+    background: transparent;
+    color: var(--text-secondary);
+  }
+}

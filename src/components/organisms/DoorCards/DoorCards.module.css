@@ -44,14 +44,13 @@
   opacity: 0.06;
 }
 .icon {
-  display: grid;
-  place-items: center;
-  width: 60px;
-  height: 60px;
-  border-radius: var(--radius-bubble);
-  background: var(--icon-ground);
+  --tile-radius: var(--radius-bubble);
+  --tile-ground: var(--icon-ground);
+  --tile-ink: currentcolor;
 }
-.outline .icon,
+.outline .icon {
+  --tile-ink: var(--action-primary);
+}
 .outline::after {
   color: var(--action-primary);
 }

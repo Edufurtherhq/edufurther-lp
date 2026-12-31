@@ -6,6 +6,7 @@ import { cta } from '@/lib/analytics/ctaClicks';
 import type { Mentor, MentorStory } from '@/lib/backend';
 import { formatNumber } from '@/lib/format';
 import { mentorProfile } from '@/lib/links';
+import { join, studyOf } from '@/lib/mentors';
 import { cx } from '@/lib/utils/cx';
 import styles from './MentorCard.module.css';
 
@@ -24,12 +25,11 @@ const SIZES = {
 const AREAS_SHOWN = 2;
 
 const count = (n: number, one: string) => `${formatNumber(n)} ${n === 1 ? one : `${one}s`}`;
-const join = (parts: (string | null)[], by: string) => parts.filter(Boolean).join(by);
 
 /** A mentor, linking to their profile in the app. What a profile leaves out is left out here. */
 export function MentorCard({ mentor, variant }: MentorCardProps) {
-  const { photo, initials, focus, country, degree, field, school } = mentor;
-  const study = join([degree, field], ', ');
+  const { photo, initials, focus, country, school } = mentor;
+  const study = studyOf(mentor);
   // The link is the name alone, stretched over the card, so it is read out short.
   const name = (
     <h3 className={styles.name}>

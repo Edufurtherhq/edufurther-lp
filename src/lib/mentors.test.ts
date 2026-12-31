@@ -4,7 +4,7 @@ import { inTurn, MENTORS_SHOWN, shownMentors, toTravellers } from './mentors';
 it('sends the browser only the mentors it can pin, and only what it draws', () => {
   const sent = toTravellers(mentors);
   expect(sent.map((t) => t.country)).toEqual(['United Kingdom', 'Germany']);
-  expect(Object.keys(sent[0]!)).toEqual(['handle', 'initials', 'photo', 'country']);
+  expect(Object.keys(sent[0]!)).toEqual(['handle', 'initials', 'photo', 'country', 'school']);
 });
 
 it('leads each mentor with what the fewest of those shown help with', () => {
@@ -29,7 +29,9 @@ describe('who comes first', () => {
   const now = Date.parse('2026-12-30T12:00:00Z');
   const inDays = (days: number) => new Date(now + days * DAY).toISOString();
   const one = (handle: string, nextFree: string | null = inDays(2), photo = amaka.photo) => ({
-    mentor: { ...amaka, handle, photo },
+    ...amaka,
+    handle,
+    photo,
     nextFree,
   });
   const order = (...args: Parameters<typeof inTurn>) => inTurn(...args).map((m) => m.handle);

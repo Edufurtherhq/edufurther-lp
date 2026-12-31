@@ -11,6 +11,15 @@ export type Figure = { value: number; decimals: 0 | 1; suffix: string };
 export const figureText = ({ value, decimals, suffix }: Figure): string =>
   `${formatNumber(value, decimals)}${suffix}`;
 
+/** "450+ sessions held". Null: not known, or too small to show. */
+export function statText(
+  stats: SiteStats | null,
+  { key, label }: { key: StatKey; label: string },
+): string | null {
+  const figure = statFigure(stats, key);
+  return figure && `${figureText(figure)} ${label}`;
+}
+
 export type StatKey =
   | 'communityMembers'
   | 'mentoringMinutes'

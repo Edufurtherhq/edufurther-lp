@@ -23,6 +23,7 @@ export const amaka: Mentor = {
   rating: 4.8,
   reviews: 20,
   sessions: 103,
+  nextFree: new Date(Date.now() + 86_400_000).toISOString(),
 };
 
 export const mentors: readonly Mentor[] = [

@@ -1,0 +1,30 @@
+.row {
+  --cols: minmax(0, 4fr) minmax(0, 8fr);
+
+  gap: var(--space-8);
+}
+.words {
+  align-self: end;
+  max-width: 360px;
+  margin-bottom: clamp(var(--space-14), 7vw, 104px);
+  color: var(--text-secondary);
+  font-size: var(--text-chapter-lead);
+  line-height: 1.55;
+}
+.globe {
+  justify-self: end;
+  width: 100%;
+  max-width: 740px;
+  /* Up beside the last line of the title, where the screen is wide enough for both. */
+  margin-top: clamp(-1 * var(--space-6), calc(72px - 6vw), var(--space-8));
+}
+@media (max-width: 1000px) {
+  .words {
+    max-width: none;
+    margin-bottom: 0;
+  }
+  .globe {
+    justify-self: center;
+    margin-top: 0;
+  }
+}

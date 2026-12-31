@@ -50,3 +50,13 @@ export const Chapter: Story = {
 export const Muted: Story = {
   args: { title: ['Ambition is easy.', { text: 'Knowing what to do next?', tone: 'muted' }] },
 };
+/** Scroll it: the words darken one by one. */
+export const LitByScrolling: Story = {
+  args: {
+    motion: 'lit',
+    title: [
+      'We connect ambitious students with people who can',
+      { text: 'make it clearer.', tone: 'action' },
+    ],
+  },
+};

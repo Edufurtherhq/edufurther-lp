@@ -1,0 +1,14 @@
+.line {
+  max-width: 22ch;
+  font-weight: var(--weight-bold);
+}
+.md {
+  font-size: var(--text-closing);
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+.sm {
+  font-size: var(--text-closing-sm);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
