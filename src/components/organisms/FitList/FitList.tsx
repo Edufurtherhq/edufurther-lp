@@ -1,28 +1,25 @@
-import { useId } from 'react';
 import { Button } from '@/components/atoms/Button/Button';
 import { IconTile } from '@/components/atoms/IconTile/IconTile';
-import { SectionHeader } from '@/components/molecules/SectionHeader/SectionHeader';
 import { FIT } from '@/content/mentors';
 import { cta } from '@/lib/analytics/ctaClicks';
 import { signup } from '@/lib/links';
 import { cx } from '@/lib/utils/cx';
+import { Section } from '../Section/Section';
 import styles from './FitList.module.css';
 
-/** Who can mentor. The title stays beside the list while it goes by. */
+/** Who can mentor. */
 export function FitList() {
-  const id = useId();
   return (
-    <section aria-labelledby={id} className={styles.section}>
-      <div className={cx('site-wrap cols-2', styles.columns)}>
-        <div className={styles.side}>
-          <SectionHeader
-            id={id}
-            tone="dark"
-            leadWidth={440}
-            eyebrow="Eligibility criteria"
-            title={['Could you be', { text: 'a mentor?', tone: 'mint' }]}
-            lead="We’re looking for people who have navigated international education and are willing to share what they’ve learned."
-          />
+    <div className={styles.fit}>
+      <Section
+        ground="action"
+        layout="split"
+        sticky
+        leadWidth={440}
+        eyebrow="Eligibility criteria"
+        title={['Could you be', { text: 'a mentor?', tone: 'mint' }]}
+        lead="We’re looking for people who have navigated international education and are willing to share what they’ve learned."
+        under={
           <div className="button-row">
             <Button
               variant="primary-on-dark"
@@ -32,7 +29,8 @@ export function FitList() {
               See if you’re a good fit
             </Button>
           </div>
-        </div>
+        }
+      >
         <ul className={styles.list}>
           {FIT.map(({ icon, title, body }) => (
             <li key={icon} className={cx('motion-arrive', styles.row)}>
@@ -44,7 +42,7 @@ export function FitList() {
             </li>
           ))}
         </ul>
-      </div>
-    </section>
+      </Section>
+    </div>
   );
 }

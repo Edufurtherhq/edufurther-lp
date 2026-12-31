@@ -32,21 +32,11 @@
   color: var(--action-primary-hover);
 }
 .slides {
-  display: grid;
   grid-auto-columns: 100%;
-  grid-auto-flow: column;
   gap: var(--space-10);
   align-items: center;
   /* Room for the mark that hangs off a photo. */
   padding-bottom: 10px;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-.slides > li {
-  min-width: 0;
-  scroll-snap-align: start;
 }
 .quote {
   display: grid;
@@ -64,16 +54,13 @@
   border-radius: var(--radius-card);
 }
 .mark {
+  --tile-radius: var(--radius-note);
+  --tile-ground: var(--action-primary);
+  --tile-ink: var(--white);
+
   position: absolute;
   right: -10px;
   bottom: -10px;
-  display: grid;
-  place-items: center;
-  width: var(--space-10);
-  height: var(--space-10);
-  border-radius: var(--radius-note);
-  background: var(--action-primary);
-  color: var(--white);
 }
 .said {
   display: grid;

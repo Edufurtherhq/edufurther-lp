@@ -4,10 +4,7 @@
 }
 /* In the corner of the card, not of the page around it. */
 .pause {
-  right: max(
-    calc(var(--site-gutter) + var(--space-4)),
-    calc((100% - var(--site-max)) / 2 + var(--site-gutter) + var(--space-4))
-  );
+  right: calc(var(--site-edge) + var(--space-4));
   bottom: calc(var(--space-16) + var(--space-4));
 }
 .rings {
@@ -49,6 +46,9 @@
 .glass {
   color: var(--mint-400);
 }
+.list {
+  --step: 1.3em;
+}
 .window {
   height: 1.3em;
   overflow: hidden;
@@ -58,28 +58,14 @@
   display: block;
   white-space: nowrap;
 }
-.way {
-  display: grid;
-  gap: var(--space-3);
-  justify-items: center;
-  color: var(--ink-300);
-}
 @media (max-width: 640px) {
   .search {
     font-size: var(--text-p-xs);
-  }
-  .way {
-    width: 100%;
-    justify-items: stretch;
-    text-align: center;
   }
 }
 @media screen and (prefers-reduced-motion: no-preference) {
   .rings i {
     animation: ring-out 6s var(--motion-delay) cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
-  }
-  .list {
-    animation: search-next 12s cubic-bezier(0.7, 0, 0.3, 1) infinite;
   }
 }
 @keyframes ring-out {
@@ -90,26 +76,5 @@
   to {
     opacity: 0;
     transform: translate(-50%, -50%);
-  }
-}
-@keyframes search-next {
-  0%,
-  20% {
-    transform: none;
-  }
-  25%,
-  45% {
-    transform: translateY(-1.3em);
-  }
-  50%,
-  70% {
-    transform: translateY(-2.6em);
-  }
-  75%,
-  95% {
-    transform: translateY(-3.9em);
-  }
-  100% {
-    transform: translateY(-5.2em);
   }
 }

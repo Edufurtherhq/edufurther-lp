@@ -1,0 +1,23 @@
+.way {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+}
+.center {
+  gap: var(--space-3);
+  justify-items: center;
+}
+.light {
+  color: var(--text-tertiary);
+}
+.dark {
+  color: var(--ink-300);
+}
+/* Under a button as wide as the screen. */
+@media (max-width: 640px) {
+  .way {
+    width: 100%;
+    justify-items: stretch;
+    text-align: center;
+  }
+}

@@ -1,6 +1,7 @@
 import { Button } from '@/components/atoms/Button/Button';
 import { Icon } from '@/components/atoms/Icon/Icon';
 import { Looping } from '@/components/atoms/Looping/Looping';
+import { ButtonNote } from '@/components/molecules/ButtonNote/ButtonNote';
 import { FREE_TO_JOIN, LOOKING_FOR } from '@/content/mentors';
 import { cta } from '@/lib/analytics/ctaClicks';
 import { signup } from '@/lib/links';
@@ -30,7 +31,7 @@ export function EndCtaRings() {
           <p aria-hidden="true" className={styles.search}>
             <Icon name="search" size={18} className={styles.glass} />
             <span className={styles.window}>
-              <span className={cx('motion-loop', styles.list)}>
+              <span className={cx('motion-loop motion-step', styles.list)}>
                 {[...LOOKING_FOR, LOOKING_FOR[0]].map((what, i) => (
                   <span key={i}>{what}</span>
                 ))}
@@ -39,18 +40,15 @@ export function EndCtaRings() {
           </p>
         }
       >
-        <div className={styles.way}>
-          <div className="button-row">
-            <Button
-              variant="primary-on-dark"
-              href={signup('mentor')}
-              {...cta('end_apply', 'signup_mentor')}
-            >
-              Apply to become a mentor
-            </Button>
-          </div>
-          <p>{FREE_TO_JOIN}</p>
-        </div>
+        <ButtonNote note={FREE_TO_JOIN} align="center" tone="dark">
+          <Button
+            variant="primary-on-dark"
+            href={signup('mentor')}
+            {...cta('end_apply', 'signup_mentor')}
+          >
+            Apply to become a mentor
+          </Button>
+        </ButtonNote>
       </EndCard>
     </Looping>
   );

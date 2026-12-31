@@ -134,6 +134,29 @@ textarea::placeholder {
   }
 }
 
+/* A hero's pill, title, words and buttons. */
+:where(.hero-words) {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+/* A row that scrolls sideways and stops at each item. Each use sets how wide those are. */
+:where(.scroll-row) {
+  display: grid;
+  grid-auto-flow: column;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+:where(.scroll-row > li) {
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
 /* A link that covers its card, which is position: relative and shows the focus. Each card
    sets how the ring sits in it. */
 .card-link::before {

@@ -4,13 +4,13 @@ import { Looping } from '@/components/atoms/Looping/Looping';
 import { ProofLine } from '@/components/molecules/ProofLine/ProofLine';
 import { ProofPill } from '@/components/molecules/ProofPill/ProofPill';
 import { SectionHeader } from '@/components/molecules/SectionHeader/SectionHeader';
-import { FREE_TO_JOIN } from '@/content/mentors';
+import { APPLY, FREE_TO_JOIN } from '@/content/mentors';
 import { STATS } from '@/content/stats';
 import { cta } from '@/lib/analytics/ctaClicks';
 import type { Mentor, Review } from '@/lib/backend';
-import { figureText, statFigure, type SiteStats } from '@/lib/format';
+import { statText, type SiteStats } from '@/lib/format';
 import { signup } from '@/lib/links';
-import { busiest, toFaces } from '@/lib/mentors';
+import { busiest, reviewOf, toFaces } from '@/lib/mentors';
 import { motionDelay } from '@/lib/motion/delay';
 import { cx } from '@/lib/utils/cx';
 import { MentorFeed } from './MentorFeed';
@@ -24,20 +24,17 @@ type MentorHeroProps = {
 
 export function MentorHero({ stats, mentors, reviews }: MentorHeroProps) {
   const id = useId();
-  const mentees = statFigure(stats, STATS.mentees.key);
+  const busy = busiest(mentors);
   return (
     <section aria-labelledby={id} className={cx('own-grid', styles.hero)}>
       <Looping label="Mentor activity" buttonClassName={styles.pause}>
         <div aria-hidden="true" className={cx('motion-loop', styles.glow)} />
         <div className={cx('site-wrap cols-2', styles.columns)}>
-          <div className={styles.words}>
+          <div className="hero-words">
             {mentors.length > 0 && (
               <div className="motion-rise">
                 <ProofPill people={toFaces(mentors)} tone="dark">
-                  <ProofLine
-                    claim={mentees && `${figureText(mentees)} mentee community`}
-                    stats={stats}
-                  />
+                  <ProofLine claim={statText(stats, STATS.menteeCommunity)} stats={stats} />
                 </ProofPill>
               </div>
             )}
@@ -55,7 +52,7 @@ export function MentorHero({ stats, mentors, reviews }: MentorHeroProps) {
                 href={signup('mentor')}
                 {...cta('hero_apply', 'signup_mentor')}
               >
-                Apply to mentor
+                {APPLY}
               </Button>
             </div>
             <p className={cx('motion-rise', styles.note)} style={motionDelay(1.15)}>
@@ -63,7 +60,7 @@ export function MentorHero({ stats, mentors, reviews }: MentorHeroProps) {
             </p>
           </div>
           <div className={cx('motion-rise', styles.feed)} style={motionDelay(0.6)}>
-            <MentorFeed mentor={busiest(mentors)} reviews={reviews} />
+            <MentorFeed mentor={busy} review={busy && reviewOf(busy, mentors, reviews)} />
           </div>
         </div>
       </Looping>

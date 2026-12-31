@@ -7,15 +7,16 @@ import { Star } from '@/components/atoms/Star/Star';
 import { Rating } from '@/components/molecules/Rating/Rating';
 import { FEED, FEED_REVIEW } from '@/content/mentors';
 import type { Mentor, Review } from '@/lib/backend';
-import { formatNumber } from '@/lib/format';
-import { isFreeSoon, join, reviewOf, studyOf } from '@/lib/mentors';
+import { formatNumber, plural } from '@/lib/format';
+import { isFreeSoon, studyAt } from '@/lib/mentors';
 import { cx } from '@/lib/utils/cx';
 import styles from './MentorFeed.module.css';
 
 type MentorFeedProps = {
   /** Whose activity it is. Without one the feed has no name or numbers around it. */
   mentor: Mentor | null;
-  reviews: readonly Review[];
+  /** One of theirs. Without it, a new booking takes its place. */
+  review: Review | null | undefined;
 };
 
 type NewsProps = {
@@ -35,9 +36,9 @@ function News({ icon, tone, title, when, under, action, children }: NewsProps) {
       {icon ? (
         <IconTile name={icon} size={40} iconSize={22} className={styles[tone]} />
       ) : (
-        <span className={cx(styles.star, styles[tone])}>
+        <IconTile size={40} className={styles[tone]}>
           <Star size={20} />
-        </span>
+        </IconTile>
       )}
       <div className={styles.what}>
         <p className={styles.title}>
@@ -53,9 +54,8 @@ function News({ icon, tone, title, when, under, action, children }: NewsProps) {
 }
 
 /** What reaches a mentor, one thing after another. It only moves inside a Looping. */
-export function MentorFeed({ mentor, reviews }: MentorFeedProps) {
+export function MentorFeed({ mentor, review }: MentorFeedProps) {
   const { request, soon, booked, message } = FEED;
-  const review = mentor && reviewOf(mentor, reviews);
   const note = (words: string) => <p className={styles.note}>{words}</p>;
   const news = [
     <News key="request" {...request} tone="blue" under={<Chip tone="blue">{request.topic}</Chip>}>
@@ -91,14 +91,14 @@ export function MentorFeed({ mentor, reviews }: MentorFeedProps) {
             />
             <div className={styles.who}>
               <p className={styles.name}>{mentor.name}</p>
-              <p className={styles.study}>{join([studyOf(mentor), mentor.school], ' · ')}</p>
+              <p className={styles.study}>{studyAt(mentor)}</p>
             </div>
             {isFreeSoon(mentor) && <Chip tone="live">Available</Chip>}
           </div>
         )}
         {/* A scene, not real bookings. */}
         <div aria-hidden="true" className={styles.window}>
-          <div className={cx('motion-loop', styles.list)}>
+          <div className={cx('motion-loop motion-step', styles.list)}>
             {news}
             {/* The first ones again, so it goes round without a jump. */}
             <div className={styles.again}>{news.slice(0, 3)}</div>
@@ -107,10 +107,10 @@ export function MentorFeed({ mentor, reviews }: MentorFeedProps) {
         {mentor && (
           <ul className={styles.numbers}>
             <li>
-              <b>{formatNumber(mentor.sessions)}</b> sessions
+              <b>{formatNumber(mentor.sessions)}</b> {plural(mentor.sessions, 'session')}
             </li>
             <li>
-              <b>{formatNumber(mentor.reviews)}</b> reviews
+              <b>{formatNumber(mentor.reviews)}</b> {plural(mentor.reviews, 'review')}
             </li>
             {mentor.rating !== null && (
               <li>

@@ -116,7 +116,7 @@
   }
 }
 .dark .eyebrow {
-  color: var(--mint-400);
+  color: var(--eyebrow-ink, var(--mint-400));
 }
 .dark .title {
   color: var(--white);

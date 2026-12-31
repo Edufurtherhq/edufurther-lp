@@ -15,6 +15,7 @@ const TIMEOUT_MS = 5000;
 
 export type Mentor = {
   handle: string;
+  firstName: string;
   name: string;
   initials: string;
   photo: string | null;
@@ -149,6 +150,7 @@ function toMentor(row: Row, photos: string | null): Mentor[] {
   return [
     {
       handle,
+      firstName: first,
       name: last ? `${first} ${last}` : first,
       initials: `${[...first][0]}${last ? [...last][0] : ''}`.toUpperCase(),
       // The image optimizer refuses any other address, which would show a broken picture.

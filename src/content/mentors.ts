@@ -3,6 +3,7 @@ import type { StatItem } from '@/components/organisms/StatGrid/StatGrid';
 import { STATS } from './stats';
 
 /** What applying costs, under the buttons that start it. The app's form has four steps. */
+export const APPLY = 'Apply to mentor';
 export const FREE_TO_JOIN = 'Free to join. Four short steps to apply.';
 
 /** Each number, and what it counts. */

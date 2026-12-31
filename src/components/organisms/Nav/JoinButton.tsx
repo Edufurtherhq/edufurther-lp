@@ -1,6 +1,7 @@
 'use client';
 
 import { Button } from '@/components/atoms/Button/Button';
+import { APPLY } from '@/content/mentors';
 import { cta } from '@/lib/analytics/ctaClicks';
 import { partnerForm, signup, type PageKey, type SignupRole } from '@/lib/links';
 import { useRememberedRole } from '@/lib/rememberedRole';
@@ -11,7 +12,7 @@ export function JoinButton({ active }: { active: PageKey }) {
   const { label, role } = {
     home: { label: 'Join EduFurther', role: remembered },
     mentee: { label: 'Join as a mentee', role: 'mentee' },
-    mentor: { label: 'Apply to mentor', role: 'mentor' },
+    mentor: { label: APPLY, role: 'mentor' },
     partner: { label: 'Partner with us', role: null },
   }[active] as { label: string; role: SignupRole | null };
   return (

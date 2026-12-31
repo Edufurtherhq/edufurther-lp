@@ -4,6 +4,7 @@ import { RowArrows } from '@/components/molecules/RowArrows/RowArrows';
 import { cta } from '@/lib/analytics/ctaClicks';
 import type { MentorStory } from '@/lib/backend';
 import { explore } from '@/lib/links';
+import { cx } from '@/lib/utils/cx';
 import styles from './MentorRow.module.css';
 
 /** For the arrows that move it, wherever its section puts them. */
@@ -14,7 +15,7 @@ export const MentorArrows = () => <RowArrows rowId={ROW_ID} label="mentors" />;
 /** Mentors side by side, running off both edges of the page, then the way to all of them. */
 export function MentorCards({ mentors }: { mentors: readonly MentorStory[] }) {
   return (
-    <ul id={ROW_ID} className={styles.row}>
+    <ul id={ROW_ID} className={cx('scroll-row', styles.row)}>
       {mentors.map((mentor) => (
         <li key={mentor.handle}>
           <MentorCard variant="story" mentor={mentor} />

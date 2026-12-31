@@ -7,7 +7,7 @@
   position: absolute;
   inset: calc(-1 * var(--space-9));
   border: var(--border-hairline) dashed var(--on-dark-hover);
-  border-radius: 36px;
+  border-radius: var(--radius-frame);
 }
 .card {
   position: relative;
@@ -54,9 +54,14 @@
   gap: var(--between);
 }
 .list {
+  --step: calc(var(--news) + var(--between));
+  --motion-speed: 16s;
+
   padding: 6px var(--space-1);
 }
 .news {
+  --tile-radius: var(--radius-note);
+
   display: flex;
   gap: 14px;
   height: var(--news);
@@ -65,34 +70,20 @@
   background: var(--white);
 }
 .blue {
-  --tile-radius: var(--radius-note);
   --tile-ground: var(--surface-brand-subtle);
   --tile-ink: var(--action-primary);
 }
 .green {
-  --tile-radius: var(--radius-note);
   --tile-ground: var(--mint-wash);
   --tile-ink: var(--live-dot);
 }
 .gold {
-  --tile-radius: var(--radius-note);
   --tile-ground: var(--mark-yellow);
   --tile-ink: var(--rating-star);
 }
 .navy {
-  --tile-radius: var(--radius-note);
   --tile-ground: var(--navy-tint);
   --tile-ink: var(--navy-900);
-}
-/* The rating star is drawn, not one of the icons. */
-.star {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: var(--space-10);
-  height: var(--space-10);
-  border-radius: var(--tile-radius);
-  background: var(--tile-ground);
 }
 .what {
   display: grid;
@@ -162,32 +153,8 @@
   }
 }
 @media screen and (prefers-reduced-motion: no-preference) {
-  .list {
-    animation: feed-step 16s cubic-bezier(0.7, 0, 0.3, 1) infinite;
-  }
   .news {
     animation: feed-ring 4s ease infinite;
-  }
-}
-@keyframes feed-step {
-  0%,
-  20% {
-    transform: none;
-  }
-  25%,
-  45% {
-    transform: translateY(calc(-1 * (var(--news) + var(--between))));
-  }
-  50%,
-  70% {
-    transform: translateY(calc(-2 * (var(--news) + var(--between))));
-  }
-  75%,
-  95% {
-    transform: translateY(calc(-3 * (var(--news) + var(--between))));
-  }
-  100% {
-    transform: translateY(calc(-4 * (var(--news) + var(--between))));
   }
 }
 @keyframes feed-ring {

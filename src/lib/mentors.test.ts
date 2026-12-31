@@ -40,10 +40,18 @@ describe('whose activity the Mentors page shows', () => {
   });
 
   it('shows a review only when the name and the school are both theirs', () => {
-    expect(reviewOf(amaka, reviews)?.mentorFirstName).toBe('Amaka');
-    expect(reviewOf({ ...amaka, school: 'Birch College' }, reviews)).toBeUndefined();
-    // Neither says a school: that is not a match.
-    expect(reviewOf({ ...amaka, name: 'Noor Example', school: null }, reviews)).toBeUndefined();
+    const find = (who: typeof amaka) => reviewOf(who, [who], reviews);
+    expect(find(amaka)?.mentorFirstName).toBe('Amaka');
+    expect(find({ ...amaka, school: 'Birch College' })).toBeUndefined();
+    // The review's own mentor has no school either: that is not a match.
+    expect(find({ ...amaka, firstName: 'Noor', school: null })).toBeUndefined();
+    // "Amaka Rose" is not Amaka.
+    expect(find({ ...amaka, firstName: 'Amaka Rose' })).toBeUndefined();
+  });
+
+  it('shows no review when two mentors could be the one it is about', () => {
+    const other = { ...amaka, handle: 'amaka-other' };
+    expect(reviewOf(amaka, [amaka, other], reviews)).toBeUndefined();
   });
 });
 

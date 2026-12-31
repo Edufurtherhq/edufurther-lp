@@ -8,7 +8,7 @@ import { DrawnSearch } from '@/components/molecules/DrawnSearch/DrawnSearch';
 import { Rating } from '@/components/molecules/Rating/Rating';
 import { VideoTile } from '@/components/molecules/VideoTile/VideoTile';
 import { DEMO_SEARCH, type DEMO_GUIDE, type DEMO_MENTORS } from '@/content/mentees';
-import { join, studyOf, type WithProfile } from '@/lib/mentors';
+import { join, studyAt, type WithProfile } from '@/lib/mentors';
 import { motionDelay } from '@/lib/motion/delay';
 import { nextWeek } from '@/lib/nextWeek';
 import { cx } from '@/lib/utils/cx';
@@ -88,9 +88,7 @@ export const PickScreen = ({ people }: { people: readonly Person[] }) => (
         <Avatar src={listed?.photo ?? null} initials={initials} alt="" />
         <span className={styles.person}>
           <b>{name}</b>
-          {listed && (
-            <span className={styles.studies}>{join([studyOf(listed), listed.school], ' · ')}</span>
-          )}
+          {listed && <span className={styles.studies}>{studyAt(listed)}</span>}
         </span>
         {listed && listed.rating !== null && (
           <b className={styles.rating}>

@@ -1,32 +1,18 @@
-import { render, screen, within } from '@testing-library/react';
+import { render } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { FIT, MENTOR_QUOTES } from '@/content/mentors';
-import { readMentors, readReviews, readSchools, readStats, readStories } from '@/lib/backend';
 import { signup } from '@/lib/links';
-import { mockIntersection, mockReducedMotion, mockResize } from '@/test/intersection';
-import { mentors, reviews, schools, siteStats, stories } from '@/test/people';
+import { main, mockBackend, mockBrowser, titles } from '@/test/page';
+import { mentors } from '@/test/people';
 import MentorsPage from './page';
 
 vi.mock('@/lib/backend');
 
-beforeEach(() => {
-  mockIntersection();
-  mockReducedMotion(false);
-  mockResize();
-});
+beforeEach(mockBrowser);
 afterEach(() => vi.unstubAllGlobals());
 
-const main = () => within(screen.getByRole('main'));
-const titles = () =>
-  main()
-    .getAllByRole('heading', { level: 2 })
-    .map((h) => h.textContent);
-const show = async (all: boolean) => {
-  vi.mocked(readStats).mockResolvedValue(all ? siteStats : null);
-  vi.mocked(readMentors).mockResolvedValue(all ? mentors : []);
-  vi.mocked(readStories).mockResolvedValue(all ? [...stories] : []);
-  vi.mocked(readSchools).mockResolvedValue(all ? [...schools] : []);
-  vi.mocked(readReviews).mockResolvedValue(all ? reviews : []);
+const show = async (answers: boolean) => {
+  mockBackend(answers);
   render(await MentorsPage());
 };
 

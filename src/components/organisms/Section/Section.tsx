@@ -29,6 +29,8 @@ export type SectionProps = Pick<
         /** Edge to edge, for a row that runs off both sides. */
         bleed?: boolean;
         middle?: never;
+        sticky?: never;
+        under?: never;
         foot?: never;
       }
     | {
@@ -36,6 +38,10 @@ export type SectionProps = Pick<
         layout: 'split';
         /** The two columns are centred on each other. */
         middle?: boolean;
+        /** The title stays on screen while a longer list goes by, in a column a little narrower. */
+        sticky?: boolean;
+        /** Under the title: the way on. */
+        under?: ReactNode;
         /** Under both columns. */
         foot?: ReactNode;
         leadAt?: never;
@@ -56,6 +62,8 @@ export function Section({
   aside,
   bleed,
   middle,
+  sticky,
+  under,
   foot,
   children,
   ...header
@@ -84,8 +92,22 @@ export function Section({
     >
       {layout === 'split' ? (
         <>
-          <div className={cx('site-wrap cols-2', styles.split, middle && styles.middle)}>
-            {title}
+          <div
+            className={cx(
+              'site-wrap cols-2',
+              styles.split,
+              middle && styles.middle,
+              sticky && styles.sticky,
+            )}
+          >
+            {under ? (
+              <div className={styles.side}>
+                {title}
+                {under}
+              </div>
+            ) : (
+              title
+            )}
             <div>{children}</div>
           </div>
           {foot && <div className="site-wrap">{foot}</div>}

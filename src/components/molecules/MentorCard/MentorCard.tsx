@@ -4,7 +4,7 @@ import { Portrait } from '@/components/atoms/Portrait/Portrait';
 import { Rating } from '@/components/molecules/Rating/Rating';
 import { cta } from '@/lib/analytics/ctaClicks';
 import type { Mentor, MentorStory } from '@/lib/backend';
-import { formatNumber } from '@/lib/format';
+import { formatNumber, plural } from '@/lib/format';
 import { mentorProfile } from '@/lib/links';
 import { join, studyOf } from '@/lib/mentors';
 import { cx } from '@/lib/utils/cx';
@@ -24,7 +24,7 @@ const SIZES = {
 };
 const AREAS_SHOWN = 2;
 
-const count = (n: number, one: string) => `${formatNumber(n)} ${n === 1 ? one : `${one}s`}`;
+const count = (n: number, one: string) => `${formatNumber(n)} ${plural(n, one)}`;
 
 /** A mentor, linking to their profile in the app. What a profile leaves out is left out here. */
 export function MentorCard({ mentor, variant }: MentorCardProps) {

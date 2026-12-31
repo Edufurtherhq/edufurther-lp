@@ -23,7 +23,7 @@ export function MenteeHero({ stats, mentors }: MenteeHeroProps) {
   const id = useId();
   return (
     <section aria-labelledby={id} className={styles.hero}>
-      <div className={cx('site-wrap', styles.words)}>
+      <div className={cx('site-wrap hero-words', styles.words)}>
         {mentors.length > 0 && (
           <div className="motion-rise">
             <ProofPill people={toFaces(mentors)} size="lg">

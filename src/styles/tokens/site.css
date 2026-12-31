@@ -3,6 +3,8 @@
 :root {
   --site-gutter: clamp(var(--space-4), 4vw, var(--space-6));
   --site-max: 1264px;
+  /* From the edge of the screen to the page's column. */
+  --site-edge: max(var(--site-gutter), calc((100% - var(--site-max)) / 2 + var(--site-gutter)));
   /* Air above and below a section, and between its parts, by how much it matters. */
   --section-pad: clamp(88px, 11vw, 140px);
   --section-gap: clamp(var(--space-8), 4vw, var(--space-14));
@@ -100,6 +102,7 @@
   --radius-panel: 24px;
   --radius-card: 28px;
   --radius-end: 32px;
+  --radius-frame: 36px;
   /* Fast, then settles. */
   --ease-arrive: cubic-bezier(0.2, 0.7, 0.2, 1);
   /* Past its place and back. */

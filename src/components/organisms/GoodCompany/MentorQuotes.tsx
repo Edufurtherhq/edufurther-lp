@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { Icon } from '@/components/atoms/Icon/Icon';
+import { IconTile } from '@/components/atoms/IconTile/IconTile';
 import { Portrait } from '@/components/atoms/Portrait/Portrait';
 import { RowArrows } from '@/components/molecules/RowArrows/RowArrows';
 import { MENTOR_QUOTES } from '@/content/mentors';
@@ -23,7 +23,12 @@ export function MentorQuotes({ listed }: { listed: readonly Mentor[] }) {
         <RowArrows rowId={QUOTES_ID} label="quotes" onPhones />
       </div>
       {/* Nothing in it takes focus, so it has to itself, for the arrow keys. */}
-      <ul id={QUOTES_ID} className={styles.slides} aria-labelledby={id} tabIndex={0}>
+      <ul
+        id={QUOTES_ID}
+        className={cx('scroll-row', styles.slides)}
+        aria-labelledby={id}
+        tabIndex={0}
+      >
         {MENTOR_QUOTES.map(withProfile(listed)).map((who) => (
           <li key={who.handle}>
             <figure className={styles.quote}>
@@ -35,9 +40,7 @@ export function MentorQuotes({ listed }: { listed: readonly Mentor[] }) {
                   sizes="128px"
                   className={styles.portrait}
                 />
-                <span className={styles.mark}>
-                  <Icon name="format_quote" size={24} />
-                </span>
+                <IconTile name="format_quote" size={40} iconSize={24} className={styles.mark} />
               </span>
               <div className={styles.said}>
                 <blockquote className={styles.words}>

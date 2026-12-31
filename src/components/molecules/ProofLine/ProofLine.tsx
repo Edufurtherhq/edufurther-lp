@@ -4,7 +4,7 @@ import { statFigure, type SiteStats } from '@/lib/format';
 import styles from './ProofLine.module.css';
 
 type ProofLineProps = {
-  /** What mentors have done, in a number: "450+ sessions held". Null while it is too small to show. */
+  /** One of our numbers, in words: "450+ sessions held". Null while it is too small to show. */
   claim: string | null;
   stats: SiteStats | null;
 };
