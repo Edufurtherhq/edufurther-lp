@@ -40,7 +40,13 @@ export function MentorQuotes({ listed }: { listed: readonly Mentor[] }) {
                   sizes="128px"
                   className={styles.portrait}
                 />
-                <IconTile name="format_quote" size={40} iconSize={24} className={styles.mark} />
+                <IconTile
+                  name="format_quote"
+                  size={40}
+                  iconSize={24}
+                  tone="action"
+                  className={styles.mark}
+                />
               </span>
               <div className={styles.said}>
                 <blockquote className={styles.words}>

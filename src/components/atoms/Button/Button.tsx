@@ -21,6 +21,8 @@ type Common = {
   /** pill: the round 52px action inside a search bar. */
   size?: 'sm' | 'lg' | 'pill';
   fullWidth?: boolean;
+  /** Ends in an arrow in a circle, as the dark one always does. */
+  arrow?: boolean;
   icon?: IconName;
   iconPosition?: 'leading' | 'trailing';
   className?: string;
@@ -44,6 +46,7 @@ export function Button({
   variant = 'primary',
   size = 'lg',
   fullWidth,
+  arrow = variant === 'dark',
   icon,
   iconPosition = 'trailing',
   className,
@@ -54,6 +57,7 @@ export function Button({
     styles.button,
     styles[variant],
     styles[size],
+    arrow && styles.arrow,
     fullWidth && styles.full,
     className,
   );
@@ -62,7 +66,7 @@ export function Button({
     <>
       {iconPosition === 'leading' && glyph}
       <span>{children}</span>
-      {variant === 'dark' ? <ArrowCircle /> : iconPosition === 'trailing' && glyph}
+      {arrow ? <ArrowCircle /> : iconPosition === 'trailing' && glyph}
     </>
   );
 

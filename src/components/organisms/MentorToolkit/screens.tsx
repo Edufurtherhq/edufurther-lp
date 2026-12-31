@@ -430,7 +430,7 @@ export const MessagesScreen = () => (
         </span>
         <span className={styles.write}>
           <span className={styles.box}>Write a message…</span>
-          <IconTile name="send" size={34} iconSize={16} round className={styles.send} />
+          <IconTile name="send" size={34} iconSize={16} round tone="action" />
         </span>
       </span>
     </span>

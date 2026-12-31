@@ -11,6 +11,20 @@ type Story = StoryObj<typeof meta>;
 export const Off: Story = {};
 export const On: Story = { args: { defaultChecked: true } };
 export const Disabled: Story = { args: { disabled: true } };
+/** Buttons in a row, one of them picked. */
+export const Pills: Story = {
+  render: () => (
+    <fieldset>
+      <legend>You’re reaching out as</legend>
+      <Radio pill name="as" value="university" defaultChecked>
+        University
+      </Radio>{' '}
+      <Radio pill name="as" value="other">
+        Something else
+      </Radio>
+    </fieldset>
+  ),
+};
 export const Group: Story = {
   render: () => (
     <fieldset>

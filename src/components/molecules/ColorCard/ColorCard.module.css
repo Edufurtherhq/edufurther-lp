@@ -1,0 +1,83 @@
+.card {
+  --card-ring-radius: var(--card-radius, var(--radius-card));
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--card-gap, var(--space-6));
+  min-height: var(--card-h, 0);
+  padding: var(--card-pad, var(--space-8));
+  border-radius: var(--card-radius, var(--radius-card));
+  background: var(--ground);
+  color: var(--words);
+}
+.blue {
+  --ground: var(--action-primary);
+  --words: var(--white);
+  --soft: var(--white);
+  --icon-ground: var(--on-dark-fill-hover);
+}
+.mint {
+  --ground: var(--mint-400);
+  --words: var(--navy-900);
+  --soft: var(--mint-ink);
+  --icon-ground: var(--navy-tint);
+}
+.navy {
+  --ground: var(--navy-900);
+  --words: var(--white);
+  --soft: var(--ink-300);
+  --icon-ground: var(--on-dark-fill-hover);
+}
+.outline {
+  --ground: var(--white);
+  --words: var(--navy-900);
+  --soft: var(--text-secondary);
+  --icon-ground: var(--surface-brand-subtle);
+  --icon-ink: var(--action-primary);
+
+  box-shadow: inset 0 0 0 var(--border-control) var(--border-default);
+}
+.icon {
+  --tile-ground: var(--icon-ground);
+  --tile-ink: var(--icon-ink, currentcolor);
+}
+.words {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+/* As drawn, but for the text on blue: only pure white reaches 4.5:1 there. */
+.mint .who,
+.outline .who {
+  opacity: 0.75;
+}
+.title {
+  font-size: var(--text-door);
+  font-weight: var(--weight-bold);
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+}
+.body {
+  color: var(--soft);
+  font-size: var(--text-p-md);
+  line-height: 1.55;
+}
+@media (hover: hover) {
+  .card:hover {
+    box-shadow: var(--shadow-lift);
+  }
+  .outline:hover {
+    box-shadow:
+      inset 0 0 0 var(--border-control) var(--action-primary),
+      var(--shadow-lift);
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card {
+    transition: transform var(--duration-slow) var(--ease-standard);
+  }
+  .card:hover {
+    transform: translateY(-8px);
+  }
+}

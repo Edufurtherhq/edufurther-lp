@@ -89,6 +89,7 @@ export const menteesIntroOn = (env: Env = process.env): boolean =>
 
 /** The forms that can be switched off, each with the part of the page it is in. Server only. */
 const SWITCHES = {
+  partner: 'PARTNER_FORM_ENABLED',
   nomination: 'NOMINATIONS_ENABLED',
   paid_interest: 'PAID_TEASER_ENABLED',
 } as const satisfies Record<RequestKind, string>;

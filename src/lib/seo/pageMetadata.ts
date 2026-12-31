@@ -16,13 +16,12 @@ type Described = PageCopy & {
   image?: PageKey;
 };
 
-export function metadataFor({ title: name, description, path, soon, image = 'home' }: Described) {
+export function metadataFor({ title: name, description, path, image = 'home' }: Described) {
   const title = fullTitle(name);
   return {
     title: { absolute: title },
     description,
     alternates: { canonical: path },
-    ...(soon && { robots: { index: false, follow: true } }),
     openGraph: {
       type: 'website',
       siteName: SITE_NAME,

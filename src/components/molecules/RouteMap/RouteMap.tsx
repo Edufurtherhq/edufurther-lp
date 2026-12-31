@@ -75,7 +75,7 @@ export function RouteMap({
             const line = route(at, map);
             return (
               <g key={line} style={motionDelay(i * 0.9)}>
-                <path d={line} className={cx('motion-loop', styles.route)} />
+                <path d={line} className={cx('motion-loop motion-flow', styles.route)} />
                 <circle
                   r={tone === 'dark' ? 3.2 : 4}
                   className={cx('motion-loop', styles.traveller)}

@@ -18,6 +18,8 @@ export type SectionProps = Pick<
    * navy-grid: navy with a grid, and blue light in the middle.
    */
   ground?: 'page' | 'subtle' | 'pale' | 'navy' | 'night' | 'action' | 'grid' | 'navy-grid' | 'fade';
+  /** Goes on from the one above it: no air over it. */
+  follows?: boolean;
   /** sm: a quieter part of the page, with less air. */
   size?: 'sm' | 'md' | 'lg';
   children: ReactNode;
@@ -29,7 +31,9 @@ export type SectionProps = Pick<
         aside?: ReactNode;
         /** Edge to edge, for a row that runs off both sides. */
         bleed?: boolean;
-        middle?: never;
+        /** On one line where there is room, not kept to the width of a paragraph. */
+        wideTitle?: boolean;
+        align?: never;
         sticky?: never;
         under?: never;
         foot?: never;
@@ -37,8 +41,8 @@ export type SectionProps = Pick<
     | {
         /** The title in a column of its own, and the content across from it. */
         layout: 'split';
-        /** The two columns are centred on each other. */
-        middle?: boolean;
+        /** How the two columns meet: at the top, unless it says so. */
+        align?: 'middle' | 'end';
         /** The title stays on screen while a longer list goes by, in a column a little narrower. */
         sticky?: boolean;
         /** Under the title: the way on. */
@@ -48,6 +52,7 @@ export type SectionProps = Pick<
         leadAt?: never;
         aside?: never;
         bleed?: never;
+        wideTitle?: never;
       }
   );
 
@@ -58,11 +63,13 @@ export function Section({
   id,
   ground = 'page',
   size = 'lg',
+  follows,
   layout = 'stacked',
   leadAt = 'below',
   aside,
   bleed,
-  middle,
+  wideTitle,
+  align,
   sticky,
   under,
   foot,
@@ -87,6 +94,7 @@ export function Section({
         styles.section,
         styles[ground],
         styles[size],
+        follows && styles.follows,
         Boolean(foot) && styles.footed,
         ground === 'grid' && 'grid-ground',
         ground === 'navy-grid' && 'navy-grid',
@@ -98,7 +106,7 @@ export function Section({
             className={cx(
               'site-wrap cols-2',
               styles.split,
-              middle && styles.middle,
+              align && styles[align],
               sticky && styles.sticky,
             )}
           >
@@ -121,7 +129,11 @@ export function Section({
               'site-wrap',
               styles.top,
               // Words to read as you scroll are a paragraph, and take the width of one.
-              leadAt === 'below' && size !== 'sm' && header.motion !== 'lit' && styles.narrow,
+              !wideTitle &&
+                leadAt === 'below' &&
+                size !== 'sm' &&
+                header.motion !== 'lit' &&
+                styles.narrow,
             )}
           >
             {title}

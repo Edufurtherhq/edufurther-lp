@@ -1,13 +1,3 @@
-.hero {
-  padding-block: clamp(var(--space-14), 7vw, 96px) clamp(72px, 8vw, 112px);
-  overflow: hidden;
-}
-.columns {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
-  gap: clamp(var(--space-8), 5vw, 72px);
-  align-items: center;
-}
 .map {
   position: relative;
 }
@@ -58,9 +48,6 @@
   }
 }
 @media (max-width: 1000px) {
-  .columns {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .map {
     margin: var(--space-6) var(--space-3) var(--space-10);
   }

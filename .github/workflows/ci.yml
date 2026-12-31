@@ -148,7 +148,7 @@ jobs:
       - run: node --test scripts/review-page.test.mjs
 
       # A built site: dev-server numbers are not the numbers you ship.
-      # With everything switched on: both forms, the banner and PostHog's weight.
+      # With everything switched on: every form, the banner and PostHog's weight.
       # Nothing is sent, because PostHog ignores automated browsers.
       - run: pnpm build
         env: &all-on
@@ -156,6 +156,7 @@ jobs:
           POSTHOG_HOST: http://localhost:4000
           NOMINATIONS_ENABLED: 'true'
           PAID_TEASER_ENABLED: 'true'
+          PARTNER_FORM_ENABLED: 'true'
       - run: pnpm start &
         env: *all-on
       - name: Wait for the server

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { FIND_YOUR_MENTOR } from '@/content/home';
+import { HOME_SEARCH } from '@/content/home';
 import { toFaces } from '@/lib/mentors';
 import { mentors } from '@/test/people';
 import { EndCtaMap } from './EndCtaMap';
@@ -9,12 +9,7 @@ const meta = {
   args: {
     title: ['Your story starts with', { text: 'one conversation.', tone: 'mint' }],
     people: toFaces(mentors),
-    search: {
-      label: 'School, programme or topic',
-      placeholder: 'Search by school, programme or area of guidance',
-      countryLabel: 'Preferred study destination',
-      cta: FIND_YOUR_MENTOR,
-    },
+    search: HOME_SEARCH,
   },
 } satisfies Meta<typeof EndCtaMap>;
 export default meta;

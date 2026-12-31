@@ -24,6 +24,9 @@
 .middle {
   align-items: center;
 }
+.end {
+  align-items: end;
+}
 .side {
   display: grid;
   gap: var(--space-8);
@@ -40,9 +43,9 @@
 .narrow > :first-child {
   max-width: 760px;
 }
-/* The story sits lower in its band. */
+/* The story sits lower in its band. --navy-pad: where another section needs its own air. */
 .navy.lg {
-  padding-block: clamp(88px, 11vw, 150px) clamp(var(--space-16), 8vw, 110px);
+  padding-block: var(--navy-pad, clamp(88px, 11vw, 150px) clamp(var(--space-16), 8vw, 110px));
 }
 .md {
   gap: var(--space-10);
@@ -52,6 +55,9 @@
   --lead-width: 520px;
   gap: var(--space-8);
   padding-block: var(--space-16);
+}
+.section.follows {
+  padding-top: 0;
 }
 /* A last line of its own, well clear of the columns. */
 .footed {
@@ -71,17 +77,21 @@
   --eyebrow-ink: var(--action-primary-hover);
   background: var(--surface-brand-subtle);
 }
+/* --section-glow: on navy or blue, where a section draws its own light. */
 .navy {
-  background: var(--navy-900);
+  background: var(--section-glow, none), var(--navy-900);
 }
 .night {
   background: var(--night);
 }
 .navy-grid {
-  --ground-light: radial-gradient(
-    650px 450px at 50% 58%,
-    color-mix(in srgb, var(--action-primary) 28%, transparent),
-    transparent
+  --ground-light: var(
+    --section-glow,
+    radial-gradient(
+      650px 450px at 50% 58%,
+      color-mix(in srgb, var(--action-primary) 28%, transparent),
+      transparent
+    )
   );
   --lead-size: 1.0625rem;
 }
@@ -92,18 +102,18 @@
   --focus-ring-color: var(--white);
   --lead-ink: var(--white);
 }
-/* --action-glow: where a section lights it from elsewhere. */
 .action {
   background:
     var(
-      --action-glow,
+      --section-glow,
       radial-gradient(circle at calc(100% - 150px) 110px, var(--mint-glow), transparent 307px)
     ),
     var(--action-primary);
 }
+/* --grid-foot: the air under it, when it is not a picture that runs to its edge. */
 .grid {
   gap: var(--space-6);
-  padding-bottom: 0;
+  padding-bottom: var(--grid-foot, 0);
 }
 .fade {
   --turned: 340px;

@@ -166,7 +166,7 @@ export function CallScene() {
         <span className={styles.caption}>
           <b className={styles.speaker}>Tobi · MSc, University of Bristol</b>
           <span className={cx('motion-loop', styles.said)}>
-            I applied to the same programme two years ago. Here’s what actually worked.
+            I applied to the same program two years ago. Here’s what actually worked.
           </span>
         </span>
       </div>
@@ -175,7 +175,7 @@ export function CallScene() {
 }
 
 const PLAN = [
-  'Shortlist of 4 funded programmes',
+  'Shortlist of 4 funded programs',
   'SOP draft, with feedback',
   '3 scholarships, with deadlines',
   'Next session booked',

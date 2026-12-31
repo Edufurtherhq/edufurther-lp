@@ -8,6 +8,10 @@
   background: var(--tile-ground, var(--surface-muted));
   color: var(--tile-ink, var(--text-secondary));
 }
+.tile.action {
+  background: var(--action-primary);
+  color: var(--white);
+}
 .round {
   border-radius: var(--radius-full);
 }

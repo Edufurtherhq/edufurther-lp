@@ -42,29 +42,16 @@ export function Textarea({
   );
 }
 
-type SelectProps = Omit<ComponentPropsWithRef<'select'>, 'aria-invalid' | 'children'> &
-  Look & {
-    options: ReadonlyArray<{ value: string; label: string }>;
-    /** Shown until something is picked. It cannot be picked itself. */
-    placeholder?: string;
-  };
+export type Option = { value: string; label: string };
+
+type SelectProps = Omit<ComponentPropsWithRef<'select'>, 'children'> &
+  Pick<Look, 'bare'> & { options: readonly Option[] };
 
 /** The browser's own select: the phone's native picker, and nothing to load. */
-export function Select({ invalid, bare, className, options, placeholder, ...rest }: SelectProps) {
-  const uncontrolled = rest.value === undefined && rest.defaultValue === undefined;
+export function Select({ bare, className, options, ...rest }: SelectProps) {
   return (
     <span className={styles.selectWrap}>
-      <select
-        {...rest}
-        {...(placeholder && uncontrolled ? { defaultValue: '' } : {})}
-        className={cx(styles.field, styles.select, bare && styles.bare, className)}
-        aria-invalid={invalid || undefined}
-      >
-        {placeholder && (
-          <option value="" disabled hidden>
-            {placeholder}
-          </option>
-        )}
+      <select {...rest} className={cx(styles.field, styles.select, bare && styles.bare, className)}>
         {options.map(({ value, label }) => (
           <option key={value} value={value}>
             {label}

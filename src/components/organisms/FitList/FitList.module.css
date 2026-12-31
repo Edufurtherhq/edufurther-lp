@@ -1,6 +1,6 @@
 /* This one is lit from two corners, and has more air than most. */
 .fit {
-  --action-glow:
+  --section-glow:
     radial-gradient(circle at calc(100% - 140px) 180px, var(--mint-glow), transparent 471px),
     radial-gradient(circle at 140px calc(100% - 80px), var(--navy-glow), transparent 442px);
   --section-pad: clamp(88px, 11vw, 150px);

@@ -1,0 +1,29 @@
+.section {
+  --lead-size: var(--text-p-lg);
+  --section-glow: radial-gradient(
+    circle at calc(100% - 120px) 120px,
+    var(--mint-tint),
+    transparent 470px
+  );
+}
+.assurances {
+  --tick: var(--mint-400);
+
+  display: grid;
+  gap: var(--space-3);
+}
+.card {
+  --focus-ring-color: var(--border-focus);
+
+  padding: clamp(var(--space-6), 3vw, var(--space-10));
+  border-radius: var(--radius-end);
+  background: var(--white);
+  box-shadow: var(--shadow-dialog);
+  color: var(--text-primary);
+}
+.write {
+  display: grid;
+  gap: var(--space-6);
+  justify-items: start;
+  font-size: var(--text-p-lg);
+}

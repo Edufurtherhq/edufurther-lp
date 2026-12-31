@@ -23,6 +23,17 @@
   box-shadow: inset 0 0 0 var(--border-hairline) var(--border-subtle);
   color: var(--text-secondary);
 }
+/* --chip-line: its colour, on a coloured card. */
+.outline {
+  padding: 6px var(--space-3);
+  border: var(--border-hairline) solid var(--chip-line, var(--border-default));
+  font-size: var(--text-note);
+  font-weight: var(--weight-semibold);
+}
+.on-dark {
+  background: var(--on-dark-fill-hover);
+  color: var(--white);
+}
 .dark {
   background: var(--navy-900);
   color: var(--white);

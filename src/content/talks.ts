@@ -40,7 +40,7 @@ export const TALKS: Record<PageKey, Talk> = {
     asks: student('Is there funding for students like me?'),
     answers: {
       initials: 'YO',
-      who: 'Your organisation',
+      who: 'Your organization',
       says: 'Yes. Here’s our scholarship, and what we look for when you apply.',
     },
     mint: 'EduFurther',

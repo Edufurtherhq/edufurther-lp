@@ -133,10 +133,12 @@
   --focus-ring-color: var(--mint-400);
 }
 
-.dark,
-.dark:hover {
+.arrow {
   gap: var(--space-3);
   padding-right: 6px;
+}
+.dark,
+.dark:hover {
   background: var(--navy-900);
   color: var(--white);
 }

@@ -1,0 +1,43 @@
+import { render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { PARTNERSHIP } from '@/content/requests';
+import { mockFormServer } from '@/test/formServer';
+import { SiteRequestForm } from './SiteRequestForm';
+
+const server = mockFormServer();
+beforeEach(() => {
+  render(<SiteRequestForm form={PARTNERSHIP} />);
+});
+
+const type = (label: string, text: string) => userEvent.type(screen.getByLabelText(label), text);
+const send = () => userEvent.click(screen.getByRole('button', { name: PARTNERSHIP.send }));
+
+describe('SiteRequestForm, as part of a page', () => {
+  it('asks for a kind of partnership, sends it, and offers another', async () => {
+    await type('Your name', 'Amaka Example');
+    await type('Organization', 'Example University');
+    await type('Work email', 'amaka@example.edu');
+    await type('What do you have in mind?', 'A talk for applicants');
+    await send();
+    const kinds = screen.getByRole('radiogroup', { name: 'You’re reaching out as' });
+    expect(kinds).toHaveAccessibleDescription('Choose one');
+    expect(screen.getByLabelText('University')).toHaveFocus();
+
+    await userEvent.click(screen.getByLabelText('Scholarship body'));
+    expect(kinds).not.toHaveAttribute('aria-invalid');
+    await send();
+    await waitFor(() =>
+      expect(screen.getByRole('heading', { name: PARTNERSHIP.sent.title })).toHaveFocus(),
+    );
+    expect(JSON.parse(server.mock.calls[0]![1].body)).toMatchObject({
+      kind: 'partner',
+      organization: 'Example University',
+      partnership_kind: 'scholarship',
+    });
+    expect(screen.queryByRole('button', { name: 'Done' })).toBeNull();
+
+    await userEvent.click(screen.getByRole('button', { name: PARTNERSHIP.sent.again }));
+    expect(screen.getByLabelText('Your name')).toHaveValue('');
+    expect(screen.getByLabelText('Your name')).toHaveFocus();
+  });
+});

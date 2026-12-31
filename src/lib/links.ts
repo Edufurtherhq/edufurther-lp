@@ -29,7 +29,11 @@ export function explore({ q, country }: { q?: string; country?: string } = {}): 
   if (country) url.searchParams.set('country', country);
   return url.href;
 }
-export const partnerForm = (): string => `${PATHS.partner}#form`;
+/** Where a partner can meet students, on the Partners page. */
+export const JOURNEY_ID = 'journey';
+/** Where every "Partner with us" leads, on the Partners page. */
+export const PARTNER_FORM_ID = 'form';
+export const partnerForm = (): string => `${PATHS.partner}#${PARTNER_FORM_ID}`;
 
 /**
  * An address that is not EduFurther's: it opens in a new tab. The app is ours, and stays in

@@ -3,20 +3,15 @@ import userEvent from '@testing-library/user-event';
 import { NOMINATION, PAID_INTEREST } from '@/content/requests';
 import { track } from '@/lib/analytics/events';
 import { mockDialog } from '@/test/dialog';
+import { mockFormServer } from '@/test/formServer';
 import { RequestButton } from './RequestButton';
 
 vi.mock('@/lib/analytics/events');
 
-const server = vi.fn();
+const server = mockFormServer();
 beforeEach(() => {
   mockDialog();
   Element.prototype.scrollIntoView = vi.fn();
-  vi.stubGlobal('fetch', server);
-  server.mockResolvedValue(new Response(null, { status: 202 }));
-});
-afterEach(() => {
-  vi.unstubAllGlobals();
-  vi.clearAllMocks();
 });
 
 const COULD_NOT = /We couldn’t send that/;

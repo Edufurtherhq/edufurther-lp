@@ -3,8 +3,6 @@ import { PRIVACY, TERMS, type PageKey } from '@/lib/links';
 export type PageCopy = {
   title: string;
   description: string;
-  /** Not finished: kept out of search, and its FAQ link opens Home's. */
-  soon?: boolean;
 };
 
 /** What search results and shared links say about each page. */
@@ -25,10 +23,9 @@ export const PAGES: Record<PageKey, PageCopy> = {
       'Help someone follow the path you took. Choose the times you’re free, and mentees book from those.',
   },
   partner: {
-    soon: true,
     title: 'Partner with EduFurther',
     description:
-      'Universities, scholarship bodies and education organisations: share your programmes with students ready for their next step.',
+      'Universities, scholarship bodies and education organizations: share your programs with students ready for their next step.',
   },
 };
 
