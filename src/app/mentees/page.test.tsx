@@ -36,7 +36,7 @@ describe('Mentees', () => {
       'Answers to questions we get asked the most',
       'You don’t have to figure it all out alone.',
     ]);
-    expect(screen.getByText(/^450\+ sessions held/)).toBeInTheDocument();
+    expect(screen.getByText(/^1,000\+ community members ·/)).toBeInTheDocument();
   });
 
   it('offers to book now only the mentors with a free time', async () => {

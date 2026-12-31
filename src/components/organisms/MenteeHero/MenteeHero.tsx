@@ -1,13 +1,11 @@
 import { useId } from 'react';
 import { CheckLine } from '@/components/molecules/CheckLine/CheckLine';
-import { ProofLine } from '@/components/molecules/ProofLine/ProofLine';
-import { ProofPill } from '@/components/molecules/ProofPill/ProofPill';
+import { CommunityProof } from '@/components/molecules/CommunityProof/CommunityProof';
 import { SectionHeader } from '@/components/molecules/SectionHeader/SectionHeader';
 import { MENTEE_SEARCH } from '@/content/mentees';
-import { FREE_TO_START, STATS } from '@/content/stats';
+import { FREE_TO_START } from '@/content/stats';
 import type { Mentor } from '@/lib/backend';
-import { statText, type SiteStats } from '@/lib/format';
-import { toFaces } from '@/lib/mentors';
+import type { SiteStats } from '@/lib/format';
 import { motionDelay, typedBy } from '@/lib/motion/delay';
 import { cx } from '@/lib/utils/cx';
 import { SearchForm } from '../SearchForm/SearchForm';
@@ -24,13 +22,7 @@ export function MenteeHero({ stats, mentors }: MenteeHeroProps) {
   return (
     <section aria-labelledby={id} className={styles.hero}>
       <div className={cx('site-wrap hero-words', styles.words)}>
-        {mentors.length > 0 && (
-          <div className="motion-rise">
-            <ProofPill people={toFaces(mentors)} size="lg">
-              <ProofLine claim={statText(stats, STATS.sessions)} stats={stats} />
-            </ProofPill>
-          </div>
-        )}
+        <CommunityProof stats={stats} mentors={mentors} size="lg" starred />
         <SectionHeader
           as="h1"
           id={id}
