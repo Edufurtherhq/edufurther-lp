@@ -113,7 +113,7 @@ describe('readMentors', () => {
     expect(await readMentors()).toEqual([
       {
         handle: 'amaka-example',
-      firstName: 'Amaka',
+        firstName: 'Amaka',
         name: 'Amaka Example',
         initials: 'AE',
         photo: `${PHOTOS}a.webp`,

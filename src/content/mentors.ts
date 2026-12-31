@@ -5,6 +5,8 @@ import { STATS } from './stats';
 /** What applying costs, under the buttons that start it. The app's form has four steps. */
 export const APPLY = 'Apply to mentor';
 export const FREE_TO_JOIN = 'Free to join. Four short steps to apply.';
+/** Where the hero's second link leads. */
+export const HOW_ID = 'm-how';
 
 /** Each number, and what it counts. */
 export const MENTOR_STATS: readonly StatItem[] = [
@@ -121,3 +123,107 @@ export const LOOKING_FOR = [
   'PhD Microbiology · Universiti Malaya',
   'MSc Physics · Erciyes University',
 ] as const;
+
+/** The messages someone gets who has already been through it. All made up. */
+export const CHATS = [
+  {
+    from: 'Adaeze',
+    at: '9:14',
+    says: 'Hi! Sorry to bother you. How did you get the scholarship?',
+    unread: 3,
+  },
+  {
+    from: '+234 803 *** ****',
+    at: '9:41',
+    says: 'Got your number from your cousin. Quick question about Bristol…',
+    unread: 3,
+  },
+  { from: 'Tolu', at: '11:02', says: 'Please can you look at my SOP? Just quickly', unread: 1 },
+  {
+    from: 'Kemi',
+    at: '13:27',
+    says: 'Did you use an agent for your visa or do it yourself?',
+    unread: 4,
+  },
+  { from: 'Femi', at: '18:50', says: 'Which schools should I apply to with a 2:1?', unread: 2 },
+  {
+    from: 'Mariam',
+    at: '23:58',
+    says: 'Are you free for a quick call today? It won’t take long',
+    unread: 1,
+  },
+] as const;
+
+/** What mentoring gives back. */
+export const BENEFITS = {
+  credibility: {
+    label: 'Credibility',
+    title: 'A profile that reflects your impact.',
+    body: 'Build a public mentoring profile with genuine mentee reviews and a record of the people you’ve helped along the way. Let your contributions speak for themselves.',
+  },
+  community: {
+    label: 'Community',
+    title: 'Good people. Shared experiences.',
+    body: 'Join people who understand the journey and share your passion for helping others.',
+  },
+  impact: {
+    label: 'Impact',
+    title: 'See the difference you make.',
+    body: 'Receive meaningful feedback and see how your guidance helps students move forward.',
+  },
+  growth: {
+    label: 'Growth',
+    title: 'Skills that outlast the session.',
+    body: 'Mentoring isn’t only about giving. Develop your communication, leadership and feedback skills along the way.',
+  },
+  paid: {
+    title: 'More opportunities are on the way.',
+    body: 'We’re working on ways for mentors to earn from their expertise through paid mentoring opportunities. For now, keep sharing what you know and making a difference.',
+  },
+} as const;
+
+/** Between what mentees wrote: what a mentor's dashboard counts, in the app's own words. */
+export const COUNTED = [
+  { icon: 'trending_up', says: 'Mentees mentored: +3 this month' },
+  { icon: 'task_alt', says: '5 sessions in a row completed' },
+] as const satisfies readonly { icon: IconName; says: string }[];
+/** In place of a review, when none can be read. */
+export const COUNTED_TOO = [
+  { icon: 'event_available', says: 'Sessions completed: +4 this month' },
+  { icon: 'schedule', says: 'Mentoring time: 180 min' },
+] as const satisfies readonly { icon: IconName; says: string }[];
+
+export const SKILLS = [
+  { icon: 'record_voice_over', name: 'Coaching', tone: 'dark' },
+  { icon: 'rate_review', name: 'Giving feedback', tone: 'blue' },
+  { icon: 'diversity_3', name: 'Leadership', tone: 'bright' },
+  { icon: 'forum', name: 'Clear communication', tone: 'white' },
+] as const;
+
+/** A session a mentor could one day charge for. No price anywhere until there is one (PRD). */
+export const PAID_EXAMPLE = { name: 'SOP review', what: '2 sessions × 45 minutes' } as const;
+
+export const MENTOR_STEPS_TITLE = 'From “I could help” to your first call.';
+
+export const MENTOR_STEPS = {
+  apply: {
+    icon: 'edit_note',
+    title: 'Apply',
+    body: 'Tell us where you study or studied, what you studied and the areas where you can offer guidance.',
+  },
+  review: {
+    icon: 'fact_check',
+    title: 'Get reviewed',
+    body: 'Our team reviews your application, typically within 48 hours, to make sure you’re a good fit for the EduFurther mentor community.',
+  },
+  hours: {
+    icon: 'calendar_month',
+    title: 'Set your availability',
+    body: 'Choose when you’re available to mentor. Open the slots that work for you and manage your schedule as things change.',
+  },
+  meet: {
+    icon: 'waving_hand',
+    title: 'Meet your first mentee',
+    body: 'Once your profile is live, students can discover you, request a session and start learning from your experience.',
+  },
+} as const satisfies Record<string, { icon: IconName; title: string; body: string }>;

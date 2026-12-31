@@ -58,6 +58,7 @@
   gap: clamp(var(--space-14), 7vw, 96px);
 }
 .navy,
+.night,
 .action,
 .fade {
   --focus-ring-color: var(--mint-400);
@@ -72,6 +73,11 @@
 }
 .navy {
   background: var(--navy-900);
+}
+.night {
+  --header-gap: var(--space-6);
+  --lead-top: 0;
+  background: var(--night);
 }
 /* Small words in mint or grey are too faint on blue. */
 .action,

@@ -1,5 +1,5 @@
 .section {
-  padding-block: var(--space-16);
+  padding-block: var(--demo-pad, var(--space-16));
   background: var(--surface-subtle);
   overflow: clip;
 }
@@ -12,7 +12,7 @@
 }
 .words {
   /* A step darker than drawn: the drawn blue is too faint for text this small on grey. */
-  --eyebrow-ink: var(--action-primary-hover);
+  --eyebrow-ink: var(--demo-eyebrow, var(--action-primary-hover));
 
   display: grid;
   gap: var(--space-6);

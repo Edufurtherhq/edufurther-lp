@@ -4,13 +4,13 @@ import { Looping } from '@/components/atoms/Looping/Looping';
 import { ProofLine } from '@/components/molecules/ProofLine/ProofLine';
 import { ProofPill } from '@/components/molecules/ProofPill/ProofPill';
 import { SectionHeader } from '@/components/molecules/SectionHeader/SectionHeader';
-import { APPLY, FREE_TO_JOIN } from '@/content/mentors';
+import { APPLY, FREE_TO_JOIN, HOW_ID } from '@/content/mentors';
 import { STATS } from '@/content/stats';
 import { cta } from '@/lib/analytics/ctaClicks';
 import type { Mentor, Review } from '@/lib/backend';
 import { statText, type SiteStats } from '@/lib/format';
 import { signup } from '@/lib/links';
-import { busiest, reviewOf, toFaces } from '@/lib/mentors';
+import { busiest, reviewsOf, toFaces } from '@/lib/mentors';
 import { motionDelay } from '@/lib/motion/delay';
 import { cx } from '@/lib/utils/cx';
 import { MentorFeed } from './MentorFeed';
@@ -54,13 +54,21 @@ export function MentorHero({ stats, mentors, reviews }: MentorHeroProps) {
               >
                 {APPLY}
               </Button>
+              <Button
+                variant="text-on-dark"
+                icon="arrow_downward"
+                href={`#${HOW_ID}`}
+                {...cta('hero_how', 'page')}
+              >
+                See how it works
+              </Button>
             </div>
             <p className={cx('motion-rise', styles.note)} style={motionDelay(1.15)}>
               {FREE_TO_JOIN}
             </p>
           </div>
           <div className={cx('motion-rise', styles.feed)} style={motionDelay(0.6)}>
-            <MentorFeed mentor={busy} review={busy && reviewOf(busy, mentors, reviews)} />
+            <MentorFeed mentor={busy} review={busy && reviewsOf(busy, mentors, reviews)[0]} />
           </div>
         </div>
       </Looping>

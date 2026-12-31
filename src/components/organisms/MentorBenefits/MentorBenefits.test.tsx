@@ -1,0 +1,47 @@
+import { render, screen } from '@testing-library/react';
+import { COUNTED_TOO } from '@/content/mentors';
+import { mockIntersection } from '@/test/intersection';
+import { amaka, mentors, reviews } from '@/test/people';
+import { MentorBenefits } from './MentorBenefits';
+
+beforeEach(() => {
+  mockIntersection();
+});
+afterEach(() => vi.unstubAllGlobals());
+
+const [first] = reviews;
+const ofAmaka = (n: number) =>
+  Array.from({ length: n }, (_, i) => ({ ...first!, id: `r${i}`, quote: 'Good. '.repeat(i + 1) }));
+const quotesShown = () => screen.queryAllByText(/^“(Good\. )+”$/);
+
+it('draws the profile of a real mentor, and every review on it is theirs', () => {
+  render(<MentorBenefits mentors={mentors} reviews={reviews} />);
+  expect(screen.getByText(amaka.name)).toBeInTheDocument();
+  expect(screen.getByText('20 reviews')).toBeInTheDocument();
+  expect(screen.getAllByText('United Kingdom').length).toBeGreaterThan(0);
+});
+
+it.each([
+  [1, 1],
+  [2, 5],
+  [3, 5],
+  [7, 5],
+])('with %i reviews shows %i in turn, never the same one twice running', (n, shown) => {
+  render(<MentorBenefits mentors={[amaka]} reviews={ofAmaka(n)} />);
+  const said = quotesShown().map((one) => one.textContent);
+  expect(said).toHaveLength(shown);
+  said.slice(1).forEach((one, i) => expect(one).not.toBe(said[i]));
+  if (n > 1) expect(said.at(-1)).toBe(said[0]);
+});
+
+it('makes nobody up when nobody can be read', () => {
+  render(<MentorBenefits mentors={[]} reviews={[]} />);
+  expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(5);
+  expect(screen.queryByText(/out of 5|“/)).toBeNull();
+  expect(screen.getAllByText(COUNTED_TOO[0].says).length).toBeGreaterThan(0);
+});
+
+it('names no price', () => {
+  const { container } = render(<MentorBenefits mentors={mentors} reviews={reviews} />);
+  expect(container).not.toHaveTextContent('$');
+});

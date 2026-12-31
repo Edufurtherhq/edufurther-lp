@@ -3,7 +3,7 @@
   flex-direction: column;
   gap: var(--space-4);
 }
-/* --header-gap, --lead-size, --lead-ink: where the design sets them for one section. */
+/* --header-gap, --lead-top, --lead-size, --lead-ink: where the design sets them for one section. */
 .h2.led {
   gap: var(--header-gap, var(--space-3));
 }
@@ -42,7 +42,7 @@
 
   display: grid;
   gap: var(--space-4);
-  margin-top: var(--space-5);
+  margin-top: var(--lead-top, var(--space-5));
 }
 .paragraphs .lead {
   font-size: var(--text-chapter-lead);

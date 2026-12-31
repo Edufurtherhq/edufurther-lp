@@ -10,9 +10,10 @@
   font-size: calc(var(--avatar-size) / 3);
   font-weight: var(--weight-bold);
 }
+/* --avatar-ground, --avatar-ink: for someone drawn in a colour of their own. */
 .mint {
-  background: var(--mint-400);
-  color: var(--navy-900);
+  background: var(--avatar-ground, var(--mint-400));
+  color: var(--avatar-ink, var(--navy-900));
 }
 .blue {
   background: var(--action-primary);

@@ -1,56 +1,33 @@
-import type { CSSProperties, ReactNode } from 'react';
 import { Avatar } from '@/components/atoms/Avatar/Avatar';
-import { Icon } from '@/components/atoms/Icon/Icon';
-import { IconTile } from '@/components/atoms/IconTile/IconTile';
 import { Logo } from '@/components/atoms/Logo/Logo';
-import { SpeechBubble } from '@/components/atoms/SpeechBubble/SpeechBubble';
 import { DrawnSearch } from '@/components/molecules/DrawnSearch/DrawnSearch';
 import { Rating } from '@/components/molecules/Rating/Rating';
-import { VideoTile } from '@/components/molecules/VideoTile/VideoTile';
 import { DEMO_SEARCH, type DEMO_GUIDE, type DEMO_MENTORS } from '@/content/mentees';
 import { join, studyAt, type WithProfile } from '@/lib/mentors';
-import { motionDelay } from '@/lib/motion/delay';
 import { nextWeek } from '@/lib/nextWeek';
 import { cx } from '@/lib/utils/cx';
+import {
+  CallScreen,
+  chosen,
+  Field,
+  Go,
+  Screen,
+  ScreenTitle,
+  Toast,
+  Typed,
+} from '../StepDemo/parts';
 import styles from './screens.module.css';
 
-/* The app, drawn: its own layout and words, so nobody is promised a screen they will not
-   find (owner, 30 Dec 2026). Each screen has six seconds, and rests on its last moment for anyone who
-   asked for less motion. Amaka is made up. */
+/* What a mentee sees. Amaka is made up. */
 
 /** listed: what their live profile says. Nothing here stands in for it. */
 type Person = WithProfile<(typeof DEMO_MENTORS)[number]>;
 type Guide = WithProfile<typeof DEMO_GUIDE>;
 
-/** Typed out from `start`, taking `lasts` seconds. */
-function Typed({ start, lasts, children }: { start: number; lasts: number; children: string }) {
-  return (
-    <span
-      className={cx('motion-loop motion-typed', styles.typed)}
-      style={{ ...motionDelay(start), '--motion-speed': `${lasts}s` } as CSSProperties}
-    >
-      {children}
-    </span>
-  );
-}
-
-/** Changes to how it rests at `at` seconds. */
-const chosen = (look: string | undefined, at: number) => ({
-  className: cx('motion-loop', look),
-  style: motionDelay(at),
-});
-
-const Field = ({ label, children }: { label: string; children: ReactNode }) => (
-  <span className={styles.field}>
-    <b>{label}</b>
-    <span className={styles.box}>{children}</span>
-  </span>
-);
-
 export const SignUpScreen = () => (
-  <div className={cx(styles.screen, styles.signUp)}>
+  <Screen className={styles.signUp}>
     <Logo alt="" height={26} />
-    <b className={styles.title}>Create your free account</b>
+    <ScreenTitle>Create your free account</ScreenTitle>
     <Field label="Full name">
       <Typed start={0.7} lasts={1.2}>
         Amaka Okafor
@@ -61,18 +38,18 @@ export const SignUpScreen = () => (
         amaka.okafor@gmail.com
       </Typed>
     </Field>
-    <span {...chosen(cx(styles.go, styles.pressed), 4.6)}>Email me a code</span>
+    <Go at={4.6}>Email me a code</Go>
     <span className={styles.or}>or</span>
     <span className={styles.google}>
       {/* eslint-disable-next-line @next/next/no-img-element -- a 1 KB drawing */}
       <img src="/brand/google-g.svg" alt="" width={18} height={18} loading="lazy" />
       Continue with Google
     </span>
-  </div>
+  </Screen>
 );
 
 export const PickScreen = ({ people }: { people: readonly Person[] }) => (
-  <div className={styles.screen}>
+  <Screen>
     <DrawnSearch className={styles.search}>
       <Typed start={0.6} lasts={0.8}>
         {DEMO_SEARCH}
@@ -97,7 +74,7 @@ export const PickScreen = ({ people }: { people: readonly Person[] }) => (
         )}
       </span>
     ))}
-  </div>
+  </Screen>
 );
 
 const TIMES = ['9:00 AM', '11:30 AM', '4:00 PM', '7:00 PM', '8:30 PM', '9:00 PM'];
@@ -107,7 +84,7 @@ export const BookScreen = ({ guide }: { guide: Guide }) => {
   const { days } = nextWeek();
   const chosenDay = days[1];
   return (
-    <div className={styles.screen}>
+    <Screen>
       <span className={styles.with}>
         <Avatar src={guide.listed?.photo ?? null} initials={guide.initials} alt="" size={52} />
         <span className={styles.person}>
@@ -139,34 +116,21 @@ export const BookScreen = ({ guide }: { guide: Guide }) => {
           );
         })}
       </span>
-      <span {...chosen(cx(styles.go, styles.last, styles.pressed), 4.3)}>
+      <Go at={4.3} last>
         Book {chosenDay} · {CHOSEN_TIME}
-      </span>
-      <span className={cx('motion-loop motion-rise', styles.toast)} style={motionDelay(4.6)}>
-        <IconTile name="check" size={28} iconSize={18} round className={styles.tick} />
-        You’re booked with {guide.firstName}
-      </span>
-    </div>
+      </Go>
+      <Toast at={4.6} className={styles.toast}>
+        <b>You’re booked with {guide.firstName}</b>
+      </Toast>
+    </Screen>
   );
 };
 
 export const MeetScreen = ({ guide }: { guide: Guide }) => (
-  <div className={cx(styles.screen, styles.call)}>
-    <VideoTile
-      who={guide}
-      label={join([guide.firstName, guide.listed?.school ?? null], ' · ')}
-      sizes="(max-width: 1000px) 100vw, 640px"
-      className={styles.video}
-    >
-      <b className={styles.you}>Amaka</b>
-      <SpeechBubble className={cx('motion-loop motion-rise', styles.says)} style={motionDelay(2.4)}>
-        {guide.says}
-      </SpeechBubble>
-    </VideoTile>
-    <span className={styles.controls}>
-      {(['mic', 'videocam', 'chat', 'call_end'] as const).map((name) => (
-        <Icon key={name} name={name} size={22} className={styles.control} />
-      ))}
-    </span>
-  </div>
+  <CallScreen
+    who={guide}
+    label={join([guide.firstName, guide.listed?.school ?? null], ' · ')}
+    self="Amaka"
+    says={guide.says}
+  />
 );

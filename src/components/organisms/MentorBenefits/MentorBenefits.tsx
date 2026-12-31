@@ -1,0 +1,85 @@
+import type { ReactNode } from 'react';
+import { Chip } from '@/components/atoms/Chip/Chip';
+import { Looping } from '@/components/atoms/Looping/Looping';
+import { BENEFITS, PAID_EXAMPLE, SKILLS } from '@/content/mentors';
+import type { Mentor, Review } from '@/lib/backend';
+import { busiest, mostReviewed } from '@/lib/mentors';
+import { motionDelay } from '@/lib/motion/delay';
+import { cx } from '@/lib/utils/cx';
+import { Section } from '../Section/Section';
+import { Community, ImpactFeed, ProfileCard } from './scenes';
+import styles from './MentorBenefits.module.css';
+
+type BenefitProps = {
+  title: string;
+  body: string;
+  label?: string;
+  /** Half the row, not a third, and its words a size up. */
+  wide?: boolean;
+  dark?: boolean;
+  /** Above the title, in place of the label. */
+  chip?: ReactNode;
+  /** A picture of it, at its foot. */
+  children: ReactNode;
+};
+
+function Benefit({ title, body, label, wide, dark, chip, children }: BenefitProps) {
+  return (
+    <li className={cx(styles.card, wide && styles.wide, dark && styles.dark)}>
+      {chip}
+      {label && <p className={cx('eyebrow', styles.label)}>{label}</p>}
+      <h3 className={styles.title}>{title}</h3>
+      <p className={styles.body}>{body}</p>
+      <div aria-hidden="true" className={styles.scene}>
+        {children}
+      </div>
+    </li>
+  );
+}
+
+type MentorBenefitsProps = { mentors: readonly Mentor[]; reviews: readonly Review[] };
+
+/** What mentoring gives back. Everyone named in it is a live mentor, and every quote a real review. */
+export function MentorBenefits({ mentors, reviews }: MentorBenefitsProps) {
+  const best = mostReviewed(mentors, reviews, busiest(mentors));
+  const others = reviews.filter((one) => !best?.reviews.includes(one));
+  return (
+    <Section
+      ground="subtle"
+      size="md"
+      eyebrow="What’s in it for you"
+      title={['Good for them.', { text: 'Good for you.', tone: 'action' }]}
+    >
+      <Looping label="Benefits" className={styles.loop} buttonClassName={styles.pause}>
+        <ul className={styles.bento}>
+          <Benefit wide {...BENEFITS.credibility}>
+            {best && <ProfileCard {...best} />}
+          </Benefit>
+          <Benefit wide {...BENEFITS.community}>
+            <Community mentors={mentors} />
+          </Benefit>
+          <Benefit {...BENEFITS.impact}>
+            <ImpactFeed reviews={others} />
+          </Benefit>
+          <Benefit {...BENEFITS.growth}>
+            <div className={styles.skills}>
+              {SKILLS.map(({ icon, name, tone }, i) => (
+                <span key={name} className="motion-loop motion-float" style={motionDelay(-1.5 * i)}>
+                  <Chip tone={tone} size="lg" icon={icon}>
+                    {name}
+                  </Chip>
+                </span>
+              ))}
+            </div>
+          </Benefit>
+          <Benefit dark {...BENEFITS.paid} chip={<Chip tone="live">Coming soon</Chip>}>
+            <div className={styles.paid}>
+              <span className={styles.offer}>{PAID_EXAMPLE.name}</span>
+              <b className={styles.what}>{PAID_EXAMPLE.what}</b>
+            </div>
+          </Benefit>
+        </ul>
+      </Looping>
+    </Section>
+  );
+}

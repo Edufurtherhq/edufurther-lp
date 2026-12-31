@@ -24,8 +24,11 @@ describe('Mentors', () => {
     ).toBeInTheDocument();
     expect(titles()).toEqual([
       'Every conversation moves someone forward.',
+      'You’re already the person people message.',
       'Your story is the map',
       'Could you be a mentor?',
+      'Good for them. Good for you.',
+      'From “I could help” to your first call.',
       'You’ll be in good company.',
       'Our mentors study and work at',
       'Mentees remember who helped them.',
@@ -39,8 +42,11 @@ describe('Mentors', () => {
   it('keeps what does not need the backend, and hides the rest', async () => {
     await show(false);
     expect(titles()).toEqual([
+      'You’re already the person people message.',
       'Your story is the map',
       'Could you be a mentor?',
+      'Good for them. Good for you.',
+      'From “I could help” to your first call.',
       'You’ll be in good company.',
       'Before you apply',
       'Someone is applying to your program right now.',
@@ -53,7 +59,7 @@ describe('Mentors', () => {
   it('sends everyone who applies to the same place', async () => {
     await show(true);
     const apply = main().getAllByRole('link', { name: /^Apply|good fit/ });
-    expect(apply).toHaveLength(3);
+    expect(apply).toHaveLength(4);
     apply.forEach((link) => expect(link).toHaveAttribute('href', signup('mentor')));
   });
 
