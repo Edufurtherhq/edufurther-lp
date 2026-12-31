@@ -19,7 +19,6 @@ type Story = StoryObj<typeof meta>;
 
 export const Light: Story = { globals: { backgrounds: { value: 'blue' } } };
 export const Dark: Story = { args: { tone: 'dark' }, globals: { backgrounds: { value: 'navy' } } };
-export const NoFaces: Story = { args: { people: [] }, globals: { backgrounds: { value: 'blue' } } };
 export const WithRating: Story = {
   args: {
     children: (

@@ -1,7 +1,7 @@
 import { PROOF_IN_WORDS, STATS } from '@/content/stats';
 import type { Mentor } from '@/lib/backend';
 import { figureText, statFigure, statText, type SiteStats } from '@/lib/format';
-import { toFaces } from '@/lib/mentors';
+import { join, toFaces } from '@/lib/mentors';
 import { ProofPill, type ProofPillProps } from '../ProofPill/ProofPill';
 import { Rating } from '../Rating/Rating';
 import styles from './CommunityProof.module.css';
@@ -34,7 +34,7 @@ export function CommunityProof({ stats, mentors, starred, ...pill }: CommunityPr
             </span>
           </>
         ) : (
-          plain.filter(Boolean).join(' · ') || PROOF_IN_WORDS
+          join(plain, ' · ') || PROOF_IN_WORDS
         )}
       </ProofPill>
     </div>

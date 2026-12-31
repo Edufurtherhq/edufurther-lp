@@ -15,14 +15,12 @@ export type ProofPillProps = {
 export function ProofPill({ people, tone = 'light', size = 'md', children }: ProofPillProps) {
   return (
     <div className={cx(styles.pill, styles[tone])}>
-      {people.length > 0 && (
-        <AvatarStack
-          people={people}
-          {...(size === 'lg' && { max: 5, size: 44 })}
-          ring={tone === 'light' ? 'white' : 'navy'}
-          fewOnPhones
-        />
-      )}
+      <AvatarStack
+        people={people}
+        {...(size === 'lg' && { max: 5, size: 44 })}
+        ring={tone === 'light' ? 'white' : 'navy'}
+        fewOnPhones
+      />
       <span className={styles.text}>{children}</span>
     </div>
   );
