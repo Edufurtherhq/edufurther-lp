@@ -1,4 +1,4 @@
-/* --screen-gap, --screen-at, --screen-ground, --screen-ink: where one screen differs. */
+/* --screen-gap, --screen-pad, --screen-at, --screen-ground, --screen-ink: where one screen differs. */
 .screen {
   position: relative;
   display: flex;
@@ -6,7 +6,7 @@
   gap: var(--screen-gap, 14px);
   justify-content: var(--screen-at, flex-start);
   height: 100%;
-  padding: var(--space-5);
+  padding: var(--screen-pad, var(--space-5));
   background: var(--screen-ground, var(--white));
   color: var(--screen-ink, var(--text-primary));
 }
@@ -52,6 +52,7 @@
 
 .call {
   --screen-gap: var(--space-3);
+  --screen-pad: var(--space-4);
   --screen-ground: var(--navy-900);
 }
 .video {
