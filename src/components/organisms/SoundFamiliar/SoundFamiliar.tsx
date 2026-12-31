@@ -10,7 +10,7 @@ export function SoundFamiliar() {
       <Section
         ground="night"
         layout="split"
-        middle
+        align="middle"
         eyebrow="Sound familiar?"
         title={['You’re already the person', { text: 'people message.', tone: 'muted' }]}
         lead={[

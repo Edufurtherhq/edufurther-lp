@@ -3,7 +3,7 @@
   overflow: hidden;
 }
 .columns {
-  --cols: minmax(0, 1fr) minmax(0, 1.05fr);
+  --cols: minmax(0, 1fr) minmax(0, 1.08fr);
 
   gap: clamp(var(--space-8), 5vw, 72px);
   align-items: center;

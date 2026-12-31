@@ -19,10 +19,13 @@
 }
 .split {
   gap: clamp(var(--space-8), 6vw, 96px);
-  align-items: var(--split-align, start);
+  align-items: start;
 }
 .middle {
   align-items: center;
+}
+.end {
+  align-items: end;
 }
 .side {
   display: grid;
@@ -38,10 +41,9 @@
   }
 }
 .narrow > :first-child {
-  max-width: var(--title-max, 760px);
+  max-width: 760px;
 }
-/* --section-glow: light on a navy band, where a section draws its own. --navy-pad: its air. */
-/* The story sits lower in its band. */
+/* The story sits lower in its band. --navy-pad: where another section needs its own air. */
 .navy.lg {
   padding-block: var(--navy-pad, clamp(88px, 11vw, 150px) clamp(var(--space-16), 8vw, 110px));
 }
@@ -72,6 +74,7 @@
   --eyebrow-ink: var(--action-primary-hover);
   background: var(--surface-brand-subtle);
 }
+/* --section-glow: on navy or blue, where a section draws its own light. */
 .navy {
   background: var(--section-glow, none), var(--navy-900);
 }
@@ -96,11 +99,10 @@
   --focus-ring-color: var(--white);
   --lead-ink: var(--white);
 }
-/* --action-glow: where a section lights it from elsewhere. */
 .action {
   background:
     var(
-      --action-glow,
+      --section-glow,
       radial-gradient(circle at calc(100% - 150px) 110px, var(--mint-glow), transparent 307px)
     ),
     var(--action-primary);

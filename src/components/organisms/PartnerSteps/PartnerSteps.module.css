@@ -1,7 +1,3 @@
-/* Its title keeps to one line. */
-.section {
-  --title-max: none;
-}
 .steps {
   position: relative;
 }

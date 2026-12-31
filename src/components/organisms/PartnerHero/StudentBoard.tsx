@@ -1,7 +1,7 @@
-import { Avatar } from '@/components/atoms/Avatar/Avatar';
 import { Chip } from '@/components/atoms/Chip/Chip';
 import { LiveDot } from '@/components/atoms/LiveDot/LiveDot';
 import { Looping } from '@/components/atoms/Looping/Looping';
+import { PersonRow } from '@/components/molecules/PersonRow/PersonRow';
 import { OPPORTUNITY, STUDENTS } from '@/content/partners';
 import { motionDelay, turn } from '@/lib/motion/delay';
 import { cx } from '@/lib/utils/cx';
@@ -22,7 +22,14 @@ export function StudentBoard() {
       <div aria-hidden="true" className={styles.scene}>
         <svg className={styles.lines} viewBox="0 0 100 100" preserveAspectRatio="none">
           {LINES.map(([x, y]) => (
-            <line key={`${x}-${y}`} x1="50" y1="50" x2={x} y2={y} className="motion-loop" />
+            <line
+              key={`${x}-${y}`}
+              x1="50"
+              y1="50"
+              x2={x}
+              y2={y}
+              className="motion-loop motion-flow"
+            />
           ))}
         </svg>
         {STUDENTS.map(({ initials, who, study, stage }, i) => (
@@ -31,13 +38,14 @@ export function StudentBoard() {
             className={cx('motion-loop motion-float', styles.student)}
             style={{ ...motionDelay(-1.5 * i), ...turn(i) }}
           >
-            <div className={styles.person}>
-              <Avatar initials={initials} alt="" size={36} className={styles.face} />
-              <div className={styles.who}>
-                <b>{who}</b>
-                <span>{study}</span>
-              </div>
-            </div>
+            <PersonRow
+              photo={null}
+              initials={initials}
+              name={who}
+              study={study}
+              size={36}
+              className={styles.person}
+            />
             <div className={styles.row}>
               <Chip tone="quiet">{stage}</Chip>
               <span className={cx('motion-loop', styles.fit)}>

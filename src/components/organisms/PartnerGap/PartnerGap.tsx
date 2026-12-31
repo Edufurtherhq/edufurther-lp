@@ -9,6 +9,7 @@ export function PartnerGap() {
       <Section
         ground="navy"
         layout="split"
+        align="end"
         motion="lit"
         eyebrow="The gap"
         title="Every year, talented students miss opportunities that were built for them. Not because they weren’t good enough, but because nobody told them in time."

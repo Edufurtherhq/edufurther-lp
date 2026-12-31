@@ -1,8 +1,3 @@
-@keyframes flow {
-  to {
-    stroke-dashoffset: -40;
-  }
-}
 @keyframes travel {
   0% {
     offset-distance: 0%;
@@ -187,9 +182,6 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .route {
-    animation: flow 3s linear infinite;
-  }
   .traveller {
     offset-rotate: 0deg;
     animation: travel 4.5s ease-in-out var(--motion-delay) infinite;

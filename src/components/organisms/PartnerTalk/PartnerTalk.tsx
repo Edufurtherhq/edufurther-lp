@@ -1,7 +1,8 @@
 import { Button } from '@/components/atoms/Button/Button';
-import { Icon } from '@/components/atoms/Icon/Icon';
+import { CheckLine } from '@/components/molecules/CheckLine/CheckLine';
 import { EMAILS } from '@/content/emails';
-import { ASSURANCES, WRITE_TO_US } from '@/content/partners';
+import { WAY_IN } from '@/content/home';
+import { ASSURANCES, TELL_US, WRITE_TO_US } from '@/content/partners';
 import { PARTNERSHIP } from '@/content/requests';
 import { cta } from '@/lib/analytics/ctaClicks';
 import { PARTNER_FORM_ID, support } from '@/lib/links';
@@ -22,16 +23,17 @@ export function PartnerTalk({ form }: PartnerTalkProps) {
         id={PARTNER_FORM_ID}
         ground="navy-grid"
         layout="split"
-        eyebrow="Partner with us"
+        eyebrow={WAY_IN.partner}
         title={['Let’s talk about the students', { text: 'heading your way.', tone: 'mint' }]}
-        lead="Tell us who you are and what you have in mind. The partnerships team will reply by email."
+        lead={TELL_US}
         leadWidth={480}
         under={
           <ul className={styles.assurances}>
             {ASSURANCES.map((one) => (
               <li key={one}>
-                <Icon name="check_circle" size={22} className={styles.tick} />
-                {one}
+                <CheckLine plain size="lg">
+                  {one}
+                </CheckLine>
               </li>
             ))}
           </ul>

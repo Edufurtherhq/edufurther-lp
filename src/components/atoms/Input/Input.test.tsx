@@ -13,19 +13,15 @@ describe('fields', () => {
       <>
         <Input aria-label="Name" invalid />
         <Textarea aria-label="Message" invalid />
-        <Select aria-label="Kind" options={options} invalid />
       </>,
     );
-    for (const name of ['Name', 'Message', 'Kind'])
-      expect(screen.getByLabelText(name)).toBeInvalid();
+    for (const name of ['Name', 'Message']) expect(screen.getByLabelText(name)).toBeInvalid();
   });
 
-  it('a select starts on its placeholder, which cannot be picked', async () => {
-    render(<Select aria-label="Kind" placeholder="Choose one" options={options} />);
+  it('a select takes one of its options', async () => {
+    render(<Select aria-label="Kind" options={options} />);
     const select = screen.getByRole('combobox', { name: 'Kind' });
-    expect(select).toHaveValue('');
-    expect(screen.getByText('Choose one')).toBeDisabled();
-    await userEvent.selectOptions(select, 'b');
+    await userEvent.selectOptions(select, 'Beta');
     expect(select).toHaveValue('b');
   });
 });

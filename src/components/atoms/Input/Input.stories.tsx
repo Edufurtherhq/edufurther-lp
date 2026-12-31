@@ -21,11 +21,8 @@ export const Multiline: Story = {
   render: () => <Textarea aria-label="Message" placeholder="What would you like to do together?" />,
 };
 export const Choice: Story = {
-  render: () => <Select aria-label="Kind" placeholder="Choose one" options={options} />,
+  render: () => <Select aria-label="Kind" options={options} />,
 };
 export const ChoiceMade: Story = {
   render: () => <Select aria-label="Kind" defaultValue="university" options={options} />,
-};
-export const ChoiceInvalid: Story = {
-  render: () => <Select aria-label="Kind" placeholder="Choose one" options={options} invalid />,
 };

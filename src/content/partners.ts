@@ -1,7 +1,9 @@
 import type { IconName } from '@/components/atoms/Icon/iconNames';
 
+const NO_ACCOUNT = 'No account needed';
+const REPLY = 'The partnerships team replies by email.';
 /** Who answers, and what it takes, under the button in the opening. */
-export const NO_ACCOUNT = 'No account needed. The partnerships team replies by email.';
+export const BEFORE_YOU_WRITE = `${NO_ACCOUNT}. ${REPLY}`;
 export const SEND_A_REQUEST = 'Send a request';
 
 /** A scene, not real people: what they want to study, and how far along they are. */
@@ -92,7 +94,8 @@ export const PARTNER_STEPS = [
 ] as const satisfies readonly { icon: IconName; title: string; body: string }[];
 
 /** Beside the form. */
-export const ASSURANCES = ['No account needed', 'Takes a few minutes', 'A real person replies'];
+export const TELL_US = `Tell us who you are and what you have in mind. ${REPLY}`;
+export const ASSURANCES = [NO_ACCOUNT, 'Takes a few minutes', 'A real person replies'];
 /** In place of the form while it is off. */
 export const WRITE_TO_US = {
   body: 'Tell us about your organization and share how you’d like to collaborate or partner with us.',

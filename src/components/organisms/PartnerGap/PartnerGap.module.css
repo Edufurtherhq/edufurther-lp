@@ -1,6 +1,5 @@
 .section {
   --cols: minmax(0, 1.5fr) minmax(0, 1fr);
-  --split-align: end;
   --navy-pad: clamp(96px, 12vw, 160px);
   --section-glow: radial-gradient(
     circle at 140px calc(100% + 80px),

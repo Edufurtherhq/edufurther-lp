@@ -7,18 +7,10 @@
   );
 }
 .assurances {
+  --tick: var(--mint-400);
+
   display: grid;
   gap: var(--space-3);
-}
-.assurances li {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  font-size: var(--text-p-lg);
-  font-weight: var(--weight-semibold);
-}
-.tick {
-  color: var(--mint-400);
 }
 .card {
   --focus-ring-color: var(--border-focus);
