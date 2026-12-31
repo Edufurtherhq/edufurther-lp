@@ -1,5 +1,6 @@
-import { createEvent, fireEvent, render, screen } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { Looping } from '@/components/atoms/Looping/Looping';
+import { fireAnimation } from '@/test/animation';
 import { mockIntersection } from '@/test/intersection';
 import { MentorFeed } from './MentorFeed';
 
@@ -13,7 +14,7 @@ const person = (name: string) => ({
   name,
   initials: name.slice(0, 2),
   photo: null,
-  study: null,
+  study: '',
   sessions: 5,
   reviews: 3,
   rating: 5,
@@ -27,11 +28,8 @@ const show = (...names: string[]) => {
   );
   return container.querySelector('.rolls');
 };
-/** The name React listens for where the browser's own is missing, as in tests. */
-const comeRound = (el: Element) =>
-  fireEvent(el, createEvent('webkitAnimationIteration', el, { bubbles: true }));
 const shown = () =>
-  screen.getAllByText(/^(Ada|Ben)$/).map((el) => [el.textContent, !!el.closest('.shown')]);
+  screen.getAllByText(/^(Ada|Ben)$/).map((el) => [el.textContent, !!el.closest('[data-shown]')]);
 
 it('goes on to the next mentor and their review each time it comes round', () => {
   const rolls = show('Ada', 'Ben')!;
@@ -42,7 +40,7 @@ it('goes on to the next mentor and their review each time it comes round', () =>
   ]);
   expect(screen.getAllByText('“Ada helped.”').length).toBeGreaterThan(0);
 
-  comeRound(rolls);
+  fireAnimation(rolls, 'Iteration');
   expect(shown()).toEqual([
     ['Ada', false],
     ['Ben', true],
@@ -50,7 +48,7 @@ it('goes on to the next mentor and their review each time it comes round', () =>
   expect(screen.queryByText('“Ada helped.”')).toBeNull();
   expect(screen.getAllByText('“Ben helped.”').length).toBeGreaterThan(0);
 
-  comeRound(rolls);
+  fireAnimation(rolls, 'Iteration');
   expect(shown()).toEqual([
     ['Ada', true],
     ['Ben', false],
@@ -59,7 +57,7 @@ it('goes on to the next mentor and their review each time it comes round', () =>
 
 it('does not take something else that repeats for its own turn', () => {
   show('Ada', 'Ben');
-  comeRound(screen.getAllByText('Available')[0]!);
+  fireAnimation(screen.getAllByText('Available')[0]!, 'Iteration');
   expect(shown()).toEqual([
     ['Ada', true],
     ['Ben', false],

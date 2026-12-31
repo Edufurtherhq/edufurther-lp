@@ -1,6 +1,7 @@
-import { createEvent, fireEvent, render, screen } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderToString } from 'react-dom/server';
+import { fireAnimation } from '@/test/animation';
 import { mockIntersection } from '@/test/intersection';
 import { StepDemo } from './StepDemo';
 
@@ -39,8 +40,7 @@ it('moves on when a step has had its time, and from the last back to the first',
   const { container } = show();
   const seen = steps.map(() => {
     const bar = container.querySelector('.motion-fill')!;
-    // jsdom has no AnimationEvent, so React listens for the old name there.
-    fireEvent(bar, createEvent('webkitAnimationEnd', bar, { bubbles: true }));
+    fireAnimation(bar, 'End');
     return current();
   });
   expect(seen).toEqual(['Two', 'Three', 'One']);

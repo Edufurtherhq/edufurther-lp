@@ -10,6 +10,9 @@
   border-radius: var(--radius-frame);
 }
 .card {
+  /* One round of the list, and one mentor. */
+  --motion-speed: 16s;
+
   position: relative;
   padding: var(--space-5);
   border: var(--border-hairline) solid var(--on-dark-hover);
@@ -22,16 +25,7 @@
   overflow: hidden;
 }
 .stack {
-  display: grid;
   align-items: center;
-}
-.one {
-  grid-area: 1 / 1;
-  min-width: 0;
-  visibility: hidden;
-}
-.shown {
-  visibility: visible;
 }
 .top {
   --person-ink: var(--ink-300);
@@ -47,8 +41,6 @@
   --turn-h: 108px;
   --turn-gap: 16px;
   --turn-pad: 6px var(--space-1);
-  --motion-speed: 16s;
-
   --turns-h: 356px;
 
   color: var(--text-primary);
@@ -153,23 +145,33 @@
   .news {
     animation: feed-ring 4s ease infinite;
   }
-  /* As long as the list takes to go round. It turns 2.4s before the list does: the review is
-     then out of the window. */
+  /* It turns a little before the list is round, while the review is out of the window. */
   .rolls {
-    animation: feed-roll 16s var(--ease-standard) -2.4s infinite;
+    transform: translateY(var(--rolled));
+    animation: feed-roll var(--motion-speed) var(--ease-standard) calc(-0.15 * var(--motion-speed))
+      infinite;
   }
+  /* Stopped halfway, nobody would be there. */
+  [data-still] .rolls {
+    transform: none;
+  }
+}
+@property --rolled {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
 }
 /* On the same way up as the list, never faint. */
 @keyframes feed-roll {
   0% {
-    transform: translateY(110%);
+    --rolled: 110%;
   }
   3%,
   97% {
-    transform: none;
+    --rolled: 0%;
   }
   100% {
-    transform: translateY(-110%);
+    --rolled: -110%;
   }
 }
 @keyframes feed-ring {

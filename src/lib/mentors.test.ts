@@ -100,6 +100,10 @@ describe('whose activity the Mentors page shows', () => {
     const other = { ...amaka, handle: 'kofi', firstName: 'Kofi' };
     expect(mostReviewed([amaka, other], reviews, [amaka])?.mentor).toBe(other);
     expect(mostReviewed([amaka, quiet], reviews, [amaka])?.mentor).toBe(amaka);
+    // Both are shown: whoever comes last there, not whoever has more.
+    expect(reviewsOf(amaka, [amaka, other], reviews).length).toBeGreaterThan(0);
+    expect(mostReviewed([amaka, other], reviews, [amaka, other])?.mentor).toBe(other);
+    expect(mostReviewed([amaka, other], reviews, [other, amaka])?.mentor).toBe(amaka);
     const lengths = found!.reviews.map(({ quote }) => quote.length);
     expect(lengths).toEqual(lengths.toSorted((a, b) => a - b));
   });

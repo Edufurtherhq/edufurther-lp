@@ -20,7 +20,7 @@ type Person = Pick<
   Mentor,
   'handle' | 'name' | 'initials' | 'photo' | 'sessions' | 'reviews' | 'rating'
 > & {
-  study: string | null;
+  study: string;
   /** Without it, a new booking takes its place. */
   review: Pick<Review, 'author' | 'quote'> | null;
 };
@@ -73,11 +73,15 @@ function Roll({ people, current, onTurn, className, children }: RollProps) {
   return (
     <div className={cx(styles.roll, className)}>
       <div
-        className={cx(styles.stack, people.length > 1 && cx('motion-loop', styles.rolls))}
+        className={cx(
+          'one-shown',
+          styles.stack,
+          people.length > 1 && cx('motion-loop', styles.rolls),
+        )}
         onAnimationIteration={onTurn && onItself(onTurn)}
       >
         {people.map((person, i) => (
-          <div key={person.handle} className={cx(styles.one, i === current && styles.shown)}>
+          <div key={person.handle} data-shown={i === current || undefined}>
             {children(person)}
           </div>
         ))}

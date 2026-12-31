@@ -8,16 +8,6 @@
   overflow-x: auto;
   scrollbar-width: none;
 }
-/* One over the other in a grid, so what holds them keeps its size whichever is longest. */
-.panel {
-  grid-area: 1 / 1;
-  opacity: 0;
-  visibility: hidden;
-}
-.shown {
-  opacity: 1;
-  visibility: visible;
-}
 /* --stay: how long one is shown. One that was chosen stays longer. */
 .bar {
   --motion-speed: var(--stay, 7s);

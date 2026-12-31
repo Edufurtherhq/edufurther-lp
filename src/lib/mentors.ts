@@ -58,7 +58,7 @@ export function reviewsOf(
   return reviews.filter((one) => one.mentorFirstName === firstName && one.mentorSchool === school);
 }
 
-/** How many take turns in the opening of the Mentors page: a minute, at 16 seconds each. */
+/** How many take turns in the opening of the Mentors page: about a minute of them. */
 const MOST_BUSY = 4;
 /**
  * Who has held the most sessions, of those who can be booked and have a review to show, and
@@ -79,24 +79,28 @@ export const shortestFirst = (reviews: readonly Review[]) =>
 
 /**
  * The mentor with the most reviews to show, and those, the shortest first. Null: nobody has one.
- * `shown` are already on the page: they come up again only when nobody else has a review.
+ * `shown` are already on the page, in that order: they come up again only when nobody else has
+ * a review, and then the last of them, whom people have seen least.
  */
 export const mostReviewed = (
   mentors: readonly Mentor[],
   reviews: readonly Review[],
   shown: readonly Mentor[] = [],
-) =>
-  mentors
-    .map((mentor) => ({
-      mentor,
-      reviews: shortestFirst(reviewsOf(mentor, mentors, reviews)),
-    }))
-    .filter((one) => one.reviews.length > 0)
-    .toSorted(
-      (a, b) =>
-        Number(shown.includes(a.mentor)) - Number(shown.includes(b.mentor)) ||
-        b.reviews.length - a.reviews.length,
-    )[0] ?? null;
+) => {
+  const lateness = (mentor: Mentor) =>
+    shown.includes(mentor) ? shown.indexOf(mentor) : shown.length;
+  return (
+    mentors
+      .map((mentor) => ({
+        mentor,
+        reviews: shortestFirst(reviewsOf(mentor, mentors, reviews)),
+      }))
+      .filter((one) => one.reviews.length > 0)
+      .toSorted(
+        (a, b) => lateness(b.mentor) - lateness(a.mentor) || b.reviews.length - a.reviews.length,
+      )[0] ?? null
+  );
+};
 
 /** The longest one people will still read whole, by itself. */
 const LONGEST_ALONE = 240;

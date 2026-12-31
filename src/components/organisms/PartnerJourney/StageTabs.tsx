@@ -76,15 +76,11 @@ export function StageTabs({ label, eyebrow, stages }: StageTabsProps) {
           </button>
         ))}
       </div>
-      <div className={cx('own-grid holds', styles.stage)}>
+      <div className={cx('own-grid one-shown holds', styles.stage)}>
         {stages.map(({ name, says, icon, offer, scene }, i) => {
           const isOn = i === current;
           return (
-            <div
-              key={name}
-              {...panel(i)}
-              className={cx(tabStyles.panel, styles.panel, isOn && tabStyles.shown)}
-            >
+            <div key={name} {...panel(i)} data-shown={isOn || undefined} className={styles.panel}>
               <div className={styles.offer}>
                 <IconTile
                   name={icon}
