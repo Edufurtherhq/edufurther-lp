@@ -19,13 +19,10 @@ it('AvatarStack: draws no more than max', () => {
   expect(screen.queryByText('C')).not.toBeInTheDocument();
 });
 
-it('ProofPill: the words carry the proof; the faces are decoration, and optional', () => {
-  const { container, rerender } = render(
-    <ProofPill people={[{ id: '1', initials: 'AO' }]}>1,000+ members</ProofPill>,
-  );
-  expect(screen.getByText('AO').closest('[aria-hidden="true"]')).toBeInTheDocument();
-  rerender(<ProofPill people={[]}>1,000+ members</ProofPill>);
-  expect(container).toHaveTextContent(/^1,000\+ members$/);
+it('ProofPill: the words carry the proof; the faces are decoration', () => {
+  render(<ProofPill people={[{ id: '1', initials: 'AO' }]}>1,000+ members</ProofPill>);
+  expect(screen.getByText('1,000+ members')).toBeInTheDocument();
+  expect(screen.getByText('AO').closest('[aria-hidden="true"]')).not.toBeNull();
 });
 
 it('Notice: danger interrupts, success waits', () => {

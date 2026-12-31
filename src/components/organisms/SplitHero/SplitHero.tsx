@@ -1,14 +1,12 @@
 import { useId, type ReactNode } from 'react';
 import { CheckLine } from '@/components/molecules/CheckLine/CheckLine';
-import { communityProof } from '@/components/molecules/ProofLine/communityProof';
-import { ProofPill } from '@/components/molecules/ProofPill/ProofPill';
+import { CommunityProof } from '@/components/molecules/CommunityProof/CommunityProof';
 import {
   SectionHeader,
   type SectionHeaderProps,
 } from '@/components/molecules/SectionHeader/SectionHeader';
 import type { Mentor } from '@/lib/backend';
 import type { SiteStats } from '@/lib/format';
-import { toFaces } from '@/lib/mentors';
 import { motionDelay } from '@/lib/motion/delay';
 import { cx } from '@/lib/utils/cx';
 import styles from './SplitHero.module.css';
@@ -31,11 +29,7 @@ export function SplitHero({ stats, mentors, buttons, note, children, ...header }
     <section aria-labelledby={id} className={cx('grid-ground', styles.hero)}>
       <div className={cx('site-wrap cols-2', styles.columns)}>
         <div className="hero-words">
-          {mentors.length > 0 && (
-            <div className="motion-rise">
-              <ProofPill people={toFaces(mentors)}>{communityProof(stats)}</ProofPill>
-            </div>
-          )}
+          <CommunityProof stats={stats} mentors={mentors} />
           <SectionHeader {...header} as="h1" id={id} />
           <div className="button-row motion-rise" style={motionDelay(0.95)}>
             {buttons}

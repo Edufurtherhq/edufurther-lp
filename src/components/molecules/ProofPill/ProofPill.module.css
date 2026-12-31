@@ -15,9 +15,6 @@
   font-size: var(--text-p-sm);
   font-weight: var(--weight-semibold);
 }
-.text:only-child {
-  padding-left: var(--space-2);
-}
 .light {
   background: var(--white);
   box-shadow: var(--shadow-pill);
