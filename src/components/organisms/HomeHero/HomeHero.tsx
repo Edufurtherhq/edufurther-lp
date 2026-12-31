@@ -54,7 +54,7 @@ export function HomeHero({ stats, mentors }: HomeHeroProps) {
               'Every journey abroad starts with',
               { text: 'one good conversation.', tone: 'action' },
             ]}
-            lead="EduFurther brings ambitious students together with people who’ve navigated the journey, and organisations working to make international education more accessible. Find guidance, share experience and discover opportunities to move forward."
+            lead="EduFurther brings ambitious students together with people who’ve navigated the journey, and organizations working to make international education more accessible. Find guidance, share experience and discover opportunities to move forward."
           />
           <div className="button-row motion-rise" style={motionDelay(0.95)}>
             <Button href={pagePath('mentee')} {...cta('hero_find_mentor', 'page')}>

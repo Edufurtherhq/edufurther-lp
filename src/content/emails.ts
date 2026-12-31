@@ -33,7 +33,7 @@ export const EMAILS: Record<PageKey, EmailDraft> = {
     'Partnering with EduFurther',
     'We would like to explore working with EduFurther.',
     '',
-    'Organisation and website: ',
+    'Organization and website: ',
     'My name and role: ',
     'How we would like to collaborate or partner: ',
   ),
