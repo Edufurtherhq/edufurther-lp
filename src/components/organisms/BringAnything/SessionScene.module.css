@@ -112,9 +112,6 @@
   position: absolute;
   top: 0;
   left: 0;
-  fill: var(--navy-900);
-  stroke: var(--white);
-  stroke-width: 1.5;
   translate: 58cqw 88cqh;
 }
 

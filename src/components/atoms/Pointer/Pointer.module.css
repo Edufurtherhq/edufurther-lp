@@ -1,0 +1,5 @@
+.pointer {
+  fill: var(--navy-900);
+  stroke: var(--white);
+  stroke-width: 1.5;
+}

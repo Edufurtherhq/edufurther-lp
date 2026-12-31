@@ -3,6 +3,9 @@
   border-radius: var(--radius-note) var(--radius-note) var(--radius-note) var(--radius-xs);
   background: var(--speech-ground, var(--white));
   color: var(--text-primary);
-  font-size: var(--text-note);
-  font-weight: var(--weight-semibold);
+  font-size: var(--speech-text, var(--text-note));
+  font-weight: var(--speech-weight, var(--weight-semibold));
+}
+.mine {
+  border-radius: var(--radius-note) var(--radius-note) var(--radius-xs);
 }

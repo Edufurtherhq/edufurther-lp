@@ -26,7 +26,7 @@ export function MentorHero({ stats, mentors, reviews }: MentorHeroProps) {
   const id = useId();
   const busy = busiest(mentors);
   return (
-    <section aria-labelledby={id} className={cx('own-grid', styles.hero)}>
+    <section aria-labelledby={id} className={cx('navy-grid', styles.hero)}>
       <Looping label="Mentor activity" buttonClassName={styles.pause}>
         <div aria-hidden="true" className={cx('motion-loop', styles.glow)} />
         <div className={cx('site-wrap cols-2', styles.columns)}>

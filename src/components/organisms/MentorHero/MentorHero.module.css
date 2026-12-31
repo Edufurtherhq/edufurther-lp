@@ -1,15 +1,10 @@
 .hero {
-  --focus-ring-color: var(--mint-400);
-  --grid-line: var(--on-dark-grid);
-  --grid-size: 56px;
   /* A little bigger than on the other pages: this title has half the width to itself. */
   --text-hero: clamp(2.75rem, 6.2vw, 5.5rem);
 
   position: relative;
   overflow: hidden;
   padding-block: clamp(var(--space-16), 8vw, 112px) clamp(72px, 9vw, 128px);
-  background: var(--grid), var(--navy-900);
-  color: var(--white);
 }
 .glow {
   position: absolute;

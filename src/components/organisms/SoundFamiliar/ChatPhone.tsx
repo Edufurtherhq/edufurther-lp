@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
-import { Avatar } from '@/components/atoms/Avatar/Avatar';
 import { Icon } from '@/components/atoms/Icon/Icon';
 import { Looping } from '@/components/atoms/Looping/Looping';
+import { ChatRow } from '@/components/molecules/ChatRow/ChatRow';
 import { CHATS } from '@/content/mentors';
 import { turn } from '@/lib/motion/delay';
 import { cx } from '@/lib/utils/cx';
@@ -37,20 +37,15 @@ export function ChatPhone() {
           <div className={styles.list}>
             {CHATS.map(({ from, at, says, unread }, i) => (
               <div key={from} className={cx('takes-turn', styles.chat)} style={turn(i)}>
-                <Avatar
+                <ChatRow
                   initials={from.startsWith('+') ? '?' : from[0]!}
-                  alt=""
                   size={42}
-                  className={styles.face}
+                  name={from}
+                  at={at}
+                  says={says}
+                  unread={unread}
+                  className={styles.row}
                 />
-                <span className={styles.words}>
-                  <span className={styles.top}>
-                    <b className={styles.from}>{from}</b>
-                    <b className={styles.at}>{at}</b>
-                  </span>
-                  <span className={styles.says}>{says}</span>
-                </span>
-                <span className={styles.new}>{unread}</span>
               </div>
             ))}
             <div

@@ -1,4 +1,5 @@
-/* --screen-gap, --screen-pad, --screen-at, --screen-ground, --screen-ink: where one screen differs. */
+/* --screen-gap, --screen-pad, --screen-at, --screen-ground, --screen-ink, --screen-title: where one screen
+   differs. */
 .screen {
   position: relative;
   display: flex;
@@ -12,7 +13,7 @@
 }
 .title {
   display: block;
-  font-size: var(--text-h5);
+  font-size: var(--screen-title, var(--text-h5));
   letter-spacing: var(--ls-h5);
 }
 .field {
@@ -48,6 +49,59 @@
 .chosen.picked {
   border-color: var(--action-primary);
   background: var(--surface-brand-subtle);
+}
+
+.day {
+  display: flex;
+  align-items: center;
+  gap: var(--day-gap, var(--space-3));
+  min-height: var(--day-h, 58px);
+  border-bottom: var(--border-hairline) solid var(--border-muted);
+}
+.dayName {
+  width: var(--day-name, 88px);
+}
+.switch {
+  position: relative;
+  flex: none;
+  width: 36px;
+  height: 20px;
+  border-radius: var(--radius-pill);
+  background: var(--border-default);
+}
+.switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: var(--space-4);
+  height: var(--space-4);
+  border-radius: var(--radius-full);
+  background: var(--white);
+}
+.on {
+  background: var(--action-primary);
+}
+.on::after {
+  left: 18px;
+}
+.times {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-note);
+}
+.time {
+  padding: 6px 10px;
+  border: var(--border-hairline) solid var(--border-default);
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+}
+.to {
+  color: var(--text-tertiary);
+}
+.closed {
+  color: var(--text-tertiary);
 }
 
 .call {
@@ -100,6 +154,24 @@
 }
 
 @media (max-width: 640px) {
+  .day {
+    gap: var(--day-gap, var(--space-2));
+    min-height: var(--day-h, 48.5px);
+  }
+  .dayName {
+    width: var(--day-name, 78px);
+    font-size: var(--text-note);
+  }
+  .times {
+    gap: 6px;
+    font-size: var(--text-p-xs);
+  }
+  .time {
+    padding-inline: 6px;
+  }
+  .to {
+    display: none;
+  }
   .self {
     width: 84px;
     height: 60px;
@@ -113,6 +185,9 @@
   .pressed {
     animation: press 1.2s ease var(--motion-delay) backwards;
   }
+  .opening {
+    animation: open 0.4s ease var(--motion-delay) backwards;
+  }
   .chosen {
     animation: choose 0.4s ease var(--motion-delay) backwards;
   }
@@ -121,6 +196,11 @@
   20%,
   70% {
     background: var(--action-primary-pressed);
+  }
+}
+@keyframes open {
+  from {
+    background: var(--border-default);
   }
 }
 @keyframes choose {

@@ -102,21 +102,6 @@
   padding-left: var(--space-5);
   color: var(--text-tertiary);
 }
-.screens {
-  position: relative;
-  height: 500px;
-}
-.screen {
-  position: absolute;
-  inset: 0;
-}
-.screen[hidden] {
-  display: none;
-}
-/* Chosen while the demo is stopped, it has nothing to play from: it shows how it ends. */
-.rest :global(.motion-loop) {
-  animation: none;
-}
 .pause {
   right: var(--site-gutter);
 }
@@ -131,9 +116,6 @@
 }
 
 @media (max-width: 640px) {
-  .screens {
-    height: 430px;
-  }
   .way {
     padding-left: 0;
   }

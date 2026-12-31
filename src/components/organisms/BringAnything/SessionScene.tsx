@@ -1,4 +1,5 @@
 import { Icon } from '@/components/atoms/Icon/Icon';
+import { Pointer } from '@/components/atoms/Pointer/Pointer';
 import { LiveDot } from '@/components/atoms/LiveDot/LiveDot';
 import { Looping } from '@/components/atoms/Looping/Looping';
 import { SpeechBubble } from '@/components/atoms/SpeechBubble/SpeechBubble';
@@ -72,14 +73,7 @@ export function SessionScene({ mentor }: { mentor: WithProfile<typeof DEMO_REVIE
           </div>
         </div>
         <div className={styles.over}>
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            className={cx('motion-loop', styles.pointer)}
-          >
-            <path d="M3 2l7 19 2.5-7.5L20 11z" />
-          </svg>
+          <Pointer className={styles.pointer} />
         </div>
       </div>
       <div aria-hidden="true" className={styles.notes}>

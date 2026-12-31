@@ -7,13 +7,13 @@ import { motionDelay } from '@/lib/motion/delay';
 import { cx } from '@/lib/utils/cx';
 import styles from './parts.module.css';
 
-/* The app, drawn, for the steps of a StepDemo: its own layout and words, so nobody is promised
-   a screen they will not find (owner, 30 Dec 2026). Each screen has six seconds, and rests on
-   its last moment for anyone who asked for less motion. */
+/* The app, drawn, for DemoScreens: its own layout and words, so nobody is promised
+   a screen they will not find (owner, 30 Dec 2026). Each screen has six seconds
+   to play, and rests on its last moment for anyone who asked for less motion. */
 
 type PartProps = { className?: string; children: ReactNode };
 
-/** `className` can set --screen-gap, --screen-at, --screen-ground and --screen-ink. */
+/** `className` can set the --screen- properties: see parts.module.css. */
 export const Screen = ({ className, children }: PartProps) => (
   <div className={cx(styles.screen, className)}>{children}</div>
 );
@@ -77,6 +77,45 @@ export const Go = ({ at, last, children }: { at: number; last?: boolean; childre
   </span>
 );
 
+/** The app's switch. opensAt: goes on then, in seconds. */
+export const Switch = ({ on, opensAt }: { on: boolean; opensAt?: number }) => (
+  <span
+    className={cx(
+      styles.switch,
+      on && styles.on,
+      opensAt !== undefined && cx('motion-loop', styles.opening),
+    )}
+    style={opensAt === undefined ? undefined : motionDelay(opensAt)}
+  />
+);
+
+export type HoursDayProps = {
+  day: string;
+  /** Without them the day is closed. */
+  hours?: { from: string; to: string };
+  opensAt?: number;
+};
+
+/** A day of a mentor's weekly hours. Whoever holds it can set --day-h, its height, --day-gap, and --day-name, the width of the name. */
+export const HoursDay = ({ day, hours, opensAt }: HoursDayProps) => (
+  <span className={styles.day}>
+    <Switch on={Boolean(hours)} opensAt={opensAt} />
+    <b className={styles.dayName}>{day}</b>
+    {hours ? (
+      <span
+        className={cx(styles.times, opensAt !== undefined && 'motion-loop motion-appear')}
+        style={opensAt === undefined ? undefined : motionDelay(opensAt + 0.15)}
+      >
+        <span className={styles.time}>{hours.from}</span>
+        <span className={styles.to}>to</span>
+        <span className={styles.time}>{hours.to}</span>
+      </span>
+    ) : (
+      <span className={styles.closed}>Unavailable</span>
+    )}
+  </span>
+);
+
 type CallScreenProps = {
   /** Across from you. */
   who: WithProfile<{ initials: string }>;
@@ -96,6 +135,7 @@ export const CallScreen = ({ who, label, self, says, children }: CallScreenProps
     <VideoTile
       who={who}
       label={label}
+      speaks
       sizes="(max-width: 1000px) 100vw, 640px"
       className={styles.video}
     >

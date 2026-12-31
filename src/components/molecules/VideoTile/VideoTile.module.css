@@ -8,6 +8,8 @@
 }
 .photo {
   --portrait-ground: transparent;
+  --glow-ink: var(--mint-400);
+  --glow-to: 16px;
 
   position: absolute;
   inset: 0;
