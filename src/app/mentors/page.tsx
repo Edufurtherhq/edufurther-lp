@@ -16,6 +16,7 @@ import { FAQS } from '@/content/faq';
 import { OUR_SCHOOLS } from '@/content/home';
 import { MENTOR_STATS } from '@/content/mentors';
 import { readMentors, readReviews, readSchools, readStats, readStories } from '@/lib/backend';
+import { formOn, siteUrl } from '@/lib/config/env';
 import { shownMentors } from '@/lib/mentors';
 import { pageMetadata } from '@/lib/seo/pageMetadata';
 
@@ -47,10 +48,14 @@ export default async function MentorsPage() {
       <SoundFamiliar />
       <StoryMap />
       <FitList />
-      <MentorBenefits mentors={mentors} reviews={reviews} />
+      <MentorBenefits mentors={mentors} reviews={reviews} paid={formOn('paid_interest')} />
       <MentorSteps />
       <MentorToolkit />
-      <GoodCompany listed={mentors} mentors={stories} />
+      <GoodCompany
+        listed={mentors}
+        mentors={stories}
+        invite={formOn('nomination') ? siteUrl().origin : null}
+      />
       <UniversityStrip follows heading={OUR_SCHOOLS} schools={schools} />
       <ReviewMarquee
         reviews={reviews}

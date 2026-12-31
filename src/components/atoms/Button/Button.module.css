@@ -82,6 +82,23 @@
   background: var(--blue-50);
 }
 
+.quiet,
+.done {
+  border-radius: var(--radius-pill);
+}
+.quiet {
+  background: var(--surface-muted);
+  color: var(--text-primary);
+}
+.quiet:hover {
+  background: var(--blue-50);
+  color: var(--blue-600);
+}
+.done {
+  background: var(--green-600);
+  color: var(--white);
+}
+
 .text,
 .text:hover {
   padding-inline: 0;

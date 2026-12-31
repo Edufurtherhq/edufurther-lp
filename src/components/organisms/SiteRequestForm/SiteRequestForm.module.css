@@ -1,0 +1,126 @@
+.form {
+  /* As drawn: round lines to type on, under small labels. */
+  --field-radius: var(--radius-pill);
+  --field-h: 46px;
+  --label-size: var(--text-note);
+  --label-ink: var(--text-secondary);
+  --label-weight: var(--weight-semibold);
+
+  display: grid;
+  gap: 22px;
+  /* Room above when a failure brings its top back into view. */
+  scroll-margin-top: var(--space-7);
+}
+/* Beside the button that closes the dialog it is in. */
+.form .title,
+.lead {
+  padding-right: var(--close-room, 0);
+}
+/* Always there, so it can be announced: it takes room only once it says something. */
+.notice:has(p) {
+  margin-top: 22px;
+}
+.title {
+  font-size: var(--text-dialog);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+.title:focus {
+  outline: none;
+}
+.lead {
+  margin-top: 6px;
+  color: var(--text-secondary);
+  font-size: var(--text-p-sm);
+}
+.group {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  padding-top: 18px;
+  border-top: var(--border-hairline) solid var(--border-subtle);
+}
+.group > * {
+  grid-column: 1 / -1;
+}
+.group > .half {
+  grid-column: auto;
+}
+.joined {
+  padding-top: 0;
+  border-top: 0;
+  margin-top: -10px;
+}
+.boxed {
+  padding: 14px;
+  border: var(--border-hairline) dashed var(--border-default);
+  border-radius: var(--radius-2xl);
+  background: var(--surface-subtle);
+}
+.name {
+  padding: 0;
+  color: var(--text-tertiary);
+  font-size: var(--text-note);
+}
+.name b {
+  color: var(--text-primary);
+  font-size: var(--text-p-sm);
+}
+.boxed .name b {
+  color: var(--text-secondary);
+  font-size: inherit;
+  font-weight: var(--weight-semibold);
+}
+.choices {
+  display: grid;
+  padding: 0;
+  border: 0;
+  margin: 0;
+}
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+}
+.promise {
+  flex: 1 1 220px;
+  color: var(--text-tertiary);
+  font-size: var(--text-p-xs);
+}
+.sent {
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+  padding: var(--space-6) 0 var(--space-2);
+  text-align: center;
+}
+.sent p {
+  max-width: 36ch;
+  color: var(--text-secondary);
+  font-size: var(--text-p-sm);
+}
+.tick {
+  --tile-ground: var(--green-600);
+  --tile-ink: var(--white);
+}
+@media (max-width: 640px) {
+  .group {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .foot > button {
+    width: 100%;
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .tick {
+    animation: request-tick 0.5s var(--ease-spring) both;
+  }
+}
+@keyframes request-tick {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}

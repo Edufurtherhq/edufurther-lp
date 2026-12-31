@@ -40,6 +40,7 @@ export const ICON_NAMES = [
   'history',
   'home',
   'hourglass_top',
+  'link',
   'local_fire_department',
   'location_on',
   'lock',

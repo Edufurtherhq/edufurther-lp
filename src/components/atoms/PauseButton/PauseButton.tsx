@@ -7,6 +7,8 @@ type PauseButtonProps = {
   label: string;
   paused: boolean;
   onToggle: () => void;
+  /** Under the box, where it would cover something in it. Leave it room. */
+  below?: boolean;
   className?: string;
 };
 
@@ -15,12 +17,12 @@ type PauseButtonProps = {
  * data-motion on the box it belongs to: it shows while a pointer is over that box,
  * and always on touch. With reduced motion nothing moves, so it is not there.
  */
-export function PauseButton({ label, paused, onToggle, className }: PauseButtonProps) {
+export function PauseButton({ label, paused, onToggle, below, className }: PauseButtonProps) {
   return (
     <IconButton
       icon={paused ? 'play_arrow' : 'pause'}
       label={`${paused ? 'Play' : 'Pause'}: ${label}`}
-      className={cx(styles.toggle, paused && styles.paused, className)}
+      className={cx(styles.toggle, paused && styles.paused, below && styles.below, className)}
       onClick={onToggle}
     />
   );
