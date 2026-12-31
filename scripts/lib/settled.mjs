@@ -24,11 +24,12 @@ export async function settled(page) {
         .filter((a) => a.playState !== 'paused')
         .map((a) => a.finished),
     );
-    for (let pass = 0; pass < 10; pass += 1) {
+    // Still for 150ms, not one frame: a demo turns its page a moment after its timer ends.
+    for (let pass = 0, still = 0; pass < 30 && still < 3; pass += 1) {
       const left = ending().filter((a) => a.playState !== 'finished' && fades(a));
-      if (left.length === 0) return;
       left.forEach((a) => a.finish());
-      await new Promise((done) => requestAnimationFrame(done));
+      still = left.length ? 0 : still + 1;
+      await new Promise((done) => setTimeout(done, 50));
     }
   });
 }
