@@ -1,6 +1,7 @@
 import { render } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { FIT, MENTOR_QUOTES } from '@/content/mentors';
+import { NOMINATE } from '@/content/requests';
 import { signup } from '@/lib/links';
 import { main, mockBackend, mockBrowser, titles } from '@/test/page';
 import { mentors } from '@/test/people';
@@ -56,6 +57,14 @@ describe('Mentors', () => {
     expect(main().getByText(MENTOR_QUOTES[0].name)).toBeInTheDocument();
     expect(main().queryByText(/sessions held/)).toBeNull();
     expect(main().queryByRole('button', { name: 'Next mentors' })).toBeNull();
+  });
+
+  it.each([true, false])('asks for a nomination only while that is on: %s', async (on) => {
+    vi.stubEnv('NOMINATIONS_ENABLED', String(on));
+    await show(true);
+    const asks = main().queryAllByRole('button', { name: NOMINATE.action });
+    expect(asks).toHaveLength(on ? 1 : 0);
+    vi.unstubAllEnvs();
   });
 
   it('sends everyone who applies to the same place', async () => {

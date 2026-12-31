@@ -3,6 +3,7 @@ import { cx } from '@/lib/utils/cx';
 import { MentorArrows, MentorCards } from '../MentorRow/MentorCards';
 import { Section } from '../Section/Section';
 import { MentorQuotes } from './MentorQuotes';
+import { NominateCard } from './NominateCard';
 import styles from './GoodCompany.module.css';
 
 type GoodCompanyProps = {
@@ -10,10 +11,12 @@ type GoodCompanyProps = {
   listed: readonly Mentor[];
   /** Those in the row. */
   mentors: readonly MentorStory[];
+  /** The address to pass on, where people can nominate someone. */
+  invite?: string | null;
 };
 
 /** Who is already a mentor: what three of them say, then a row of them. */
-export function GoodCompany({ listed, mentors }: GoodCompanyProps) {
+export function GoodCompany({ listed, mentors, invite }: GoodCompanyProps) {
   return (
     <Section
       bleed
@@ -32,6 +35,11 @@ export function GoodCompany({ listed, mentors }: GoodCompanyProps) {
               <MentorArrows />
             </div>
             <MentorCards mentors={mentors} />
+          </div>
+        )}
+        {invite && (
+          <div className="site-wrap">
+            <NominateCard mentors={listed} invite={invite} />
           </div>
         )}
       </div>

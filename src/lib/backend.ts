@@ -2,9 +2,10 @@ import 'server-only';
 import { backend, keepsLastPage, photoFolder } from '@/lib/config/env';
 import { atLeast, MINIMUMS, type SiteStats } from '@/lib/format';
 import { inTurn } from '@/lib/mentors';
+import { refusedFields, type FieldErrors, type RequestKind } from '@/lib/siteRequests';
 
 /**
- * Every read of the backend, on the server only. A visitor never sees an error:
+ * Every call to the backend, on the server only. A visitor never sees a read fail:
  * - down for a moment, while a live page is built again: the last good page stays up;
  * - refused, too short, or down during a build: the answer is empty and its section hides.
  */
@@ -12,6 +13,8 @@ import { inTurn } from '@/lib/mentors';
 /** Pages are built again at most every ten minutes, as often as the backend counts. */
 const REVALIDATE_SECONDS = 600;
 const TIMEOUT_MS = 5000;
+/** The secret it asks of every caller. */
+const SECRET_HEADER = 'X-EduFurther-Proxy-Secret';
 
 export type Mentor = {
   handle: string;
@@ -53,7 +56,8 @@ export type Review = {
 };
 
 type Row = Record<string, unknown>;
-const isRow = (v: unknown): v is Row => typeof v === 'object' && v !== null && !Array.isArray(v);
+export const isRow = (v: unknown): v is Row =>
+  typeof v === 'object' && v !== null && !Array.isArray(v);
 const rows = (body: unknown): Row[] =>
   isRow(body) && Array.isArray(body.data) ? body.data.filter(isRow) : [];
 const text = (v: unknown): string | null => (typeof v === 'string' && v.trim()) || null;
@@ -70,7 +74,7 @@ async function read(path: string): Promise<unknown> {
   let passing = true;
   try {
     const response = await fetch(`${api.origin}/api/v1${path}`, {
-      headers: { 'X-EduFurther-Proxy-Secret': api.secret },
+      headers: { [SECRET_HEADER]: api.secret },
       // Followed, a redirect would carry the secret to another address.
       redirect: 'error',
       signal: AbortSignal.timeout(TIMEOUT_MS),
@@ -223,3 +227,56 @@ export async function readStories(mentors: readonly Mentor[]): Promise<MentorSto
     return { ...mentor, intro: isRow(profile) ? opening(text(profile.about_me)) : null };
   });
 }
+
+export type SendResult =
+  | { is: 'sent' }
+  | { is: 'refused'; errors: FieldErrors }
+  | { is: 'too_many'; retryAfter: string | null }
+  | { is: 'failed' };
+
+/** Longer than a read: giving up on one that did arrive has someone send it twice. */
+const SEND_TIMEOUT_MS = 20_000;
+
+/** Passes on one checked form. Nothing anyone typed is ever logged. */
+export async function sendRequest(
+  kind: RequestKind,
+  body: Record<string, unknown>,
+  visitor: string | null,
+): Promise<SendResult> {
+  const api = backend();
+  let failure = 'no backend is set';
+  if (api)
+    try {
+      const response = await fetch(`${api.origin}/api/v1/site/requests`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          [SECRET_HEADER]: api.secret,
+          // Its limits are for each visitor, not for our server.
+          ...(visitor ? { 'X-Forwarded-For': visitor } : {}),
+        },
+        body: JSON.stringify(body),
+        redirect: 'error',
+        cache: 'no-store',
+        signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
+      });
+      if (response.ok) return { is: 'sent' };
+      if (response.status === 429)
+        return { is: 'too_many', retryAfter: response.headers.get('Retry-After') };
+      if (response.status === 422) {
+        const errors = refusedFields(kind, refusedNames(await response.json().catch(() => null)));
+        if (Object.keys(errors).length > 0) return { is: 'refused', errors };
+      }
+      failure = `HTTP ${response.status}`;
+    } catch (error) {
+      failure = error instanceof Error ? error.name : 'unknown';
+    }
+  console.error(`Site request not sent: ${kind}: ${failure}`);
+  return { is: 'failed' };
+}
+
+/** The fields a refusal points at: "/nominee_email" is nominee_email. */
+const refusedNames = (body: unknown): string[] =>
+  isRow(body) && Array.isArray(body.errors)
+    ? body.errors.filter(isRow).map(({ pointer }) => (text(pointer) ?? '').split('/').at(-1)!)
+    : [];

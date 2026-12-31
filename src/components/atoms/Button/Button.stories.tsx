@@ -10,6 +10,8 @@ type Story = StoryObj<typeof meta>;
 export const Primary: Story = {};
 export const Secondary: Story = { args: { variant: 'secondary' } };
 export const SecondaryOutlined: Story = { args: { variant: 'secondary-outlined' } };
+export const Quiet: Story = { args: { variant: 'quiet', size: 'sm' } };
+export const Done: Story = { args: { variant: 'done', size: 'sm' } };
 export const Text: Story = { args: { variant: 'text' } };
 export const TextOnDark: Story = {
   args: { variant: 'text-on-dark', icon: 'arrow_forward' },

@@ -19,6 +19,7 @@ export function CopyButton({ value, what }: CopyButtonProps) {
     <span className={styles.wrap}>
       <Button
         size="sm"
+        variant={state === 'copied' ? 'done' : 'quiet'}
         icon={state === 'copied' ? 'check' : 'content_copy'}
         iconPosition="leading"
         onClick={() => void copy(value)}

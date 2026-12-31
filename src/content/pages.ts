@@ -20,7 +20,6 @@ export const PAGES: Record<PageKey, PageCopy> = {
       'Get help with school choice, scholarships, SOPs, interviews and visas from someone who has done it. Your first session is free.',
   },
   mentor: {
-    soon: true,
     title: 'Become a grad school mentor',
     description:
       'Help someone follow the path you took. Choose the times you’re free, and mentees book from those.',

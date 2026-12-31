@@ -1,10 +1,13 @@
 import { render, screen } from '@testing-library/react';
 import { MORE_MILESTONES } from '@/content/mentors';
+import { PAID_INTEREST } from '@/content/requests';
+import { mockDialog } from '@/test/dialog';
 import { mockIntersection } from '@/test/intersection';
 import { amaka, mentors, reviews } from '@/test/people';
 import { MentorBenefits } from './MentorBenefits';
 
 beforeEach(() => {
+  mockDialog();
   mockIntersection();
 });
 afterEach(() => vi.unstubAllGlobals());
@@ -35,13 +38,20 @@ it.each([
 });
 
 it('makes nobody up when nobody can be read', () => {
-  render(<MentorBenefits mentors={[]} reviews={[]} />);
+  render(<MentorBenefits mentors={[]} reviews={[]} paid />);
   expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(5);
   expect(screen.queryByText(/out of 5|“/)).toBeNull();
   expect(screen.getAllByText(MORE_MILESTONES[0].says).length).toBeGreaterThan(0);
 });
 
+it('leaves paid sessions out until they are switched on', () => {
+  render(<MentorBenefits mentors={mentors} reviews={reviews} />);
+  expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(4);
+  expect(screen.queryByRole('button', { name: PAID_INTEREST.send })).toBeNull();
+});
+
 it('names no price', () => {
-  const { container } = render(<MentorBenefits mentors={mentors} reviews={reviews} />);
+  const { container } = render(<MentorBenefits mentors={mentors} reviews={reviews} paid />);
+  expect(screen.getByRole('button', { name: PAID_INTEREST.send })).toBeInTheDocument();
   expect(container).not.toHaveTextContent('$');
 });

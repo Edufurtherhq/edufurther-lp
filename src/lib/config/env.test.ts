@@ -1,6 +1,7 @@
 import {
   appUrl,
   backend,
+  formOn,
   keepsLastPage,
   menteesIntroOn,
   photoFolder,
@@ -118,6 +119,12 @@ describe('appUrl', () => {
     expect(() => appUrl('', { VERCEL_ENV: 'preview' })).toThrow('NEXT_PUBLIC_APP_URL');
     expect(appUrl('', { VERCEL_ENV: 'production' })).toBe('https://app.edufurther.org');
   });
+});
+
+it('shows a form only once its setting says so', () => {
+  expect(formOn('nomination', {})).toBe(false);
+  expect(formOn('nomination', { NOMINATIONS_ENABLED: 'true' })).toBe(true);
+  expect(formOn('paid_interest', { NOMINATIONS_ENABLED: 'true' })).toBe(false);
 });
 
 it('opens Mentees with its question unless told not to', () => {

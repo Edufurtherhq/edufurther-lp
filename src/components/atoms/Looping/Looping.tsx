@@ -7,7 +7,9 @@ import { PauseButton } from '../PauseButton/PauseButton';
 type LoopingProps = ComponentPropsWithoutRef<'div'> & {
   /** What moves, e.g. "Map". Names its button. */
   label: string;
-  /** Moves the button from the bottom right corner. */
+  /** Its button goes under it, not in its bottom right corner. */
+  buttonBelow?: boolean;
+  /** Puts the button anywhere else. */
   buttonClassName?: string;
   /** The button was pressed. */
   onPausedChange?: (paused: boolean) => void;
@@ -19,6 +21,7 @@ type LoopingProps = ComponentPropsWithoutRef<'div'> & {
  */
 export function Looping({
   label,
+  buttonBelow,
   buttonClassName,
   onPausedChange,
   children,
@@ -37,6 +40,7 @@ export function Looping({
           setPaused(!paused);
           onPausedChange?.(!paused);
         }}
+        below={buttonBelow}
         className={buttonClassName}
       />
     </div>

@@ -1,11 +1,6 @@
 .loop {
   position: relative;
 }
-/* Under the cards: it would cover one. */
-.pause {
-  right: 0;
-  bottom: calc(-1 * var(--space-13));
-}
 .bento {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));

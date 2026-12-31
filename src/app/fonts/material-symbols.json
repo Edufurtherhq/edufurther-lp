@@ -36,6 +36,7 @@
     "history",
     "home",
     "hourglass_top",
+    "link",
     "local_fire_department",
     "location_on",
     "lock",
@@ -70,5 +71,5 @@
     "waving_hand",
     "workspace_premium"
   ],
-  "sha256": "0fb9823f6ff43627b3dc3e6a7df96ee97b40eb0720a7fcb1c0d3c931d698fea5"
+  "sha256": "651d5009805aadc38f0ae8fc797ea111940e5bd02f522b587a0ae4c3ab585131"
 }

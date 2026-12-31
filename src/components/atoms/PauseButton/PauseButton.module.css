@@ -10,6 +10,10 @@
   opacity: 0;
   transition: opacity var(--duration-fast) var(--ease-standard);
 }
+.below {
+  right: 0;
+  bottom: calc(-1 * var(--space-13));
+}
 [data-motion]:hover .toggle,
 .paused,
 .toggle:focus-visible {
