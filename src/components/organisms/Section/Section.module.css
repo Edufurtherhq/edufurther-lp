@@ -56,6 +56,9 @@
   gap: var(--space-8);
   padding-block: var(--space-16);
 }
+.section.follows {
+  padding-top: 0;
+}
 /* A last line of its own, well clear of the columns. */
 .footed {
   gap: clamp(var(--space-14), 7vw, 96px);
@@ -107,9 +110,10 @@
     ),
     var(--action-primary);
 }
+/* --grid-foot: the air under it, when it is not a picture that runs to its edge. */
 .grid {
   gap: var(--space-6);
-  padding-bottom: 0;
+  padding-bottom: var(--grid-foot, 0);
 }
 .fade {
   --turned: 340px;

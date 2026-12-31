@@ -56,7 +56,7 @@ export function StepDemo({ id, title, address, steps, className, children }: Ste
       >
         <div className={styles.words}>
           <SectionHeader id={titleId} jumpTarget={id !== undefined} eyebrow={LABEL} title={title} />
-          <ol className={styles.steps}>
+          <ol className={cx('holds', styles.steps)}>
             {steps.map((step, i) => {
               const isOn = i === current;
               return (
@@ -74,7 +74,7 @@ export function StepDemo({ id, title, address, steps, className, children }: Ste
                         {step.title}
                       </button>
                     </h3>
-                    <div className={styles.more}>
+                    <div className={cx('fold', styles.more)} data-open={isOn || undefined}>
                       <p className={styles.body}>{step.body}</p>
                     </div>
                     <ProgressTrack className={styles.track} bar={barOf(i, styles.bar)} />
@@ -85,7 +85,7 @@ export function StepDemo({ id, title, address, steps, className, children }: Ste
           </ol>
           {children && <div className={styles.way}>{children}</div>}
         </div>
-        <AppWindow address={address} className={styles.window}>
+        <AppWindow address={address} className={cx('holds', styles.window)}>
           <DemoScreens
             screens={steps.map((step) => step.screen)}
             current={current}

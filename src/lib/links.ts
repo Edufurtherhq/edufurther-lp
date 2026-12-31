@@ -29,6 +29,8 @@ export function explore({ q, country }: { q?: string; country?: string } = {}): 
   if (country) url.searchParams.set('country', country);
   return url.href;
 }
+/** Where a partner can meet students, on the Partners page. */
+export const JOURNEY_ID = 'journey';
 /** Where every "Partner with us" leads, on the Partners page. */
 export const PARTNER_FORM_ID = 'form';
 export const partnerForm = (): string => `${PATHS.partner}#${PARTNER_FORM_ID}`;

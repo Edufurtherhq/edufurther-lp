@@ -110,16 +110,6 @@
   color: var(--blue-600);
 }
 
-/* While someone reads or looks, it stays. The screen plays on. */
-@media (hover: hover) {
-  .tools:has(.tabs:hover, .body:hover) .bar {
-    animation-play-state: paused;
-  }
-}
-.tools:has(:is(.tab, .panel):focus-visible) .bar {
-  animation-play-state: paused;
-}
-
 @media (max-width: 640px) {
   .tab {
     flex-basis: 120px;

@@ -89,6 +89,19 @@ export const mostReviewed = (
         b.reviews.length - a.reviews.length,
     )[0] ?? null;
 
+/** The longest one people will still read whole, by itself. */
+const LONGEST_ALONE = 240;
+/** The one that says most about a topic, or about anything when none is. Null: nobody wrote. */
+export function tellingReview(reviews: readonly Review[], topic: RegExp): Review | null {
+  const about = reviews.filter((one) => one.topic && topic.test(one.topic));
+  const sorted = shortestFirst(about.length > 0 ? about : reviews);
+  return sorted.findLast(({ quote }) => quote.length <= LONGEST_ALONE) ?? sorted[0] ?? null;
+}
+
+/** Whose mentee wrote it. */
+export const mentoredBy = ({ mentorFirstName, mentorSchool }: Review) =>
+  `Mentored by ${mentorFirstName} · ${mentorSchool ?? 'EduFurther mentor'}`;
+
 /** What is known of a line, joined. */
 export const join = (parts: (string | null)[], by: string) => parts.filter(Boolean).join(by);
 

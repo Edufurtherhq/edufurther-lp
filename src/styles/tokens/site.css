@@ -26,6 +26,9 @@
   --text-chapter-lead: clamp(17px, 1.4vw, 19px);
   /* A mentor's own words. */
   --text-quote: clamp(17px, 1.45vw, 21px);
+  /* A quote with a section to itself, and what a partner can do at each stage. */
+  --text-quote-alone: clamp(1.25rem, 2vw, 1.75rem);
+  --text-offer: clamp(1.25rem, 1.8vw, 1.625rem);
   /* A name on a card, the same on a phone. */
   --text-card: 28px;
   --text-dialog: 1.375rem;

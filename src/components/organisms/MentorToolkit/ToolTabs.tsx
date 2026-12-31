@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useRef, type KeyboardEvent, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { Icon } from '@/components/atoms/Icon/Icon';
 import type { IconName } from '@/components/atoms/Icon/iconNames';
 import { Looping } from '@/components/atoms/Looping/Looping';
@@ -11,6 +11,7 @@ import { twoDigits } from '@/lib/format';
 import { cx } from '@/lib/utils/cx';
 import { DemoScreens } from '../StepDemo/DemoScreens';
 import { useSteps } from '../StepDemo/useSteps';
+import { useTabList } from '../StepDemo/useTabList';
 import styles from './ToolTabs.module.css';
 
 /** The app's own menu, for a mentor. */
@@ -47,57 +48,17 @@ type ToolTabsProps = {
  * or is on them with a keyboard, and with reduced motion they move only when chosen.
  */
 export function ToolTabs({ label, address, tools }: ToolTabsProps) {
-  const id = useId();
-  const tabs = useRef<HTMLDivElement>(null);
   const { current, rested, isChosen, choose, onPausedChange, barOf } = useSteps(tools.length);
+  const { tabs, list, tab, panel } = useTabList({ count: tools.length, current, choose });
   const { page } = tools[current]!;
-
-  // On a phone the row is wider than the screen, and the current one may be out of sight.
-  useEffect(() => {
-    const row = tabs.current!;
-    const [first, tab] = [row.children[0], row.children[current]] as HTMLElement[];
-    row.scrollLeft = tab!.offsetLeft - first!.offsetLeft;
-  }, [current]);
-
-  const onKeyDown = (event: KeyboardEvent) => {
-    // Alt and Left is the browser's Back, and so on.
-    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-    const last = tools.length - 1;
-    const to = {
-      ArrowRight: current === last ? 0 : current + 1,
-      ArrowLeft: current === 0 ? last : current - 1,
-      Home: 0,
-      End: last,
-    }[event.key];
-    if (to === undefined) return;
-    event.preventDefault();
-    choose(to);
-    (tabs.current!.children[to] as HTMLElement).focus();
-  };
 
   return (
     <Looping label={label} onPausedChange={onPausedChange} className={styles.tools}>
-      <div
-        ref={tabs}
-        role="tablist"
-        aria-label={label}
-        className={styles.tabs}
-        onKeyDown={onKeyDown}
-      >
+      <div ref={tabs} {...list} aria-label={label} className={cx('holds', styles.tabs)}>
         {tools.map(({ name }, i) => {
           const isOn = i === current;
           return (
-            <button
-              key={name}
-              type="button"
-              role="tab"
-              id={`${id}-tab-${i}`}
-              aria-controls={`${id}-panel-${i}`}
-              aria-selected={isOn}
-              tabIndex={isOn ? 0 : -1}
-              className={cx(styles.tab, isOn && styles.on)}
-              onClick={() => choose(i)}
-            >
+            <button key={name} {...tab(i)} className={cx(styles.tab, isOn && styles.on)}>
               <ProgressTrack
                 tone="dark"
                 bar={barOf(i, cx(styles.bar, isChosen && styles.longer))}
@@ -112,15 +73,12 @@ export function ToolTabs({ label, address, tools }: ToolTabsProps) {
           );
         })}
       </div>
-      <div className={cx('cols-2', styles.body)}>
+      <div className={cx('cols-2 holds', styles.body)}>
         <div className={styles.words}>
           {tools.map(({ name, title, body }, i) => (
             <div
               key={name}
-              role="tabpanel"
-              id={`${id}-panel-${i}`}
-              aria-labelledby={`${id}-tab-${i}`}
-              tabIndex={0}
+              {...panel(i)}
               className={cx(styles.panel, i === current && styles.shown)}
             >
               <SectionHeader

@@ -25,6 +25,77 @@ export const OPPORTUNITY = {
   ],
 } as const satisfies { label: string; name: string; facts: { icon: IconName; says: string }[] };
 
+/** Where each student is on the way, and what a partner can do for them there. */
+export const JOURNEY = {
+  exploring: {
+    name: 'Exploring',
+    says: 'Browsing countries, courses, costs and funding. Often alone, often late at night.',
+    icon: 'travel_explore',
+    offer:
+      'Show up where they search. Feature your scholarships in the free tools students use to plan.',
+  },
+  shortlisting: {
+    name: 'Shortlisting',
+    says: 'Narrowing down schools with a mentor and asking, “Is this the right place for me?”',
+    icon: 'fact_check',
+    offer:
+      'Answer that question yourself. Host an info session or Q&A for students weighing their options.',
+  },
+  applying: {
+    name: 'Applying',
+    says: 'Drafting SOPs, chasing references and racing deadlines.',
+    icon: 'edit_document',
+    offer:
+      'Help applications arrive complete. Share requirements and deadlines while mentors help students prepare.',
+  },
+  leaving: {
+    name: 'Getting ready to go',
+    says: 'Admitted, excited and full of practical questions.',
+    icon: 'flight_takeoff',
+    offer:
+      'Make the move easier. Connect them with your current students as mentors before they arrive.',
+  },
+} as const satisfies Record<string, { name: string; says: string; icon: IconName; offer: string }>;
+
+/** The scholarship as the Scholarship Finder shows one. */
+export const LISTED = {
+  title: 'Your scholarship matches',
+  status: 'Open',
+  by: 'Your university',
+  facts: [
+    ['Funding type', 'Fully funded'],
+    ['Degree', 'Master’s'],
+    ['Deadline', 'By March 15, 2027'],
+  ],
+  more: 'View details',
+} as const;
+export const INFO_SESSION = {
+  label: 'Live info session',
+  where: 'Online',
+  day: '06',
+  month: 'Feb',
+  title: 'Graduate programs Q&A',
+  by: 'Hosted by your admissions team · 6:00 PM WAT',
+  who: 'Students weighing their options',
+} as const;
+export const REQUIREMENTS = {
+  label: 'What we ask for',
+  items: [
+    { name: 'Transcripts', done: true },
+    { name: 'A statement of purpose', done: true },
+    { name: 'Two reference letters', done: false },
+  ],
+  mentor: 'Your SOP is ready. Let’s sort out your references next.',
+} as const;
+export const STUDENT_MENTOR = {
+  initials: 'NE',
+  name: 'Student mentor',
+  study: '2nd year, at your university',
+  topics: ['Housing', 'Funding', 'Campus life', 'Visas'],
+  says: 'Message me before you fly. I’ll tell you everything I wish I’d known.',
+  action: 'Book a session',
+} as const;
+
 /** How students hear of things now. */
 export const NOISE = [
   'Google search · page 4',

@@ -25,7 +25,6 @@ export const PAGES: Record<PageKey, PageCopy> = {
       'Help someone follow the path you took. Choose the times you’re free, and mentees book from those.',
   },
   partner: {
-    soon: true,
     title: 'Partner with EduFurther',
     description:
       'Universities, scholarship bodies and education organizations: share your programs with students ready for their next step.',

@@ -24,6 +24,7 @@ export const ICON_NAMES = [
   'description',
   'diversity_3',
   'download',
+  'edit_document',
   'edit_note',
   'error',
   'event',

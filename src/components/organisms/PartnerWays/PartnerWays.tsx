@@ -13,6 +13,7 @@ import styles from './PartnerWays.module.css';
 export function PartnerWays() {
   return (
     <Section
+      follows
       wideTitle
       eyebrow="Ways to partner"
       title={['Three ways to', { text: 'work together.', tone: 'action' }]}

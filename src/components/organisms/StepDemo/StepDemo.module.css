@@ -77,22 +77,10 @@
   text-align: start;
   cursor: pointer;
 }
-/* Closed to nothing, and opened to whatever its words need. */
 .more {
-  display: grid;
-  grid-template-rows: 0fr;
   margin-top: var(--space-1);
-  opacity: 0;
-  transition:
-    grid-template-rows var(--duration-slow) var(--ease-standard),
-    opacity var(--duration-slow) var(--ease-standard);
-}
-.on .more {
-  grid-template-rows: 1fr;
-  opacity: 1;
 }
 .body {
-  overflow: hidden;
   color: var(--text-tertiary);
 }
 .track {
@@ -105,25 +93,8 @@
 .pause {
   right: var(--site-gutter);
 }
-/* While someone reads a step or looks at its screen, it stays. The screen plays on. */
-@media (hover: hover) {
-  .demo:has(.steps:hover, .window:hover) .bar {
-    animation-play-state: paused;
-  }
-}
-.steps:has(:focus-visible) .bar {
-  animation-play-state: paused;
-}
-
 @media (max-width: 640px) {
   .way {
     padding-left: 0;
-  }
-}
-/* Nothing moves on by itself, so every step says all it has to say. */
-@media (prefers-reduced-motion: reduce) {
-  .more {
-    grid-template-rows: 1fr;
-    opacity: 1;
   }
 }
