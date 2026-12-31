@@ -28,7 +28,7 @@ export const PAGES: Record<PageKey, PageCopy> = {
     soon: true,
     title: 'Partner with EduFurther',
     description:
-      'Universities, scholarship bodies and education organisations: share your programmes with students ready for their next step.',
+      'Universities, scholarship bodies and education organizations: share your programs with students ready for their next step.',
   },
 };
 

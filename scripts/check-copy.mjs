@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * check-copy.mjs — no em dash reaches a user.
+ * check-copy.mjs — no em dash reaches a user, and two words keep one spelling.
  *
  *   node scripts/check-copy.mjs
  *
@@ -8,6 +8,9 @@
  * a user reads. Use a period, comma, colon or parentheses. An en dash (–) is
  * for number and time ranges (9:00–10:00 am, Mon–Fri) and a hyphen is for
  * compound words, so neither is touched here.
+ *
+ * The site writes US English. "organisation" and "programme" are the two that kept
+ * coming back, beside the other spelling.
  *
  * WHY THIS IS NOT A GREP. Two reasons, both found the hard way while fixing
  * the 14 that were already shipped:
@@ -25,7 +28,7 @@
  * The HTML entities and the JavaScript escape reach the user as the same
  * character, so they count too.
  *
- * SKIPPED, deliberately: tests, stories and the mock API routes. Those hold
+ * SKIPPED, deliberately: tests and what they share, stories and the mock API routes. Those hold
  * fixture content standing in for what a *person typed* (a mentee's
  * cancellation reason, say), and real people type em dashes. The rule governs
  * the product's own voice, not quoted user input.
@@ -39,22 +42,24 @@ const ROOT = process.cwd();
 const SRC = join(ROOT, 'src');
 const EM_DASH = /—|&mdash;|&#0*8212;|&#x0*2014;|\\u\{?0*2014\}?/gi;
 
+/** The British spelling, and the one this site uses. */
+const SPELLINGS = { organisation: 'organization', programme: 'program' };
+const AVOID = new RegExp(`${EM_DASH.source}|\\b(?:${Object.keys(SPELLINGS).join('|')})s?\\b`, 'gi');
+
 /** Fixture content: what a person typed, not the product's voice. */
 const isFixture = (p) =>
   /\.test\.[jt]sx?$/.test(p) ||
   /\.stories\.[jt]sx?$/.test(p) ||
-  p.split(sep).join('/').includes('/api/mock/');
+  /\/(api\/mock|src\/test)\//.test(p.split(sep).join('/'));
 
 const walk = (dir) =>
   listFiles(dir, { keep: (full, name) => /\.[jt]sx?$/.test(name) && !isFixture(full) });
 
-/** The line of every em dash a user can read. */
+/** The line of everything to avoid that a user can read. */
 function offences(file, src) {
   const tree = parseSource(file, src);
   return [...stringsIn(tree), ...jsxTextIn(tree)]
-    .flatMap(({ raw, start }) =>
-      [...raw.matchAll(EM_DASH)].map((m) => lineAt(tree, start + m.index)),
-    )
+    .flatMap(({ raw, start }) => [...raw.matchAll(AVOID)].map((m) => lineAt(tree, start + m.index)))
     .sort((a, b) => a - b);
 }
 
@@ -65,7 +70,7 @@ if (files.length === 0)
 const bad = [];
 for (const file of files) {
   const src = readFileSync(file, 'utf8');
-  if (src.search(EM_DASH) < 0) continue; // the common case, no parse needed
+  if (src.search(AVOID) < 0) continue; // the common case, no parse needed
   const lines = src.split('\n');
   for (const n of offences(file, src)) {
     bad.push(
@@ -76,10 +81,11 @@ for (const file of files) {
 
 if (bad.length) {
   process.stdout.write(
-    `check-copy: ${bad.length} em dash(es) in copy a user reads.\n` +
+    `check-copy: ${bad.length} em dash(es) or British spellings in copy a user reads.\n` +
       `${bad.join('\n')}\n\n` +
       'Hard rule 1 (edufurther-ux-writer): use a period, comma, colon or parentheses.\n' +
-      'An en dash (–) is only for ranges; a hyphen only for compound words.\n',
+      'An en dash (–) is only for ranges; a hyphen only for compound words.\n' +
+      `One spelling across the site: ${Object.values(SPELLINGS).join(', ')}.\n`,
   );
   process.exit(1);
 }

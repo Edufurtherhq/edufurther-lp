@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { Input, Textarea } from '@/components/atoms/Input/Input';
+import { Input, Select, Textarea } from '@/components/atoms/Input/Input';
 import { Radio } from '@/components/atoms/Radio/Radio';
 import { FieldError, FormField } from '@/components/molecules/FormField/FormField';
 import type { RequestField } from '@/content/requests';
@@ -14,11 +14,12 @@ type FieldProps = {
   onChange: () => void;
 };
 
-/** One question of a form: a line to type on, a few lines, or a choice. */
+/** One question of a form: a line to type on, a few lines, a list, or a choice in view. */
 export function Field({ field, required, error, startsAs, onLeave, onChange }: FieldProps) {
   const id = useId();
-  const { name, label, optional, type, placeholder, autoComplete = 'off', half, rows } = field;
-  if (field.choices)
+  const { name, label, optional, type, placeholder, autoComplete = 'off' } = field;
+  const { half, rows, options, asList } = field;
+  if (options && !asList)
     return (
       <fieldset
         role="radiogroup"
@@ -30,7 +31,7 @@ export function Field({ field, required, error, startsAs, onLeave, onChange }: F
         <legend className={styles.name}>
           <b>{label}</b>
         </legend>
-        {field.choices.map((choice) => (
+        {options.map((choice) => (
           <Radio key={choice.value} name={name} value={choice.value} required={required}>
             {choice.label}
           </Radio>
@@ -52,6 +53,7 @@ export function Field({ field, required, error, startsAs, onLeave, onChange }: F
             onBlur: onLeave,
             onChange,
           };
+          if (options) return <Select {...line} options={options} />;
           return rows ? <Textarea {...line} rows={rows} /> : <Input {...line} type={type} />;
         }}
       </FormField>

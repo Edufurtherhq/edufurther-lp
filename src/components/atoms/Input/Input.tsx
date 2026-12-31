@@ -42,9 +42,11 @@ export function Textarea({
   );
 }
 
+export type Option = { value: string; label: string };
+
 type SelectProps = Omit<ComponentPropsWithRef<'select'>, 'aria-invalid' | 'children'> &
   Look & {
-    options: ReadonlyArray<{ value: string; label: string }>;
+    options: readonly Option[];
     /** Shown until something is picked. It cannot be picked itself. */
     placeholder?: string;
   };

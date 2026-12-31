@@ -10,10 +10,22 @@ type Rule = {
   missing?: string;
   /** Another field that will do in its place, and what to say when both are empty. */
   or?: { field: string; missing: string };
-  is?: 'email' | 'linkedin' | 'yes_no';
+  is?: 'email' | 'linkedin';
+  oneOf?: readonly string[];
 };
 
+const PICK_ONE = 'Choose one';
+const YES_NO = ['yes', 'no'] as const;
+export const PARTNERSHIP_KINDS = ['university', 'scholarship', 'organization', 'other'] as const;
+
 export const REQUESTS = {
+  partner: {
+    name: { max: 120, missing: 'Add your name' },
+    organization: { max: 160, missing: 'Add your organization' },
+    work_email: { max: 254, missing: 'Add your work email', is: 'email' },
+    partnership_kind: { max: 20, missing: PICK_ONE, oneOf: PARTNERSHIP_KINDS },
+    message: { max: 2000, missing: 'Tell us what you have in mind' },
+  },
   nomination: {
     nominator_name: { max: 120, missing: 'Add your name' },
     nominator_email: { max: 254, missing: 'Add your email address', is: 'email' },
@@ -25,7 +37,7 @@ export const REQUESTS = {
     },
     nominee_linkedin: { max: 200, is: 'linkedin' },
     nominee_school: { max: 160 },
-    nominee_agreed: { max: 3, missing: 'Choose one', is: 'yes_no' },
+    nominee_agreed: { max: 3, missing: PICK_ONE, oneOf: YES_NO },
   },
   paid_interest: {
     name: { max: 120, missing: 'Add your name' },
@@ -57,7 +69,6 @@ const LOOKS = {
     like: /^(https?:\/\/)?([a-z]{2,3}\.)?linkedin\.com\/in\/[^\s/?#]+/i,
     say: 'Enter a link like linkedin.com/in/their-name',
   },
-  yes_no: { like: /^(yes|no)$/, say: 'Choose one' },
 } as const;
 
 const rulesOf = (kind: RequestKind): Readonly<Record<string, Rule>> => REQUESTS[kind];
@@ -82,6 +93,7 @@ export function checkField(kind: RequestKind, name: string, answers: Answers): s
     return rule.missing ?? (rule.or && !answers[rule.or.field]?.trim() ? rule.or.missing : null);
   const over = text.length - rule.max;
   if (over > 0) return `Remove ${over} ${plural(over, 'character')} to fit`;
+  if (rule.oneOf && !rule.oneOf.includes(text)) return PICK_ONE;
   return rule.is && !LOOKS[rule.is].like.test(text) ? LOOKS[rule.is].say : null;
 }
 
@@ -101,16 +113,18 @@ export function refusedFields(kind: RequestKind, names: readonly string[]): Fiel
   return Object.fromEntries(
     names.flatMap((name) => {
       const rule = Object.hasOwn(rules, name) ? rules[name] : undefined;
-      return rule ? [[name, rule.is ? LOOKS[rule.is].say : 'Check this and try again']] : [];
+      if (!rule) return [];
+      if (rule.oneOf) return [[name, PICK_ONE]];
+      return [[name, rule.is ? LOOKS[rule.is].say : 'Check this and try again']];
     }),
   );
 }
 
 /** A checked form as the backend takes it: known fields only, trimmed, and nothing empty. */
 export function requestBody(kind: RequestKind, answers: Answers): Record<string, unknown> {
-  const given = Object.entries(rulesOf(kind)).flatMap(([name, { is }]) => {
+  const given = Object.entries(rulesOf(kind)).flatMap(([name, { oneOf }]) => {
     const text = answers[name]?.trim();
-    return text ? [[name, is === 'yes_no' ? text === 'yes' : text]] : [];
+    return text ? [[name, oneOf === YES_NO ? text === 'yes' : text]] : [];
   });
   return { kind, ...Object.fromEntries(given) };
 }

@@ -18,6 +18,8 @@ const base = process.argv[2] ?? 'http://localhost:3000';
 const APART = 100;
 
 const CSS = `
+  /* A page's opening lies over everything, this card too. */
+  dialog { display: none !important; }
   .og { position: fixed; inset: 0; z-index: 9999; overflow: hidden;
     background: var(--navy-900); color: var(--white); font-family: var(--font-brand); }
   .og * { box-sizing: border-box; margin: 0; }

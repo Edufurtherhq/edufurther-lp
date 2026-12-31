@@ -103,6 +103,12 @@ test('copy: em dashes a user reads are caught, however they are written', () => 
     assert.equal(copy(line).code, 1, line);
 });
 
+test('copy: a word is spelled one way, but a comment may be written any way', () => {
+  assert.equal(copy('export const A = () => <p>Your organisation</p>;').code, 1);
+  assert.equal(copy("export const a = 'Funded Programmes';").code, 1);
+  assert.equal(copy("// a programme\nexport const a = 'A programmer at an organization';").code, 0);
+});
+
 test('copy: the line reported is the em dash, not the start of the text', () => {
   assert.match(
     copy('export const A = () => (\n  <p>\n    One\n    — two\n  </p>\n);').out,

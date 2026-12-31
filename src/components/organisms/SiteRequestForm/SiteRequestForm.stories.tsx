@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { NOMINATION, PAID_INTEREST } from '@/content/requests';
+import { NOMINATION, PAID_INTEREST, PARTNERSHIP } from '@/content/requests';
 import { SiteRequestForm } from './SiteRequestForm';
 
 const meta = {
@@ -25,6 +25,8 @@ const fillAndSend: Story['play'] = async ({ canvas, userEvent }) => {
 
 export const Nomination: Story = {};
 export const PaidInterest: Story = { args: { form: PAID_INTEREST } };
+/** Part of a page: nothing to close. */
+export const Partnership: Story = { args: { form: PARTNERSHIP, onDone: undefined } };
 export const WithMistakes: Story = {
   play: ({ canvas, userEvent }) =>
     userEvent.click(canvas.getByRole('button', { name: NOMINATION.send })),

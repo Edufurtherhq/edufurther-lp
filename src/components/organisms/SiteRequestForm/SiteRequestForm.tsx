@@ -36,8 +36,8 @@ type SiteRequestFormProps = {
   form: RequestForm;
   /** On its title, and on the one that takes its place once it is sent. */
   titleId: string;
-  /** Leaves it, once it is sent. */
-  onDone: () => void;
+  /** Leaves it, once it is sent. Without one there is nowhere to go: it is part of a page. */
+  onDone?: () => void;
   /** It was sent, or it is a new one again. */
   onSentChange?: (sent: boolean) => void;
 };
@@ -73,7 +73,7 @@ export function SiteRequestForm({ form, titleId, onDone, onSentChange }: SiteReq
     });
     const [first] =
       ref.current?.querySelectorAll<HTMLElement>(
-        'input[aria-invalid], textarea[aria-invalid], [role="radiogroup"][aria-invalid] input',
+        'input[aria-invalid], select[aria-invalid], textarea[aria-invalid], [role="radiogroup"][aria-invalid] input',
       ) ?? [];
     first?.focus();
   }
@@ -145,17 +145,23 @@ export function SiteRequestForm({ form, titleId, onDone, onSentChange }: SiteReq
         <p>{sent.body}</p>
         <div className="button-row">
           {sent.again && (
-            <Button size="pill" onClick={() => turnTo('filling')}>
+            <Button
+              size="pill"
+              variant={onDone ? 'primary' : 'secondary-outlined'}
+              onClick={() => turnTo('filling')}
+            >
               {sent.again}
             </Button>
           )}
-          <Button
-            size="pill"
-            variant={sent.again ? 'secondary-outlined' : 'primary'}
-            onClick={onDone}
-          >
-            Done
-          </Button>
+          {onDone && (
+            <Button
+              size="pill"
+              variant={sent.again ? 'secondary-outlined' : 'primary'}
+              onClick={onDone}
+            >
+              Done
+            </Button>
+          )}
         </div>
       </div>
     );

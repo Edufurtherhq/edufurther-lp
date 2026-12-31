@@ -58,6 +58,13 @@ describe('checkField', () => {
     },
   );
 
+  it('takes only a kind of partnership we offer', () => {
+    const kind = (value: string) =>
+      checkField('partner', 'partnership_kind', { partnership_kind: value });
+    expect(kind('university')).toBeNull();
+    expect(kind('anything')).toBe('Choose one');
+  });
+
   it.each([
     [501, 'Remove 1 character to fit'],
     [509, 'Remove 9 characters to fit'],
@@ -78,6 +85,7 @@ it('sends known fields only, trimmed, with nothing empty', () => {
 });
 
 it('explains a refusal only for a field the form has', () => {
+  expect(refusedFields('nomination', ['nominee_agreed'])).toEqual({ nominee_agreed: 'Choose one' });
   expect(refusedFields('paid_interest', ['email', 'name', 'constructor', 'kind'])).toEqual({
     email: 'Enter an email like name@example.com',
     name: 'Check this and try again',

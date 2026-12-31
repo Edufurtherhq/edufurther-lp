@@ -1,4 +1,5 @@
-import type { FieldName, RequestKind } from '@/lib/siteRequests';
+import type { Option } from '@/components/atoms/Input/Input';
+import { PARTNERSHIP_KINDS, type FieldName, type RequestKind } from '@/lib/siteRequests';
 
 export type RequestField<Name extends string = string> = {
   name: Name;
@@ -13,7 +14,9 @@ export type RequestField<Name extends string = string> = {
   /** More than one line to write on. */
   rows?: number;
   /** Pick one of these. None is picked already: that would answer for them. */
-  choices?: readonly { value: string; label: string }[];
+  options?: readonly Option[];
+  /** In a list that opens, where `placeholder` is what it says until then. */
+  asList?: boolean;
   /** About whoever sends it, so it stays for the next one. */
   stays?: boolean;
 };
@@ -110,7 +113,7 @@ export const NOMINATION: RequestForm = {
         {
           name: 'nominee_agreed',
           label: 'Have you spoken to them about this nomination?',
-          choices: [
+          options: [
             { value: 'yes', label: 'Yes, they’re happy to be contacted.' },
             { value: 'no', label: 'Not yet, but I think they’d be interested.' },
           ],
@@ -150,6 +153,60 @@ export const PAID_INTEREST: RequestForm = {
   sent: {
     title: 'You’re on the list.',
     body: 'We’ll email you when paid sessions open.',
+  },
+};
+
+const PARTNERSHIP_NAMES: Record<(typeof PARTNERSHIP_KINDS)[number], string> = {
+  university: 'University',
+  scholarship: 'Scholarship body',
+  organization: 'Organization or company',
+  other: 'Something else',
+};
+
+export const PARTNERSHIP: RequestForm = {
+  kind: 'partner',
+  title: 'Let’s talk.',
+  lead: 'Tell us who you are and what you have in mind. No account needed. The partnerships team will reply by email.',
+  groups: [
+    {
+      fields: [
+        { ...YOUR_NAME, name: 'name' },
+        {
+          name: 'organization',
+          label: 'Organization',
+          placeholder: 'University, foundation or company',
+          autoComplete: 'organization',
+          half: true,
+        },
+        {
+          ...YOUR_EMAIL,
+          name: 'work_email',
+          label: 'Work email',
+          placeholder: 'you@organization.org',
+        },
+        {
+          name: 'partnership_kind',
+          label: 'Kind of partnership',
+          placeholder: 'Choose one',
+          half: true,
+          asList: true,
+          options: PARTNERSHIP_KINDS.map((value) => ({ value, label: PARTNERSHIP_NAMES[value] })),
+        },
+        {
+          name: 'message',
+          label: 'Message',
+          placeholder: 'What would you like to do together?',
+          rows: 5,
+        },
+      ],
+    },
+  ],
+  promise: 'We’ll use these details only to reply to you.',
+  send: 'Send request',
+  sent: {
+    title: 'Thanks, we’ve got it.',
+    body: 'Your request is with the partnerships team. Expect a reply at the email you gave us.',
+    again: 'Send another',
   },
 };
 

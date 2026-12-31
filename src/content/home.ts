@@ -3,6 +3,7 @@ import type { StatItem } from '@/components/organisms/StatGrid/StatGrid';
 import type { IconName } from '@/components/atoms/Icon/iconNames';
 import type { Role } from '@/lib/links';
 import { STATS } from './stats';
+import { PAGES } from './pages';
 
 /** What each way in is called, on every button that leads there. */
 export const WAY_IN = {
@@ -46,8 +47,8 @@ export const DOORS: readonly Door[] = [
     icon: 'handshake',
     who: 'For partners',
     title: 'Reach students with ambition and potential.',
-    body: 'Universities, scholarship bodies and education organisations: share your programmes with students ready for their next step.',
-    checks: ['Programmes and scholarships', 'Events and campus mentors'],
+    body: PAGES.partner.description,
+    checks: ['Programs and scholarships', 'Events and campus mentors'],
   },
 ];
 
@@ -99,8 +100,8 @@ export const FIND_YOUR_MENTOR = 'Find your mentor';
 export const OUR_SCHOOLS = 'Our mentors study and work at';
 
 export const HOME_SEARCH: SearchFormProps = {
-  label: 'School, programme or topic',
-  placeholder: 'Search by school, programme or area of guidance',
+  label: 'School, program or topic',
+  placeholder: 'Search by school, program or area of guidance',
   countryLabel: 'Preferred study destination',
   cta: FIND_YOUR_MENTOR,
 };
