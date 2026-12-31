@@ -41,7 +41,7 @@
   border-radius: var(--radius-note);
 }
 .found {
-  --person-name: inherit;
+  --person-name: 1em;
   --person-study: var(--text-p-xs);
 }
 .person {

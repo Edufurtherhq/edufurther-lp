@@ -94,24 +94,20 @@ export function Community({ mentors }: { mentors: readonly Mentor[] }) {
         return (
           <span
             key={handle}
-            className={cx('motion-loop motion-float', styles.place, inTheMiddle(i))}
-            style={
-              {
-                ...motionDelay(-0.9 * i),
-                '--left': `${left}%`,
-                '--top': `${top}%`,
-              } as CSSProperties
-            }
+            className={cx(styles.place, inTheMiddle(i))}
+            style={{ '--left': `${left}%`, '--top': `${top}%` } as CSSProperties}
           >
-            <FacePin
-              photo={photo}
-              initials={initials}
-              size={52}
-              labelSize="sm"
-              labelClassName={styles.country}
-            >
-              {country}
-            </FacePin>
+            <span className="motion-loop motion-float" style={motionDelay(-0.9 * i)}>
+              <FacePin
+                photo={photo}
+                initials={initials}
+                size={52}
+                labelSize="sm"
+                labelClassName={styles.country}
+              >
+                {country}
+              </FacePin>
+            </span>
           </span>
         );
       })}

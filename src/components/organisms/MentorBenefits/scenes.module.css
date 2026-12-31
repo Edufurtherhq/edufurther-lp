@@ -70,6 +70,7 @@
   top: var(--top);
   /* On a phone the names would run off the sides. */
   left: clamp(52px, var(--left), calc(100% - 52px));
+  width: max-content;
   translate: -50% -50%;
 }
 .country {
