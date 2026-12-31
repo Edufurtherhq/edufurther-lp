@@ -119,6 +119,16 @@ textarea::placeholder {
   background: var(--grid), var(--surface-brand-subtle);
 }
 
+/* The same on navy, a little wider. --ground-light: what glows over it. */
+.navy-grid {
+  --focus-ring-color: var(--mint-400);
+  --grid-line: var(--on-dark-grid);
+  --grid-size: 56px;
+
+  background: var(--ground-light, none), var(--grid), var(--navy-900);
+  color: var(--white);
+}
+
 /* One or two buttons. On phones each takes the whole row, or shares it where both fit. */
 :where(.button-row) {
   display: flex;

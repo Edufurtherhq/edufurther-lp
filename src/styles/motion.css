@@ -68,7 +68,7 @@
 @keyframes ef-glow {
   0%,
   100% {
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--action-primary) 55%, transparent);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--glow-ink, var(--action-primary)) 55%, transparent);
   }
   50% {
     box-shadow: 0 0 0 var(--glow-to, 12px) transparent;

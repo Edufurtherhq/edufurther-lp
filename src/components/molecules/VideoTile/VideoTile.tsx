@@ -10,6 +10,8 @@ type VideoTileProps = Pick<PortraitProps, 'sizes'> & {
   who: WithProfile<{ initials: string }>;
   /** Written on their video. */
   label: string;
+  /** With their camera off, the light around them comes and goes. Put it in a Looping. */
+  speaks?: boolean;
   /** Sets its shape, and can set `--video-radius`. */
   className?: string;
   /** Over the video. */
@@ -17,12 +19,12 @@ type VideoTileProps = Pick<PortraitProps, 'sizes'> & {
 };
 
 /** Someone on a drawn call: their live photo stands in for their camera, which is off without one. */
-export function VideoTile({ who, label, sizes, className, children }: VideoTileProps) {
+export function VideoTile({ who, label, speaks, sizes, className, children }: VideoTileProps) {
   return (
     <span className={cx(styles.tile, className)}>
       <Portrait
         src={who.listed?.photo ?? null}
-        initials={<Avatar initials={who.initials} alt="" size={104} />}
+        initials={<Avatar initials={who.initials} alt="" size={104} speaks={speaks} />}
         focus={who.listed?.focus}
         sizes={sizes}
         className={styles.photo}

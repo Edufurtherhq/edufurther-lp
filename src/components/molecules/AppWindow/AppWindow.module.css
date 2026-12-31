@@ -3,7 +3,7 @@
   border: var(--border-hairline) solid var(--border-subtle);
   border-radius: var(--radius-panel);
   background: var(--white);
-  box-shadow: var(--shadow-menu);
+  box-shadow: var(--window-shadow, var(--shadow-menu));
 }
 .bar {
   display: flex;

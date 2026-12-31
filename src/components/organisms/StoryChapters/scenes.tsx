@@ -152,8 +152,8 @@ export function CallScene() {
   return (
     <Scene label="Intro call" ground="lit">
       <div className={styles.call}>
-        <span className={cx('motion-loop motion-glow', styles.speaking)}>
-          <Avatar initials="TF" alt="" size={104} tone="blue" />
+        <span className={styles.speaking}>
+          <Avatar initials="TF" alt="" size={104} tone="blue" speaks />
         </span>
         <span className={styles.self}>
           <Avatar initials="AO" alt="" size={42} />

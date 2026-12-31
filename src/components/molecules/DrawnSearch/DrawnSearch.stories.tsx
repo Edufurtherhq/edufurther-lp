@@ -10,4 +10,5 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 export const Quiet: Story = { args: { quiet: true } };
+export const Small: Story = { args: { quiet: true, small: true } };
 export const Caret: Story = { args: { caret: true } };

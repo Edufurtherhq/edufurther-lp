@@ -1,0 +1,50 @@
+.row {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  padding: var(--chat-pad, var(--space-3) 14px);
+}
+.words {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  min-width: 0;
+}
+.top {
+  display: flex;
+  gap: var(--space-2);
+  align-items: baseline;
+  justify-content: space-between;
+}
+.name,
+.says {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.name {
+  font-size: var(--chat-name, var(--text-p-sm));
+}
+.at {
+  flex: none;
+  color: var(--chat-at-ink, var(--text-tertiary));
+  font-size: var(--chat-at, var(--text-message-meta));
+}
+.says {
+  color: var(--ink-600);
+  font-size: var(--chat-says, var(--text-note));
+}
+.new {
+  display: grid;
+  flex: none;
+  place-items: center;
+  min-width: var(--space-5);
+  height: var(--space-5);
+  padding-inline: 6px;
+  border-radius: var(--radius-full);
+  background: var(--chat-new, var(--action-primary));
+  color: var(--white);
+  font-size: var(--text-message-meta);
+  font-weight: var(--weight-bold);
+}

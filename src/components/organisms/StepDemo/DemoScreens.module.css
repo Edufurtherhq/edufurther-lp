@@ -1,0 +1,23 @@
+.screens {
+  /* Each is laid out for the window it is in, however wide the page. */
+  container-type: inline-size;
+  position: relative;
+  height: var(--screens-h, 500px);
+}
+.screen {
+  position: absolute;
+  inset: 0;
+}
+.screen[hidden] {
+  display: none;
+}
+/* Chosen while the demo is stopped, it has nothing to play from: it shows how it ends. */
+.rest :global(.motion-loop) {
+  animation: none;
+}
+
+@media (max-width: 640px) {
+  .screens {
+    height: var(--screens-h, 430px);
+  }
+}

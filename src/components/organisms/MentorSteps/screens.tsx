@@ -12,6 +12,8 @@ import {
   chosen,
   Field,
   Go,
+  HoursDay,
+  type HoursDayProps,
   PICKED,
   Screen,
   ScreenTitle,
@@ -87,56 +89,31 @@ export const ReviewScreen = () => (
 
 /** One week of hours. They open one after another. */
 const WEEK = [
-  { day: 'Monday', from: '6:00 pm', to: '8:00 pm' },
+  { day: 'Monday', hours: { from: '6:00 pm', to: '8:00 pm' }, opensAt: 0.7 },
   { day: 'Tuesday' },
-  { day: 'Wednesday', from: '5:00 pm', to: '8:00 pm' },
+  { day: 'Wednesday', hours: { from: '5:00 pm', to: '8:00 pm' }, opensAt: 1.5 },
   { day: 'Thursday' },
-  { day: 'Friday', from: '4:00 pm', to: '6:00 pm' },
-  { day: 'Saturday', from: '10:00 am', to: '1:00 pm' },
-] as const;
+  { day: 'Friday', hours: { from: '4:00 pm', to: '6:00 pm' }, opensAt: 2.3 },
+  { day: 'Saturday', hours: { from: '10:00 am', to: '1:00 pm' }, opensAt: 3.1 },
+] satisfies readonly HoursDayProps[];
 
-export const HoursScreen = () => {
-  let opened = 0;
-  return (
-    <Screen>
-      <span className={styles.heading}>
-        <ScreenTitle>Weekly availability</ScreenTitle>
-        <Chip tone="quiet">10 hrs a week</Chip>
-      </span>
-      <span className={styles.week}>
-        {WEEK.map((one) => {
-          const isOpen = 'from' in one;
-          const at = isOpen ? 0.7 + 0.8 * opened++ : 0;
-          return (
-            <span key={one.day} className={styles.day}>
-              <span
-                className={cx(isOpen && 'motion-loop', styles.switch, isOpen && styles.on)}
-                style={motionDelay(at)}
-              />
-              <b className={styles.dayName}>{one.day}</b>
-              {isOpen ? (
-                <span
-                  className={cx('motion-loop motion-appear', styles.times)}
-                  style={motionDelay(at + 0.15)}
-                >
-                  <span className={styles.time}>{one.from}</span>
-                  <span className={styles.to}>to</span>
-                  <span className={styles.time}>{one.to}</span>
-                </span>
-              ) : (
-                <span className={styles.quiet}>Unavailable</span>
-              )}
-            </span>
-          );
-        })}
-      </span>
-      <span className={styles.note}>
-        <Icon name="schedule" size={16} />
-        Mentees only see the times you open.
-      </span>
-    </Screen>
-  );
-};
+export const HoursScreen = () => (
+  <Screen>
+    <span className={styles.heading}>
+      <ScreenTitle>Weekly availability</ScreenTitle>
+      <Chip tone="quiet">10 hrs a week</Chip>
+    </span>
+    <span className={styles.week}>
+      {WEEK.map((one) => (
+        <HoursDay key={one.day} {...one} />
+      ))}
+    </span>
+    <span className={styles.note}>
+      <Icon name="schedule" size={16} />
+      Mentees only see the times you open.
+    </span>
+  </Screen>
+);
 
 /** A booking comes in, and then its call. */
 export const FirstMenteeScreen = () => (

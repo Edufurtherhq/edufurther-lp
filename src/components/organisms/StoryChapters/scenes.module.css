@@ -159,7 +159,6 @@
   --glow-to: 18px;
 
   display: flex;
-  border-radius: var(--radius-full);
 }
 .self {
   position: absolute;

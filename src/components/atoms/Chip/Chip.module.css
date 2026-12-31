@@ -38,6 +38,10 @@
   background: var(--surface-brand-subtle);
   color: var(--blue-700);
 }
+.green {
+  background: var(--green-50);
+  color: var(--green-700);
+}
 .quiet {
   background: var(--ink-100);
   color: var(--text-secondary);

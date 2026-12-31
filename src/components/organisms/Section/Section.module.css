@@ -77,6 +77,14 @@
 .night {
   background: var(--night);
 }
+.navy-grid {
+  --ground-light: radial-gradient(
+    650px 450px at 50% 58%,
+    color-mix(in srgb, var(--action-primary) 28%, transparent),
+    transparent
+  );
+  --lead-size: 1.0625rem;
+}
 /* Small words in mint or grey are too faint on blue. */
 .action,
 .fade {
