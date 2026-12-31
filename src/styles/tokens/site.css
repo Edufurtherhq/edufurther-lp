@@ -12,6 +12,11 @@
   --text-section: clamp(2.5rem, 4.8vw, 4.25rem);
   /* A chapter of the story, a step under its section's title. */
   --text-chapter: clamp(2rem, 3.6vw, 3.25rem);
+  /* A section's last line, before the next one starts. */
+  --text-closing: clamp(1.75rem, 3.4vw, 3rem);
+  --text-closing-sm: clamp(1.5rem, 2.6vw, 2.25rem);
+  /* The line the page zooms into. */
+  --text-zoom: clamp(2.75rem, 7.4vw, 7rem);
   --text-chapter-lead: clamp(17px, 1.4vw, 19px);
   /* A name on a card, the same on a phone. */
   --text-card: 28px;
@@ -61,6 +66,14 @@
   --on-dark-line: rgba(255, 255, 255, 0.08);
   --caption-veil: rgba(0, 0, 0, 0.55);
 
+  /* A drawn desktop: the three buttons of a window, a file nobody else has, and marks on a page. */
+  --window-close: #ff5f57;
+  --window-shrink: #febc2e;
+  --window-grow: #28c840;
+  --file-violet: #7c3aed;
+  --mark-yellow: #fff1c2;
+  --font-document: Georgia, 'Times New Roman', serif;
+
   /* The route map. */
   --map-land: #eef4ff;
   --map-coast: #9db8e6;
@@ -78,6 +91,8 @@
   --radius-panel: 24px;
   --radius-card: 28px;
   --radius-end: 32px;
+  /* Fast, then settles. */
+  --ease-arrive: cubic-bezier(0.2, 0.7, 0.2, 1);
   /* Past its place and back. */
   --ease-spring: cubic-bezier(0.2, 1.5, 0.4, 1);
   --shadow-lift: 0 24px 48px rgba(16, 25, 40, 0.12);

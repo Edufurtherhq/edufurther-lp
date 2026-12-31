@@ -5,7 +5,7 @@ import styles from './IconTile.module.css';
 
 type IconTileProps = Pick<IconProps, 'name' | 'className'> & {
   /** px, side to side. */
-  size: 24 | 26 | 28 | 34 | 44 | 60;
+  size: 24 | 26 | 28 | 34 | 40 | 44 | 60;
   iconSize: IconProps['size'];
   round?: boolean;
 };

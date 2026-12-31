@@ -109,7 +109,7 @@
 
 @media screen and (prefers-reduced-motion: no-preference) {
   .motion-rise {
-    animation: ef-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--motion-delay, 0s) both;
+    animation: ef-rise 0.8s var(--ease-arrive) var(--motion-delay, 0s) both;
   }
   .motion-word {
     animation: ef-word 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) var(--motion-delay, 0s) both;

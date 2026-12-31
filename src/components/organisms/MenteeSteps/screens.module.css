@@ -76,16 +76,8 @@
 }
 
 .search {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: var(--space-3) var(--space-4);
-  border: var(--border-emphasis) solid var(--action-primary);
-  border-radius: var(--radius-pill);
-  font-weight: var(--weight-semibold);
-}
-.glass {
-  color: var(--text-tertiary);
+  --search-pad: var(--space-3) var(--space-4);
+  --search-radius: var(--radius-md);
 }
 .match {
   display: flex;
@@ -131,7 +123,7 @@
 .days,
 .times {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: var(--space-2);
 }
 .times {
@@ -181,27 +173,11 @@
   background: var(--navy-900);
 }
 .video {
-  position: relative;
+  --video-radius: var(--radius-2xl);
+
   flex: 1;
-  overflow: hidden;
-  border-radius: var(--radius-2xl);
-  background: var(--navy-card);
   font-size: var(--text-note);
   font-weight: var(--weight-semibold);
-}
-.them {
-  position: absolute;
-  inset: 0;
-}
-.caption {
-  position: absolute;
-  bottom: var(--space-3);
-  left: var(--space-3);
-  padding: 6px 10px;
-  border-radius: var(--radius-lg);
-  background: var(--navy-veil);
-  color: var(--white);
-  font-size: var(--text-p-xs);
 }
 .you {
   position: absolute;
@@ -221,9 +197,6 @@
   top: var(--space-3);
   left: var(--space-3);
   max-width: 250px;
-  padding: 10px var(--space-3);
-  border-radius: var(--radius-note) var(--radius-note) var(--radius-note) var(--radius-xs);
-  background: var(--white);
 }
 .controls {
   display: flex;

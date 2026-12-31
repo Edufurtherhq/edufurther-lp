@@ -1,0 +1,212 @@
+/* At rest: a blue band with the line on it. */
+.zoom {
+  position: relative;
+  background: var(--action-primary);
+  color: var(--white);
+  overflow: clip;
+}
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: min(70vh, 560px);
+  overflow: clip;
+}
+.glow {
+  position: absolute;
+  width: 900px;
+  height: 900px;
+  border-radius: var(--radius-full);
+  background: radial-gradient(circle, var(--mint-glow), transparent 60%);
+}
+.tiles {
+  position: absolute;
+  inset: 0 0 auto;
+  display: none;
+  grid-template: repeat(4, 1fr) / repeat(12, 1fr);
+  height: 34%;
+  pointer-events: none;
+}
+.top {
+  color: var(--navy-900);
+}
+.bottom {
+  inset: auto 0 0;
+  color: var(--surface-subtle);
+}
+.tiles i {
+  background: currentcolor;
+}
+.mark {
+  position: absolute;
+  display: none;
+}
+.line {
+  position: relative;
+  max-width: 13ch;
+  padding-inline: clamp(var(--space-5), 5vw, 72px);
+  box-sizing: content-box;
+  font-size: var(--text-zoom);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--ls-hero);
+  line-height: 0.98;
+  text-align: center;
+  transform-origin: 50% 55%;
+}
+.word {
+  display: inline-block;
+  white-space: nowrap;
+}
+.brand {
+  position: relative;
+  color: var(--mint-400);
+}
+.under {
+  position: absolute;
+  inset: auto 0 -0.14em;
+  width: 100%;
+  height: 0.22em;
+  overflow: visible;
+  fill: none;
+  stroke: currentcolor;
+  stroke-dasharray: 1;
+  stroke-linecap: round;
+  stroke-width: 7;
+}
+
+@supports (animation-timeline: view()) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .zoom {
+      --dusk: color-mix(in srgb, var(--action-primary) 35%, var(--navy-900));
+
+      /* Long enough to read, and to fly past, before the stage lets go at about 70%. */
+      height: max(2000px, 240vh);
+      background: none;
+      view-timeline: --zoom;
+    }
+    .stage {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      animation: turn linear both;
+      animation-timeline: --zoom;
+      animation-range: cover 0% cover 100%;
+    }
+    .tiles,
+    .mark {
+      display: grid;
+    }
+    .glow {
+      animation: glow linear both;
+      animation-timeline: --zoom;
+      animation-range: cover 20% cover 80%;
+    }
+    .top i,
+    .bottom i,
+    .word {
+      animation: shrink linear both;
+      animation-timeline: --zoom;
+      animation-range: cover var(--from) cover var(--to);
+    }
+    .bottom i {
+      animation-direction: reverse;
+    }
+    .word {
+      animation-name: land;
+      animation-timing-function: var(--ease-arrive);
+    }
+    .under {
+      animation: draw linear both;
+      animation-timeline: --zoom;
+      animation-range: cover 36% cover 46%;
+    }
+    .line {
+      animation: fly cubic-bezier(0.55, 0, 0.9, 0.4) both;
+      animation-timeline: --zoom;
+      animation-range: cover 48% cover 66%;
+    }
+    .mark {
+      animation: pass var(--ease-arrive) both;
+      animation-timeline: --zoom;
+      animation-range: cover 61% cover 80%;
+    }
+  }
+}
+@keyframes turn {
+  0% {
+    background: var(--navy-900);
+  }
+  22% {
+    background: var(--dusk);
+  }
+  34%,
+  84% {
+    background: var(--action-primary);
+  }
+  100% {
+    background: var(--surface-subtle);
+  }
+}
+@keyframes glow {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+/* A hair over full size, so no line shows between two. */
+@keyframes shrink {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+@keyframes land {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em) scale(0.92);
+    filter: blur(14px);
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes fly {
+  55% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(9);
+    filter: blur(10px);
+  }
+}
+@keyframes pass {
+  0% {
+    opacity: 0;
+    transform: scale(0.2) rotate(-25deg);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(3.5) rotate(8deg);
+  }
+}

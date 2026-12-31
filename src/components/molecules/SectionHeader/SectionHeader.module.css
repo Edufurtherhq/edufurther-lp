@@ -35,6 +35,16 @@
   color: var(--text-tertiary);
   font-size: var(--text-p-md);
 }
+.paragraphs {
+  --lead-width: 520px;
+
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+}
+.paragraphs .lead {
+  font-size: var(--text-chapter-lead);
+}
 .center .lead {
   max-width: var(--lead-width, 620px);
   font-size: var(--text-p-lg);

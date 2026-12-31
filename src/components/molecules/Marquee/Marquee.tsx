@@ -1,7 +1,8 @@
 'use client';
 
-import { useRef, type CSSProperties, type ReactNode } from 'react';
+import { useRef, type ReactNode } from 'react';
 import { Looping } from '@/components/atoms/Looping/Looping';
+import { MarqueeTrack } from '@/components/atoms/MarqueeTrack/MarqueeTrack';
 import { useReducedMotion } from '@/lib/motion/useReducedMotion';
 import { cx } from '@/lib/utils/cx';
 import styles from './Marquee.module.css';
@@ -67,16 +68,9 @@ export function Marquee({
         // A row that scrolls must be reachable by keyboard; one that moves need not be.
         {...(reduced ? { tabIndex: 0, role: 'group', 'aria-label': label } : {})}
       >
-        <div
-          className={cx(styles.track, reverse && styles.reverse, 'motion-loop motion-marquee')}
-          style={{ '--motion-speed': `${speed}s` } as CSSProperties}
-        >
-          <div className={styles.set}>{children}</div>
-          {/* The same row again, so the loop has no gap. */}
-          <div className={cx(styles.set, styles.copy)} aria-hidden="true" inert>
-            {children}
-          </div>
-        </div>
+        <MarqueeTrack speed={speed} reverse={reverse} className={styles.track}>
+          {children}
+        </MarqueeTrack>
       </div>
     </Looping>
   );

@@ -1,0 +1,18 @@
+.tile {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--video-radius, var(--radius-note));
+  background: var(--navy-card);
+  color: var(--white);
+}
+.photo {
+  position: absolute;
+  inset: 0;
+}
+.label {
+  position: absolute;
+  bottom: var(--space-2);
+  left: var(--space-2);
+  max-width: calc(100% - var(--space-4));
+}
