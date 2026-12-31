@@ -1,24 +1,13 @@
-import { render, screen, within } from '@testing-library/react';
-import { readMentors, readReviews, readSchools, readStats, readStories } from '@/lib/backend';
+import { render, screen } from '@testing-library/react';
 import { explore } from '@/lib/links';
-import { mockIntersection, mockReducedMotion, mockResize } from '@/test/intersection';
-import { mentors, reviews, schools, siteStats, stories } from '@/test/people';
+import { main, mockBackend, mockBrowser, titles } from '@/test/page';
 import HomePage from './page';
 
 vi.mock('@/lib/backend');
 
-beforeEach(() => {
-  mockIntersection();
-  mockReducedMotion(false);
-  mockResize();
-});
+beforeEach(mockBrowser);
 afterEach(() => vi.unstubAllGlobals());
 
-const main = () => within(screen.getByRole('main'));
-const titles = () =>
-  main()
-    .getAllByRole('heading', { level: 2 })
-    .map((h) => h.textContent);
 const always = [
   'Every journey abroad is a story. Here’s how ours usually goes.',
   'Wherever you are in the story, there’s a place for you.',
@@ -29,11 +18,7 @@ const always = [
 
 describe('Home', () => {
   it('shows every section when everything can be read', async () => {
-    vi.mocked(readStats).mockResolvedValue(siteStats);
-    vi.mocked(readMentors).mockResolvedValue(mentors);
-    vi.mocked(readStories).mockResolvedValue([...stories]);
-    vi.mocked(readSchools).mockResolvedValue(schools);
-    vi.mocked(readReviews).mockResolvedValue(reviews);
+    mockBackend(true);
     render(await HomePage());
     expect(titles()).toEqual([
       always[0],
@@ -53,11 +38,7 @@ describe('Home', () => {
   });
 
   it('hides what could not be read, title and all', async () => {
-    vi.mocked(readStats).mockResolvedValue(null);
-    vi.mocked(readMentors).mockResolvedValue([]);
-    vi.mocked(readStories).mockResolvedValue([]);
-    vi.mocked(readSchools).mockResolvedValue([]);
-    vi.mocked(readReviews).mockResolvedValue([]);
+    mockBackend(false);
     render(await HomePage());
     expect(titles()).toEqual(always);
     expect(screen.queryByText(/Mentors across/)).not.toBeInTheDocument();
