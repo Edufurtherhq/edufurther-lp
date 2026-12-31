@@ -3,7 +3,7 @@ import { cx } from '@/lib/utils/cx';
 import { AvatarStack, type StackPerson } from '../AvatarStack/AvatarStack';
 import styles from './ProofPill.module.css';
 
-type ProofPillProps = {
+export type ProofPillProps = {
   people: readonly StackPerson[];
   tone?: 'light' | 'dark';
   /** lg: more and bigger faces, for a page's opening. */

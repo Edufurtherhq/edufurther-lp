@@ -37,7 +37,7 @@ describe('Mentors', () => {
       'Before you apply',
       'Someone is applying to your program right now.',
     ]);
-    expect(main().getByText(/^100\+ mentee community/)).toBeInTheDocument();
+    expect(main().getByText(/^1,000\+ community members ·/)).toBeInTheDocument();
     expect(main().getAllByRole('heading', { level: 3, name: /^You’/ })).toHaveLength(FIT.length);
   });
 

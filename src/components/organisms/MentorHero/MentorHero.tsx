@@ -1,16 +1,14 @@
 import { useId } from 'react';
 import { Button } from '@/components/atoms/Button/Button';
 import { Looping } from '@/components/atoms/Looping/Looping';
-import { ProofLine } from '@/components/molecules/ProofLine/ProofLine';
-import { ProofPill } from '@/components/molecules/ProofPill/ProofPill';
+import { CommunityProof } from '@/components/molecules/CommunityProof/CommunityProof';
 import { SectionHeader } from '@/components/molecules/SectionHeader/SectionHeader';
 import { APPLY, FREE_TO_JOIN, HOW_ID } from '@/content/mentors';
-import { STATS } from '@/content/stats';
 import { cta } from '@/lib/analytics/ctaClicks';
 import type { Mentor, Review } from '@/lib/backend';
-import { statText, type SiteStats } from '@/lib/format';
+import type { SiteStats } from '@/lib/format';
 import { signup } from '@/lib/links';
-import { busiest, studyAt, toFaces } from '@/lib/mentors';
+import { busiest, studyAt } from '@/lib/mentors';
 import { motionDelay } from '@/lib/motion/delay';
 import { cx } from '@/lib/utils/cx';
 import { MentorFeed } from './MentorFeed';
@@ -42,13 +40,7 @@ export function MentorHero({ stats, mentors, reviews }: MentorHeroProps) {
         <div aria-hidden="true" className={cx('motion-loop', styles.glow)} />
         <div className={cx('site-wrap cols-2', styles.columns)}>
           <div className="hero-words">
-            {mentors.length > 0 && (
-              <div className="motion-rise">
-                <ProofPill people={toFaces(mentors)} tone="dark">
-                  <ProofLine claim={statText(stats, STATS.menteeCommunity)} stats={stats} />
-                </ProofPill>
-              </div>
-            )}
+            <CommunityProof stats={stats} mentors={mentors} tone="dark" starred />
             <SectionHeader
               as="h1"
               id={id}
