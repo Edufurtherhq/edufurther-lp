@@ -66,7 +66,8 @@ describe('Mentors', () => {
   it('draws the activity around a real mentor, with a review that is theirs', async () => {
     await show(true);
     const [busy] = mentors;
-    expect(main().getByText(busy!.name, { selector: 'p' })).toBeInTheDocument();
+    const pause = main().getByRole('button', { name: 'Pause: Mentor activity' });
+    expect(pause.closest('[data-motion]')).toHaveTextContent(busy!.name);
     expect(main().getAllByText('New review').length).toBeGreaterThan(0);
     expect(main().queryByText('New booking')).toBeNull();
   });
