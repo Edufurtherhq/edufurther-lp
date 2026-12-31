@@ -91,11 +91,20 @@ export const mostReviewed = (
 
 /** The longest one people will still read whole, by itself. */
 const LONGEST_ALONE = 240;
-/** The one that says most about a topic, or about anything when none is. Null: nobody wrote. */
-export function tellingReview(reviews: readonly Review[], topic: RegExp): Review | null {
-  const about = reviews.filter((one) => one.topic && topic.test(one.topic));
-  const sorted = shortestFirst(about.length > 0 ? about : reviews);
-  return sorted.findLast(({ quote }) => quote.length <= LONGEST_ALONE) ?? sorted[0] ?? null;
+/** Some reviews were cut off as they were saved, in the middle of a word. */
+const FINISHED = /[.!?]["'”’)]*$/;
+/**
+ * The fullest one about something, fit to stand alone. Most reviews come without a topic, so
+ * its own words count too. Null: nobody wrote one.
+ */
+export function tellingReview(reviews: readonly Review[], about: RegExp): Review | null {
+  const fit = reviews.filter(
+    ({ topic, quote }) =>
+      quote.length <= LONGEST_ALONE &&
+      FINISHED.test(quote.trim()) &&
+      about.test(`${topic ?? ''} ${quote}`),
+  );
+  return shortestFirst(fit).at(-1) ?? null;
 }
 
 /** Whose mentee wrote it. */

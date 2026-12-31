@@ -7,9 +7,12 @@ import { initialsOf } from '@/lib/utils/initials';
 import { Section } from '../Section/Section';
 import styles from './PartnerVoice.module.css';
 
-/** What a student took from a mentor, in their words. With no reviews it says nothing. */
+/** What a partner looks for, as students say it. */
+const LOOKED_FOR = /scholarship|fully funded|requirement/i;
+
+/** What a student learned about that from a mentor, in their words. With no such review it is not there. */
 export function PartnerVoice({ reviews }: { reviews: readonly Review[] }) {
-  const review = tellingReview(reviews, /scholarship/i);
+  const review = tellingReview(reviews, LOOKED_FOR);
   if (!review) return null;
   const [first = '', last] = review.author.split(' ');
   return (
