@@ -1,0 +1,15 @@
+.window {
+  height: var(--turns-h, var(--turn-h));
+  overflow: hidden;
+}
+.list {
+  --step: calc(var(--turn-h) + var(--turn-gap, 0px));
+
+  display: grid;
+  gap: var(--turn-gap, 0px);
+  padding: var(--turn-pad, 0);
+}
+.item {
+  min-width: 0;
+  height: var(--turn-h);
+}

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { Avatar } from '@/components/atoms/Avatar/Avatar';
 import { Chip } from '@/components/atoms/Chip/Chip';
 import { Portrait, type PortraitProps } from '@/components/atoms/Portrait/Portrait';
 import type { WithProfile } from '@/lib/mentors';
@@ -15,13 +16,13 @@ type VideoTileProps = Pick<PortraitProps, 'sizes'> & {
   children?: ReactNode;
 };
 
-/** Someone on a drawn call: their live photo stands in for their camera. */
+/** Someone on a drawn call: their live photo stands in for their camera, which is off without one. */
 export function VideoTile({ who, label, sizes, className, children }: VideoTileProps) {
   return (
     <span className={cx(styles.tile, className)}>
       <Portrait
         src={who.listed?.photo ?? null}
-        initials={who.initials}
+        initials={<Avatar initials={who.initials} alt="" size={104} />}
         focus={who.listed?.focus}
         sizes={sizes}
         className={styles.photo}

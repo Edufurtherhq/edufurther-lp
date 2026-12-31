@@ -64,6 +64,16 @@
     transform: translateY(calc(-4 * var(--step)));
   }
 }
+/* Light that spreads and comes back. */
+@keyframes ef-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--action-primary) 55%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 var(--glow-to, 12px) transparent;
+  }
+}
 @keyframes ef-ping {
   from {
     opacity: 0.6;
@@ -164,6 +174,9 @@
   .motion-step {
     animation: ef-step var(--motion-speed, 12s) cubic-bezier(0.7, 0, 0.3, 1) infinite;
   }
+  .motion-glow {
+    animation: ef-glow var(--motion-speed, 3s) ease-in-out infinite;
+  }
   .motion-ping {
     animation: ef-ping 1.8s ease-out 2 both;
   }
@@ -171,4 +184,12 @@
   [data-still] .motion-loop {
     animation-play-state: paused;
   }
+}
+
+/* How much of a drawn conversation has been said: whoever holds it counts, and each line in it
+   waits for its own turn. Past the last of them at rest. */
+@property --told {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 9;
 }

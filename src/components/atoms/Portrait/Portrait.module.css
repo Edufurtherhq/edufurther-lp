@@ -4,7 +4,7 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background: var(--surface-brand-subtle);
+  background: var(--portrait-ground, var(--surface-brand-subtle));
   color: var(--text-action);
   font-size: var(--text-h1);
   font-weight: var(--weight-bold);

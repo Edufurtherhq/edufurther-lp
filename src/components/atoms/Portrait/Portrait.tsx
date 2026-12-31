@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import type { CSSProperties } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { usePhoto } from '@/lib/usePhoto';
 import { cx } from '@/lib/utils/cx';
 import styles from './Portrait.module.css';
@@ -9,12 +9,12 @@ import styles from './Portrait.module.css';
 export type PortraitProps = {
   src: string | null;
   /** Shown when there is no photo, or it will not load. */
-  initials: string;
+  initials: ReactNode;
   /** The point to keep in view when the photo is cropped, 0 to 1 from the top left. */
   focus?: { x: number; y: number } | null;
   /** How wide it is drawn, for the browser to pick a file. */
   sizes: string;
-  /** Sets the shape: the photo fills it. */
+  /** Sets the shape: the photo fills it. Can set --portrait-ground, behind the initials. */
   className?: string;
 };
 
