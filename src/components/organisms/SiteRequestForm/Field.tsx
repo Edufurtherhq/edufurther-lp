@@ -30,8 +30,8 @@ export function Field({ field, required, error, startsAs, onLeave, onChange }: F
         <legend className={styles.name}>
           <b>{label}</b>
         </legend>
-        {field.choices.map((choice, i) => (
-          <Radio key={choice.value} name={name} value={choice.value} defaultChecked={i === 0}>
+        {field.choices.map((choice) => (
+          <Radio key={choice.value} name={name} value={choice.value} required={required}>
             {choice.label}
           </Radio>
         ))}

@@ -73,7 +73,7 @@ export function SiteRequestForm({ form, titleId, onDone, onSentChange }: SiteReq
     });
     const [first] =
       ref.current?.querySelectorAll<HTMLElement>(
-        'input[aria-invalid], textarea[aria-invalid], [role="radiogroup"][aria-invalid] :checked',
+        'input[aria-invalid], textarea[aria-invalid], [role="radiogroup"][aria-invalid] input',
       ) ?? [];
     first?.focus();
   }

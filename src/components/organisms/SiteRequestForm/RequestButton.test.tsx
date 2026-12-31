@@ -22,6 +22,7 @@ afterEach(() => {
 const COULD_NOT = /We couldn’t send that/;
 const dialog = () => within(screen.getByRole('dialog'));
 const type = (label: string, text: string) => userEvent.type(dialog().getByLabelText(label), text);
+const YES = 'Yes, they’re happy to be contacted.';
 const press = (name: string) => userEvent.click(dialog().getByRole('button', { name }));
 
 async function openNomination() {
@@ -69,6 +70,7 @@ describe('RequestButton', () => {
   it('sends a nomination, thanks them, and keeps who they are for the next', async () => {
     await openNomination();
     await type('Their LinkedIn profile', 'linkedin.com/in/kofi-example');
+    await userEvent.click(dialog().getByLabelText(YES));
     await press(NOMINATION.send);
     expect(await screen.findByRole('heading', { name: NOMINATION.sent.title })).toHaveFocus();
     expect(JSON.parse(server.mock.calls[0]![1].body)).toMatchObject({
@@ -109,14 +111,13 @@ describe('RequestButton', () => {
     expect(dialog().getByLabelText('Your email address')).toBeInvalid();
   });
 
-  it('shows a refused choice, and goes to it', async () => {
-    const errors = { nominee_agreed: 'Choose one' };
-    server.mockResolvedValue(Response.json({ errors }, { status: 422 }));
+  it('never answers for them: a choice left open is asked for', async () => {
     await openNomination();
     await type('Their email address', 'kofi@example.com');
     await press(NOMINATION.send);
     const group = await dialog().findByRole('radiogroup', { description: 'Choose one' });
     await waitFor(() => expect(within(group).getAllByRole('radio')[0]).toHaveFocus());
+    expect(server).not.toHaveBeenCalled();
     await userEvent.click(within(group).getAllByRole('radio')[1]!);
     expect(group).not.toHaveAttribute('aria-invalid');
   });

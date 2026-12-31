@@ -12,7 +12,7 @@ export type RequestField<Name extends string = string> = {
   half?: boolean;
   /** More than one line to write on. */
   rows?: number;
-  /** Pick one of these. The first is picked already. */
+  /** Pick one of these. None is picked already: that would answer for them. */
   choices?: readonly { value: string; label: string }[];
   /** About whoever sends it, so it stays for the next one. */
   stays?: boolean;
