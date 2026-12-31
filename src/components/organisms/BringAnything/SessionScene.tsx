@@ -1,4 +1,3 @@
-import type { CSSProperties } from 'react';
 import { Icon } from '@/components/atoms/Icon/Icon';
 import { LiveDot } from '@/components/atoms/LiveDot/LiveDot';
 import { Looping } from '@/components/atoms/Looping/Looping';
@@ -7,12 +6,10 @@ import { TickBox } from '@/components/atoms/TickBox/TickBox';
 import { VideoTile } from '@/components/molecules/VideoTile/VideoTile';
 import { DEMO_ADVICE, DEMO_DRAFT, DEMO_PLAN, type DEMO_REVIEWER } from '@/content/mentees';
 import type { WithProfile } from '@/lib/mentors';
+import { turn } from '@/lib/motion/delay';
 import { nextWeek } from '@/lib/nextWeek';
 import { cx } from '@/lib/utils/cx';
 import styles from './SessionScene.module.css';
-
-/** Which one it is, so each can wait its turn. */
-const turn = (i: number) => ({ '--i': i }) as CSSProperties;
 
 /**
  * A drawn session: a mentee shares their screen, a mentor says what to change, and the mentee
@@ -68,7 +65,7 @@ export function SessionScene({ mentor }: { mentor: WithProfile<typeof DEMO_REVIE
               className={styles.video}
             />
             {DEMO_ADVICE.map((says, i) => (
-              <SpeechBubble key={says} className={styles.says} style={turn(i)}>
+              <SpeechBubble key={says} className={cx('takes-turn', styles.says)} style={turn(i)}>
                 {says}
               </SpeechBubble>
             ))}
@@ -92,7 +89,7 @@ export function SessionScene({ mentor }: { mentor: WithProfile<typeof DEMO_REVIE
         </span>
         <ul className={cx('motion-loop', styles.tasks)}>
           {DEMO_PLAN.map(({ task, by }, i) => (
-            <li key={task} className={styles.task} style={turn(i)}>
+            <li key={task} className={cx('takes-turn', styles.task)} style={turn(i)}>
               <TickBox className={styles.tick} />
               <span className={styles.what}>{task}</span>
               <span className={styles.when}>{by}</span>

@@ -1,7 +1,9 @@
-import type { CSSProperties, ReactNode } from 'react';
-import { Avatar } from '@/components/atoms/Avatar/Avatar';
-import { Icon } from '@/components/atoms/Icon/Icon';
+import type { CSSProperties } from 'react';
+import { Chip } from '@/components/atoms/Chip/Chip';
+import { FacePin } from '@/components/molecules/FacePin/FacePin';
+import { PersonRow } from '@/components/molecules/PersonRow/PersonRow';
 import { Rating } from '@/components/molecules/Rating/Rating';
+import { Toast } from '@/components/molecules/Toast/Toast';
 import { Turns } from '@/components/molecules/Turns/Turns';
 import { MILESTONES, MORE_MILESTONES } from '@/content/mentors';
 import type { Mentor, Review } from '@/lib/backend';
@@ -26,12 +28,13 @@ export function ProfileCard({ mentor, reviews }: { mentor: Mentor; reviews: read
   );
   return (
     <div className={styles.profile}>
-      <div className={styles.who}>
-        <Avatar src={mentor.photo} initials={mentor.initials} alt="" size={52} />
-        <div className={styles.name}>
-          <b>{mentor.name}</b>
-          <span className={styles.study}>{studyAt(mentor)}</span>
-        </div>
+      <PersonRow
+        photo={mentor.photo}
+        initials={mentor.initials}
+        name={mentor.name}
+        study={studyAt(mentor)}
+        size={52}
+      >
         <span className={styles.rated}>
           <Rating value={mentor.rating} />
           {mentor.reviews > 0 && (
@@ -40,7 +43,7 @@ export function ProfileCard({ mentor, reviews }: { mentor: Mentor; reviews: read
             </span>
           )}
         </span>
-      </div>
+      </PersonRow>
       {turns ? (
         <Turns items={turns.map((i) => quote(reviews[i]!))} className={styles.quotes} />
       ) : (
@@ -82,37 +85,39 @@ export function Community({ mentors }: { mentors: readonly Mentor[] }) {
         ))}
       </svg>
       <span className={cx('motion-loop motion-glow', styles.core)}>
-        <Icon name="diversity_3" size={18} className={styles.mark} />
-        Mentor community
+        <Chip tone="dark" size="lg" icon="diversity_3">
+          Mentor community
+        </Chip>
       </span>
       {people.map(({ handle, photo, initials, country }, i) => {
         const [left, top] = PLACES[i]!;
         return (
           <span
             key={handle}
-            className={cx(styles.place, inTheMiddle(i))}
-            style={{ '--left': `${left}%`, '--top': `${top}%` } as CSSProperties}
+            className={cx('motion-loop motion-float', styles.place, inTheMiddle(i))}
+            style={
+              {
+                ...motionDelay(-0.9 * i),
+                '--left': `${left}%`,
+                '--top': `${top}%`,
+              } as CSSProperties
+            }
           >
-            <span
-              className={cx('motion-loop motion-float', styles.person)}
-              style={motionDelay(-0.9 * i)}
+            <FacePin
+              photo={photo}
+              initials={initials}
+              size={52}
+              labelSize="sm"
+              labelClassName={styles.country}
             >
-              <Avatar src={photo} initials={initials} alt="" size={52} className={styles.face} />
-              <span className={styles.country}>{country}</span>
-            </span>
+              {country}
+            </FacePin>
           </span>
         );
       })}
     </div>
   );
 }
-
-const Line = ({ icon, children }: { icon: ReactNode; children: ReactNode }) => (
-  <p className={styles.line}>
-    {icon}
-    <span className={styles.said}>{children}</span>
-  </p>
-);
 
 /** What comes back to a mentor: something a mentee wrote, then what comes of it. */
 export function ImpactFeed({ reviews }: { reviews: readonly Review[] }) {
@@ -121,18 +126,12 @@ export function ImpactFeed({ reviews }: { reviews: readonly Review[] }) {
     const review = short[i];
     const instead = MORE_MILESTONES[i]!;
     return [
-      review ? (
-        <Line icon={<Icon name="format_quote" size={18} className={styles.blue} />}>
-          “{review.quote}”
-        </Line>
-      ) : (
-        <Line icon={<Icon name={instead.icon} size={18} className={styles.blue} />}>
-          {instead.says}
-        </Line>
-      ),
-      <Line key={says} icon={<Icon name={icon} size={18} className={styles.green} />}>
+      <Toast key="said" size="row" icon={review ? 'format_quote' : instead.icon}>
+        {review ? `“${review.quote}”` : instead.says}
+      </Toast>,
+      <Toast key="so" size="row" icon={icon} className={styles.milestone}>
         {says}
-      </Line>,
+      </Toast>,
     ];
   });
   return <Turns items={lines} inView={3} className={styles.window} />;

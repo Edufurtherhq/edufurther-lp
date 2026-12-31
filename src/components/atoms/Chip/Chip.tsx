@@ -29,7 +29,7 @@ type ChipProps = {
     | 'bright'
     | 'alert'
     | 'alarm';
-  /** sm: a caption on a picture. lg: heads a column. */
+  /** sm: a caption on a picture. lg: 38px, as big as a small button. */
   size?: 'sm' | 'lg';
   icon?: IconName;
   /** A still dot, in the colour of the words. live has its own, but for size sm. */

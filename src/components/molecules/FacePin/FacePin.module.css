@@ -1,0 +1,14 @@
+.pin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.face {
+  border: var(--border-emphasis) solid var(--white);
+  box-shadow: var(--shadow-pill);
+}
+/* Over the face, where the two meet. */
+.label {
+  position: relative;
+  margin-top: var(--pin-gap, var(--space-1));
+}

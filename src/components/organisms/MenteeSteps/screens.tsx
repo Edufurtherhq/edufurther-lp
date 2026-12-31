@@ -2,6 +2,7 @@ import { Avatar } from '@/components/atoms/Avatar/Avatar';
 import { Logo } from '@/components/atoms/Logo/Logo';
 import { DrawnSearch } from '@/components/molecules/DrawnSearch/DrawnSearch';
 import { Rating } from '@/components/molecules/Rating/Rating';
+import { PersonRow } from '@/components/molecules/PersonRow/PersonRow';
 import { Toast } from '@/components/molecules/Toast/Toast';
 import { DEMO_SEARCH, type DEMO_GUIDE, type DEMO_MENTORS } from '@/content/mentees';
 import { join, studyAt, type WithProfile } from '@/lib/mentors';
@@ -64,16 +65,20 @@ export const PickScreen = ({ people }: { people: readonly Person[] }) => (
         {...(i === 0 ? chosen(cx(styles.match, PICKED), 3.8) : {})}
         {...(i > 0 && { className: styles.match })}
       >
-        <Avatar src={listed?.photo ?? null} initials={initials} alt="" />
-        <span className={styles.person}>
-          <b>{name}</b>
-          {listed && <span className={styles.studies}>{studyAt(listed)}</span>}
-        </span>
-        {listed && listed.rating !== null && (
-          <b className={styles.rating}>
-            <Rating value={listed.rating} size={16} />
-          </b>
-        )}
+        <PersonRow
+          photo={listed?.photo ?? null}
+          initials={initials}
+          name={name}
+          study={listed ? studyAt(listed) : null}
+          oneLine
+          className={styles.found}
+        >
+          {listed && listed.rating !== null && (
+            <b className={styles.rating}>
+              <Rating value={listed.rating} size={16} />
+            </b>
+          )}
+        </PersonRow>
       </span>
     ))}
   </Screen>

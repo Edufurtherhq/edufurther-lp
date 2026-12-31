@@ -3,10 +3,9 @@ import { Avatar } from '@/components/atoms/Avatar/Avatar';
 import { Icon } from '@/components/atoms/Icon/Icon';
 import { Looping } from '@/components/atoms/Looping/Looping';
 import { CHATS } from '@/content/mentors';
+import { turn } from '@/lib/motion/delay';
 import { cx } from '@/lib/utils/cx';
 import styles from './SoundFamiliar.module.css';
-
-const turn = (i: number) => ({ '--i': i }) as CSSProperties;
 
 /** What has come in so far, from whoever has written by now. */
 const UNREAD = {
@@ -22,7 +21,7 @@ export function ChatPhone() {
       <div aria-hidden="true" className={cx('motion-loop', styles.phone)}>
         <div className={cx('motion-loop', styles.screen)}>
           <div className={styles.status}>
-            <span>23:58</span>
+            <span>{CHATS.at(-1)!.at}</span>
             <i className={styles.notch} />
             <span className={styles.signs}>
               <Icon name="signal_cellular_alt" size={14} />
@@ -37,7 +36,7 @@ export function ChatPhone() {
           </div>
           <div className={styles.list}>
             {CHATS.map(({ from, at, says, unread }, i) => (
-              <div key={from} className={styles.chat} style={turn(i)}>
+              <div key={from} className={cx('takes-turn', styles.chat)} style={turn(i)}>
                 <Avatar
                   initials={from.startsWith('+') ? '?' : from[0]!}
                   alt=""
@@ -54,7 +53,10 @@ export function ChatPhone() {
                 <span className={styles.new}>{unread}</span>
               </div>
             ))}
-            <div className={cx(styles.chat, styles.typing)} style={turn(CHATS.length)}>
+            <div
+              className={cx('takes-turn', styles.chat, styles.typing)}
+              style={turn(CHATS.length)}
+            >
               <span className={styles.dots}>
                 {[0, 1, 2].map((i) => (
                   <i key={i} className="motion-loop" style={{ '--dot': i } as CSSProperties} />

@@ -18,10 +18,25 @@
   border-radius: var(--radius-tab);
   box-shadow: var(--shadow-bubble);
 }
+.row {
+  gap: 10px;
+  height: 100%;
+  padding-inline: 14px;
+  border: var(--border-hairline) solid var(--border-subtle);
+  border-radius: var(--radius-tab);
+  box-shadow: var(--shadow-note);
+  font-size: var(--text-note);
+  font-weight: var(--weight-semibold);
+}
+.row .words {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .tile {
   --tile-ground: var(--surface-accent-subtle);
   --tile-ink: var(--green-700);
 }
 .icon {
-  color: var(--action-primary);
+  color: var(--toast-icon, var(--action-primary));
 }

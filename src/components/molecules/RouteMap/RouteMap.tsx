@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react';
-import { Avatar } from '@/components/atoms/Avatar/Avatar';
 import { Chip } from '@/components/atoms/Chip/Chip';
 import { Looping } from '@/components/atoms/Looping/Looping';
+import { FacePin } from '../FacePin/FacePin';
 import { motionDelay } from '@/lib/motion/delay';
 import type { Mentor } from '@/lib/backend';
 import {
@@ -117,20 +117,17 @@ export function RouteMap({
                 className={styles.pin}
                 style={{ ...onBox(at, map), ...motionDelay(0.6 + i * 0.15) }}
               >
-                <span className={cx(styles.stand, globe && 'motion-loop motion-float')}>
-                  <Avatar
-                    src={who.photo}
-                    initials={who.initials}
-                    alt=""
-                    size={globe ? 52 : 44}
-                    className={styles.face}
-                  />
-                  <span className={styles.label}>
-                    <Chip tone="white" size={globe ? undefined : 'sm'}>
-                      {label}
-                    </Chip>
-                  </span>
-                </span>
+                <FacePin
+                  photo={who.photo}
+                  initials={who.initials}
+                  size={globe ? 52 : 44}
+                  labelSize={globe ? undefined : 'sm'}
+                  className={cx(globe && 'motion-loop motion-float')}
+                  faceClassName={styles.face}
+                  labelClassName={styles.label}
+                >
+                  {label}
+                </FacePin>
               </span>
             ),
         )}
