@@ -1,6 +1,7 @@
-import { createEvent, fireEvent, render, screen } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { TOOLKIT } from '@/content/mentors';
+import { fireAnimation } from '@/test/animation';
 import { mockIntersection } from '@/test/intersection';
 import { MentorToolkit } from './MentorToolkit';
 
@@ -61,8 +62,7 @@ it('moves with the arrow keys, round both ends', async () => {
 it('moves on when a tool has had its time, and can be stopped', async () => {
   const { container } = render(<MentorToolkit />);
   const bar = container.querySelector('.motion-fill')!;
-  // jsdom has no AnimationEvent, so React listens for the old name there.
-  fireEvent(bar, createEvent('webkitAnimationEnd', bar, { bubbles: true }));
+  fireAnimation(bar, 'End');
   expect(current()).toBe(tab(NAMES[1]!));
   await userEvent.click(screen.getByRole('button', { name: 'Pause: Mentoring tools' }));
   expect(container.querySelector('[data-still]')).not.toBeNull();

@@ -80,16 +80,13 @@ export function ToolTabs({ label, address, tools }: ToolTabsProps) {
         })}
       </div>
       <div className={cx('cols-2 holds', styles.body)}>
-        <div className={styles.words}>
+        <div className={cx('one-shown', styles.words)}>
           {tools.map(({ name, title, body }, i) => (
             <div
               key={name}
               {...panel(i)}
-              className={cx(
-                tabStyles.panel,
-                styles.panel,
-                i === current && cx(tabStyles.shown, styles.shown),
-              )}
+              data-shown={i === current || undefined}
+              className={styles.panel}
             >
               <SectionHeader
                 as="h3"

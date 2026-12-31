@@ -50,7 +50,6 @@
   --text-chapter: clamp(1.75rem, 2.6vw, 2.4rem);
   --text-chapter-lead: 1.0625rem;
 
-  display: grid;
   align-items: center;
 }
 .window {
@@ -111,7 +110,7 @@
       filter 0.5s ease,
       visibility 0.5s;
   }
-  .shown {
+  .panel[data-shown] {
     transform: none;
     filter: none;
     transition-delay: 0.12s;

@@ -10,6 +10,13 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {};
+/** Two who can be booked, with a review each, take turns. */
+export const Default: Story = {
+  args: {
+    mentors: [mentors[0]!, { ...mentors[1]!, school: 'Alder University' }, ...mentors.slice(2)],
+    reviews,
+  },
+};
+export const One: Story = {};
 /** Nobody has held a session yet, and no review is theirs: the scene has no name around it. */
 export const NothingToRead: Story = { args: { mentors: [], stats: null, reviews: [] } };

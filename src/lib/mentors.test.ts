@@ -41,11 +41,40 @@ describe('whose activity the Mentors page shows', () => {
     nextFree,
   });
 
-  it('is whoever held the most sessions, if they can be booked', () => {
-    const listed = [held('some', 5), held('most', 9), held('away', 40, null)];
-    expect(busiest(listed)?.handle).toBe('most');
-    expect(busiest([held('new', 0)])).toBeNull();
-    expect(busiest([])).toBeNull();
+  const handles = (listed: (typeof amaka)[], about = reviews) =>
+    busiest(listed, about).map(({ mentor }) => mentor.handle);
+  /** Each with a name of their own, and a review that is theirs. */
+  const told = (count: number) => {
+    const listed = Array.from({ length: count }, (_, i) => ({
+      ...held(`m${i}`, i + 1),
+      firstName: `M${i}`,
+    }));
+    const about = listed.map(({ firstName, school }) => ({
+      ...reviews[0]!,
+      id: firstName,
+      mentorFirstName: firstName,
+      mentorSchool: school,
+    }));
+    return { listed, about };
+  };
+
+  it('is up to four of those who held the most, each with their own review', () => {
+    const { listed, about } = told(6);
+    expect(handles(listed, about)).toEqual(['m5', 'm4', 'm3', 'm2']);
+    for (const { mentor, review } of busiest(listed, about))
+      expect(review?.mentorFirstName).toBe(mentor.firstName);
+  });
+
+  it('is nobody who cannot be booked, held no session or has no review to show', () => {
+    const { listed, about } = told(4);
+    const [free, away, unsaid] = listed as [typeof amaka, typeof amaka, typeof amaka];
+    const some = [free, { ...away, nextFree: null }, { ...unsaid, firstName: 'Other' }];
+    expect(handles([...some, held('new', 0)], about)).toEqual(['m0']);
+  });
+
+  it('is whoever held the most, alone, when nobody has a review', () => {
+    expect(handles([held('some', 5), held('most', 9)], [])).toEqual(['most']);
+    expect(busiest([held('new', 0)], [])).toEqual([]);
   });
 
   it('shows a review only when the name and the school are both theirs', () => {
@@ -69,8 +98,12 @@ describe('whose activity the Mentors page shows', () => {
     const found = mostReviewed([quiet, amaka], reviews);
     expect(found?.mentor).toBe(amaka);
     const other = { ...amaka, handle: 'kofi', firstName: 'Kofi' };
-    expect(mostReviewed([amaka, other], reviews, amaka)?.mentor).toBe(other);
-    expect(mostReviewed([amaka, quiet], reviews, amaka)?.mentor).toBe(amaka);
+    expect(mostReviewed([amaka, other], reviews, [amaka])?.mentor).toBe(other);
+    expect(mostReviewed([amaka, quiet], reviews, [amaka])?.mentor).toBe(amaka);
+    // Both are shown: whoever comes last there, not whoever has more.
+    expect(reviewsOf(amaka, [amaka, other], reviews).length).toBeGreaterThan(0);
+    expect(mostReviewed([amaka, other], reviews, [amaka, other])?.mentor).toBe(other);
+    expect(mostReviewed([amaka, other], reviews, [other, amaka])?.mentor).toBe(amaka);
     const lengths = found!.reviews.map(({ quote }) => quote.length);
     expect(lengths).toEqual(lengths.toSorted((a, b) => a - b));
   });
