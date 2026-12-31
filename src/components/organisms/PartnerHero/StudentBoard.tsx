@@ -67,7 +67,7 @@ export function StudentBoard() {
             </span>
           </div>
           <b className={styles.name}>{OPPORTUNITY.name}</b>
-          <div className={styles.facts}>
+          <div className="chip-row">
             {OPPORTUNITY.facts.map(({ icon, says }) => (
               <Chip key={says} tone="on-dark" icon={icon}>
                 {says}

@@ -15,9 +15,6 @@
 .tags {
   --chip-line: color-mix(in srgb, currentColor 28%, transparent);
 
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
   margin-top: auto;
 }
 /* A row across all of them. */

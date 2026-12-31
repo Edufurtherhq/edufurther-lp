@@ -20,6 +20,7 @@
     "description",
     "diversity_3",
     "download",
+    "edit_document",
     "edit_note",
     "error",
     "event",
@@ -75,5 +76,5 @@
     "waving_hand",
     "workspace_premium"
   ],
-  "sha256": "0519af7e18aa2b00a96d63e426d808cf2f1b9e62f773551b6daab2fba92fa680"
+  "sha256": "73182f26d0ade60f15ad45ed9d85212ac31dc1d60f6edabb1a3e9b8e32fe3761"
 }

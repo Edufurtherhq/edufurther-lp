@@ -1,0 +1,149 @@
+.stages {
+  --cols: minmax(0, 0.95fr) minmax(0, 1.25fr);
+  --stay: 6s;
+
+  position: relative;
+  gap: clamp(var(--space-6), 3vw, var(--space-12));
+}
+.tabs {
+  gap: 10px;
+}
+@media (min-width: 1001px) {
+  .tabs {
+    flex-direction: column;
+  }
+}
+.tab {
+  position: relative;
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-start;
+  padding: var(--space-5) 22px var(--space-6);
+  border: var(--border-hairline) solid var(--border-subtle);
+  border-radius: var(--radius-panel);
+  background: var(--white);
+  text-align: start;
+  cursor: pointer;
+  transition:
+    background var(--duration-slow) var(--ease-standard),
+    border-color var(--duration-slow) var(--ease-standard);
+}
+.tab:hover,
+.on {
+  border-color: var(--action-primary);
+}
+.on {
+  background: var(--action-primary);
+  color: var(--white);
+}
+.number {
+  flex: none;
+  min-width: var(--space-5);
+  padding-top: 3px;
+  color: var(--text-tertiary);
+  font-size: var(--text-p-sm);
+  font-weight: var(--weight-bold);
+}
+/* Solid white: mint this small is too faint on blue. */
+.on .number {
+  color: var(--white);
+}
+.words {
+  display: grid;
+  gap: 2px;
+}
+.name {
+  font-size: var(--text-chapter-lead);
+  font-weight: var(--weight-bold);
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+.says {
+  font-size: var(--text-p-md);
+}
+.track {
+  position: absolute;
+  right: 22px;
+  bottom: var(--space-3);
+  left: 22px;
+  opacity: 0;
+}
+.on .track {
+  opacity: 1;
+}
+
+.stage {
+  --grid-size: 40px;
+
+  display: grid;
+  min-height: 620px;
+  overflow: hidden;
+  border-radius: var(--radius-end);
+  background: var(--grid), var(--surface-subtle);
+}
+.panel {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: var(--space-7);
+  padding: clamp(var(--space-7), 3.4vw, var(--space-12));
+  border-radius: var(--radius-end);
+}
+.panel:focus-visible {
+  outline-offset: calc(-1 * var(--space-1));
+}
+.offer {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  max-width: 520px;
+}
+.icon {
+  --tile-radius: var(--radius-2xl);
+
+  margin-bottom: 6px;
+}
+.about {
+  display: none;
+  margin-bottom: 6px;
+  color: var(--text-secondary);
+}
+.eyebrow {
+  color: var(--text-tertiary);
+}
+.title {
+  font-size: var(--text-offer);
+  font-weight: var(--weight-bold);
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+.scene {
+  align-self: end;
+  width: 100%;
+  max-width: 460px;
+}
+.pause {
+  right: var(--space-4);
+  bottom: var(--space-4);
+}
+@media (max-width: 1000px) {
+  .tab {
+    flex: 0 0 min(78%, 300px);
+  }
+  /* The tabs are too narrow for it here, so the stage says it. */
+  .tab .says {
+    display: none;
+  }
+  .offer .about {
+    display: block;
+  }
+  .scene {
+    align-self: start;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .panel {
+    transition:
+      opacity 0.45s ease,
+      visibility 0.45s;
+  }
+}

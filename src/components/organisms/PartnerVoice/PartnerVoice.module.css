@@ -1,0 +1,39 @@
+.section {
+  --cols: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  --grid-foot: var(--section-pad);
+}
+.card {
+  position: relative;
+  display: grid;
+  gap: var(--space-7);
+  padding: clamp(var(--space-8), 4vw, var(--space-14));
+  /* For the mark, which stands on its edge. */
+  padding-top: var(--space-14);
+  margin: var(--space-7) 0 0;
+  border-radius: var(--radius-end);
+  background: var(--white);
+  box-shadow: var(--shadow-map);
+}
+.mark {
+  --tile-radius: var(--radius-photo);
+
+  position: absolute;
+  top: calc(-1 * var(--space-7));
+  left: clamp(var(--space-7), 4vw, var(--space-12));
+}
+.quote {
+  margin: 0;
+  font-size: var(--text-quote-alone);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.015em;
+  line-height: 1.4;
+}
+.who {
+  --person-study: var(--text-p-sm);
+
+  flex-wrap: wrap;
+}
+/* The topic goes under the name before the name gets too narrow. */
+.who > :nth-child(2) {
+  min-width: 180px;
+}

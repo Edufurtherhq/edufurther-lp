@@ -125,7 +125,7 @@ function Story({ mentor: { intro, award, sessions, rating, areas } }: { mentor: 
       {areas.length > 0 && (
         <div className={styles.areas}>
           <p>Can help with</p>
-          <ul>
+          <ul className="chip-row">
             {areas.slice(0, AREAS_SHOWN).map((area) => (
               <li key={area}>
                 <Chip tone="blue">{area}</Chip>

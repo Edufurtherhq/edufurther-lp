@@ -6,6 +6,7 @@ import {
   mostReviewed,
   reviewsOf,
   shownMentors,
+  tellingReview,
   toTravellers,
 } from './mentors';
 
@@ -116,4 +117,30 @@ describe('who comes first', () => {
       expect(new Set(week).size).toBe(active);
     },
   );
+});
+
+describe('tellingReview', () => {
+  const said = (quote: string, topic: string | null = null) => ({
+    ...reviews[0]!,
+    id: quote,
+    quote,
+    topic,
+  });
+  const short = said('Clear.', 'Scholarship guidance');
+  const full = said('They told me what a scholarship committee looks for.');
+  const endless = said('On and on. '.repeat(40), 'Scholarship guidance');
+  const cutOff = said('They told me how to win a scholarship, and we share the same backgrou');
+  const other = said('They helped me with my visa, step by step, and it worked.', 'Visa steps');
+
+  it('is the fullest on the subject, by its topic or its own words', () => {
+    expect(tellingReview([other, short, full], /scholarship/i)).toBe(full);
+    expect(tellingReview([other, short], /scholarship/i)).toBe(short);
+  });
+  it('leaves out one that is cut off, or too long to read whole', () => {
+    expect(tellingReview([endless, cutOff, short], /scholarship/i)).toBe(short);
+  });
+  it('is nothing when nobody wrote about it', () => {
+    expect(tellingReview([other, cutOff], /scholarship/i)).toBeNull();
+    expect(tellingReview([], /scholarship/i)).toBeNull();
+  });
 });

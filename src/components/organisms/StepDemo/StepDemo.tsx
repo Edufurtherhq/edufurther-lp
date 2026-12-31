@@ -56,12 +56,18 @@ export function StepDemo({ id, title, address, steps, className, children }: Ste
       >
         <div className={styles.words}>
           <SectionHeader id={titleId} jumpTarget={id !== undefined} eyebrow={LABEL} title={title} />
-          <ol className={styles.steps}>
+          <ol className={cx('holds', styles.steps)}>
             {steps.map((step, i) => {
               const isOn = i === current;
               return (
                 <li key={step.title} className={cx(styles.step, isOn && styles.on)}>
-                  <IconTile name={step.icon} size={44} iconSize={22} className={styles.icon} />
+                  <IconTile
+                    name={step.icon}
+                    size={44}
+                    iconSize={22}
+                    tone={isOn ? 'action' : undefined}
+                    className={styles.icon}
+                  />
                   <div className={styles.text}>
                     <p className={cx('eyebrow', styles.number)}>Step {i + 1}</p>
                     <h3 className={styles.name}>
@@ -74,10 +80,10 @@ export function StepDemo({ id, title, address, steps, className, children }: Ste
                         {step.title}
                       </button>
                     </h3>
-                    <div className={styles.more}>
+                    <div className={cx('fold', styles.more)} data-open={isOn || undefined}>
                       <p className={styles.body}>{step.body}</p>
                     </div>
-                    <ProgressTrack className={styles.track} bar={barOf(i, styles.bar)} />
+                    <ProgressTrack className={styles.track} bar={barOf(i)} />
                   </div>
                 </li>
               );
@@ -85,7 +91,7 @@ export function StepDemo({ id, title, address, steps, className, children }: Ste
           </ol>
           {children && <div className={styles.way}>{children}</div>}
         </div>
-        <AppWindow address={address} className={styles.window}>
+        <AppWindow address={address} className="holds">
           <DemoScreens
             screens={steps.map((step) => step.screen)}
             current={current}

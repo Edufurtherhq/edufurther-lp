@@ -103,11 +103,6 @@
   letter-spacing: -0.02em;
   line-height: 1.15;
 }
-.facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
 /* One column: the opportunity, then two of them. */
 @media (max-width: 640px) {
   .scene {
@@ -132,20 +127,16 @@
     animation: board-fit 8s var(--ease-arrive) calc(var(--i) * 0.9s + 0.8s) infinite both;
   }
 }
+/* By size alone: a fade that repeats leaves its words too faint to read each time. */
 @keyframes board-fit {
   0%,
-  4% {
-    opacity: 0;
-    transform: scale(0.6);
+  4%,
+  90%,
+  100% {
+    transform: scale(0);
   }
   10%,
   80% {
-    opacity: 1;
     transform: none;
-  }
-  90%,
-  100% {
-    opacity: 0;
-    transform: scale(0.9);
   }
 }

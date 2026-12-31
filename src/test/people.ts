@@ -89,7 +89,7 @@ export const stories: readonly MentorStory[] = mentors.map((mentor, i) => ({
 }));
 
 const quotes = [
-  'My mentor read my statement line by line and told me what the panel looks for. I rewrote it that night.',
+  'My mentor read my statement line by line and told me what the scholarship panel looks for. I rewrote it that night.',
   'I came with ten questions and left with a plan.',
   'We went through the visa steps one at a time. It stopped feeling impossible.',
   'Honest about the costs, the weather and the workload. Nobody else had told me.',

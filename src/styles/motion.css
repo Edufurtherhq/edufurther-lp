@@ -192,6 +192,16 @@
   .motion-ping {
     animation: ef-ping 1.8s ease-out 2 both;
   }
+  /* On the parts of a demo people read: while one is pointed at, or has the keyboard, its bar
+     waits, and the demo with it. What is drawn plays on. */
+  [data-motion]:has(.holds:focus-visible, .holds :focus-visible) .motion-fill {
+    animation-play-state: paused;
+  }
+  @media (hover: hover) {
+    [data-motion]:has(.holds:hover) .motion-fill {
+      animation-play-state: paused;
+    }
+  }
   /* On whatever a <Looping> stops. */
   [data-still] .motion-loop {
     animation-play-state: paused;

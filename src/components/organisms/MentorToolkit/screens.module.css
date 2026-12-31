@@ -502,10 +502,6 @@
   background: var(--ink-100);
   color: var(--text-tertiary);
 }
-.send {
-  --tile-ground: var(--action-primary);
-  --tile-ink: var(--white);
-}
 
 /* Video sessions */
 .session {

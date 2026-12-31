@@ -13,6 +13,7 @@ import styles from './PartnerWays.module.css';
 export function PartnerWays() {
   return (
     <Section
+      follows
       wideTitle
       eyebrow="Ways to partner"
       title={['Three ways to', { text: 'work together.', tone: 'action' }]}
@@ -36,7 +37,7 @@ export function PartnerWays() {
             body={body}
             className={styles.card}
           >
-            <ul className={styles.tags}>
+            <ul className={cx('chip-row', styles.tags)}>
               {tags.map((tag) => (
                 <li key={tag}>
                   <Chip tone="outline">{tag}</Chip>

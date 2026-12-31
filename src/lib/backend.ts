@@ -1,3 +1,4 @@
+import { initialsOf } from './utils/initials';
 import 'server-only';
 import { backend, keepsLastPage, photoFolder } from '@/lib/config/env';
 import { atLeast, MINIMUMS, type SiteStats } from '@/lib/format';
@@ -156,7 +157,7 @@ function toMentor(row: Row, photos: string | null): Mentor[] {
       handle,
       firstName: first,
       name: last ? `${first} ${last}` : first,
-      initials: `${[...first][0]}${last ? [...last][0] : ''}`.toUpperCase(),
+      initials: initialsOf(first, last),
       // The image optimizer refuses any other address, which would show a broken picture.
       photo: avatar && photos && avatar.startsWith(photos) ? avatar : null,
       focus: x !== null && y !== null ? { x, y } : null,

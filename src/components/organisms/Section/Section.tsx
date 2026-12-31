@@ -18,6 +18,8 @@ export type SectionProps = Pick<
    * navy-grid: navy with a grid, and blue light in the middle.
    */
   ground?: 'page' | 'subtle' | 'pale' | 'navy' | 'night' | 'action' | 'grid' | 'navy-grid' | 'fade';
+  /** Goes on from the one above it: no air over it. */
+  follows?: boolean;
   /** sm: a quieter part of the page, with less air. */
   size?: 'sm' | 'md' | 'lg';
   children: ReactNode;
@@ -61,6 +63,7 @@ export function Section({
   id,
   ground = 'page',
   size = 'lg',
+  follows,
   layout = 'stacked',
   leadAt = 'below',
   aside,
@@ -91,6 +94,7 @@ export function Section({
         styles.section,
         styles[ground],
         styles[size],
+        follows && styles.follows,
         Boolean(foot) && styles.footed,
         ground === 'grid' && 'grid-ground',
         ground === 'navy-grid' && 'navy-grid',

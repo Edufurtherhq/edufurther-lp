@@ -7,6 +7,8 @@ type IconTileProps = Pick<IconProps, 'className'> & {
   /** px, side to side. */
   size: 24 | 26 | 28 | 34 | 40 | 44 | 52 | 60 | 64 | 72 | 96;
   round?: boolean;
+  /** action: white on our blue. */
+  tone?: 'action';
 } & (
     | { name: IconProps['name']; iconSize: IconProps['size']; children?: never }
     /** A drawn mark in place of an icon, such as the rating star. */
@@ -14,13 +16,21 @@ type IconTileProps = Pick<IconProps, 'className'> & {
   );
 
 /**
- * An icon in the middle of a filled tile, for decoration. Grey unless `className` sets
- * `--tile-ground`, `--tile-ink` or `--tile-radius`.
+ * An icon in the middle of a filled tile, for decoration. Without a tone it is grey, unless
+ * `className` sets `--tile-ground` or `--tile-ink`. `--tile-radius` rounds it differently.
  */
-export function IconTile({ name, size, iconSize, round, className, children }: IconTileProps) {
+export function IconTile({
+  name,
+  size,
+  iconSize,
+  round,
+  tone,
+  className,
+  children,
+}: IconTileProps) {
   return (
     <span
-      className={cx(styles.tile, round && styles.round, className)}
+      className={cx(styles.tile, round && styles.round, tone && styles[tone], className)}
       style={{ '--tile-size': `${size}px` } as CSSProperties}
     >
       {name ? <Icon name={name} size={iconSize} /> : children}
