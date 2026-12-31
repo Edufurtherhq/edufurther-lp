@@ -126,11 +126,10 @@
 }
 
 .window {
+  --turns-h: 166px;
   --turn-h: 52px;
   --turn-gap: 10px;
 
-  height: 166px;
-  overflow: hidden;
   mask-image: linear-gradient(transparent, black 18%, black 82%, transparent);
 }
 .line {

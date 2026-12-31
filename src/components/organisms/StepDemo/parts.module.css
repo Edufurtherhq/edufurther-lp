@@ -44,7 +44,8 @@
 .last {
   margin-top: auto;
 }
-.picked {
+/* Over the border its owner drew. */
+.chosen.picked {
   border-color: var(--action-primary);
   background: var(--surface-brand-subtle);
 }

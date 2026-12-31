@@ -1,5 +1,5 @@
 .window {
-  height: var(--turn-h);
+  height: var(--turns-h, var(--turn-h));
   overflow: hidden;
 }
 .list {

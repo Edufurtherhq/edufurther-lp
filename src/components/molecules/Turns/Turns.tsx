@@ -7,7 +7,7 @@ type TurnsProps = {
   items: readonly ReactNode[];
   /** How many are in view at once. */
   inView?: number;
-  /** Sets --turn-h, the height of one, and can set --turn-gap, --turn-pad, and its own height. */
+  /** Sets --turn-h, the height of one, and can set --turns-h, of the window, --turn-gap and --turn-pad. */
   className?: string;
 };
 

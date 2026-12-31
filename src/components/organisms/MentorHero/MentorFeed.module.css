@@ -45,8 +45,8 @@
   --turn-pad: 6px var(--space-1);
   --motion-speed: 16s;
 
-  height: 356px;
-  overflow: hidden;
+  --turns-h: 356px;
+
   color: var(--text-primary);
   mask-image: linear-gradient(transparent, black 6%, black 88%, transparent);
 }
