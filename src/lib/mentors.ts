@@ -44,12 +44,6 @@ export function shownMentors(mentors: readonly Mentor[]): Mentor[] {
   }));
 }
 
-/** Who has held the most sessions, of those who can be booked. Null: nobody has held one. */
-export const busiest = (mentors: readonly Mentor[]): Mentor | null =>
-  mentors
-    .filter((mentor) => mentor.sessions > 0 && isFreeSoon(mentor))
-    .toSorted((a, b) => b.sessions - a.sessions)[0] ?? null;
-
 /**
  * What mentees wrote about them. A review names its mentor only by first name and school, so
  * with two listed mentors who share both, nobody can say whose it is.
@@ -64,18 +58,33 @@ export function reviewsOf(
   return reviews.filter((one) => one.mentorFirstName === firstName && one.mentorSchool === school);
 }
 
+/** How many take turns in the opening of the Mentors page: a minute, at 16 seconds each. */
+const MOST_BUSY = 4;
+/**
+ * Who has held the most sessions, of those who can be booked and have a review to show, and
+ * that review. When nobody has one: whoever held the most, alone.
+ */
+export function busiest(mentors: readonly Mentor[], reviews: readonly Review[]) {
+  const busy = mentors
+    .filter((mentor) => mentor.sessions > 0 && isFreeSoon(mentor))
+    .toSorted((a, b) => b.sessions - a.sessions)
+    .map((mentor) => ({ mentor, review: reviewsOf(mentor, mentors, reviews)[0] ?? null }));
+  const told = busy.filter(({ review }) => review);
+  return told.length > 0 ? told.slice(0, MOST_BUSY) : busy.slice(0, 1);
+}
+
 /** The quickest to read first. */
 export const shortestFirst = (reviews: readonly Review[]) =>
   reviews.toSorted((a, b) => a.quote.length - b.quote.length);
 
 /**
  * The mentor with the most reviews to show, and those, the shortest first. Null: nobody has one.
- * `shown` is already on the page: they come up again only when nobody else has a review.
+ * `shown` are already on the page: they come up again only when nobody else has a review.
  */
 export const mostReviewed = (
   mentors: readonly Mentor[],
   reviews: readonly Review[],
-  shown: Mentor | null = null,
+  shown: readonly Mentor[] = [],
 ) =>
   mentors
     .map((mentor) => ({
@@ -85,7 +94,7 @@ export const mostReviewed = (
     .filter((one) => one.reviews.length > 0)
     .toSorted(
       (a, b) =>
-        Number(a.mentor === shown) - Number(b.mentor === shown) ||
+        Number(shown.includes(a.mentor)) - Number(shown.includes(b.mentor)) ||
         b.reviews.length - a.reviews.length,
     )[0] ?? null;
 

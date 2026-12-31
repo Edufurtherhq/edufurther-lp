@@ -17,10 +17,27 @@
   background: var(--on-dark-fill);
   backdrop-filter: blur(8px);
 }
+/* What rolls past is cut off here. */
+.roll {
+  overflow: hidden;
+}
+.stack {
+  display: grid;
+  align-items: center;
+}
+.one {
+  grid-area: 1 / 1;
+  min-width: 0;
+  visibility: hidden;
+}
+.shown {
+  visibility: visible;
+}
 .top {
   --person-ink: var(--ink-300);
 
-  padding: var(--space-1) var(--space-1) 18px;
+  margin-bottom: 14px;
+  padding: var(--space-1);
 }
 .face {
   border: 2px solid var(--mint-400);
@@ -109,13 +126,15 @@
   font-size: var(--text-p-xs);
   font-weight: var(--weight-bold);
 }
+.foot {
+  margin-top: 6px;
+  border-top: var(--border-hairline) solid var(--on-dark-hover);
+}
 .numbers {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
-  margin-top: 6px;
   padding: 14px var(--space-1) 0;
-  border-top: var(--border-hairline) solid var(--on-dark-hover);
   color: var(--ink-300);
   font-size: var(--text-p-xs);
 }
@@ -133,6 +152,24 @@
 @media screen and (prefers-reduced-motion: no-preference) {
   .news {
     animation: feed-ring 4s ease infinite;
+  }
+  /* As long as the list takes to go round. It turns 2.4s before the list does: the review is
+     then out of the window. */
+  .rolls {
+    animation: feed-roll 16s var(--ease-standard) -2.4s infinite;
+  }
+}
+/* On the same way up as the list, never faint. */
+@keyframes feed-roll {
+  0% {
+    transform: translateY(110%);
+  }
+  3%,
+  97% {
+    transform: none;
+  }
+  100% {
+    transform: translateY(-110%);
   }
 }
 @keyframes feed-ring {

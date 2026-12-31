@@ -1,4 +1,6 @@
-import type { ReactNode } from 'react';
+'use client';
+
+import { useState, type ReactNode } from 'react';
 import { Chip } from '@/components/atoms/Chip/Chip';
 import type { IconName } from '@/components/atoms/Icon/iconNames';
 import { IconTile } from '@/components/atoms/IconTile/IconTile';
@@ -9,15 +11,18 @@ import { Turns } from '@/components/molecules/Turns/Turns';
 import { FEED, FEED_REVIEW } from '@/content/mentors';
 import type { Mentor, Review } from '@/lib/backend';
 import { formatNumber, plural } from '@/lib/format';
-import { isFreeSoon, studyAt } from '@/lib/mentors';
+import { onItself } from '@/lib/motion/onItself';
 import { cx } from '@/lib/utils/cx';
 import styles from './MentorFeed.module.css';
 
-type MentorFeedProps = {
-  /** Whose activity it is. Without one the feed has no name or numbers around it. */
-  mentor: Mentor | null;
-  /** One of theirs. Without it, a new booking takes its place. */
-  review: Review | null | undefined;
+/** Someone who can be booked, and one of their reviews. */
+type Person = Pick<
+  Mentor,
+  'handle' | 'name' | 'initials' | 'photo' | 'sessions' | 'reviews' | 'rating'
+> & {
+  study: string | null;
+  /** Without it, a new booking takes its place. */
+  review: Pick<Review, 'author' | 'quote'> | null;
 };
 
 type NewsProps = {
@@ -54,8 +59,40 @@ function News({ icon, tone, title, when, under, action, children }: NewsProps) {
   );
 }
 
-/** What reaches a mentor, one thing after another. It only moves inside a Looping. */
-export function MentorFeed({ mentor, review }: MentorFeedProps) {
+type RollProps = {
+  people: readonly Person[];
+  current: number;
+  /** Out of sight, between two of them. */
+  onTurn?: () => void;
+  className?: string;
+  children: (person: Person) => ReactNode;
+};
+
+/** The same part of each of them in one place, so it keeps its size. Only one can be seen or read. */
+function Roll({ people, current, onTurn, className, children }: RollProps) {
+  return (
+    <div className={cx(styles.roll, className)}>
+      <div
+        className={cx(styles.stack, people.length > 1 && cx('motion-loop', styles.rolls))}
+        onAnimationIteration={onTurn && onItself(onTurn)}
+      >
+        {people.map((person, i) => (
+          <div key={person.handle} className={cx(styles.one, i === current && styles.shown)}>
+            {children(person)}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * What reaches a mentor, one thing after another. The mentors take turns: a new one each time
+ * the list has gone round, while the review is out of its window. It only moves inside a Looping.
+ */
+export function MentorFeed({ people }: { people: readonly Person[] }) {
+  const [current, setCurrent] = useState(0);
+  const review = people[current]?.review;
   const { request, soon, booked, message } = FEED;
   const note = (words: string) => <p className={styles.note}>{words}</p>;
   const news = [
@@ -81,40 +118,52 @@ export function MentorFeed({ mentor, review }: MentorFeedProps) {
   return (
     <div className={styles.frame}>
       <div className={styles.card}>
-        {mentor && (
-          <PersonRow
-            photo={mentor.photo}
-            initials={mentor.initials}
-            name={mentor.name}
-            study={studyAt(mentor)}
-            size={48}
+        {people.length > 0 && (
+          <Roll
+            people={people}
+            current={current}
+            onTurn={() => setCurrent((now) => (now + 1) % people.length)}
             className={styles.top}
-            faceClassName={styles.face}
           >
-            {isFreeSoon(mentor) && <Chip tone="live">Available</Chip>}
-          </PersonRow>
+            {({ photo, initials, name, study }) => (
+              <PersonRow
+                photo={photo}
+                initials={initials}
+                name={name}
+                study={study}
+                size={48}
+                faceClassName={styles.face}
+              >
+                <Chip tone="live">Available</Chip>
+              </PersonRow>
+            )}
+          </Roll>
         )}
         {/* A scene, not real bookings. */}
         <div aria-hidden="true">
           <Turns items={news} inView={3} className={styles.window} />
         </div>
-        {mentor && (
-          <ul className={styles.numbers}>
-            <li>
-              <b>{formatNumber(mentor.sessions)}</b> {plural(mentor.sessions, 'session')}
-            </li>
-            <li>
-              <b>{formatNumber(mentor.reviews)}</b> {plural(mentor.reviews, 'review')}
-            </li>
-            {mentor.rating !== null && (
-              <li>
-                <b>
-                  <Rating value={mentor.rating} />
-                </b>{' '}
-                rating
-              </li>
+        {people.length > 0 && (
+          <Roll people={people} current={current} className={styles.foot}>
+            {({ sessions, reviews, rating }) => (
+              <ul className={styles.numbers}>
+                <li>
+                  <b>{formatNumber(sessions)}</b> {plural(sessions, 'session')}
+                </li>
+                <li>
+                  <b>{formatNumber(reviews)}</b> {plural(reviews, 'review')}
+                </li>
+                {rating !== null && (
+                  <li>
+                    <b>
+                      <Rating value={rating} />
+                    </b>{' '}
+                    rating
+                  </li>
+                )}
+              </ul>
             )}
-          </ul>
+          </Roll>
         )}
       </div>
     </div>

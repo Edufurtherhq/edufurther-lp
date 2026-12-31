@@ -10,7 +10,7 @@ import { cta } from '@/lib/analytics/ctaClicks';
 import type { Mentor, Review } from '@/lib/backend';
 import { statText, type SiteStats } from '@/lib/format';
 import { signup } from '@/lib/links';
-import { busiest, reviewsOf, toFaces } from '@/lib/mentors';
+import { busiest, studyAt, toFaces } from '@/lib/mentors';
 import { motionDelay } from '@/lib/motion/delay';
 import { cx } from '@/lib/utils/cx';
 import { MentorFeed } from './MentorFeed';
@@ -24,7 +24,18 @@ type MentorHeroProps = {
 
 export function MentorHero({ stats, mentors, reviews }: MentorHeroProps) {
   const id = useId();
-  const busy = busiest(mentors);
+  // The browser gets only what it draws.
+  const people = busiest(mentors, reviews).map(({ mentor, review }) => ({
+    handle: mentor.handle,
+    name: mentor.name,
+    initials: mentor.initials,
+    photo: mentor.photo,
+    study: studyAt(mentor),
+    sessions: mentor.sessions,
+    reviews: mentor.reviews,
+    rating: mentor.rating,
+    review: review && { author: review.author, quote: review.quote },
+  }));
   return (
     <section aria-labelledby={id} className={cx('navy-grid', styles.hero)}>
       <Looping label="Mentor activity" buttonClassName={styles.pause}>
@@ -68,7 +79,7 @@ export function MentorHero({ stats, mentors, reviews }: MentorHeroProps) {
             </p>
           </div>
           <div className={cx('motion-rise', styles.feed)} style={motionDelay(0.6)}>
-            <MentorFeed mentor={busy} review={busy && reviewsOf(busy, mentors, reviews)[0]} />
+            <MentorFeed people={people} />
           </div>
         </div>
       </Looping>
