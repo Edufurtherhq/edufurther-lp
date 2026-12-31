@@ -15,8 +15,8 @@ export type RequestField<Name extends string = string> = {
   rows?: number;
   /** Pick one of these. None is picked already: that would answer for them. */
   options?: readonly Option[];
-  /** In a list that opens, where `placeholder` is what it says until then. */
-  asList?: boolean;
+  /** Each a button in a row, not a line of its own. */
+  pills?: boolean;
   /** About whoever sends it, so it stays for the next one. */
   stays?: boolean;
 };
@@ -33,8 +33,9 @@ type RequestGroup<Name extends string> = {
 
 type FormOf<K extends RequestKind> = {
   kind: K;
-  title: string;
-  lead: string;
+  /** Without one, the page it is part of has said it. */
+  title?: string;
+  lead?: string;
   groups: readonly RequestGroup<FieldName<K>>[];
   /** What we do with it, beside the button. */
   promise: string;
@@ -165,19 +166,10 @@ const PARTNERSHIP_NAMES: Record<(typeof PARTNERSHIP_KINDS)[number], string> = {
 
 export const PARTNERSHIP: RequestForm = {
   kind: 'partner',
-  title: 'Let’s talk.',
-  lead: 'Tell us who you are and what you have in mind. No account needed. The partnerships team will reply by email.',
   groups: [
     {
       fields: [
         { ...YOUR_NAME, name: 'name' },
-        {
-          name: 'organization',
-          label: 'Organization',
-          placeholder: 'University, foundation or company',
-          autoComplete: 'organization',
-          half: true,
-        },
         {
           ...YOUR_EMAIL,
           name: 'work_email',
@@ -185,18 +177,22 @@ export const PARTNERSHIP: RequestForm = {
           placeholder: 'you@organization.org',
         },
         {
+          name: 'organization',
+          label: 'Organization',
+          placeholder: 'University, scholarship body or company',
+          autoComplete: 'organization',
+        },
+        {
           name: 'partnership_kind',
-          label: 'Kind of partnership',
-          placeholder: 'Choose one',
-          half: true,
-          asList: true,
+          label: 'You’re reaching out as',
+          pills: true,
           options: PARTNERSHIP_KINDS.map((value) => ({ value, label: PARTNERSHIP_NAMES[value] })),
         },
         {
           name: 'message',
-          label: 'Message',
-          placeholder: 'What would you like to do together?',
-          rows: 5,
+          label: 'What do you have in mind?',
+          placeholder: 'A program to share, an event to host, an idea to explore…',
+          rows: 3,
         },
       ],
     },

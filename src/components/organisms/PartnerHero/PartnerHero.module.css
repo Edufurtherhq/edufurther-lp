@@ -1,0 +1,10 @@
+.hero {
+  padding-block: clamp(var(--space-14), 7vw, 96px) clamp(72px, 8vw, 112px);
+  overflow: hidden;
+}
+.columns {
+  --cols: minmax(0, 1fr) minmax(0, 1.05fr);
+
+  gap: clamp(var(--space-8), 5vw, 72px);
+  align-items: center;
+}

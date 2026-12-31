@@ -24,6 +24,7 @@ export const PrimaryOnDark: Story = {
 export const Dark: Story = { args: { variant: 'dark', size: 'pill' } };
 export const Small: Story = { args: { size: 'sm' } };
 export const Pill: Story = { args: { size: 'pill' } };
+export const WithArrow: Story = { args: { size: 'pill', arrow: true } };
 export const WithIcon: Story = { args: { icon: 'arrow_forward' } };
 export const FullWidth: Story = { args: { fullWidth: true } };
 export const Busy: Story = { args: { busy: true } };

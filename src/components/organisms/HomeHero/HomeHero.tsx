@@ -3,15 +3,16 @@ import { Avatar } from '@/components/atoms/Avatar/Avatar';
 import { Button } from '@/components/atoms/Button/Button';
 import { Chip } from '@/components/atoms/Chip/Chip';
 import { CheckLine } from '@/components/molecules/CheckLine/CheckLine';
+import { communityProof } from '@/components/molecules/ProofLine/communityProof';
 import { ProofPill } from '@/components/molecules/ProofPill/ProofPill';
 import { RouteMap } from '@/components/molecules/RouteMap/RouteMap';
 import { SectionHeader } from '@/components/molecules/SectionHeader/SectionHeader';
 import { WAY_IN } from '@/content/home';
-import { FREE_TO_START, PROOF_IN_WORDS, STATS } from '@/content/stats';
+import { FREE_TO_START } from '@/content/stats';
 import { MAP_ORIGIN, TALKS } from '@/content/talks';
 import { cta } from '@/lib/analytics/ctaClicks';
 import type { Mentor } from '@/lib/backend';
-import { figureText, statFigure, statText, type SiteStats } from '@/lib/format';
+import type { SiteStats } from '@/lib/format';
 import { pagePath } from '@/lib/links';
 import { toFaces, toTravellers } from '@/lib/mentors';
 import { motionDelay } from '@/lib/motion/delay';
@@ -24,16 +25,6 @@ type HomeHeroProps = {
   mentors: readonly Mentor[];
 };
 
-/** What the faces stand for: our numbers, or plain words while they are too small to show. */
-function proof(stats: SiteStats | null) {
-  const rating = statFigure(stats, STATS.rating.key);
-  const said = [
-    statText(stats, STATS.members),
-    rating && `${figureText(rating)}/5 ${STATS.rating.label}`,
-  ].filter(Boolean);
-  return said.join(' · ') || PROOF_IN_WORDS;
-}
-
 const { asks, answers } = TALKS.home;
 
 export function HomeHero({ stats, mentors }: HomeHeroProps) {
@@ -44,7 +35,7 @@ export function HomeHero({ stats, mentors }: HomeHeroProps) {
         <div className="hero-words">
           {mentors.length > 0 && (
             <div className="motion-rise">
-              <ProofPill people={toFaces(mentors)}>{proof(stats)}</ProofPill>
+              <ProofPill people={toFaces(mentors)}>{communityProof(stats)}</ProofPill>
             </div>
           )}
           <SectionHeader

@@ -123,10 +123,13 @@
   }
 }
 
-/* A word that darkens as it is read past. Each says where in the scroll its turn is. */
+/*
+ * A word that darkens as it is read past. Each says where in the scroll its turn is.
+ * --lit-rest: its colour until then, on a dark ground.
+ */
 @keyframes ef-lit {
   from {
-    color: var(--ink-300);
+    color: var(--lit-rest, var(--ink-300));
   }
 }
 @supports (animation-timeline: view()) {

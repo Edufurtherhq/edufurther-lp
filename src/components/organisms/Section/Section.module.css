@@ -19,7 +19,7 @@
 }
 .split {
   gap: clamp(var(--space-8), 6vw, 96px);
-  align-items: start;
+  align-items: var(--split-align, start);
 }
 .middle {
   align-items: center;
@@ -38,11 +38,12 @@
   }
 }
 .narrow > :first-child {
-  max-width: 760px;
+  max-width: var(--title-max, 760px);
 }
+/* --section-glow: light on a navy band, where a section draws its own. --navy-pad: its air. */
 /* The story sits lower in its band. */
 .navy.lg {
-  padding-block: clamp(88px, 11vw, 150px) clamp(var(--space-16), 8vw, 110px);
+  padding-block: var(--navy-pad, clamp(88px, 11vw, 150px) clamp(var(--space-16), 8vw, 110px));
 }
 .md {
   gap: var(--space-10);
@@ -72,16 +73,19 @@
   background: var(--surface-brand-subtle);
 }
 .navy {
-  background: var(--navy-900);
+  background: var(--section-glow, none), var(--navy-900);
 }
 .night {
   background: var(--night);
 }
 .navy-grid {
-  --ground-light: radial-gradient(
-    650px 450px at 50% 58%,
-    color-mix(in srgb, var(--action-primary) 28%, transparent),
-    transparent
+  --ground-light: var(
+    --section-glow,
+    radial-gradient(
+      650px 450px at 50% 58%,
+      color-mix(in srgb, var(--action-primary) 28%, transparent),
+      transparent
+    )
   );
   --lead-size: 1.0625rem;
 }

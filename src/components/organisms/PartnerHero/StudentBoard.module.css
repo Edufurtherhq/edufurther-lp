@@ -1,0 +1,169 @@
+.board {
+  position: relative;
+  min-width: 0;
+}
+.scene {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(var(--space-12), 6vw, 84px) clamp(var(--space-4), 2vw, var(--space-7));
+  padding: clamp(var(--space-5), 2.4vw, var(--space-8));
+  border-radius: var(--radius-end);
+  background: color-mix(in srgb, var(--white) 70%, transparent);
+  box-shadow: var(--shadow-map);
+  backdrop-filter: blur(4px);
+}
+.lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.lines line {
+  opacity: 0.55;
+  stroke: var(--action-primary);
+  stroke-dasharray: 4 6;
+  stroke-width: 1.6;
+  vector-effect: non-scaling-stroke;
+}
+.student {
+  --drift: -6px;
+
+  position: relative;
+  display: grid;
+  gap: var(--space-3);
+  padding: 14px;
+  border: var(--border-hairline) solid var(--border-subtle);
+  border-radius: var(--radius-photo);
+  background: var(--white);
+  box-shadow: var(--shadow-panel);
+}
+/* The first two over the opportunity, the others under it. */
+.student:nth-of-type(-n + 2) {
+  grid-row: 1;
+}
+.student:nth-of-type(n + 3) {
+  grid-row: 3;
+}
+.student:nth-of-type(2) {
+  --avatar-ground: var(--action-primary);
+  --avatar-ink: var(--white);
+}
+.student:nth-of-type(3) {
+  --avatar-ground: var(--navy-900);
+  --avatar-ink: var(--white);
+}
+.student:nth-of-type(4) {
+  --avatar-ground: var(--mark-yellow);
+}
+.person {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.who {
+  display: grid;
+  min-width: 0;
+  line-height: 1.3;
+}
+.who span {
+  color: var(--text-tertiary);
+  font-size: var(--text-p-xs);
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: space-between;
+}
+.offer {
+  position: relative;
+  display: grid;
+  grid-row: 2;
+  grid-column: 1 / -1;
+  gap: var(--space-3);
+  justify-self: center;
+  width: min(100%, 380px);
+  padding: 22px;
+  border-radius: var(--radius-panel);
+  background: var(--navy-900);
+  box-shadow:
+    0 24px 50px var(--navy-glow),
+    0 0 0 8px color-mix(in srgb, var(--action-primary) 12%, transparent);
+  color: var(--white);
+}
+.label,
+.dot {
+  color: var(--mint-400);
+}
+.live {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--ink-300);
+  font-size: var(--text-p-xs);
+  font-weight: var(--weight-semibold);
+}
+.dot {
+  display: flex;
+}
+.name {
+  font-size: var(--text-dialog);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+/* One column: the opportunity, then two of them. */
+@media (max-width: 640px) {
+  .scene {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding: var(--space-4);
+  }
+  .lines,
+  .student:nth-of-type(n + 3) {
+    display: none;
+  }
+  .offer {
+    grid-row: 1;
+    width: 100%;
+  }
+  .student:nth-of-type(-n + 2) {
+    grid-row: auto;
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .lines line {
+    animation: board-flow 1.6s linear infinite;
+  }
+  .fit {
+    animation: board-fit 8s var(--ease-arrive) calc(var(--i) * 0.9s + 0.8s) infinite both;
+  }
+}
+@keyframes board-flow {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+@keyframes board-fit {
+  0%,
+  4% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  10%,
+  80% {
+    opacity: 1;
+    transform: none;
+  }
+  90%,
+  100% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}

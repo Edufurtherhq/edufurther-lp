@@ -23,6 +23,10 @@
   box-shadow: inset 0 0 0 var(--border-hairline) var(--border-subtle);
   color: var(--text-secondary);
 }
+.on-dark {
+  background: var(--on-dark-fill-hover);
+  color: var(--white);
+}
 .dark {
   background: var(--navy-900);
   color: var(--white);

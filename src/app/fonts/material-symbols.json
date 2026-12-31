@@ -15,6 +15,7 @@
     "chevron_left",
     "chevron_right",
     "close",
+    "co_present",
     "content_copy",
     "description",
     "diversity_3",
@@ -36,10 +37,12 @@
     "history",
     "home",
     "hourglass_top",
+    "lightbulb",
     "link",
     "local_fire_department",
     "location_on",
     "lock",
+    "mail",
     "mic",
     "pause",
     "person_add",
@@ -49,6 +52,7 @@
     "rate_review",
     "record_voice_over",
     "remove",
+    "rocket_launch",
     "route",
     "rule",
     "schedule",
@@ -71,5 +75,5 @@
     "waving_hand",
     "workspace_premium"
   ],
-  "sha256": "651d5009805aadc38f0ae8fc797ea111940e5bd02f522b587a0ae4c3ab585131"
+  "sha256": "0519af7e18aa2b00a96d63e426d808cf2f1b9e62f773551b6daab2fba92fa680"
 }

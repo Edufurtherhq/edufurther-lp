@@ -6,7 +6,7 @@ import { SiteRequestForm } from './SiteRequestForm';
 
 const server = mockFormServer();
 beforeEach(() => {
-  render(<SiteRequestForm form={PARTNERSHIP} titleId="title" />);
+  render(<SiteRequestForm form={PARTNERSHIP} />);
 });
 
 const type = (label: string, text: string) => userEvent.type(screen.getByLabelText(label), text);
@@ -17,14 +17,14 @@ describe('SiteRequestForm, as part of a page', () => {
     await type('Your name', 'Amaka Example');
     await type('Organization', 'Example University');
     await type('Work email', 'amaka@example.edu');
-    await type('Message', 'A talk for applicants');
+    await type('What do you have in mind?', 'A talk for applicants');
     await send();
-    const kind = screen.getByLabelText('Kind of partnership');
-    expect(kind).toHaveFocus();
-    expect(kind).toHaveAccessibleDescription('Choose one');
+    const kinds = screen.getByRole('radiogroup', { name: 'You’re reaching out as' });
+    expect(kinds).toHaveAccessibleDescription('Choose one');
+    expect(screen.getByLabelText('University')).toHaveFocus();
 
-    await userEvent.selectOptions(kind, 'Scholarship body');
-    expect(kind).not.toHaveAttribute('aria-invalid');
+    await userEvent.click(screen.getByLabelText('Scholarship body'));
+    expect(kinds).not.toHaveAttribute('aria-invalid');
     await send();
     await waitFor(() =>
       expect(screen.getByRole('heading', { name: PARTNERSHIP.sent.title })).toHaveFocus(),
@@ -38,5 +38,6 @@ describe('SiteRequestForm, as part of a page', () => {
 
     await userEvent.click(screen.getByRole('button', { name: PARTNERSHIP.sent.again }));
     expect(screen.getByLabelText('Your name')).toHaveValue('');
+    expect(screen.getByLabelText('Your name')).toHaveFocus();
   });
 });

@@ -8,7 +8,7 @@ import styles from './Chip.module.css';
 type ChipProps = {
   /**
    * mint: outlined topic on navy. dark: solid navy. blue: soft blue.
-   * white: outlined. mint-on-navy: mint words on solid navy.
+   * on-dark: see-through, on navy. white: outlined. mint-on-navy: mint words on solid navy.
    * quiet: grey, for what matters less. soft: pale mint, on white. photo: see-through navy, over a photo.
    * soon, soon-on-dark, soon-on-blue: "Coming soon". live: a mint pill on navy.
    * green: something going well. bright: solid mint. alert: solid red. alarm: the same said softly, on navy.
@@ -16,6 +16,7 @@ type ChipProps = {
   tone:
     | 'mint'
     | 'white'
+    | 'on-dark'
     | 'dark'
     | 'mint-on-navy'
     | 'blue'
