@@ -43,10 +43,6 @@
   border: var(--border-hairline) solid var(--border-subtle);
   border-radius: var(--radius-note);
 }
-.hit {
-  border-color: var(--action-primary);
-  background: var(--surface-brand-subtle);
-}
 .person {
   display: grid;
   flex: 1;

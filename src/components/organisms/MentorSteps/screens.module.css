@@ -16,19 +16,6 @@
   grid-template-columns: repeat(4, 1fr);
   gap: var(--space-2);
 }
-.bars i {
-  height: 4px;
-  border-radius: var(--radius-pill);
-  background: var(--border-subtle);
-}
-.bars .past {
-  background: var(--action-primary);
-}
-.group {
-  display: grid;
-  gap: 6px;
-  font-size: var(--text-note);
-}
 .degrees {
   display: flex;
   flex-wrap: wrap;
@@ -39,11 +26,6 @@
   border: var(--border-hairline) solid var(--border-default);
   border-radius: var(--radius-pill);
   font-weight: var(--weight-semibold);
-}
-.picked {
-  border-color: var(--action-primary);
-  background: var(--surface-brand-subtle);
-  color: var(--blue-700);
 }
 
 .review {

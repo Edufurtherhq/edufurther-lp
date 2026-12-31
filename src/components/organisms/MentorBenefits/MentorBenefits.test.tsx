@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import { COUNTED_TOO } from '@/content/mentors';
+import { MORE_MILESTONES } from '@/content/mentors';
 import { mockIntersection } from '@/test/intersection';
 import { amaka, mentors, reviews } from '@/test/people';
 import { MentorBenefits } from './MentorBenefits';
@@ -38,7 +38,7 @@ it('makes nobody up when nobody can be read', () => {
   render(<MentorBenefits mentors={[]} reviews={[]} />);
   expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(5);
   expect(screen.queryByText(/out of 5|“/)).toBeNull();
-  expect(screen.getAllByText(COUNTED_TOO[0].says).length).toBeGreaterThan(0);
+  expect(screen.getAllByText(MORE_MILESTONES[0].says).length).toBeGreaterThan(0);
 });
 
 it('names no price', () => {

@@ -20,17 +20,13 @@ type VideoTileProps = Pick<PortraitProps, 'sizes'> & {
 export function VideoTile({ who, label, sizes, className, children }: VideoTileProps) {
   return (
     <span className={cx(styles.tile, className)}>
-      {who.listed?.photo ? (
-        <Portrait
-          src={who.listed.photo}
-          initials={who.initials}
-          focus={who.listed.focus}
-          sizes={sizes}
-          className={styles.photo}
-        />
-      ) : (
-        <Avatar initials={who.initials} alt="" size={104} className={styles.off} />
-      )}
+      <Portrait
+        src={who.listed?.photo ?? null}
+        initials={<Avatar initials={who.initials} alt="" size={104} />}
+        focus={who.listed?.focus}
+        sizes={sizes}
+        className={styles.photo}
+      />
       <span className={styles.label}>
         <Chip tone="photo">{label}</Chip>
       </span>

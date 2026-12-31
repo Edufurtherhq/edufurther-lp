@@ -44,21 +44,9 @@
 .last {
   margin-top: auto;
 }
-.toast {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: var(--space-3) 14px;
-  border: var(--border-hairline) solid var(--border-subtle);
-  border-radius: var(--radius-note);
-  background: var(--white);
-  box-shadow: var(--shadow-menu);
-  color: var(--text-primary);
-  font-size: var(--text-note);
-}
-.done {
-  --tile-ground: var(--surface-accent-subtle);
-  --tile-ink: var(--green-700);
+.picked {
+  border-color: var(--action-primary);
+  background: var(--surface-brand-subtle);
 }
 
 .call {

@@ -34,19 +34,14 @@
 }
 /* One review at a time. */
 .quotes {
-  --quote: 72px;
+  --turn-h: 72px;
 
-  height: var(--quote);
-  overflow: hidden;
   border-top: var(--border-hairline) solid var(--border-subtle);
-}
-.turning {
-  --step: var(--quote);
 }
 .quote {
   display: flex;
   align-items: center;
-  height: var(--quote);
+  height: var(--turn-h);
   color: var(--text-secondary);
 }
 .quote span {
@@ -131,25 +126,18 @@
 }
 
 .window {
+  --turn-h: 52px;
+  --turn-gap: 10px;
+
   height: 166px;
   overflow: hidden;
   mask-image: linear-gradient(transparent, black 18%, black 82%, transparent);
-}
-.feed {
-  --step: 62px;
-
-  display: grid;
-  gap: 10px;
-}
-/* A long review is cut short, not wider than the card. */
-.feed > * {
-  min-width: 0;
 }
 .line {
   display: flex;
   align-items: center;
   gap: 10px;
-  height: 52px;
+  height: 100%;
   padding-inline: 14px;
   border: var(--border-hairline) solid var(--border-subtle);
   border-radius: var(--radius-tab);
@@ -168,19 +156,4 @@
 }
 .green {
   color: var(--green-600);
-}
-
-@media screen and (prefers-reduced-motion: no-preference) {
-  .core {
-    animation: community-glow 3s ease-in-out infinite;
-  }
-}
-@keyframes community-glow {
-  from {
-    box-shadow: 0 0 0 0 var(--blue-glow);
-  }
-  50%,
-  to {
-    box-shadow: 0 0 0 12px transparent;
-  }
 }

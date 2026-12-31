@@ -3,21 +3,24 @@ import { Avatar } from '@/components/atoms/Avatar/Avatar';
 import { Icon } from '@/components/atoms/Icon/Icon';
 import { Looping } from '@/components/atoms/Looping/Looping';
 import { CHATS } from '@/content/mentors';
-import { motionDelay } from '@/lib/motion/delay';
 import { cx } from '@/lib/utils/cx';
 import styles from './SoundFamiliar.module.css';
 
-/** Seconds before the first message, and between them. The count beside "Chats" keeps the same time. */
-const FIRST = 0.6;
-const EVERY = 1.68;
-const arrives = (i: number) => motionDelay(FIRST + EVERY * i);
+const turn = (i: number) => ({ '--i': i }) as CSSProperties;
+
+/** What has come in so far, from whoever has written by now. */
+const UNREAD = {
+  '--unread': CHATS.map(({ unread }, i) => `clamp(0, var(--told) - ${i}, 1) * ${unread}`).join(
+    ' + ',
+  ),
+} as CSSProperties;
 
 /** A phone filling up with questions through one day. A picture: the words beside it say it. */
 export function ChatPhone() {
   return (
     <Looping label="Messages" className={styles.scene}>
       <div aria-hidden="true" className={cx('motion-loop', styles.phone)}>
-        <div className={styles.screen}>
+        <div className={cx('motion-loop', styles.screen)}>
           <div className={styles.status}>
             <span>23:58</span>
             <i className={styles.notch} />
@@ -29,12 +32,12 @@ export function ChatPhone() {
           <div className={styles.head}>
             <b className={styles.title}>Chats</b>
             <span className={styles.unread}>
-              Unread <span className={cx('motion-loop', styles.count)} />
+              Unread <span className={styles.count} style={UNREAD} />
             </span>
           </div>
           <div className={styles.list}>
             {CHATS.map(({ from, at, says, unread }, i) => (
-              <div key={from} className={cx('motion-loop', styles.chat)} style={arrives(i)}>
+              <div key={from} className={styles.chat} style={turn(i)}>
                 <Avatar
                   initials={from.startsWith('+') ? '?' : from[0]!}
                   alt=""
@@ -51,10 +54,7 @@ export function ChatPhone() {
                 <span className={styles.new}>{unread}</span>
               </div>
             ))}
-            <div
-              className={cx('motion-loop', styles.chat, styles.typing)}
-              style={arrives(CHATS.length)}
-            >
+            <div className={cx(styles.chat, styles.typing)} style={turn(CHATS.length)}>
               <span className={styles.dots}>
                 {[0, 1, 2].map((i) => (
                   <i key={i} className="motion-loop" style={{ '--dot': i } as CSSProperties} />

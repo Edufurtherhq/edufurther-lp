@@ -189,13 +189,6 @@
   }
 }
 
-/* How many have been said, or ticked. Past the last of them at rest. */
-@property --told {
-  syntax: '<number>';
-  inherits: true;
-  initial-value: 9;
-}
-
 /* One session, start to finish, every 18 seconds. */
 @media screen and (prefers-reduced-motion: no-preference) {
   .cut,

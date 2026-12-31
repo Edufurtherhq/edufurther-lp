@@ -40,31 +40,22 @@
 }
 /* Three at a time, each a step of card and gap. */
 .window {
-  --news: 108px;
-  --between: 16px;
+  --turn-h: 108px;
+  --turn-gap: 16px;
+  --turn-pad: 6px var(--space-1);
+  --motion-speed: 16s;
 
   height: 356px;
   overflow: hidden;
   color: var(--text-primary);
   mask-image: linear-gradient(transparent, black 6%, black 88%, transparent);
 }
-.list,
-.again {
-  display: grid;
-  gap: var(--between);
-}
-.list {
-  --step: calc(var(--news) + var(--between));
-  --motion-speed: 16s;
-
-  padding: 6px var(--space-1);
-}
 .news {
   --tile-radius: var(--radius-note);
 
   display: flex;
   gap: 14px;
-  height: var(--news);
+  height: 100%;
   padding: var(--space-4);
   border-radius: var(--radius-bubble);
   background: var(--white);

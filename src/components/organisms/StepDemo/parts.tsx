@@ -1,7 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { Icon } from '@/components/atoms/Icon/Icon';
-import type { IconName } from '@/components/atoms/Icon/iconNames';
-import { IconTile } from '@/components/atoms/IconTile/IconTile';
 import { SpeechBubble } from '@/components/atoms/SpeechBubble/SpeechBubble';
 import { VideoTile } from '@/components/molecules/VideoTile/VideoTile';
 import type { WithProfile } from '@/lib/mentors';
@@ -50,10 +48,22 @@ export const chosen = (look: string | undefined, at: number) => ({
   style: motionDelay(at),
 });
 
-export const Field = ({ label, children }: { label: string; children: ReactNode }) => (
+/** The app's blue for something chosen, to rest on. */
+export const PICKED = styles.picked;
+
+/** bare: for something other than a box to type in. */
+export const Field = ({
+  label,
+  bare,
+  children,
+}: {
+  label: string;
+  bare?: boolean;
+  children: ReactNode;
+}) => (
   <span className={styles.field}>
     <b>{label}</b>
-    <span className={styles.box}>{children}</span>
+    {bare ? children : <span className={styles.box}>{children}</span>}
   </span>
 );
 
@@ -64,19 +74,6 @@ export const Go = ({ at, last, children }: { at: number; last?: boolean; childre
     style={motionDelay(at)}
   >
     {children}
-  </span>
-);
-
-/** What the app says for a moment. `className` places it. */
-export const Toast = ({
-  at,
-  icon = 'check',
-  className,
-  children,
-}: PartProps & { at: number; icon?: IconName }) => (
-  <span className={cx('motion-loop motion-rise', styles.toast, className)} style={motionDelay(at)}>
-    <IconTile name={icon} size={28} iconSize={18} round className={styles.done} />
-    <span>{children}</span>
   </span>
 );
 

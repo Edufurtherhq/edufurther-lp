@@ -136,21 +136,21 @@ export const CHATS = [
     from: '+234 803 *** ****',
     at: '9:41',
     says: 'Got your number from your cousin. Quick question about Bristol…',
-    unread: 3,
+    unread: 4,
   },
-  { from: 'Tolu', at: '11:02', says: 'Please can you look at my SOP? Just quickly', unread: 1 },
+  { from: 'Tolu', at: '11:02', says: 'Please can you look at my SOP? Just quickly', unread: 5 },
   {
     from: 'Kemi',
     at: '13:27',
     says: 'Did you use an agent for your visa or do it yourself?',
-    unread: 4,
+    unread: 6,
   },
-  { from: 'Femi', at: '18:50', says: 'Which schools should I apply to with a 2:1?', unread: 2 },
+  { from: 'Femi', at: '18:50', says: 'Which schools should I apply to with a 2:1?', unread: 5 },
   {
     from: 'Mariam',
     at: '23:58',
     says: 'Are you free for a quick call today? It won’t take long',
-    unread: 1,
+    unread: 8,
   },
 ] as const;
 
@@ -182,15 +182,15 @@ export const BENEFITS = {
   },
 } as const;
 
-/** Between what mentees wrote: what a mentor's dashboard counts, in the app's own words. */
-export const COUNTED = [
-  { icon: 'trending_up', says: 'Mentees mentored: +3 this month' },
-  { icon: 'task_alt', says: '5 sessions in a row completed' },
+/** Between what mentees wrote. No numbers: beside real reviews they would pass for real ones. */
+export const MILESTONES = [
+  { icon: 'trending_up', says: 'More mentees this month' },
+  { icon: 'task_alt', says: 'Another session completed' },
 ] as const satisfies readonly { icon: IconName; says: string }[];
 /** In place of a review, when none can be read. */
-export const COUNTED_TOO = [
-  { icon: 'event_available', says: 'Sessions completed: +4 this month' },
-  { icon: 'schedule', says: 'Mentoring time: 180 min' },
+export const MORE_MILESTONES = [
+  { icon: 'event_available', says: 'New booking request' },
+  { icon: 'schedule', says: 'More mentoring time this month' },
 ] as const satisfies readonly { icon: IconName; says: string }[];
 
 export const SKILLS = [

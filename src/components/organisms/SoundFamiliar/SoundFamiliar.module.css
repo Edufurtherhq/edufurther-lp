@@ -1,3 +1,7 @@
+.section {
+  --header-gap: var(--space-6);
+  --lead-top: 0;
+}
 .closing {
   --text-closing-sm: var(--text-h3);
 
@@ -74,7 +78,7 @@
   font-weight: var(--weight-bold);
 }
 .count {
-  counter-reset: unread var(--unread);
+  counter-reset: unread calc(var(--unread));
 }
 .count::after {
   content: counter(unread);
@@ -83,12 +87,17 @@
   height: 456px;
   overflow: hidden;
 }
+/* Not there until its turn: --told, which the screen counts. */
 .chat {
+  --on: clamp(0, var(--told) - var(--i), 1);
+
   display: flex;
   align-items: center;
   gap: var(--space-3);
   padding: var(--space-3) 14px;
   border-bottom: var(--border-hairline) solid var(--ink-100);
+  opacity: var(--on);
+  transform: translateY(calc((var(--on) - 1) * 14px));
 }
 .face {
   --avatar-ink: var(--white);
@@ -174,18 +183,11 @@
   }
 }
 
-/* A whole number, so it counts in steps. At rest, everyone has written. */
-@property --unread {
-  syntax: '<integer>';
-  inherits: false;
-  initial-value: 31;
-}
+/* One day, every 12 seconds. The screen and the phone around it keep the same time: each buzz
+   is a message coming in. As drawn, but a little closer together, so the last stays a while. */
 @media screen and (prefers-reduced-motion: no-preference) {
-  .chat {
-    animation: chat-in 12s cubic-bezier(0.2, 0.8, 0.2, 1) var(--motion-delay) infinite both;
-  }
-  .count {
-    animation: chat-count 12s step-end infinite;
+  .screen {
+    animation: chats 12s linear infinite;
   }
   .phone {
     animation: chat-buzz 12s infinite;
@@ -194,88 +196,83 @@
     animation: chat-dot 1.2s ease-in-out calc(var(--dot) * 0.15s) infinite;
   }
 }
-@keyframes chat-in {
-  0% {
-    opacity: 0;
-    transform: translateY(-14px) scale(0.97);
+@keyframes chats {
+  0%,
+  5% {
+    --told: 0;
   }
-  4%,
-  86% {
-    opacity: 1;
-    transform: none;
+  8%,
+  17% {
+    --told: 1;
   }
-  92%,
+  20%,
+  29% {
+    --told: 2;
+  }
+  32%,
+  41% {
+    --told: 3;
+  }
+  44%,
+  53% {
+    --told: 4;
+  }
+  56%,
+  65% {
+    --told: 5;
+  }
+  68%,
+  77% {
+    --told: 6;
+  }
+  80%,
+  94% {
+    --told: 7;
+  }
+  97%,
   100% {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-}
-@keyframes chat-count {
-  0% {
-    --unread: 0;
-  }
-  6% {
-    --unread: 3;
-  }
-  20% {
-    --unread: 7;
-  }
-  34% {
-    --unread: 12;
-  }
-  48% {
-    --unread: 18;
-  }
-  62% {
-    --unread: 23;
-  }
-  76% {
-    --unread: 31;
-  }
-  92%,
-  100% {
-    --unread: 0;
+    --told: 0;
   }
 }
 @keyframes chat-buzz {
   0%,
-  5.5%,
-  7.5%,
-  19.5%,
-  21.5%,
-  33.5%,
-  35.5%,
-  47.5%,
-  49.5%,
-  61.5%,
-  63.5%,
-  75.5%,
-  77.5%,
+  5%,
+  7%,
+  17%,
+  19%,
+  29%,
+  31%,
+  41%,
+  43%,
+  53%,
+  55%,
+  65%,
+  67%,
   100% {
     transform: none;
   }
-  6%,
-  20%,
-  34%,
-  48%,
-  62%,
-  76% {
+  5.5%,
+  17.5%,
+  29.5%,
+  41.5%,
+  53.5%,
+  65.5% {
     transform: rotate(-1.2deg);
   }
-  6.5%,
-  20.5%,
-  34.5%,
-  48.5%,
-  62.5%,
-  76.5% {
+  6%,
+  18%,
+  30%,
+  42%,
+  54%,
+  66% {
     transform: rotate(1.2deg);
   }
-  7%,
-  21%,
-  35%,
-  49%,
-  63%,
-  77% {
+  6.5%,
+  18.5%,
+  30.5%,
+  42.5%,
+  54.5%,
+  66.5% {
     transform: rotate(-0.8deg);
   }
 }

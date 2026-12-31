@@ -2,18 +2,20 @@ import { Avatar } from '@/components/atoms/Avatar/Avatar';
 import { Logo } from '@/components/atoms/Logo/Logo';
 import { DrawnSearch } from '@/components/molecules/DrawnSearch/DrawnSearch';
 import { Rating } from '@/components/molecules/Rating/Rating';
+import { Toast } from '@/components/molecules/Toast/Toast';
 import { DEMO_SEARCH, type DEMO_GUIDE, type DEMO_MENTORS } from '@/content/mentees';
 import { join, studyAt, type WithProfile } from '@/lib/mentors';
 import { nextWeek } from '@/lib/nextWeek';
+import { motionDelay } from '@/lib/motion/delay';
 import { cx } from '@/lib/utils/cx';
 import {
   CallScreen,
   chosen,
   Field,
   Go,
+  PICKED,
   Screen,
   ScreenTitle,
-  Toast,
   Typed,
 } from '../StepDemo/parts';
 import styles from './screens.module.css';
@@ -59,7 +61,7 @@ export const PickScreen = ({ people }: { people: readonly Person[] }) => (
     {people.map(({ handle, name, initials, listed }, i) => (
       <span
         key={handle}
-        {...(i === 0 ? chosen(cx(styles.match, styles.hit), 3.8) : {})}
+        {...(i === 0 ? chosen(cx(styles.match, PICKED), 3.8) : {})}
         {...(i > 0 && { className: styles.match })}
       >
         <Avatar src={listed?.photo ?? null} initials={initials} alt="" />
@@ -119,7 +121,11 @@ export const BookScreen = ({ guide }: { guide: Guide }) => {
       <Go at={4.3} last>
         Book {chosenDay} · {CHOSEN_TIME}
       </Go>
-      <Toast at={4.6} className={styles.toast}>
+      <Toast
+        icon="check"
+        className={cx('motion-loop motion-rise', styles.toast)}
+        style={motionDelay(4.6)}
+      >
         <b>You’re booked with {guide.firstName}</b>
       </Toast>
     </Screen>

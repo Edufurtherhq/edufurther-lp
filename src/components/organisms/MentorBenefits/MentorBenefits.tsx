@@ -39,7 +39,7 @@ function Benefit({ title, body, label, wide, dark, chip, children }: BenefitProp
 
 type MentorBenefitsProps = { mentors: readonly Mentor[]; reviews: readonly Review[] };
 
-/** What mentoring gives back. Everyone named in it is a live mentor, and every quote a real review. */
+/** What mentoring gives back. Everyone shown is a live mentor, and every quote a real review. */
 export function MentorBenefits({ mentors, reviews }: MentorBenefitsProps) {
   const best = mostReviewed(mentors, reviews, busiest(mentors));
   const others = reviews.filter((one) => !best?.reviews.includes(one));

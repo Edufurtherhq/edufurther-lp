@@ -64,6 +64,10 @@ export function reviewsOf(
   return reviews.filter((one) => one.mentorFirstName === firstName && one.mentorSchool === school);
 }
 
+/** The quickest to read first. */
+export const shortestFirst = (reviews: readonly Review[]) =>
+  reviews.toSorted((a, b) => a.quote.length - b.quote.length);
+
 /**
  * The mentor with the most reviews to show, and those, the shortest first. Null: nobody has one.
  * `shown` is already on the page: they come up again only when nobody else has a review.
@@ -76,9 +80,7 @@ export const mostReviewed = (
   mentors
     .map((mentor) => ({
       mentor,
-      reviews: reviewsOf(mentor, mentors, reviews).toSorted(
-        (a, b) => a.quote.length - b.quote.length,
-      ),
+      reviews: shortestFirst(reviewsOf(mentor, mentors, reviews)),
     }))
     .filter((one) => one.reviews.length > 0)
     .toSorted(
@@ -112,7 +114,7 @@ export const toFaces = (mentors: readonly Mentor[]) =>
   mentors.map(({ handle, initials, photo }) => ({ id: handle, initials, src: photo }));
 
 /**
- * Those the route map can pin, and only what it draws: it runs in the browser. The pin says
+ * Those with a face and a country to pin, and only what a map draws: it runs in the browser. The pin says
  * the country on the flat map, whose school can be in another one, and the school on the globe.
  */
 export const toTravellers = (mentors: readonly Mentor[]) =>

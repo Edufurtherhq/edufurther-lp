@@ -2,6 +2,8 @@ import type { CSSProperties } from 'react';
 import { Icon } from '@/components/atoms/Icon/Icon';
 import { IconTile } from '@/components/atoms/IconTile/IconTile';
 import { Chip } from '@/components/atoms/Chip/Chip';
+import { ProgressTrack } from '@/components/atoms/ProgressTrack/ProgressTrack';
+import { Toast } from '@/components/molecules/Toast/Toast';
 import { FEED } from '@/content/mentors';
 import { motionDelay } from '@/lib/motion/delay';
 import { cx } from '@/lib/utils/cx';
@@ -10,9 +12,9 @@ import {
   chosen,
   Field,
   Go,
+  PICKED,
   Screen,
   ScreenTitle,
-  Toast,
   Typed,
 } from '../StepDemo/parts';
 import styles from './screens.module.css';
@@ -27,7 +29,7 @@ export const ApplyScreen = () => (
     <span className={styles.step}>Step 2 of 4</span>
     <span className={styles.bars}>
       {[1, 2, 3, 4].map((n) => (
-        <i key={n} className={cx(n <= 2 && styles.past)} />
+        <ProgressTrack key={n} bar={n <= 2 ? {} : null} />
       ))}
     </span>
     <ScreenTitle>Where did you study?</ScreenTitle>
@@ -36,20 +38,19 @@ export const ApplyScreen = () => (
         University of Bristol
       </Typed>
     </Field>
-    <span className={styles.group}>
-      <b>Degree</b>
+    <Field label="Degree" bare>
       <span className={styles.degrees}>
         {DEGREES.map((degree) => (
           <span
             key={degree}
             className={styles.degree}
-            {...(degree === 'Master’s' && chosen(cx(styles.degree, styles.picked), 2.4))}
+            {...(degree === 'Master’s' && chosen(cx(styles.degree, PICKED), 2.4))}
           >
             {degree}
           </span>
         ))}
       </span>
-    </span>
+    </Field>
     <Field label="Field of study">
       <Typed start={3} lasts={1}>
         Public Health
@@ -145,7 +146,7 @@ export const FirstMenteeScreen = () => (
     self="Ada"
     says="Thank you for making time for this!"
   >
-    <Toast at={0.4} icon="event_available">
+    <Toast icon="event_available" className="motion-loop motion-rise" style={motionDelay(0.4)}>
       <b>{FEED.booked.title}:</b> {FEED.booked.who} {FEED.booked.says}
     </Toast>
   </CallScreen>

@@ -2,10 +2,11 @@ import type { CSSProperties, ReactNode } from 'react';
 import { Avatar } from '@/components/atoms/Avatar/Avatar';
 import { Icon } from '@/components/atoms/Icon/Icon';
 import { Rating } from '@/components/molecules/Rating/Rating';
-import { COUNTED, COUNTED_TOO } from '@/content/mentors';
+import { Turns } from '@/components/molecules/Turns/Turns';
+import { MILESTONES, MORE_MILESTONES } from '@/content/mentors';
 import type { Mentor, Review } from '@/lib/backend';
 import { formatNumber, plural } from '@/lib/format';
-import { studyAt, toTravellers } from '@/lib/mentors';
+import { shortestFirst, studyAt, toTravellers } from '@/lib/mentors';
 import { motionDelay } from '@/lib/motion/delay';
 import { cx } from '@/lib/utils/cx';
 import styles from './scenes.module.css';
@@ -18,9 +19,9 @@ const TURNS: Record<number, readonly number[]> = { 2: [0, 1, 0, 1], 3: [0, 1, 2,
 /** The start of a mentor's public profile, with what mentees wrote on it. */
 export function ProfileCard({ mentor, reviews }: { mentor: Mentor; reviews: readonly Review[] }) {
   const turns = reviews.length > 1 ? (TURNS[reviews.length] ?? [0, 1, 2, 3]) : null;
-  const quote = (i: number, key: number) => (
-    <p key={key} className={styles.quote}>
-      <span>“{reviews[i]!.quote}”</span>
+  const quote = ({ id, quote: words }: Review) => (
+    <p key={id} className={styles.quote}>
+      <span>“{words}”</span>
     </p>
   );
   return (
@@ -40,15 +41,11 @@ export function ProfileCard({ mentor, reviews }: { mentor: Mentor; reviews: read
           )}
         </span>
       </div>
-      <div className={styles.quotes}>
-        {turns ? (
-          <div className={cx('motion-loop motion-step', styles.turning)}>
-            {[...turns, turns[0]!].map(quote)}
-          </div>
-        ) : (
-          quote(0, 0)
-        )}
-      </div>
+      {turns ? (
+        <Turns items={turns.map((i) => quote(reviews[i]!))} className={styles.quotes} />
+      ) : (
+        <div className={styles.quotes}>{quote(reviews[0]!)}</div>
+      )}
     </div>
   );
 }
@@ -84,7 +81,7 @@ export function Community({ mentors }: { mentors: readonly Mentor[] }) {
           />
         ))}
       </svg>
-      <span className={cx('motion-loop', styles.core)}>
+      <span className={cx('motion-loop motion-glow', styles.core)}>
         <Icon name="diversity_3" size={18} className={styles.mark} />
         Mentor community
       </span>
@@ -117,12 +114,12 @@ const Line = ({ icon, children }: { icon: ReactNode; children: ReactNode }) => (
   </p>
 );
 
-/** What comes back to a mentor: something a mentee wrote, then something it adds up to. */
+/** What comes back to a mentor: something a mentee wrote, then what comes of it. */
 export function ImpactFeed({ reviews }: { reviews: readonly Review[] }) {
-  const short = reviews.toSorted((a, b) => a.quote.length - b.quote.length);
-  const lines = COUNTED.flatMap(({ icon, says }, i) => {
+  const short = shortestFirst(reviews);
+  const lines = MILESTONES.flatMap(({ icon, says }, i) => {
     const review = short[i];
-    const instead = COUNTED_TOO[i]!;
+    const instead = MORE_MILESTONES[i]!;
     return [
       review ? (
         <Line icon={<Icon name="format_quote" size={18} className={styles.blue} />}>
@@ -138,14 +135,5 @@ export function ImpactFeed({ reviews }: { reviews: readonly Review[] }) {
       </Line>,
     ];
   });
-  return (
-    <div className={styles.window}>
-      <div className={cx('motion-loop motion-step', styles.feed)}>
-        {/* The first ones again, so it goes round without a jump. */}
-        {[...lines, ...lines.slice(0, 3)].map((line, i) => (
-          <div key={i}>{line}</div>
-        ))}
-      </div>
-    </div>
-  );
+  return <Turns items={lines} inView={3} className={styles.window} />;
 }
