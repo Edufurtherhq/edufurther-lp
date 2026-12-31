@@ -45,8 +45,8 @@ export function ProblemBrowser() {
       <Looping label="Search" className={styles.browser} buttonClassName={styles.stop}>
         <AppWindow tabs={SEARCHING.tabs}>
           <div className={styles.page}>
-            <DrawnSearch className={styles.search}>
-              <span className={cx('motion-loop', styles.query)}>{SEARCHING.query}</span>
+            <DrawnSearch caret className={styles.search}>
+              {SEARCHING.query}
             </DrawnSearch>
             {SEARCHING.questions.map(({ asks, found }, i) => (
               <span

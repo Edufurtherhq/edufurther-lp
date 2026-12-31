@@ -1,6 +1,6 @@
 .all {
   display: grid;
-  gap: clamp(var(--space-8), 4vw, var(--space-12));
+  gap: var(--section-gap);
 }
 .all > * {
   min-width: 0;

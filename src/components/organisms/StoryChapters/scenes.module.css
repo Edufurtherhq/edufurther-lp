@@ -82,16 +82,12 @@
 }
 .query {
   --search-pad: var(--space-4) var(--space-5);
+  --search-text: var(--text-p-md);
 
   width: 420px;
   max-width: 100%;
   box-shadow: var(--shadow-lift);
-  font-size: var(--text-p-md);
   font-weight: var(--weight-semibold);
-}
-.typed {
-  overflow: hidden;
-  white-space: nowrap;
 }
 .time {
   color: var(--text-tertiary);
@@ -237,15 +233,7 @@
   font-weight: var(--weight-semibold);
 }
 .box {
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: 27px;
-  height: 27px;
-  border: 1.5px solid var(--action-primary);
-  border-radius: 7px;
-  background: var(--action-primary);
+  --tick-line: var(--on-dark-border);
 }
 .plan .progress {
   height: 6px;
@@ -348,8 +336,7 @@
   }
   .query {
     --search-pad: var(--space-4);
-
-    font-size: var(--text-p-sm);
+    --search-text: var(--text-p-sm);
   }
   .self {
     width: 84px;
@@ -373,13 +360,6 @@
 }
 /* The smallest phones. */
 @media (max-width: 380px) {
-  /* The whole search still fits on one line. */
-  .query {
-    --search-gap: var(--space-2);
-    --search-pad: var(--space-4) var(--space-3);
-
-    font-size: var(--text-p-xs);
-  }
   .self {
     width: 64px;
     height: 50px;
@@ -393,8 +373,7 @@
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
-  .typed {
-    border-right: var(--border-emphasis) solid var(--action-primary);
+  .query {
     animation: type 6s steps(31) infinite;
   }
   .tab {
@@ -413,10 +392,7 @@
     animation: wake 8s ease var(--motion-delay) infinite both;
   }
   .box {
-    animation: fill 8s ease var(--motion-delay) infinite both;
-  }
-  .tick {
-    animation: tick 8s ease var(--motion-delay) infinite both;
+    animation: check 8s ease var(--motion-delay) infinite both;
   }
   .done {
     animation: progress 8s ease infinite;
@@ -428,18 +404,15 @@
     animation: toast 8s ease infinite;
   }
 }
-/* To the width of the words, so the caret ends beside them. */
 @keyframes type {
   0%,
-  8% {
-    max-width: 0;
+  8%,
+  100% {
+    --typed: 0%;
   }
   55%,
   88% {
-    max-width: 15.2em;
-  }
-  100% {
-    max-width: 0;
+    --typed: 100%;
   }
 }
 @keyframes sway {
@@ -493,28 +466,15 @@
     opacity: 1;
   }
 }
-@keyframes fill {
+@keyframes check {
   0%,
   6%,
   100% {
-    border-color: var(--on-dark-border);
-    background: transparent;
+    --done: 0;
   }
   12%,
   90% {
-    border-color: var(--action-primary);
-    background: var(--action-primary);
-  }
-}
-@keyframes tick {
-  0%,
-  6%,
-  100% {
-    opacity: 0;
-  }
-  12%,
-  90% {
-    opacity: 1;
+    --done: 1;
   }
 }
 @keyframes progress {

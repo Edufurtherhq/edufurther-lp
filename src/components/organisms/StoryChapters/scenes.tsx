@@ -6,6 +6,7 @@ import { Looping } from '@/components/atoms/Looping/Looping';
 import { ProgressTrack } from '@/components/atoms/ProgressTrack/ProgressTrack';
 import { Star } from '@/components/atoms/Star/Star';
 import { DrawnSearch } from '@/components/molecules/DrawnSearch/DrawnSearch';
+import { TickBox } from '@/components/atoms/TickBox/TickBox';
 import { motionDelay } from '@/lib/motion/delay';
 import { cx } from '@/lib/utils/cx';
 import styles from './scenes.module.css';
@@ -81,8 +82,8 @@ export function QuestionScene() {
           <Avatar initials="AO" alt="" size={30} />
           Amaka, 22 · Lagos
         </span>
-        <DrawnSearch quiet className={styles.query}>
-          <span className={cx('motion-loop', styles.typed)}>how do I study abroad for free?</span>
+        <DrawnSearch quiet caret className={styles.query}>
+          how do I study abroad for free?
         </DrawnSearch>
         <span className={styles.time}>11:48 PM · 4th search tonight</span>
       </div>
@@ -190,9 +191,7 @@ export function PlanScene() {
         <div className={styles.steps}>
           {PLAN.map((step, i) => (
             <span key={step} className={cx('motion-loop', styles.step)} style={place(i * 0.7)}>
-              <span className={cx('motion-loop', styles.box)}>
-                <Icon name="check" size={16} className={cx('motion-loop', styles.tick)} />
-              </span>
+              <TickBox className={cx('motion-loop', styles.box)} />
               {step}
             </span>
           ))}

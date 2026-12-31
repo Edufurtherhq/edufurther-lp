@@ -1,12 +1,13 @@
 .session {
   --cols: minmax(0, 7fr) minmax(0, 5fr);
+  --notes-pad: clamp(var(--space-6), 3vw, var(--space-8));
 
   position: relative;
 }
 /* Beside the last note, which leaves it room. */
 .session .stop {
-  right: clamp(30px, 3.4vw, 38px);
-  bottom: clamp(30px, 3.4vw, 38px);
+  right: var(--notes-pad);
+  bottom: var(--notes-pad);
 }
 
 /* The draft, on the mentee's own screen */
@@ -91,27 +92,8 @@
   gap: var(--space-3);
 }
 .video {
-  position: relative;
   width: 100%;
   aspect-ratio: 16 / 10;
-  overflow: hidden;
-  border-radius: var(--radius-note);
-  background: var(--navy-card);
-  color: var(--white);
-  font-size: var(--text-p-xs);
-  font-weight: var(--weight-semibold);
-}
-.them {
-  position: absolute;
-  inset: 0;
-}
-.name {
-  position: absolute;
-  bottom: var(--space-2);
-  left: var(--space-2);
-  padding: var(--space-1) var(--space-2);
-  border-radius: var(--radius-md);
-  background: var(--navy-veil);
 }
 /* 0 until its turn, then 1. The list they are in counts: --told. */
 .says,
@@ -146,7 +128,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
-  padding: clamp(var(--space-6), 3vw, var(--space-8));
+  padding: var(--notes-pad);
   border-radius: var(--radius-photo);
   background: var(--note-lemon);
   box-shadow: var(--shadow-lift);
@@ -168,13 +150,8 @@
   line-height: 1.35;
 }
 .tick {
-  --done: calc(var(--on) * 100%);
-  --tile-ground: color-mix(in srgb, var(--action-primary) var(--done), var(--white));
-  --tile-ink: var(--white);
-  --tile-radius: var(--radius-sm);
-
-  box-shadow: inset 0 0 0 var(--border-control)
-    color-mix(in srgb, var(--action-primary) var(--done), var(--ink-500));
+  --done: var(--on);
+  --tick-ground: var(--white);
 }
 .what {
   flex: 1;

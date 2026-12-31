@@ -1,12 +1,13 @@
 import type { CSSProperties } from 'react';
 import { Icon } from '@/components/atoms/Icon/Icon';
-import { IconTile } from '@/components/atoms/IconTile/IconTile';
 import { LiveDot } from '@/components/atoms/LiveDot/LiveDot';
 import { Looping } from '@/components/atoms/Looping/Looping';
-import { Portrait } from '@/components/atoms/Portrait/Portrait';
 import { SpeechBubble } from '@/components/atoms/SpeechBubble/SpeechBubble';
+import { TickBox } from '@/components/atoms/TickBox/TickBox';
+import { VideoTile } from '@/components/molecules/VideoTile/VideoTile';
 import { DEMO_ADVICE, DEMO_DRAFT, DEMO_PLAN, type DEMO_REVIEWER } from '@/content/mentees';
 import type { WithProfile } from '@/lib/mentors';
+import { nextWeek } from '@/lib/nextWeek';
 import { cx } from '@/lib/utils/cx';
 import styles from './SessionScene.module.css';
 
@@ -20,7 +21,7 @@ const turn = (i: number) => ({ '--i': i }) as CSSProperties;
  * rest it shows how it ends. A picture: the words around it say the same.
  */
 export function SessionScene({ mentor }: { mentor: WithProfile<typeof DEMO_REVIEWER> }) {
-  const { firstName, initials, listed } = mentor;
+  const { firstName } = mentor;
   return (
     <Looping label="Session" className={cx('cols-2', styles.session)} buttonClassName={styles.stop}>
       <div aria-hidden="true" className={styles.shared}>
@@ -60,16 +61,12 @@ export function SessionScene({ mentor }: { mentor: WithProfile<typeof DEMO_REVIE
             </div>
           </div>
           <div className={cx('motion-loop', styles.advice)}>
-            <span className={styles.video}>
-              <Portrait
-                src={listed?.photo ?? null}
-                initials={initials}
-                focus={listed?.focus}
-                sizes="(max-width: 640px) 100vw, 260px"
-                className={styles.them}
-              />
-              <span className={styles.name}>{firstName}</span>
-            </span>
+            <VideoTile
+              who={mentor}
+              label={firstName}
+              sizes="(max-width: 640px) 100vw, 260px"
+              className={styles.video}
+            />
             {DEMO_ADVICE.map((says, i) => (
               <SpeechBubble key={says} className={styles.says} style={turn(i)}>
                 {says}
@@ -96,7 +93,7 @@ export function SessionScene({ mentor }: { mentor: WithProfile<typeof DEMO_REVIE
         <ul className={cx('motion-loop', styles.tasks)}>
           {DEMO_PLAN.map(({ task, by }, i) => (
             <li key={task} className={styles.task} style={turn(i)}>
-              <IconTile name="check" size={24} iconSize={16} className={styles.tick} />
+              <TickBox className={styles.tick} />
               <span className={styles.what}>{task}</span>
               <span className={styles.when}>{by}</span>
             </li>
@@ -106,7 +103,9 @@ export function SessionScene({ mentor }: { mentor: WithProfile<typeof DEMO_REVIE
           <Icon name="event" size={22} className={styles.date} />
           <span>
             <span className={styles.when}>Next session</span>
-            <b className={styles.time}>Tue, Jan 19 with {firstName}</b>
+            <b className={styles.time}>
+              {nextWeek().followUp} with {firstName}
+            </b>
           </span>
         </div>
       </div>

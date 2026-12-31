@@ -15,15 +15,11 @@
   color: var(--text-primary);
 }
 .search {
+  --search-text: var(--text-chapter-lead);
+
   min-height: var(--button-h-pill);
   margin-bottom: var(--space-4);
-}
-.query {
-  padding-right: var(--space-1);
-  border-right: var(--border-emphasis) solid var(--action-primary);
-  font-size: var(--text-chapter-lead);
   font-weight: var(--weight-medium);
-  white-space: nowrap;
 }
 .asked {
   display: flex;
@@ -49,31 +45,23 @@
   }
 }
 @media (max-width: 640px) {
-  .query {
-    font-size: var(--text-p-sm);
+  .search {
+    --search-text: var(--text-p-sm);
   }
   .asked {
     padding-inline: var(--space-2);
   }
 }
 
-/* The smallest phones: the whole search still fits on one line. */
 @media (max-width: 380px) {
   .page {
     padding: var(--space-4) var(--space-3);
-  }
-  .search {
-    --search-gap: var(--space-2);
-    --search-pad: var(--space-3);
-  }
-  .query {
-    font-size: var(--text-p-xs);
   }
 }
 
 /* One pass of the five questions. */
 @media screen and (prefers-reduced-motion: no-preference) {
-  .query {
+  .search {
     animation: search 24s steps(25, end) infinite;
   }
   .asked {
@@ -83,11 +71,11 @@
 @keyframes search {
   0%,
   100% {
-    clip-path: inset(0 100% 0 0);
+    --typed: 0%;
   }
   10%,
   94% {
-    clip-path: inset(0);
+    --typed: 100%;
   }
 }
 @keyframes ask {

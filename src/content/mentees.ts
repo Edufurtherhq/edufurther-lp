@@ -63,6 +63,8 @@ export const DEMO_MENTORS = [
 /** The app searches names, schools, programs and countries, and this finds those three first. */
 export const DEMO_SEARCH = 'PhD';
 
+type IconRow = { icon: IconName; [words: string]: string };
+
 /** Where students look now. On phones each answer is labelled with the short name. */
 export const COMPARED_WITH = [
   { key: 'google', name: 'Google', short: 'Google', icon: 'search' },
@@ -106,7 +108,7 @@ export const COMPARED = [
     groups: 'Piece together different opinions.',
     us: 'Get guidance around your next step.',
   },
-] as const satisfies readonly { icon: IconName; [words: string]: string }[];
+] as const satisfies readonly IconRow[];
 
 /** A search with no end to it. The counts are drawn, not real. */
 export const SEARCHING = {
@@ -157,7 +159,7 @@ export const BRINGS = [
   { icon: 'edit_note', kind: 'essay', name: 'Essay prompts.pdf', help: 'Application essays' },
   { icon: 'swap_horiz', kind: 'switch', name: 'Switching fields?', help: 'Career transition' },
   { icon: 'schedule', kind: 'sheet', name: 'Study plan', help: 'Time management' },
-] as const satisfies readonly { icon: IconName; [words: string]: string }[];
+] as const satisfies readonly IconRow[];
 
 /** Also a real mentor, in the drawn session: only their photo is live. */
 export const DEMO_REVIEWER = {
@@ -173,5 +175,5 @@ export const DEMO_PLAN = [
   { task: 'Shortlist 6 programs that fit your goals', by: 'Tue' },
   { task: 'Rewrite your SOP opening around your why', by: 'Wed' },
   { task: 'Ask 2 lecturers for recommendation letters', by: 'Fri' },
-  { task: 'Apply for Mastercard Foundation scholarship', by: 'Jan 31' },
+  { task: 'Apply for Mastercard Foundation scholarship', by: 'Week 4' },
 ] as const;

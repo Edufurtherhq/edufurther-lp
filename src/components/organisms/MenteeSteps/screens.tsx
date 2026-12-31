@@ -3,13 +3,14 @@ import { Avatar } from '@/components/atoms/Avatar/Avatar';
 import { Icon } from '@/components/atoms/Icon/Icon';
 import { IconTile } from '@/components/atoms/IconTile/IconTile';
 import { Logo } from '@/components/atoms/Logo/Logo';
-import { Portrait } from '@/components/atoms/Portrait/Portrait';
 import { SpeechBubble } from '@/components/atoms/SpeechBubble/SpeechBubble';
 import { DrawnSearch } from '@/components/molecules/DrawnSearch/DrawnSearch';
 import { Rating } from '@/components/molecules/Rating/Rating';
+import { VideoTile } from '@/components/molecules/VideoTile/VideoTile';
 import { DEMO_SEARCH, type DEMO_GUIDE, type DEMO_MENTORS } from '@/content/mentees';
 import { join, studyOf, type WithProfile } from '@/lib/mentors';
 import { motionDelay } from '@/lib/motion/delay';
+import { nextWeek } from '@/lib/nextWeek';
 import { cx } from '@/lib/utils/cx';
 import styles from './screens.module.css';
 
@@ -101,70 +102,69 @@ export const PickScreen = ({ people }: { people: readonly Person[] }) => (
   </div>
 );
 
-const DAYS = ['Mon, Jan 11', 'Tue, Jan 12', 'Wed, Jan 13', 'Thu, Jan 14', 'Fri, Jan 15'];
 const TIMES = ['9:00 AM', '11:30 AM', '4:00 PM', '7:00 PM', '8:30 PM', '9:00 PM'];
-const CHOSEN = { day: 'Tue, Jan 12', time: '7:00 PM' };
+const CHOSEN_TIME = '7:00 PM';
 
-export const BookScreen = ({ guide }: { guide: Guide }) => (
-  <div className={styles.screen}>
-    <span className={styles.with}>
-      <Avatar src={guide.listed?.photo ?? null} initials={guide.initials} alt="" size={52} />
-      <span className={styles.person}>
-        <b className={styles.big}>Book a session with {guide.firstName}</b>
-        <b className={styles.free}>30 min · Free</b>
+export const BookScreen = ({ guide }: { guide: Guide }) => {
+  const { days } = nextWeek();
+  const chosenDay = days[1];
+  return (
+    <div className={styles.screen}>
+      <span className={styles.with}>
+        <Avatar src={guide.listed?.photo ?? null} initials={guide.initials} alt="" size={52} />
+        <span className={styles.person}>
+          <b className={styles.big}>Book a session with {guide.firstName}</b>
+          <b className={styles.free}>30 min · Free</b>
+        </span>
       </span>
-    </span>
-    <b>Pick a day</b>
-    <span className={styles.days}>
-      {DAYS.map((day) => {
-        const [name, date] = day.split(', ');
-        const look = day === CHOSEN.day ? chosen(cx(styles.day, styles.picked), 1.7) : undefined;
-        return (
-          <span key={day} className={styles.day} {...look}>
-            {name} <b>{date}</b>
-          </span>
-        );
-      })}
-    </span>
-    <b>{CHOSEN.day}</b>
-    <span className={styles.times}>
-      {TIMES.map((time) => {
-        const look = time === CHOSEN.time ? chosen(cx(styles.time, styles.picked), 3.1) : undefined;
-        return (
-          <span key={time} className={styles.time} {...look}>
-            {time}
-          </span>
-        );
-      })}
-    </span>
-    <span {...chosen(cx(styles.go, styles.last, styles.pressed), 4.3)}>
-      Book {CHOSEN.day} · {CHOSEN.time}
-    </span>
-    <span className={cx('motion-loop motion-rise', styles.toast)} style={motionDelay(4.6)}>
-      <IconTile name="check" size={28} iconSize={18} round className={styles.tick} />
-      You’re booked with {guide.firstName}
-    </span>
-  </div>
-);
+      <b>Pick a day</b>
+      <span className={styles.days}>
+        {days.map((day) => {
+          const [name, date] = day.split(', ');
+          const look = day === chosenDay ? chosen(cx(styles.day, styles.picked), 1.7) : undefined;
+          return (
+            <span key={day} className={styles.day} {...look}>
+              {name} <b>{date}</b>
+            </span>
+          );
+        })}
+      </span>
+      <b>{chosenDay}</b>
+      <span className={styles.times}>
+        {TIMES.map((time) => {
+          const look =
+            time === CHOSEN_TIME ? chosen(cx(styles.time, styles.picked), 3.1) : undefined;
+          return (
+            <span key={time} className={styles.time} {...look}>
+              {time}
+            </span>
+          );
+        })}
+      </span>
+      <span {...chosen(cx(styles.go, styles.last, styles.pressed), 4.3)}>
+        Book {chosenDay} · {CHOSEN_TIME}
+      </span>
+      <span className={cx('motion-loop motion-rise', styles.toast)} style={motionDelay(4.6)}>
+        <IconTile name="check" size={28} iconSize={18} round className={styles.tick} />
+        You’re booked with {guide.firstName}
+      </span>
+    </div>
+  );
+};
 
 export const MeetScreen = ({ guide }: { guide: Guide }) => (
   <div className={cx(styles.screen, styles.call)}>
-    <span className={styles.video}>
-      <Portrait
-        src={guide.listed?.photo ?? null}
-        initials={guide.initials}
-        focus={guide.listed?.focus}
-        sizes="(max-width: 1000px) 100vw, 640px"
-        className={styles.them}
-      />
-      <span className={styles.caption}>
-        {join([guide.firstName, guide.listed?.school ?? null], ' · ')}
-      </span>
+    <VideoTile
+      who={guide}
+      label={join([guide.firstName, guide.listed?.school ?? null], ' · ')}
+      sizes="(max-width: 1000px) 100vw, 640px"
+      className={styles.video}
+    >
       <b className={styles.you}>Amaka</b>
       <SpeechBubble className={cx('motion-loop motion-rise', styles.says)} style={motionDelay(2.4)}>
         {guide.says}
       </SpeechBubble>
-    </span>
+    </VideoTile>
     <span className={styles.controls}>
       {(['mic', 'videocam', 'chat', 'call_end'] as const).map((name) => (
         <Icon key={name} name={name} size={22} className={styles.control} />

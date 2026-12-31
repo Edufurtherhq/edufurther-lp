@@ -6,7 +6,7 @@ import { usePhoto } from '@/lib/usePhoto';
 import { cx } from '@/lib/utils/cx';
 import styles from './Portrait.module.css';
 
-type PortraitProps = {
+export type PortraitProps = {
   src: string | null;
   /** Shown when there is no photo, or it will not load. */
   initials: string;

@@ -173,27 +173,11 @@
   background: var(--navy-900);
 }
 .video {
-  position: relative;
+  --video-radius: var(--radius-2xl);
+
   flex: 1;
-  overflow: hidden;
-  border-radius: var(--radius-2xl);
-  background: var(--navy-card);
   font-size: var(--text-note);
   font-weight: var(--weight-semibold);
-}
-.them {
-  position: absolute;
-  inset: 0;
-}
-.caption {
-  position: absolute;
-  bottom: var(--space-3);
-  left: var(--space-3);
-  padding: 6px 10px;
-  border-radius: var(--radius-lg);
-  background: var(--navy-veil);
-  color: var(--white);
-  font-size: var(--text-p-xs);
 }
 .you {
   position: absolute;
