@@ -42,6 +42,28 @@
     translate: 0 var(--drift, -8px);
   }
 }
+/* A list that shows four things in turn, a --step at a time, with the first again at its end. */
+@keyframes ef-step {
+  0%,
+  20% {
+    transform: none;
+  }
+  25%,
+  45% {
+    transform: translateY(calc(-1 * var(--step)));
+  }
+  50%,
+  70% {
+    transform: translateY(calc(-2 * var(--step)));
+  }
+  75%,
+  95% {
+    transform: translateY(calc(-3 * var(--step)));
+  }
+  100% {
+    transform: translateY(calc(-4 * var(--step)));
+  }
+}
 @keyframes ef-ping {
   from {
     opacity: 0.6;
@@ -138,6 +160,9 @@
   }
   .motion-float {
     animation: ef-float var(--motion-speed, 6s) ease-in-out var(--motion-delay, 0s) infinite;
+  }
+  .motion-step {
+    animation: ef-step var(--motion-speed, 12s) cubic-bezier(0.7, 0, 0.3, 1) infinite;
   }
   .motion-ping {
     animation: ef-ping 1.8s ease-out 2 both;

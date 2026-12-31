@@ -1,0 +1,169 @@
+.frame {
+  position: relative;
+}
+/* A dashed line around the card, a little way out. */
+.frame::before {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--space-9));
+  border: var(--border-hairline) dashed var(--on-dark-hover);
+  border-radius: var(--radius-frame);
+}
+.card {
+  position: relative;
+  padding: var(--space-5);
+  border: var(--border-hairline) solid var(--on-dark-hover);
+  border-radius: var(--radius-card);
+  background: var(--on-dark-fill);
+  backdrop-filter: blur(8px);
+}
+.top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-1) var(--space-1) 18px;
+}
+.face {
+  border: 2px solid var(--mint-400);
+}
+.who {
+  flex: 1;
+  min-width: 0;
+}
+.name {
+  font-size: var(--text-p-md);
+  font-weight: var(--weight-bold);
+}
+.study {
+  color: var(--ink-300);
+  font-size: var(--text-note);
+}
+/* Three at a time, each a step of card and gap. */
+.window {
+  --news: 108px;
+  --between: 16px;
+
+  height: 356px;
+  overflow: hidden;
+  color: var(--text-primary);
+  mask-image: linear-gradient(transparent, black 6%, black 88%, transparent);
+}
+.list,
+.again {
+  display: grid;
+  gap: var(--between);
+}
+.list {
+  --step: calc(var(--news) + var(--between));
+  --motion-speed: 16s;
+
+  padding: 6px var(--space-1);
+}
+.news {
+  --tile-radius: var(--radius-note);
+
+  display: flex;
+  gap: 14px;
+  height: var(--news);
+  padding: var(--space-4);
+  border-radius: var(--radius-bubble);
+  background: var(--white);
+}
+.blue {
+  --tile-ground: var(--surface-brand-subtle);
+  --tile-ink: var(--action-primary);
+}
+.green {
+  --tile-ground: var(--mint-wash);
+  --tile-ink: var(--live-dot);
+}
+.gold {
+  --tile-ground: var(--mark-yellow);
+  --tile-ink: var(--rating-star);
+}
+.navy {
+  --tile-ground: var(--navy-tint);
+  --tile-ink: var(--navy-900);
+}
+.what {
+  display: grid;
+  flex: 1;
+  gap: var(--space-1);
+  align-content: start;
+  min-width: 0;
+}
+.title {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  color: var(--text-tertiary);
+  font-size: var(--text-message-meta);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.when {
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+}
+.line,
+.note {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.note {
+  color: var(--text-tertiary);
+  font-size: var(--text-p-xs);
+}
+.action {
+  display: grid;
+  flex: none;
+  place-items: center;
+  align-self: center;
+  min-height: var(--space-8);
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  background: var(--navy-900);
+  color: var(--white);
+  font-size: var(--text-p-xs);
+  font-weight: var(--weight-bold);
+}
+.numbers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 6px;
+  padding: 14px var(--space-1) 0;
+  border-top: var(--border-hairline) solid var(--on-dark-hover);
+  color: var(--ink-300);
+  font-size: var(--text-p-xs);
+}
+.numbers b {
+  display: block;
+  color: var(--white);
+  font-size: var(--text-h6);
+}
+/* The words need the room more than a button that does nothing. */
+@media (max-width: 440px) {
+  .action {
+    display: none;
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .news {
+    animation: feed-ring 4s ease infinite;
+  }
+}
+@keyframes feed-ring {
+  0%,
+  30%,
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+  6% {
+    box-shadow: 0 0 0 3px var(--mint-ring);
+  }
+}

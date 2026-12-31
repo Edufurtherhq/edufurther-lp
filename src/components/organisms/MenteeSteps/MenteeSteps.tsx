@@ -1,4 +1,5 @@
 import { Button } from '@/components/atoms/Button/Button';
+import { ButtonNote } from '@/components/molecules/ButtonNote/ButtonNote';
 import { DEMO_GUIDE, DEMO_MENTORS, MENTEE_STEPS, MENTEE_STEPS_TITLE } from '@/content/mentees';
 import { cta } from '@/lib/analytics/ctaClicks';
 import type { Mentor } from '@/lib/backend';
@@ -23,10 +24,11 @@ export function MenteeSteps({ mentors }: { mentors: readonly Mentor[] }) {
         { ...MENTEE_STEPS.meet, screen: <MeetScreen guide={guide} /> },
       ]}
     >
-      <Button href={signup('mentee')} {...cta('how_sign_up', 'signup_mentee')}>
-        Sign up for free
-      </Button>
-      <p>Takes under a minute</p>
+      <ButtonNote note="Takes under a minute">
+        <Button href={signup('mentee')} {...cta('how_sign_up', 'signup_mentee')}>
+          Sign up for free
+        </Button>
+      </ButtonNote>
     </StepDemo>
   );
 }

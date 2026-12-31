@@ -24,6 +24,19 @@
 .middle {
   align-items: center;
 }
+.side {
+  display: grid;
+  gap: var(--space-8);
+}
+.sticky {
+  --cols: minmax(0, 5fr) minmax(0, 7fr);
+}
+@media (min-width: 1001px) {
+  .sticky > :first-child {
+    position: sticky;
+    top: 96px;
+  }
+}
 .narrow > :first-child {
   max-width: 760px;
 }
@@ -53,13 +66,27 @@
 .subtle {
   background: var(--surface-subtle);
 }
+.pale {
+  --eyebrow-ink: var(--action-primary-hover);
+  background: var(--surface-brand-subtle);
+}
 .navy {
   background: var(--navy-900);
 }
-.action {
+/* Small words in mint or grey are too faint on blue. */
+.action,
+.fade {
+  --eyebrow-ink: var(--white);
   --focus-ring-color: var(--white);
+  --lead-ink: var(--white);
+}
+/* --action-glow: where a section lights it from elsewhere. */
+.action {
   background:
-    radial-gradient(circle at calc(100% - 150px) 110px, var(--mint-glow), transparent 307px),
+    var(
+      --action-glow,
+      radial-gradient(circle at calc(100% - 150px) 110px, var(--mint-glow), transparent 307px)
+    ),
     var(--action-primary);
 }
 .grid {
@@ -67,7 +94,6 @@
   padding-bottom: 0;
 }
 .fade {
-  --focus-ring-color: var(--white);
   --turned: 340px;
   --part: var(--surface-brand-subtle);
   padding-top: var(--turned);

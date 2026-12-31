@@ -18,7 +18,7 @@
   }
 }
 @media (max-width: 640px) {
-  .arrows {
+  .wide {
     display: none;
   }
 }

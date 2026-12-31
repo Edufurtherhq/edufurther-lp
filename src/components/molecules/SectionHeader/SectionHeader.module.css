@@ -3,8 +3,9 @@
   flex-direction: column;
   gap: var(--space-4);
 }
+/* --header-gap, --lead-size, --lead-ink: where the design sets them for one section. */
 .h2.led {
-  gap: var(--space-3);
+  gap: var(--header-gap, var(--space-3));
 }
 .header.center {
   gap: var(--space-6);
@@ -34,7 +35,7 @@
 .lead {
   max-width: var(--lead-width, 600px);
   color: var(--text-tertiary);
-  font-size: var(--text-p-md);
+  font-size: var(--lead-size, var(--text-p-md));
 }
 .paragraphs {
   --lead-width: 520px;
@@ -115,13 +116,13 @@
   }
 }
 .dark .eyebrow {
-  color: var(--mint-400);
+  color: var(--eyebrow-ink, var(--mint-400));
 }
 .dark .title {
   color: var(--white);
 }
 .dark .lead {
-  color: var(--ink-300);
+  color: var(--lead-ink, var(--ink-300));
 }
 .title .action {
   color: var(--action-primary);

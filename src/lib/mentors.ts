@@ -1,4 +1,4 @@
-import type { Mentor } from '@/lib/backend';
+import type { Mentor, Review } from '@/lib/backend';
 
 /** How many mentor cards a page shows. */
 export const MENTORS_SHOWN = 8;
@@ -44,12 +44,36 @@ export function shownMentors(mentors: readonly Mentor[]): Mentor[] {
   }));
 }
 
+/** Who has held the most sessions, of those who can be booked. Null: nobody has held one. */
+export const busiest = (mentors: readonly Mentor[]): Mentor | null =>
+  mentors
+    .filter((mentor) => mentor.sessions > 0 && isFreeSoon(mentor))
+    .toSorted((a, b) => b.sessions - a.sessions)[0] ?? null;
+
+/**
+ * Something a mentee wrote about them. A review names its mentor only by first name and school,
+ * so with two listed mentors who share both, nobody can say whose it is.
+ */
+export function reviewOf(
+  { firstName, school }: Mentor,
+  mentors: readonly Mentor[],
+  reviews: readonly Review[],
+): Review | undefined {
+  const alike = mentors.filter((one) => one.firstName === firstName && one.school === school);
+  if (school === null || alike.length > 1) return undefined;
+  return reviews.find((one) => one.mentorFirstName === firstName && one.mentorSchool === school);
+}
+
 /** What is known of a line, joined. */
 export const join = (parts: (string | null)[], by: string) => parts.filter(Boolean).join(by);
 
 /** Their degree and field: "Ph.D, Chemistry". Empty when a profile has neither. */
 export const studyOf = ({ degree, field }: Pick<Mentor, 'degree' | 'field'>) =>
   join([degree, field], ', ');
+
+/** The same and where: "Ph.D, Chemistry · Tulane University". */
+export const studyAt = (mentor: Pick<Mentor, 'degree' | 'field' | 'school'>) =>
+  join([studyOf(mentor), mentor.school], ' · ');
 
 /** Someone in a drawn scene, with their live profile if they are listed. */
 export type WithProfile<T> = T & { listed?: Mentor };

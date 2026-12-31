@@ -1,5 +1,5 @@
-import { amaka, mentors } from '@/test/people';
-import { inTurn, MENTORS_SHOWN, shownMentors, toTravellers } from './mentors';
+import { amaka, mentors, reviews } from '@/test/people';
+import { busiest, inTurn, MENTORS_SHOWN, reviewOf, shownMentors, toTravellers } from './mentors';
 
 it('sends the browser only the mentors it can pin, and only what it draws', () => {
   const sent = toTravellers(mentors);
@@ -22,6 +22,37 @@ it('leads each mentor with what the fewest of those shown help with', () => {
     ['Schools', 'Documents'],
     ['Documents'],
   ]);
+});
+
+describe('whose activity the Mentors page shows', () => {
+  const held = (handle: string, sessions: number, nextFree = amaka.nextFree) => ({
+    ...amaka,
+    handle,
+    sessions,
+    nextFree,
+  });
+
+  it('is whoever held the most sessions, if they can be booked', () => {
+    const listed = [held('some', 5), held('most', 9), held('away', 40, null)];
+    expect(busiest(listed)?.handle).toBe('most');
+    expect(busiest([held('new', 0)])).toBeNull();
+    expect(busiest([])).toBeNull();
+  });
+
+  it('shows a review only when the name and the school are both theirs', () => {
+    const find = (who: typeof amaka) => reviewOf(who, [who], reviews);
+    expect(find(amaka)?.mentorFirstName).toBe('Amaka');
+    expect(find({ ...amaka, school: 'Birch College' })).toBeUndefined();
+    // The review's own mentor has no school either: that is not a match.
+    expect(find({ ...amaka, firstName: 'Noor', school: null })).toBeUndefined();
+    // "Amaka Rose" is not Amaka.
+    expect(find({ ...amaka, firstName: 'Amaka Rose' })).toBeUndefined();
+  });
+
+  it('shows no review when two mentors could be the one it is about', () => {
+    const other = { ...amaka, handle: 'amaka-other' };
+    expect(reviewOf(amaka, [amaka, other], reviews)).toBeUndefined();
+  });
 });
 
 describe('who comes first', () => {

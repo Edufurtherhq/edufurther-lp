@@ -11,10 +11,12 @@ type RowArrowsProps = {
   rowId: string;
   /** What is in the row, e.g. "mentors". Names the buttons. */
   label: string;
+  /** Kept on phones, where nothing in the row shows that there is more. */
+  onPhones?: boolean;
 };
 
 /** Back and forward along a row wider than the screen. On phones people swipe instead. */
-export function RowArrows({ rowId, label }: RowArrowsProps) {
+export function RowArrows({ rowId, label, onPhones }: RowArrowsProps) {
   const [ends, setEnds] = useState({ first: true, last: false });
   useEffect(() => {
     const row = document.getElementById(rowId);
@@ -48,7 +50,7 @@ export function RowArrows({ rowId, label }: RowArrowsProps) {
   };
 
   return (
-    <div className={styles.arrows}>
+    <div className={cx(styles.arrows, !onPhones && styles.wide)}>
       {/* aria-disabled, not disabled: that would drop the keyboard's place at the last card. */}
       <IconButton
         icon="arrow_forward"

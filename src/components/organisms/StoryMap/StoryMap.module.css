@@ -1,0 +1,26 @@
+.section {
+  padding-block: clamp(96px, 12vw, 180px);
+}
+.words {
+  display: grid;
+  gap: var(--space-8);
+}
+.title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-tertiary);
+}
+.story {
+  max-width: 22ch;
+  font-size: var(--text-story);
+  font-weight: var(--weight-bold);
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+}
+.line {
+  display: block;
+}
+.key {
+  color: var(--action-primary);
+}
