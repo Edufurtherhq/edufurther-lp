@@ -4,7 +4,7 @@ import { SmartLink } from '@/components/atoms/SmartLink/SmartLink';
 import { COMING_SOON, TOOLS, type Tool } from '@/content/tools';
 import { freeTool } from '@/lib/analytics/ctaClicks';
 import { cx } from '@/lib/utils/cx';
-import { Section } from '../Section/Section';
+import { Section, type SectionProps } from '../Section/Section';
 import styles from './ToolCards.module.css';
 
 const SOON = { blue: 'soon-on-blue', navy: 'soon-on-dark', mint: 'soon' } as const;
@@ -38,9 +38,12 @@ function ToolCard({ name, body, icon, tone, href, go = 'Try it free' }: Tool) {
 }
 
 /** Our free tools, for someone not ready to book. */
-export function ToolCards({ tools = TOOLS, lead }: { tools?: readonly Tool[]; lead: string }) {
+export function ToolCards({
+  tools = TOOLS,
+  ...words
+}: { tools?: readonly Tool[]; lead: string } & Pick<SectionProps, 'leadWidth'>) {
   return (
-    <Section size="sm" eyebrow="Free resources" title="Not ready to book? Start here." lead={lead}>
+    <Section size="sm" eyebrow="Free resources" title="Not ready to book? Start here." {...words}>
       <ul className="cols-3">
         {tools.map((tool) => (
           <li key={tool.name}>

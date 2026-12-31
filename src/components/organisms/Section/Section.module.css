@@ -40,6 +40,10 @@
   gap: var(--space-8);
   padding-block: var(--space-16);
 }
+/* A last line of its own, well clear of the columns. */
+.footed {
+  gap: clamp(var(--space-14), 7vw, 96px);
+}
 .navy,
 .action,
 .fade {

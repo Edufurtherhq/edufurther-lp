@@ -53,8 +53,9 @@
   appearance: none;
   cursor: pointer;
 }
+/* --unset-ink: where its first choice is an answer, not a hint. */
 .select:has(option[value='']:checked) {
-  color: var(--text-placeholder);
+  color: var(--unset-ink, var(--text-placeholder));
 }
 .select option {
   color: var(--text-primary);

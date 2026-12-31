@@ -1,0 +1,353 @@
+/* Counts for the eye only: the bar beside it is a timer, not a download. */
+@property --loaded {
+  syntax: '<integer>';
+  inherits: true;
+  initial-value: 100;
+}
+@keyframes leave {
+  0%,
+  30% {
+    background: var(--navy-900);
+    opacity: 1;
+  }
+  70% {
+    background: var(--surface-brand-subtle);
+    opacity: 1;
+  }
+  100% {
+    background: var(--surface-brand-subtle);
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes fade-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes sink {
+  to {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(42vh) scale(0.35);
+  }
+}
+@keyframes glow {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.9;
+    transform: scale(1.2);
+  }
+}
+@keyframes drift {
+  to {
+    translate: var(--drift) 0;
+  }
+}
+/* Quick off the ground, slow at the top, and down again. */
+@keyframes throw {
+  0% {
+    animation-timing-function: cubic-bezier(0.15, 0.75, 0.45, 1);
+  }
+  50% {
+    transform: translateY(var(--height));
+    animation-timing-function: cubic-bezier(0.55, 0, 0.85, 0.25);
+  }
+}
+@keyframes turn {
+  to {
+    rotate: var(--turn);
+  }
+}
+@keyframes fall {
+  0% {
+    opacity: 0;
+  }
+  10%,
+  100% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(var(--drift), 105vh) rotate(var(--turn));
+  }
+}
+@keyframes sweep {
+  from {
+    transform: scaleX(0) skewX(-6deg);
+  }
+}
+@keyframes inked {
+  from {
+    color: var(--white);
+  }
+}
+@keyframes count {
+  from {
+    --loaded: 0;
+  }
+}
+
+.intro {
+  position: fixed;
+  z-index: 30;
+  inset: 0;
+  display: none;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: var(--navy-900);
+  color: var(--white);
+}
+.intro::backdrop {
+  background: none;
+}
+.intro[data-intro='play'] {
+  display: block;
+  animation: fade-out 0.6s 3s both;
+}
+.scene {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transform-origin: 50% 100%;
+}
+/* All in one place: the question in the middle of the screen, over what flies. */
+.scene > * {
+  grid-area: 1 / 1;
+}
+.grid {
+  --grid-line: color-mix(in srgb, var(--white) 4.5%, transparent);
+  --grid-size: 56px;
+
+  position: absolute;
+  inset: 0;
+  background: var(--grid);
+  mask-image: radial-gradient(ellipse 60% 55% at 50% 50%, black 0%, transparent 100%);
+}
+.glow {
+  position: absolute;
+  top: calc(50% - 600px);
+  left: calc(50% - 600px);
+  width: 1200px;
+  height: 1200px;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--action-primary) 45%, transparent) 0%,
+    color-mix(in srgb, var(--action-primary) 12%, transparent) 38%,
+    transparent 65%
+  );
+}
+.cap {
+  position: absolute;
+  bottom: -90px;
+  aspect-ratio: 5 / 4;
+}
+.cap svg {
+  filter: drop-shadow(0 10px 18px var(--caption-veil));
+}
+.confetti {
+  position: absolute;
+  top: -20px;
+  border-radius: 2px;
+  background: var(--piece);
+}
+.mint {
+  --piece: var(--mint-400);
+}
+.sky {
+  --piece: var(--blue-300);
+}
+.white {
+  --piece: var(--white);
+}
+.blue {
+  --piece: var(--action-primary);
+}
+.board {
+  fill: var(--piece);
+}
+.under {
+  fill: color-mix(in srgb, var(--piece) 82%, var(--navy-900));
+}
+.board,
+.under {
+  stroke: var(--navy-900);
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+.button {
+  fill: var(--navy-900);
+}
+.cord {
+  fill: none;
+  stroke: var(--mint-400);
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+.tassel {
+  fill: var(--mint-400);
+}
+/* So the question is easy to read, whatever flies behind it. */
+.shade {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 50% 40% at 50% 50%,
+    color-mix(in srgb, var(--navy-900) 90%, transparent) 0%,
+    color-mix(in srgb, var(--navy-900) 55%, transparent) 55%,
+    transparent 100%
+  );
+}
+.top {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-7) clamp(var(--space-6), 4vw, var(--space-16));
+}
+/* Room inside the ring it opens with, and still in line with the edge. */
+.top .skip {
+  margin-right: calc(-1 * var(--space-3));
+  padding-inline: var(--space-3);
+  white-space: nowrap;
+}
+/* The title takes focus so a screen reader reads on from there. Without a keyboard, a ring
+   around it would only look like a mistake. */
+.intro[data-intro]:not([data-keyed]) + * h1:focus-visible {
+  outline: none;
+}
+.question {
+  position: relative;
+  max-width: 15ch;
+  padding-inline: var(--space-6);
+  font-size: var(--text-opening);
+  font-weight: var(--weight-extrabold);
+  letter-spacing: var(--ls-hero);
+  line-height: 1.02;
+  text-align: center;
+}
+.marked {
+  position: relative;
+  display: inline-block;
+  padding-inline: 0.12em;
+  /* Taller than the rest, so the tail of a g stays on the mark. */
+  line-height: 1.18;
+  white-space: nowrap;
+}
+.sweep {
+  position: absolute;
+  inset: 0.09em 0 0.03em;
+  border-radius: 0.18em;
+  background: var(--mint-400);
+  transform: skewX(-6deg);
+  transform-origin: 0 50%;
+}
+.words {
+  position: relative;
+  color: var(--navy-900);
+}
+.foot {
+  position: absolute;
+  bottom: 44px;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+}
+.track {
+  width: 200px;
+}
+.count {
+  color: var(--ink-300);
+  font-size: var(--text-p-sm);
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  counter-reset: loaded var(--loaded);
+}
+.count::after {
+  content: counter(loaded) '%';
+}
+
+@media (max-width: 640px) {
+  .top {
+    padding: var(--space-4) var(--space-5);
+  }
+  .question {
+    padding-inline: 0;
+  }
+  .foot {
+    bottom: var(--space-8);
+  }
+  .cap:nth-of-type(n + 11) {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cap,
+  .confetti,
+  .glow {
+    display: none;
+  }
+}
+@media print {
+  .intro {
+    display: none !important;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* The section behind it starts as it clears, and keeps its place once it is over. */
+  .intro[data-intro='play'] + *,
+  .intro[data-intro='over'] + * {
+    --motion-wait: 4.2s;
+  }
+  .intro[data-intro='play'] {
+    animation: leave 1.3s cubic-bezier(0.45, 0, 0.25, 1) 3.5s both;
+  }
+  .intro[data-intro='play'] .scene {
+    animation: sink 0.8s cubic-bezier(0.55, 0, 0.3, 1) 3.5s forwards;
+  }
+  .glow {
+    animation: glow 3.6s ease-in-out both;
+  }
+  .cap {
+    animation:
+      drift var(--motion-speed) linear var(--motion-delay) infinite both,
+      throw var(--motion-speed) var(--motion-delay) infinite both;
+  }
+  .cap svg {
+    animation: turn var(--motion-speed) linear var(--motion-delay) infinite both;
+  }
+  .confetti {
+    animation: fall var(--motion-speed) linear var(--motion-delay) infinite both;
+  }
+  .sweep {
+    animation: sweep 0.6s cubic-bezier(0.7, 0, 0.2, 1) var(--sweep-at) both;
+  }
+  .words {
+    animation: inked 0.35s ease calc(var(--sweep-at) + 0.2s) both;
+  }
+  .track .bar {
+    --motion-speed: 3.1s;
+
+    animation-delay: 0.2s;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
+  }
+  .count {
+    animation: count 3.1s cubic-bezier(0.45, 0, 0.25, 1) 0.2s both;
+  }
+}

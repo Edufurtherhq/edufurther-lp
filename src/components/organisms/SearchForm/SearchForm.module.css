@@ -29,6 +29,8 @@
 }
 /* Wide enough for its first choice. The other hint gives way, as drawn. */
 .part:nth-child(2) {
+  --unset-ink: var(--text-secondary);
+
   flex: 0 0 284px;
 }
 .part + .part::before {

@@ -104,7 +104,7 @@ export function RouteMap({
         {/* Under the pins, so it never covers a face. */}
         {origin && (
           <span className={styles.you} style={onBox(map.origin, map)}>
-            <Chip tone="dark" size="sm">
+            <Chip tone="dark" size={globe ? undefined : 'sm'}>
               {origin}
             </Chip>
           </span>
@@ -126,7 +126,7 @@ export function RouteMap({
                     className={styles.face}
                   />
                   <span className={styles.label}>
-                    <Chip tone="white" size="sm">
+                    <Chip tone="white" size={globe ? undefined : 'sm'}>
                       {label}
                     </Chip>
                   </span>

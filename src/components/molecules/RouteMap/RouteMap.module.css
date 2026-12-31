@@ -87,6 +87,17 @@
   fill: var(--navy-900);
   stroke: none;
 }
+.globe .label {
+  white-space: nowrap;
+}
+.globe .label > * {
+  color: var(--text-primary);
+}
+/* Its dot is bigger here. */
+.globe .you {
+  transform: translate(-50%, var(--space-6));
+  white-space: nowrap;
+}
 /* Fills its parent, and fades behind the words in the middle of it. */
 .dark {
   position: absolute;

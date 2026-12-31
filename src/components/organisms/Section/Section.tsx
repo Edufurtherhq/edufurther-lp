@@ -8,7 +8,7 @@ import styles from './Section.module.css';
 
 export type SectionProps = Pick<
   SectionHeaderProps,
-  'title' | 'titleWidth' | 'motion' | 'eyebrow' | 'lead'
+  'title' | 'titleWidth' | 'motion' | 'eyebrow' | 'lead' | 'leadWidth'
 > & {
   /** Lets a link lead here: focus moves to the title. */
   id?: string;
@@ -78,6 +78,7 @@ export function Section({
         styles.section,
         styles[ground],
         styles[size],
+        Boolean(foot) && styles.footed,
         ground === 'grid' && 'grid-ground',
       )}
     >

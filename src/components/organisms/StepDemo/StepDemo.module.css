@@ -11,6 +11,9 @@
   align-items: center;
 }
 .words {
+  /* A step darker than drawn: the drawn blue is too faint for text this small on grey. */
+  --eyebrow-ink: var(--action-primary-hover);
+
   display: grid;
   gap: var(--space-6);
 }
