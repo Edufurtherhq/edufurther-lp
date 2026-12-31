@@ -1,0 +1,26 @@
+.track {
+  display: flex;
+  flex: none;
+  width: max-content;
+  min-width: 200%;
+}
+/* The gap is on the end too, so half the track is exactly one set. */
+.set {
+  display: flex;
+  flex: 1 0 auto;
+  align-items: center;
+  justify-content: space-around;
+  gap: var(--marquee-gap);
+  padding-right: var(--marquee-gap);
+}
+.reverse {
+  animation-direction: reverse;
+}
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    min-width: 100%;
+  }
+  .copy {
+    display: none;
+  }
+}

@@ -52,9 +52,10 @@ export const studyOf = ({ degree, field }: Pick<Mentor, 'degree' | 'field'>) =>
   join([degree, field], ', ');
 
 /** Someone in a drawn scene, with their live profile if they are listed. */
+export type WithProfile<T> = T & { listed?: Mentor };
 export const withProfile =
   (mentors: readonly Mentor[]) =>
-  <T extends { handle: string }>(who: T) => ({
+  <T extends { handle: string }>(who: T): WithProfile<T> => ({
     ...who,
     listed: mentors.find(({ handle }) => handle === who.handle),
   });

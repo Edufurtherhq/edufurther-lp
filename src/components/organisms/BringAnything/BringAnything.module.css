@@ -57,15 +57,3 @@
   gap: var(--space-5);
   text-align: center;
 }
-.closing {
-  max-width: 22ch;
-  font-size: var(--text-closing-sm);
-  font-weight: var(--weight-bold);
-  letter-spacing: -0.03em;
-  line-height: 1.15;
-}
-@media (max-width: 640px) {
-  .close > :last-child {
-    width: 100%;
-  }
-}

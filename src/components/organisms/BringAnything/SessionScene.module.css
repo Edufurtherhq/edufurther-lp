@@ -3,14 +3,14 @@
 
   position: relative;
 }
-/* Beside the last line of the plan, which leaves it room. */
+/* Beside the last note, which leaves it room. */
 .session .stop {
   right: clamp(30px, 3.4vw, 38px);
   bottom: clamp(30px, 3.4vw, 38px);
 }
 
-/* The draft */
-.doc {
+/* The draft, on the mentee's own screen */
+.shared {
   position: relative;
   overflow: hidden;
   border: var(--border-hairline) solid var(--border-subtle);
@@ -59,7 +59,7 @@
 }
 .cut {
   background: var(--surface-danger-subtle);
-  color: var(--text-tertiary);
+  color: var(--text-secondary);
   text-decoration: line-through;
 }
 .added {
@@ -84,27 +84,45 @@
 .lines i:last-child {
   width: 62%;
 }
-.comments {
+.advice {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  font-size: var(--text-note);
+  align-items: flex-start;
+  gap: var(--space-3);
 }
-.comment {
-  padding: var(--space-3);
-  border: var(--border-hairline) solid var(--comment-edge);
+.video {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
   border-radius: var(--radius-note);
-  background: var(--comment);
+  background: var(--navy-card);
+  color: var(--white);
+  font-size: var(--text-p-xs);
+  font-weight: var(--weight-semibold);
 }
-.by {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  margin-bottom: 6px;
-  color: var(--ink-600);
+.them {
+  position: absolute;
+  inset: 0;
 }
-.by b {
-  color: var(--text-primary);
+.name {
+  position: absolute;
+  bottom: var(--space-2);
+  left: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--navy-veil);
+}
+/* 0 until its turn, then 1. The list they are in counts: --told. */
+.says,
+.task {
+  --on: clamp(0, var(--told) - var(--i), 1);
+}
+.says {
+  --speech-ground: var(--surface-brand-subtle);
+
+  opacity: var(--on);
+  transform: translateY(calc((1 - var(--on)) * 10px));
 }
 /* The size of the page, so the pointer can move by parts of it without laying it out again. */
 .over {
@@ -113,75 +131,56 @@
   container-type: size;
   pointer-events: none;
 }
-.cursor {
+.pointer {
   position: absolute;
   top: 0;
   left: 0;
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-1);
-  padding: 3px var(--space-2);
-  margin-left: 18px;
-  border-radius: var(--radius-sm);
-  background: var(--action-primary);
-  color: var(--white);
-  font-size: var(--text-message-meta);
-  font-weight: var(--weight-bold);
-  translate: 78cqw 80cqh;
-}
-.cursor svg {
-  position: absolute;
-  top: -10px;
-  left: -18px;
-  fill: var(--action-primary);
+  fill: var(--navy-900);
   stroke: var(--white);
   stroke-width: 1.5;
+  translate: 58cqw 88cqh;
 }
 
-/* The plan */
-.plan {
+/* What they leave with, on their own paper */
+.notes {
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
   padding: clamp(var(--space-6), 3vw, var(--space-8));
   border-radius: var(--radius-photo);
-  background: var(--navy-900);
-  color: var(--white);
+  background: var(--note-lemon);
+  box-shadow: var(--shadow-lift);
 }
-.top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-}
-.yours {
+.mine {
   display: block;
-  color: var(--mint-400);
+  color: var(--text-secondary);
 }
 .weeks {
   font-size: var(--text-h5);
-  letter-spacing: -0.02em;
-}
-.plan .track {
-  height: 6px;
+  letter-spacing: var(--ls-h5);
 }
 .task {
   display: flex;
   align-items: center;
   gap: var(--space-3);
   padding-block: var(--space-3);
-  border-bottom: var(--border-hairline) solid var(--navy-edge);
+  border-bottom: var(--border-hairline) solid var(--navy-tint);
   line-height: 1.35;
 }
 .tick {
-  --tile-ground: var(--mint-400);
-  --tile-ink: var(--navy-900);
+  --done: calc(var(--on) * 100%);
+  --tile-ground: color-mix(in srgb, var(--action-primary) var(--done), var(--white));
+  --tile-ink: var(--white);
+  --tile-radius: var(--radius-sm);
+
+  box-shadow: inset 0 0 0 var(--border-control)
+    color-mix(in srgb, var(--action-primary) var(--done), var(--ink-500));
 }
 .what {
   flex: 1;
 }
 .when {
-  color: var(--ink-400);
+  color: var(--text-secondary);
   font-size: var(--text-p-xs);
   white-space: nowrap;
 }
@@ -189,13 +188,12 @@
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  padding: 14px var(--space-16) 14px 14px;
+  min-height: var(--space-11);
+  padding-right: var(--space-14);
   margin-top: auto;
-  border-radius: var(--radius-note);
-  background: var(--navy-card);
 }
 .date {
-  color: var(--mint-400);
+  color: var(--action-primary);
 }
 .time {
   display: block;
@@ -214,15 +212,21 @@
   }
 }
 
+/* How many have been said, or ticked. Past the last of them at rest. */
+@property --told {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 9;
+}
+
 /* One session, start to finish, every 18 seconds. */
 @media screen and (prefers-reduced-motion: no-preference) {
   .cut,
   .added,
   .marked,
-  .comment,
-  .cursor,
-  .tick,
-  .done {
+  .advice,
+  .pointer,
+  .tasks {
     animation: cut 18s infinite;
   }
   .added {
@@ -231,31 +235,15 @@
   .marked {
     animation-name: marked;
   }
-  .early {
-    animation-name: early;
+  .advice {
+    animation-name: advise;
   }
-  .late {
-    animation-name: late;
-  }
-  .cursor {
+  .pointer {
     animation-name: point;
     animation-timing-function: ease-in-out;
   }
-  .first {
-    animation-name: first;
-  }
-  .second {
-    animation-name: second;
-  }
-  .third {
-    animation-name: third;
-  }
-  .fourth {
-    animation-name: fourth;
-  }
-  .done {
-    transform-origin: 0 50%;
-    animation-name: done;
+  .tasks {
+    animation-name: note;
   }
 }
 @keyframes cut {
@@ -267,7 +255,7 @@
   }
   22% {
     background: var(--surface-danger-subtle);
-    color: var(--text-tertiary);
+    color: var(--text-secondary);
     text-decoration-color: currentcolor;
   }
 }
@@ -283,130 +271,68 @@
 }
 @keyframes marked {
   0%,
-  38% {
+  45% {
     background: transparent;
   }
-  42% {
+  49% {
     background: var(--mark-yellow);
   }
 }
-@keyframes early {
+@keyframes advise {
   0%,
-  10% {
-    opacity: 0;
-    transform: translateY(10px);
+  10%,
+  100% {
+    --told: 0;
   }
   14%,
-  95% {
-    opacity: 1;
-    transform: none;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-@keyframes late {
-  0%,
   40% {
-    opacity: 0;
-    transform: translateY(10px);
+    --told: 1;
   }
   44%,
   95% {
-    opacity: 1;
-    transform: none;
-  }
-  100% {
-    opacity: 0;
+    --told: 2;
   }
 }
+/* To the words being changed, just after the mentor speaks. */
 @keyframes point {
-  0% {
-    translate: 70cqw 70cqh;
-  }
+  0%,
   12% {
-    translate: 14cqw 30cqh;
+    translate: 50cqw 78cqh;
   }
+  17%,
   22% {
     translate: 44cqw 30cqh;
   }
-  36% {
-    translate: 40cqw 52cqh;
+  32%,
+  44% {
+    translate: 46cqw 40cqh;
   }
-  48% {
-    translate: 62cqw 58cqh;
+  49%,
+  52% {
+    translate: 22cqw 68cqh;
   }
 }
-/* Each task is ticked in turn, and all are cleared together. */
-@keyframes first {
+/* Each is ticked in turn, and all are cleared together. */
+@keyframes note {
   0%,
   52%,
   100% {
-    background: transparent;
-    box-shadow: inset 0 0 0 var(--border-control) var(--ink-600);
+    --told: 0;
   }
   55%,
-  96% {
-    background: var(--mint-400);
-    box-shadow: inset 0 0 0 var(--border-control) var(--mint-400);
-  }
-}
-@keyframes second {
-  0%,
-  62%,
-  100% {
-    background: transparent;
-    box-shadow: inset 0 0 0 var(--border-control) var(--ink-600);
+  62% {
+    --told: 1;
   }
   65%,
-  96% {
-    background: var(--mint-400);
-    box-shadow: inset 0 0 0 var(--border-control) var(--mint-400);
-  }
-}
-@keyframes third {
-  0%,
-  72%,
-  100% {
-    background: transparent;
-    box-shadow: inset 0 0 0 var(--border-control) var(--ink-600);
+  72% {
+    --told: 2;
   }
   75%,
-  96% {
-    background: var(--mint-400);
-    box-shadow: inset 0 0 0 var(--border-control) var(--mint-400);
-  }
-}
-@keyframes fourth {
-  0%,
-  82%,
-  100% {
-    background: transparent;
-    box-shadow: inset 0 0 0 var(--border-control) var(--ink-600);
+  82% {
+    --told: 3;
   }
   85%,
   96% {
-    background: var(--mint-400);
-    box-shadow: inset 0 0 0 var(--border-control) var(--mint-400);
-  }
-}
-@keyframes done {
-  0%,
-  50%,
-  100% {
-    transform: scaleX(0);
-  }
-  55% {
-    transform: scaleX(0.25);
-  }
-  65% {
-    transform: scaleX(0.5);
-  }
-  75% {
-    transform: scaleX(0.75);
-  }
-  85%,
-  96% {
-    transform: scaleX(1);
+    --told: 4;
   }
 }

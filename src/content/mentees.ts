@@ -57,9 +57,11 @@ export const DEMO_GUIDE = {
 } as const;
 export const DEMO_MENTORS = [
   DEMO_GUIDE,
+  { handle: 'semiat-yusuff', name: 'Semiat Yusuff', initials: 'SY' },
   { handle: 'chideraa-nwachukwu', name: 'Chideraa Nwachukwu', initials: 'CN' },
-  { handle: 'joan-francis', name: 'Joan Francis', initials: 'JF' },
 ] as const;
+/** The app searches names, schools, programs and countries, and this finds those three first. */
+export const DEMO_SEARCH = 'PhD';
 
 /** Where students look now. On phones each answer is labelled with the short name. */
 export const COMPARED_WITH = [
@@ -133,12 +135,15 @@ export const SEARCHING = {
   ],
 } as const;
 
+/** What Goodness is shown in the drawn session: the first thing in the row above it. */
+export const DEMO_DRAFT = 'SOP_draft_v7.docx';
+
 /** What a mentee can bring to a session, and the help it needs. */
 export const BRINGS = [
   {
     icon: 'description',
     kind: 'doc',
-    name: 'SOP_draft_v7.docx',
+    name: DEMO_DRAFT,
     help: 'Personal statement review',
   },
   { icon: 'picture_as_pdf', kind: 'pdf', name: 'CV_final_FINAL.pdf', help: 'CV review' },
@@ -154,12 +159,16 @@ export const BRINGS = [
   { icon: 'schedule', kind: 'sheet', name: 'Study plan', help: 'Time management' },
 ] as const satisfies readonly { icon: IconName; [words: string]: string }[];
 
-/** Also a real mentor, in the drawn session: only the photo is shown, live. */
+/** Also a real mentor, in the drawn session: only their photo is live. */
 export const DEMO_REVIEWER = {
   handle: 'goodness-ajamu',
   initials: 'GA',
   firstName: 'Goodness',
 } as const;
+export const DEMO_ADVICE = [
+  'Open with your story, not a cliché. The power cuts are your why.',
+  'Say what you found. One number beats “worked on a project”.',
+] as const;
 export const DEMO_PLAN = [
   { task: 'Shortlist 6 programs that fit your goals', by: 'Tue' },
   { task: 'Rewrite your SOP opening around your why', by: 'Wed' },

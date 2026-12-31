@@ -5,6 +5,7 @@ import { Icon } from '@/components/atoms/Icon/Icon';
 import { Looping } from '@/components/atoms/Looping/Looping';
 import { ProgressTrack } from '@/components/atoms/ProgressTrack/ProgressTrack';
 import { Star } from '@/components/atoms/Star/Star';
+import { DrawnSearch } from '@/components/molecules/DrawnSearch/DrawnSearch';
 import { motionDelay } from '@/lib/motion/delay';
 import { cx } from '@/lib/utils/cx';
 import styles from './scenes.module.css';
@@ -80,10 +81,9 @@ export function QuestionScene() {
           <Avatar initials="AO" alt="" size={30} />
           Amaka, 22 · Lagos
         </span>
-        <span className={styles.query}>
-          <Icon name="search" size={22} className={styles.glass} />
+        <DrawnSearch quiet className={styles.query}>
           <span className={cx('motion-loop', styles.typed)}>how do I study abroad for free?</span>
-        </span>
+        </DrawnSearch>
         <span className={styles.time}>11:48 PM · 4th search tonight</span>
       </div>
     </Scene>

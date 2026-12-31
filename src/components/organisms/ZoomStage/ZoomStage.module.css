@@ -79,8 +79,8 @@
     .zoom {
       --dusk: color-mix(in srgb, var(--action-primary) 35%, var(--navy-900));
 
-      /* Long enough to read, and to fly past, on a tall screen too. */
-      height: max(1700px, 190vh);
+      /* Long enough to read, and to fly past, before the stage lets go at about 70%. */
+      height: max(2000px, 240vh);
       background: none;
       view-timeline: --zoom;
     }
@@ -109,11 +109,11 @@
       animation-range: cover var(--from) cover var(--to);
     }
     .bottom i {
-      animation-name: grow;
+      animation-direction: reverse;
     }
     .word {
       animation-name: land;
-      animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+      animation-timing-function: var(--ease-arrive);
     }
     .under {
       animation: draw linear both;
@@ -123,12 +123,12 @@
     .line {
       animation: fly cubic-bezier(0.55, 0, 0.9, 0.4) both;
       animation-timeline: --zoom;
-      animation-range: cover 58% cover 86%;
+      animation-range: cover 48% cover 66%;
     }
     .mark {
-      animation: pass cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      animation: pass var(--ease-arrive) both;
       animation-timeline: --zoom;
-      animation-range: cover 70% cover 94%;
+      animation-range: cover 61% cover 80%;
     }
   }
 }
@@ -169,15 +169,6 @@
   to {
     opacity: 0;
     transform: scale(0.4);
-  }
-}
-@keyframes grow {
-  from {
-    opacity: 0;
-    transform: scale(0.4);
-  }
-  to {
-    transform: scale(1.02);
   }
 }
 @keyframes land {

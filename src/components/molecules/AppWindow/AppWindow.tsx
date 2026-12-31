@@ -1,5 +1,6 @@
-import type { CSSProperties, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { Icon } from '@/components/atoms/Icon/Icon';
+import { MarqueeTrack } from '@/components/atoms/MarqueeTrack/MarqueeTrack';
 import { cx } from '@/lib/utils/cx';
 import styles from './AppWindow.module.css';
 
@@ -28,21 +29,17 @@ export function AppWindow({ address, tabs, className, children }: AppWindowProps
         <i className={styles.dot} />
         <i className={styles.dot} />
         {tabs ? (
-          <span className={styles.tabs}>
-            <span
-              className={cx('motion-loop motion-marquee', styles.track)}
-              style={{ '--motion-speed': '40s' } as CSSProperties}
-            >
-              {/* Twice, so the loop has no gap. */}
-              {[...tabs, ...tabs].map((name, i) => (
-                <span key={i} className={cx(styles.tab, i % tabs.length === 0 && styles.open)}>
+          <div className={styles.tabs}>
+            <MarqueeTrack speed={40}>
+              {tabs.map((name, i) => (
+                <span key={name} className={cx(styles.tab, i === 0 && styles.open)}>
                   <Icon name="public" size={16} />
                   <span className={styles.name}>{name}</span>
                   <Icon name="close" size={14} />
                 </span>
               ))}
-            </span>
-          </span>
+            </MarqueeTrack>
+          </div>
         ) : (
           <span className={styles.address}>{address}</span>
         )}

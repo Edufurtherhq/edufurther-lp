@@ -1,0 +1,15 @@
+.search {
+  display: flex;
+  align-items: center;
+  gap: var(--search-gap, var(--space-3));
+  padding: var(--search-pad, var(--space-3) var(--space-5));
+  border: var(--border-emphasis) solid var(--action-primary);
+  border-radius: var(--search-radius, var(--radius-pill));
+  background: var(--white);
+}
+.quiet {
+  border: var(--border-hairline) solid var(--border-subtle);
+}
+.glass {
+  color: var(--text-tertiary);
+}

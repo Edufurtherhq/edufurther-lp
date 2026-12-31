@@ -1,6 +1,8 @@
 import { Icon } from '@/components/atoms/Icon/Icon';
 import { Looping } from '@/components/atoms/Looping/Looping';
 import { AppWindow } from '@/components/molecules/AppWindow/AppWindow';
+import { ClosingLine } from '@/components/molecules/ClosingLine/ClosingLine';
+import { DrawnSearch } from '@/components/molecules/DrawnSearch/DrawnSearch';
 import { SEARCHING } from '@/content/mentees';
 import { motionDelay } from '@/lib/motion/delay';
 import { cx } from '@/lib/utils/cx';
@@ -28,10 +30,10 @@ export function ProblemBrowser() {
         'And somehow, you still feel like you’re missing something.',
       ]}
       foot={
-        <p className={styles.closing}>
+        <ClosingLine>
           You don’t need another 20 browser tabs.{' '}
           <span className={styles.need}>You need someone who understands the journey.</span>
-        </p>
+        </ClosingLine>
       }
     >
       {/* What the picture asks, for anyone who cannot see it. */}
@@ -43,10 +45,9 @@ export function ProblemBrowser() {
       <Looping label="Search" className={styles.browser} buttonClassName={styles.stop}>
         <AppWindow tabs={SEARCHING.tabs}>
           <div className={styles.page}>
-            <span className={styles.search}>
-              <Icon name="search" size={22} className={styles.glass} />
+            <DrawnSearch className={styles.search}>
               <span className={cx('motion-loop', styles.query)}>{SEARCHING.query}</span>
-            </span>
+            </DrawnSearch>
             {SEARCHING.questions.map(({ asks, found }, i) => (
               <span
                 key={asks}

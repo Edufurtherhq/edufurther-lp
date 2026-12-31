@@ -1,5 +1,6 @@
 import { Button } from '@/components/atoms/Button/Button';
 import { IconTile } from '@/components/atoms/IconTile/IconTile';
+import { ClosingLine } from '@/components/molecules/ClosingLine/ClosingLine';
 import { Marquee } from '@/components/molecules/Marquee/Marquee';
 import { BRINGS, DEMO_REVIEWER } from '@/content/mentees';
 import { cta } from '@/lib/analytics/ctaClicks';
@@ -49,12 +50,14 @@ export function BringAnything({ mentors }: { mentors: readonly Mentor[] }) {
         </div>
         <SessionScene mentor={withProfile(mentors)(DEMO_REVIEWER)} />
         <div className={styles.close}>
-          <p className={styles.closing}>
+          <ClosingLine size="sm">
             Whatever your question, you don’t have to figure out the answer by yourself.
-          </p>
-          <Button href={explore()} {...cta('bring_book_session', 'explore')}>
-            Book a free session
-          </Button>
+          </ClosingLine>
+          <div className="button-row">
+            <Button href={explore()} {...cta('bring_book_session', 'explore')}>
+              Book a free session
+            </Button>
+          </div>
         </div>
       </div>
     </Section>

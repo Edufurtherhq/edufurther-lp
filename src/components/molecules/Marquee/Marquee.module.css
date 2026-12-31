@@ -22,24 +22,6 @@
 .fade {
   mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
 }
-.track {
-  display: flex;
-  flex: none;
-  width: max-content;
-  min-width: 200%;
-}
-/* The gap is on the end too, so half the track is exactly one set. */
-.set {
-  display: flex;
-  flex: 1 0 auto;
-  align-items: center;
-  justify-content: space-around;
-  gap: var(--marquee-gap);
-  padding-right: var(--marquee-gap);
-}
-.reverse {
-  animation-direction: reverse;
-}
 /* The row, not its button, or Play would seem to do nothing. Only a real pointer:
    a phone keeps :hover on whatever was tapped last. */
 @media (hover: hover) {
@@ -67,11 +49,5 @@
   }
   .fade {
     mask-image: none;
-  }
-  .track {
-    min-width: 100%;
-  }
-  .copy {
-    display: none;
   }
 }

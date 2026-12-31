@@ -72,8 +72,6 @@
   --window-grow: #28c840;
   --file-violet: #7c3aed;
   --mark-yellow: #fff1c2;
-  --comment: #fff8e6;
-  --comment-edge: #f5d98a;
   --font-document: Georgia, 'Times New Roman', serif;
 
   /* The route map. */
@@ -93,6 +91,8 @@
   --radius-panel: 24px;
   --radius-card: 28px;
   --radius-end: 32px;
+  /* Fast, then settles. */
+  --ease-arrive: cubic-bezier(0.2, 0.7, 0.2, 1);
   /* Past its place and back. */
   --ease-spring: cubic-bezier(0.2, 1.5, 0.4, 1);
   --shadow-lift: 0 24px 48px rgba(16, 25, 40, 0.12);
