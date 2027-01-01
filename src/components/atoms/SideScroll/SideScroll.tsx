@@ -23,7 +23,8 @@ export function SideScroll({ label, className, children }: SideScrollProps) {
     if (!el || typeof ResizeObserver === 'undefined') return;
     // It also looks once straight away.
     const resized = new ResizeObserver(() => setScrolls(el.scrollWidth > el.clientWidth));
-    resized.observe(el);
+    // What is inside can grow on its own, as when the font arrives.
+    for (const one of [el, ...el.children]) resized.observe(one);
     return () => resized.disconnect();
   }, []);
   return (
