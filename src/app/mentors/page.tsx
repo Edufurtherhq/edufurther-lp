@@ -10,10 +10,8 @@ import { ReviewMarquee } from '@/components/organisms/ReviewMarquee/ReviewMarque
 import { SoundFamiliar } from '@/components/organisms/SoundFamiliar/SoundFamiliar';
 import { StatGrid } from '@/components/organisms/StatGrid/StatGrid';
 import { StoryMap } from '@/components/organisms/StoryMap/StoryMap';
-import { UniversityStrip } from '@/components/organisms/UniversityStrip/UniversityStrip';
 import { SiteLayout } from '@/components/templates/SiteLayout/SiteLayout';
 import { FAQS } from '@/content/faq';
-import { OUR_SCHOOLS } from '@/content/home';
 import { MENTOR_STATS } from '@/content/mentors';
 import { readMentors, readReviews, readSchools, readStats, readStories } from '@/lib/backend';
 import { formOn, siteUrl } from '@/lib/config/env';
@@ -54,9 +52,9 @@ export default async function MentorsPage() {
       <GoodCompany
         listed={mentors}
         mentors={stories}
+        schools={schools}
         invite={formOn('nomination') ? siteUrl().origin : null}
       />
-      <UniversityStrip follows heading={OUR_SCHOOLS} schools={schools} />
       <ReviewMarquee
         reviews={reviews}
         rows={2}

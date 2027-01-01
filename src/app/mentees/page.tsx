@@ -18,6 +18,7 @@ import { SiteLayout } from '@/components/templates/SiteLayout/SiteLayout';
 import { FAQS } from '@/content/faq';
 import { FIND_YOUR_MENTOR, OUR_SCHOOLS } from '@/content/home';
 import { MENTEE_SEARCH, MENTEE_STATS } from '@/content/mentees';
+import { TRY_IT } from '@/content/tools';
 import { cta } from '@/lib/analytics/ctaClicks';
 import { readMentors, readReviews, readSchools, readStats, readStories } from '@/lib/backend';
 import { menteesIntroOn } from '@/lib/config/env';
@@ -77,6 +78,7 @@ export default async function MenteesPage() {
       />
       <CompareTable mentors={mentors} />
       <ToolCards
+        go={TRY_IT}
         lead="Free tools to plan your applications, built for students applying abroad."
         leadWidth={760}
       />

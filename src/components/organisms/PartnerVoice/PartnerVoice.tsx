@@ -27,13 +27,11 @@ export function PartnerVoice({ reviews }: { reviews: readonly Review[] }) {
         lead="Our mentors help them understand it. Your partnership helps them hear it from you."
       >
         <figure className={styles.card}>
-          <IconTile
-            name="format_quote"
-            size={64}
-            iconSize={40}
-            tone="action"
-            className={styles.mark}
-          />
+          <IconTile size={64} tone="action" className={styles.mark}>
+            <span aria-hidden="true" className={styles.glyph}>
+              “
+            </span>
+          </IconTile>
           <blockquote className={styles.quote}>
             <p>{review.quote}</p>
           </blockquote>

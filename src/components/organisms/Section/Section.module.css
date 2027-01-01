@@ -45,11 +45,11 @@
 }
 /* The story sits lower in its band. --navy-pad: where another section needs its own air. */
 .navy.lg {
-  padding-block: var(--navy-pad, clamp(88px, 11vw, 150px) clamp(var(--space-16), 8vw, 110px));
+  padding-block: var(--navy-pad, var(--section-pad-tall) clamp(var(--space-16), 8vw, 110px));
 }
 .md {
   gap: var(--space-10);
-  padding-block: clamp(72px, 9vw, 120px);
+  padding-block: var(--section-pad-md);
 }
 .sm {
   --lead-width: 520px;
@@ -93,7 +93,7 @@
       transparent
     )
   );
-  --lead-size: 1.0625rem;
+  --lead-size: var(--text-lead);
 }
 /* Small words in mint or grey are too faint on blue. */
 .action,

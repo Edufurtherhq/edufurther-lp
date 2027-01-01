@@ -1,5 +1,6 @@
 import { render } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { OUR_SCHOOLS } from '@/content/home';
 import { FIT, MENTOR_QUOTES } from '@/content/mentors';
 import { NOMINATE } from '@/content/requests';
 import { signup } from '@/lib/links';
@@ -32,11 +33,12 @@ describe('Mentors', () => {
       'From “I could help” to your first call.',
       'Less admin. More meaningful mentoring.',
       'You’ll be in good company.',
-      'Our mentors study and work at',
       'Mentees remember who helped them.',
       'Before you apply',
       'Someone is applying to your program right now.',
     ]);
+    // The schools are part of that company, ahead of asking for one more.
+    expect(main().getByRole('heading', { level: 3, name: OUR_SCHOOLS })).toBeInTheDocument();
     expect(main().getByText(/^1,000\+ community members ·/)).toBeInTheDocument();
     expect(main().getAllByRole('heading', { level: 3, name: /^You’/ })).toHaveLength(FIT.length);
   });

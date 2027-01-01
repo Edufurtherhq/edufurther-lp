@@ -1,6 +1,7 @@
 .section {
   --cols: minmax(0, 0.8fr) minmax(0, 1.2fr);
   --grid-foot: var(--section-pad);
+  --lead-ink: var(--text-secondary);
 }
 .card {
   position: relative;
@@ -20,6 +21,14 @@
   position: absolute;
   top: calc(-1 * var(--space-7));
   left: clamp(var(--space-7), 4vw, var(--space-12));
+}
+/* The mark's own box is as tall as its line, and its ink sits at the top of it. */
+.glyph {
+  height: 100%;
+  font-family: var(--font-document);
+  font-size: var(--text-mark);
+  font-weight: var(--weight-bold);
+  line-height: 1.05;
 }
 .quote {
   margin: 0;

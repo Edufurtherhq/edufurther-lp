@@ -13,6 +13,7 @@ export type Tool = {
 };
 
 export const COMING_SOON = 'Coming soon';
+export const TRY_IT = 'Try it free';
 
 export const TOOLS: readonly Tool[] = [
   {

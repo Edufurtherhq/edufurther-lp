@@ -7,7 +7,7 @@ import { SmartLink } from '../SmartLink/SmartLink';
 import styles from './Button.module.css';
 
 type Common = {
-  /** quiet: a grey pill beside something else. done: the same, for a moment. dark: navy, and always with an arrow in a mint circle. */
+  /** quiet: a grey pill beside something else. done: the same, for a moment. dark: navy, and always with an arrow in a mint circle. white: beside a blue pill, with a grey line around it. */
   variant?:
     | 'primary'
     | 'secondary'
@@ -17,7 +17,8 @@ type Common = {
     | 'text'
     | 'text-on-dark'
     | 'primary-on-dark'
-    | 'dark';
+    | 'dark'
+    | 'white';
   /** pill: the round 52px action inside a search bar. */
   size?: 'sm' | 'lg' | 'pill';
   fullWidth?: boolean;

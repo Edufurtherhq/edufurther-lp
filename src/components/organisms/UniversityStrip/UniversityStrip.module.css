@@ -11,6 +11,10 @@
   padding-block: 0 var(--space-16);
   border-top: 0;
 }
+.inside {
+  padding-block: var(--space-4) var(--space-12);
+  border-top: 0;
+}
 .way {
   justify-content: center;
   padding-top: var(--space-6);

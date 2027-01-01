@@ -16,7 +16,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse 50% 55%, var(--night) 40%, transparent);
+  background: radial-gradient(ellipse 50% 55%, var(--navy-900) 40%, transparent);
   opacity: 0.8;
 }
 .rings i {

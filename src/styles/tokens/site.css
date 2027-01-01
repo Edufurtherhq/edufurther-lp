@@ -7,6 +7,8 @@
   --site-edge: max(var(--site-gutter), calc((100% - var(--site-max)) / 2 + var(--site-gutter)));
   /* Air above and below a section, and between its parts, by how much it matters. */
   --section-pad: clamp(88px, 11vw, 140px);
+  --section-pad-tall: clamp(88px, 11vw, 150px);
+  --section-pad-md: clamp(72px, 9vw, 128px);
   --section-gap: clamp(var(--space-8), 4vw, var(--space-14));
 
   /* Section headings: bigger than any app heading, and fluid. */
@@ -24,6 +26,9 @@
   /* The line the page zooms into. */
   --text-zoom: clamp(2.75rem, 7.4vw, 7rem);
   --text-chapter-lead: clamp(17px, 1.4vw, 19px);
+  /* A lead that tells a story, and one beside a list. */
+  --text-telling: clamp(17px, 1.4vw, 20px);
+  --text-lead: 1.0625rem;
   /* A mentor's own words. */
   --text-quote: clamp(17px, 1.45vw, 21px);
   /* A quote with a section to itself, and what a partner can do at each stage. */
@@ -33,6 +38,9 @@
   --text-card: 28px;
   --text-dialog: 1.375rem;
   --text-door: clamp(1.5rem, 2.2vw, 1.875rem);
+  /* One thing we ask of a reader, on a card of its own, and the mark over a quote. */
+  --text-ask: clamp(1.5rem, 2.4vw, 2rem);
+  --text-mark: 64px;
   /* Small print in drawn scenes and on photos. */
   --text-note: 13px;
   --lh-section: 1;
