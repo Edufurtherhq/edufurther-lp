@@ -87,8 +87,7 @@ export const FIT = [
 /**
  * Their own words, from the site before this one (owner, 30 Dec 2026: all three, and no more
  * than three). Only our name is respelled, and the second is its last two sentences, so the
- * three are of a length. The handle is the platform's and finds their photo. Names stay as they
- * were published with the quote, which can differ from it (owner, 31 Dec 2026).
+ * three are of a length. The handle finds their photo.
  */
 export const MENTOR_QUOTES = [
   {

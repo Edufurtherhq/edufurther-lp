@@ -3,6 +3,7 @@ import 'server-only';
 import { backend, keepsLastPage, photoFolder } from '@/lib/config/env';
 import { atLeast, MINIMUMS, type SiteStats } from '@/lib/format';
 import { inTurn } from '@/lib/mentors';
+import type { Focus } from '@/lib/photo';
 import { refusedFields, type FieldErrors, type RequestKind } from '@/lib/siteRequests';
 
 /**
@@ -23,8 +24,7 @@ export type Mentor = {
   name: string;
   initials: string;
   photo: string | null;
-  /** The point of the photo to keep in view, 0 to 1 from the top left. */
-  focus: { x: number; y: number } | null;
+  focus: Focus | null;
   country: string | null;
   degree: string | null;
   field: string | null;

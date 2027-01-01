@@ -1,6 +1,6 @@
 import { OUR_SCHOOLS } from '@/content/home';
 import type { Mentor, MentorStory } from '@/lib/backend';
-import type { QuotePhoto } from '@/lib/config/env';
+import type { QuotePhoto } from '@/lib/photo';
 import { cx } from '@/lib/utils/cx';
 import { MentorArrows, MentorCards } from '../MentorRow/MentorCards';
 import { Section } from '../Section/Section';

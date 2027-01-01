@@ -4,7 +4,7 @@ import { Portrait } from '@/components/atoms/Portrait/Portrait';
 import { RowArrows } from '@/components/molecules/RowArrows/RowArrows';
 import { MENTOR_QUOTES } from '@/content/mentors';
 import type { Mentor } from '@/lib/backend';
-import type { QuotePhoto } from '@/lib/config/env';
+import type { QuotePhoto } from '@/lib/photo';
 import { withProfile } from '@/lib/mentors';
 import { cx } from '@/lib/utils/cx';
 import styles from './GoodCompany.module.css';
@@ -22,7 +22,8 @@ type MentorQuotesProps = {
 export function MentorQuotes({ listed, photos = {} }: MentorQuotesProps) {
   const quoted = MENTOR_QUOTES.map(withProfile(listed)).map((who) => ({
     ...who,
-    face: who.listed?.photo ? who.listed : photos[who.handle],
+    // Listed, their profile decides, also when they took their photo off it.
+    face: who.listed ?? photos[who.handle],
   }));
   const id = useId();
   return (

@@ -122,13 +122,17 @@ describe('quotePhotos', () => {
     });
   });
 
-  it('is nobody without the setting or the folder, and says when it is written wrong', () => {
+  it('is nobody without the setting or the folder', () => {
     expect(quotePhotos({ PHOTO_STORAGE_URL })).toEqual({});
     expect(quotePhotos({ QUOTE_PHOTOS: 'kofi=two.jpg@1,0' })).toEqual({});
-    expect(() => quotePhotos({ PHOTO_STORAGE_URL, QUOTE_PHOTOS: 'kofi=two.jpg' })).toThrow(
-      'QUOTE_PHOTOS',
-    );
   });
+
+  it.each(['kofi=two.jpg', 'kofi=two.jpg@1.9,0', 'kofi=../two.jpg@1,0', 'kofi=a/../two.jpg@1,0'])(
+    'says when it is written wrong: %s',
+    (QUOTE_PHOTOS) => {
+      expect(() => quotePhotos({ PHOTO_STORAGE_URL, QUOTE_PHOTOS })).toThrow('QUOTE_PHOTOS');
+    },
+  );
 });
 
 describe('appUrl', () => {
