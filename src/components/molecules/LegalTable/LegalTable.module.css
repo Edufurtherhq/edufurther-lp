@@ -1,5 +1,4 @@
 .scroll {
-  overflow-x: auto;
   border: var(--border-hairline) solid var(--border-subtle);
   border-radius: var(--radius-tab);
 }

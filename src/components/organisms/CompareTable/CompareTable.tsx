@@ -2,6 +2,7 @@ import { Button } from '@/components/atoms/Button/Button';
 import { Chip } from '@/components/atoms/Chip/Chip';
 import { IconTile } from '@/components/atoms/IconTile/IconTile';
 import { Logo } from '@/components/atoms/Logo/Logo';
+import { SideScroll } from '@/components/atoms/SideScroll/SideScroll';
 import { AvatarStack } from '@/components/molecules/AvatarStack/AvatarStack';
 import { FIND_YOUR_MENTOR } from '@/content/home';
 import { COMPARED, COMPARED_WITH } from '@/content/mentees';
@@ -9,14 +10,16 @@ import { cta } from '@/lib/analytics/ctaClicks';
 import type { Mentor } from '@/lib/backend';
 import { explore } from '@/lib/links';
 import { toFaces } from '@/lib/mentors';
+import { turn } from '@/lib/motion/delay';
 import { cx } from '@/lib/utils/cx';
 import { Section } from '../Section/Section';
 import styles from './CompareTable.module.css';
 
-const Other = ({ from, children }: { from: string; children: string }) => (
+const COMPARISON = `${COMPARED_WITH.map(({ name }) => name).join(', ')} and EduFurther compared`;
+
+const Other = ({ children }: { children: string }) => (
   <td role="cell" className={cx('motion-arrive', styles.cell, styles.other)}>
     <span className={styles.line}>
-      <b className={cx('eyebrow', styles.from)}>{from}</b>
       <IconTile name="remove" size={24} iconSize={16} round />
       {children}
     </span>
@@ -24,9 +27,9 @@ const Other = ({ from, children }: { from: string; children: string }) => (
 );
 
 /**
- * Why us, next to where students look now. On phones each row becomes a card: the roles are
- * spelled out because a browser drops them from a table that is not laid out as one, and each
- * answer says whose it is, because the column heads are gone.
+ * Why us, next to where students look now. On phones the others scroll past our column, which
+ * stays. The roles are spelled out because a browser drops them from a table that is not laid
+ * out as one.
  */
 export function CompareTable({ mentors }: { mentors: readonly Mentor[] }) {
   return (
@@ -42,67 +45,63 @@ export function CompareTable({ mentors }: { mentors: readonly Mentor[] }) {
       >
         <div className={styles.all}>
           <div className={styles.frame}>
-            <table role="table" className={styles.table}>
-              <caption className="sr-only">
-                {COMPARED_WITH.map(({ name }) => name).join(', ')} and EduFurther compared
-              </caption>
-              <thead role="rowgroup" className={styles.head}>
-                <tr role="row">
-                  <th role="columnheader" scope="col" className={styles.first}>
-                    <span className="sr-only">Situation</span>
-                  </th>
-                  {COMPARED_WITH.map(({ key, name, icon }) => (
-                    <th key={key} role="columnheader" scope="col">
-                      <Chip tone="quiet" size="lg" icon={icon}>
-                        {name}
+            <SideScroll label={COMPARISON} className={styles.scroll}>
+              <table role="table" className={styles.table}>
+                <caption className="sr-only">{COMPARISON}</caption>
+                <thead role="rowgroup" className={styles.head}>
+                  <tr role="row">
+                    <th role="columnheader" scope="col" className={styles.first}>
+                      <span className="sr-only">Situation</span>
+                    </th>
+                    {COMPARED_WITH.map(({ key, name, short, icon }) => (
+                      <th key={key} role="columnheader" scope="col">
+                        <Chip tone="quiet" size="lg" icon={icon}>
+                          <span className={styles.name}>{name}</span>
+                          <span className={styles.short}>{short}</span>
+                        </Chip>
+                      </th>
+                    ))}
+                    <th role="columnheader" scope="col" className={styles.last}>
+                      <Chip tone="on-dark" size="lg">
+                        <Logo mark tone="inverse" height={16} alt="" />
+                        EduFurther
                       </Chip>
                     </th>
-                  ))}
-                  <th role="columnheader" scope="col" className={styles.last}>
-                    <Chip tone="on-dark" size="lg">
-                      <Logo mark tone="inverse" height={16} alt="" />
-                      EduFurther
-                    </Chip>
-                  </th>
-                </tr>
-              </thead>
-              <tbody role="rowgroup">
-                {COMPARED.map(({ icon, when, us, ...answers }) => (
-                  <tr key={when} role="row" className={styles.row}>
-                    <th
-                      role="rowheader"
-                      scope="row"
-                      className={cx('motion-arrive', styles.cell, styles.when)}
-                    >
-                      <span className={styles.line}>
-                        <IconTile name={icon} size={34} iconSize={18} />
-                        {when}
-                      </span>
-                    </th>
-                    {COMPARED_WITH.map(({ key, short }) => (
-                      <Other key={key} from={short}>
-                        {answers[key]}
-                      </Other>
-                    ))}
-                    <td role="cell" className={cx('motion-arrive', styles.cell, styles.us)}>
-                      <span className={styles.line}>
-                        <b className={styles.from}>
-                          <span className="sr-only">EduFurther</span>
-                        </b>
-                        <IconTile
-                          name="check"
-                          size={26}
-                          iconSize={16}
-                          round
-                          className={styles.tick}
-                        />
-                        {us}
-                      </span>
-                    </td>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody role="rowgroup">
+                  {COMPARED.map(({ icon, when, us, ...answers }, i) => (
+                    <tr key={when} role="row" className={styles.row} style={turn(i)}>
+                      <th
+                        role="rowheader"
+                        scope="row"
+                        className={cx('motion-arrive', styles.cell, styles.when)}
+                      >
+                        <span className={styles.line}>
+                          <IconTile name={icon} size={34} iconSize={18} />
+                          <span>{when}</span>
+                        </span>
+                      </th>
+                      {COMPARED_WITH.map(({ key }) => (
+                        <Other key={key}>{answers[key]}</Other>
+                      ))}
+                      <td role="cell" className={cx('motion-arrive', styles.cell, styles.us)}>
+                        <span className={styles.line}>
+                          <IconTile
+                            name="check"
+                            size={26}
+                            iconSize={16}
+                            round
+                            className={styles.tick}
+                          />
+                          {us}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </SideScroll>
           </div>
           <div className={styles.way}>
             <div className={styles.people}>

@@ -7,7 +7,7 @@ const meta = {
   component: SplitHero,
   parameters: { layout: 'fullscreen' },
   args: {
-    title: ['Your next great applicant is already', { text: 'getting ready.', tone: 'action' }],
+    title: ['Getting a student to grad school', { text: 'takes all of us.', tone: 'action' }],
     lead: 'With mentors who’ve made the journey.',
     stats: siteStats,
     mentors,

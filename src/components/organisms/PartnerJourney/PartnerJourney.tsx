@@ -11,9 +11,9 @@ export const PartnerJourney = () => (
   <Section
     id={JOURNEY_ID}
     eyebrow={EYEBROW}
-    title={['Meet students at the moment', { text: 'they’re deciding.', tone: 'action' }]}
+    title={['Be there at the stage', { text: 'you can help most.', tone: 'action' }]}
     leadWidth={600}
-    lead="Every student on EduFurther is somewhere on the road abroad. Here’s where your opportunity can make the difference."
+    lead="Students need different help at each stage. Here’s what you could do."
   >
     <StageTabs
       label="Student journey"

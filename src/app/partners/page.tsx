@@ -32,7 +32,7 @@ export default async function PartnersPage() {
         ground="action"
         size="md"
         titleWidth={16}
-        title={['The students are', { text: 'already here.', tone: 'mint' }]}
+        title={['A community that’s', { text: 'already helping.', tone: 'mint' }]}
         stats={stats}
         items={HOME_STATS}
       />
