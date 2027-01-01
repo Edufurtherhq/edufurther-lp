@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react';
+import { cleanup, render } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { OUR_SCHOOLS } from '@/content/home';
 import { FIT, MENTOR_QUOTES } from '@/content/mentors';
@@ -70,6 +70,19 @@ describe('Mentors', () => {
       .map((h) => h.textContent)
       .filter((words) => words === OUR_SCHOOLS || words === NOMINATE.title);
     expect(under).toEqual(on ? [OUR_SCHOOLS, NOMINATE.title] : [OUR_SCHOOLS]);
+    vi.unstubAllEnvs();
+  });
+
+  it('shows the photo of someone quoted who is not listed, and initials without one', async () => {
+    const [who] = MENTOR_QUOTES;
+    const face = () => main().getByText(who.name).closest('figure')!;
+    await show(true);
+    expect(face()).toHaveTextContent(who.initials);
+    cleanup();
+    vi.stubEnv('PHOTO_STORAGE_URL', 'https://files.example.com');
+    vi.stubEnv('QUOTE_PHOTOS', `${who.handle}=one.jpg@0.5,0.4`);
+    await show(true);
+    expect(face().querySelector('img')).toBeInTheDocument();
     vi.unstubAllEnvs();
   });
 

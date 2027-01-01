@@ -83,6 +83,27 @@ export function photoFolder(env: Env = process.env): string | null {
   return `${httpsOrigin(raw, 'PHOTO_STORAGE_URL')}/storage/v1/object/public/profile-images/`;
 }
 
+/** The photo of someone quoted whose profile is not public, and the point of it to keep in view. */
+export type QuotePhoto = { photo: string; focus: { x: number; y: number } };
+
+/**
+ * By handle, from `handle=path@x,y` with a space between people. Here and not in the code: the
+ * path names an account, and a person can ask for their photo to go without a code change.
+ */
+export function quotePhotos(env: Env = process.env): Readonly<Record<string, QuotePhoto>> {
+  const folder = photoFolder(env);
+  const people = env.QUOTE_PHOTOS?.trim();
+  if (!folder || !people) return {};
+  return Object.fromEntries(
+    people.split(/\s+/).map((person) => {
+      const [, handle, path, x, y] =
+        /^([a-z0-9-]+)=([\w/.-]+)@([01](?:\.\d+)?),([01](?:\.\d+)?)$/.exec(person) ?? [];
+      if (!handle) throw new Error('QUOTE_PHOTOS is not written as handle=path@x,y.');
+      return [handle, { photo: `${folder}${path}`, focus: { x: Number(x), y: Number(y) } }];
+    }),
+  );
+}
+
 /** The Mentees page's opening. On unless this says false, so it can go without a code change. */
 export const menteesIntroOn = (env: Env = process.env): boolean =>
   env.MENTEES_INTRO_ENABLED !== 'false';

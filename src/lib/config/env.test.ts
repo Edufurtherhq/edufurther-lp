@@ -6,6 +6,7 @@ import {
   menteesIntroOn,
   photoFolder,
   posthogHosts,
+  quotePhotos,
   siteIndexable,
   siteIsDev,
   siteUrl,
@@ -104,6 +105,28 @@ describe('photoFolder', () => {
     expect(photoFolder({})).toBeNull();
     expect(photoFolder({ PHOTO_STORAGE_URL: 'https://files.example.com/' })).toBe(
       'https://files.example.com/storage/v1/object/public/profile-images/',
+    );
+  });
+});
+
+describe('quotePhotos', () => {
+  const PHOTO_STORAGE_URL = 'https://files.example.com';
+  it('finds each photo in the one folder, with the point to keep in view', () => {
+    const QUOTE_PHOTOS = 'ada-obi=users/a1/one.jpg@0.487,0.361 kofi=two.jpg@1,0';
+    expect(quotePhotos({ PHOTO_STORAGE_URL, QUOTE_PHOTOS })).toEqual({
+      'ada-obi': {
+        photo: `${photoFolder({ PHOTO_STORAGE_URL })}users/a1/one.jpg`,
+        focus: { x: 0.487, y: 0.361 },
+      },
+      kofi: { photo: `${photoFolder({ PHOTO_STORAGE_URL })}two.jpg`, focus: { x: 1, y: 0 } },
+    });
+  });
+
+  it('is nobody without the setting or the folder, and says when it is written wrong', () => {
+    expect(quotePhotos({ PHOTO_STORAGE_URL })).toEqual({});
+    expect(quotePhotos({ QUOTE_PHOTOS: 'kofi=two.jpg@1,0' })).toEqual({});
+    expect(() => quotePhotos({ PHOTO_STORAGE_URL, QUOTE_PHOTOS: 'kofi=two.jpg' })).toThrow(
+      'QUOTE_PHOTOS',
     );
   });
 });
