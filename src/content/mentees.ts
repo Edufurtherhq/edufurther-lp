@@ -65,7 +65,7 @@ export const DEMO_SEARCH = 'PhD';
 
 type IconRow = { icon: IconName; [words: string]: string };
 
-/** Where students look now. On phones each answer is labelled with the short name. */
+/** Where students look now. From tablets down the short name heads the column. */
 export const COMPARED_WITH = [
   { key: 'google', name: 'Google', short: 'Google', icon: 'search' },
   { key: 'groups', name: 'WhatsApp / Telegram', short: 'Groups', icon: 'groups' },
