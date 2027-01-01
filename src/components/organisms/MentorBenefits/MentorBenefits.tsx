@@ -16,8 +16,10 @@ type BenefitProps = {
   title: string;
   body: string;
   label?: string;
-  /** Half the row, not a third, and its words a size up. */
+  /** Half the row, not a third. */
   wide?: boolean;
+  /** Its words a size up. */
+  big?: boolean;
   dark?: boolean;
   /** Above the title, in place of the label. */
   chip?: ReactNode;
@@ -27,9 +29,9 @@ type BenefitProps = {
   children: ReactNode;
 };
 
-function Benefit({ title, body, label, wide, dark, chip, action, children }: BenefitProps) {
+function Benefit({ title, body, label, wide, big, dark, chip, action, children }: BenefitProps) {
   return (
-    <li className={cx(styles.card, wide && styles.wide, dark && styles.dark)}>
+    <li className={cx(styles.card, wide && styles.wide, big && styles.big, dark && styles.dark)}>
       {chip}
       {label && <p className={cx('eyebrow', styles.label)}>{label}</p>}
       <h3 className={styles.title}>{title}</h3>
@@ -63,10 +65,10 @@ export function MentorBenefits({ mentors, reviews, paid }: MentorBenefitsProps) 
     >
       <Looping label="Benefits" className={styles.loop} buttonBelow>
         <ul className={styles.bento}>
-          <Benefit wide {...BENEFITS.credibility}>
+          <Benefit wide big {...BENEFITS.credibility}>
             {best && <ProfileCard {...best} />}
           </Benefit>
-          <Benefit wide {...BENEFITS.community}>
+          <Benefit wide big {...BENEFITS.community}>
             <Community mentors={mentors} />
           </Benefit>
           {/* Without the last card, these two share the row. */}

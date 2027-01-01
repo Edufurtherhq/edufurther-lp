@@ -1,5 +1,5 @@
 .demo {
-  --demo-pad: clamp(72px, 9vw, 128px);
+  --demo-pad: var(--section-pad-md);
   --demo-eyebrow: var(--text-tertiary);
 }
 

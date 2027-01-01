@@ -34,7 +34,7 @@
 }
 .lead {
   max-width: var(--lead-width, 600px);
-  color: var(--text-tertiary);
+  color: var(--lead-ink, var(--text-tertiary));
   font-size: var(--lead-size, var(--text-p-md));
 }
 .paragraphs {
@@ -45,7 +45,7 @@
   margin-top: var(--lead-top, var(--space-5));
 }
 .paragraphs .lead {
-  font-size: var(--text-chapter-lead);
+  font-size: var(--text-telling);
   line-height: 1.55;
 }
 .center .lead {

@@ -16,7 +16,7 @@ const TEXT = { idle: 'Copy', copied: 'Copied', failed: 'Try again' };
 export function CopyButton({ value, what }: CopyButtonProps) {
   const { state, copy } = useCopyText(2000);
   return (
-    <span className={styles.wrap}>
+    <span className={styles.wrap} data-failed={state === 'failed' || undefined}>
       <Button
         size="sm"
         variant={state === 'copied' ? 'done' : 'quiet'}

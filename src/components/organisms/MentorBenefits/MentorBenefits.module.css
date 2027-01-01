@@ -32,11 +32,11 @@
 .body {
   color: var(--text-secondary);
 }
-.wide .title {
+.big .title {
   font-size: var(--text-h4);
   letter-spacing: var(--ls-h4);
 }
-.wide .body {
+.big .body {
   max-width: 420px;
   color: var(--text-tertiary);
   font-size: var(--text-p-md);

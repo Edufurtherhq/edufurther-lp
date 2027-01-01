@@ -30,8 +30,9 @@
   font-size: var(--text-note);
   font-weight: var(--weight-semibold);
 }
+/* --chip-ground: where that much white is too much under its words. */
 .on-dark {
-  background: var(--on-dark-fill-hover);
+  background: var(--chip-ground, var(--on-dark-fill-hover));
   color: var(--white);
 }
 .dark {
@@ -102,7 +103,8 @@
   color: var(--mint-400);
 }
 .soon-on-dark,
-.live {
+.live,
+.available {
   background: var(--mint-tint);
   color: var(--mint-400);
 }
