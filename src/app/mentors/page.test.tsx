@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { OUR_SCHOOLS } from '@/content/home';
 import { FIT, MENTOR_QUOTES } from '@/content/mentors';
 import { NOMINATE } from '@/content/requests';
+import { readMentors } from '@/lib/backend';
 import { signup } from '@/lib/links';
 import { main, mockBackend, mockBrowser, titles } from '@/test/page';
 import { mentors } from '@/test/people';
@@ -70,6 +71,30 @@ describe('Mentors', () => {
       .map((h) => h.textContent)
       .filter((words) => words === OUR_SCHOOLS || words === NOMINATE.title);
     expect(under).toEqual(on ? [OUR_SCHOOLS, NOMINATE.title] : [OUR_SCHOOLS]);
+    vi.unstubAllEnvs();
+  });
+
+  it.each([
+    ['their own, set here, when they are not listed', [], 'one.jpg'],
+    [
+      'the one on their profile when they are',
+      [{ photo: 'https://files.example.com/two.jpg' }],
+      'two.jpg',
+    ],
+    ['initials when they took it off their profile', [{ photo: null }], null],
+  ])('shows someone quoted with %s', async (_, profiles, shown) => {
+    const [who] = MENTOR_QUOTES;
+    vi.stubEnv('PHOTO_STORAGE_URL', 'https://files.example.com');
+    vi.stubEnv('QUOTE_PHOTOS', `${who.handle}=one.jpg@0.5,0.4`);
+    mockBackend(true);
+    vi.mocked(readMentors).mockResolvedValue([
+      ...mentors,
+      ...profiles.map((profile) => ({ ...mentors[0]!, handle: who.handle, ...profile })),
+    ]);
+    render(await MentorsPage());
+    const face = main().getByText(who.name).closest('figure')!;
+    if (shown) expect(decodeURIComponent(face.querySelector('img')!.src)).toContain(shown);
+    else expect(face).toHaveTextContent(who.initials);
     vi.unstubAllEnvs();
   });
 

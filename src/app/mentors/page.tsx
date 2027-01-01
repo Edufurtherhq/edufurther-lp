@@ -14,7 +14,7 @@ import { SiteLayout } from '@/components/templates/SiteLayout/SiteLayout';
 import { FAQS } from '@/content/faq';
 import { MENTOR_STATS } from '@/content/mentors';
 import { readMentors, readReviews, readSchools, readStats, readStories } from '@/lib/backend';
-import { formOn, siteUrl } from '@/lib/config/env';
+import { formOn, quotePhotos, siteUrl } from '@/lib/config/env';
 import { shownMentors } from '@/lib/mentors';
 import { pageMetadata } from '@/lib/seo/pageMetadata';
 
@@ -51,6 +51,7 @@ export default async function MentorsPage() {
       <MentorToolkit />
       <GoodCompany
         listed={mentors}
+        quotePhotos={quotePhotos()}
         mentors={stories}
         schools={schools}
         invite={formOn('nomination') ? siteUrl().origin : null}

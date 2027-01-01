@@ -1,3 +1,4 @@
+import type { QuotePhoto } from '@/lib/photo';
 import type { RequestKind } from '@/lib/siteRequests';
 
 /**
@@ -81,6 +82,31 @@ export function photoFolder(env: Env = process.env): string | null {
   const raw = env.PHOTO_STORAGE_URL?.trim();
   if (!raw) return null;
   return `${httpsOrigin(raw, 'PHOTO_STORAGE_URL')}/storage/v1/object/public/profile-images/`;
+}
+
+/** One part of 1, as a photo's focus is written. */
+const PART = String.raw`(0(?:\.\d+)?|1(?:\.0+)?)`;
+/** Folders and a file, and never "..", which would leave the photo folder. */
+const QUOTE_PHOTO = new RegExp(
+  String.raw`^([a-z0-9-]+)=((?:[\w-]+/)*[\w-]+\.\w+)@${PART},${PART}$`,
+);
+
+/**
+ * Photos of those quoted whose profiles are not public, by handle, from `handle=path@x,y` with a
+ * space between people. Here and not in the code: the path names an account, and a person can ask
+ * for their photo to go without a code change.
+ */
+export function quotePhotos(env: Env = process.env): Readonly<Record<string, QuotePhoto>> {
+  const folder = photoFolder(env);
+  const people = env.QUOTE_PHOTOS?.trim();
+  if (!folder || !people) return {};
+  return Object.fromEntries(
+    people.split(/\s+/).map((person) => {
+      const [, handle, path, x, y] = QUOTE_PHOTO.exec(person) ?? [];
+      if (!handle) throw new Error('QUOTE_PHOTOS is not written as handle=path@x,y.');
+      return [handle, { photo: `${folder}${path}`, focus: { x: Number(x), y: Number(y) } }];
+    }),
+  );
 }
 
 /** The Mentees page's opening. On unless this says false, so it can go without a code change. */

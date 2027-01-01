@@ -4,6 +4,7 @@ import { Portrait } from '@/components/atoms/Portrait/Portrait';
 import { RowArrows } from '@/components/molecules/RowArrows/RowArrows';
 import { MENTOR_QUOTES } from '@/content/mentors';
 import type { Mentor } from '@/lib/backend';
+import type { QuotePhoto } from '@/lib/photo';
 import { withProfile } from '@/lib/mentors';
 import { cx } from '@/lib/utils/cx';
 import styles from './GoodCompany.module.css';
@@ -11,8 +12,19 @@ import styles from './GoodCompany.module.css';
 /** For the arrows that move them. */
 const QUOTES_ID = 'mentor-quotes';
 
+type MentorQuotesProps = {
+  listed: readonly Mentor[];
+  /** For those who are not listed, by handle. */
+  photos?: Readonly<Record<string, QuotePhoto>>;
+};
+
 /** Mentors in their own words, one at a time. They move only when asked to. */
-export function MentorQuotes({ listed }: { listed: readonly Mentor[] }) {
+export function MentorQuotes({ listed, photos = {} }: MentorQuotesProps) {
+  const quoted = MENTOR_QUOTES.map(withProfile(listed)).map((who) => ({
+    ...who,
+    // Listed, their profile decides, also when they took their photo off it.
+    face: who.listed ?? photos[who.handle],
+  }));
   const id = useId();
   return (
     <section aria-labelledby={id} className={styles.quotes}>
@@ -29,14 +41,14 @@ export function MentorQuotes({ listed }: { listed: readonly Mentor[] }) {
         aria-labelledby={id}
         tabIndex={0}
       >
-        {MENTOR_QUOTES.map(withProfile(listed)).map((who) => (
+        {quoted.map((who) => (
           <li key={who.handle}>
             <figure className={styles.quote}>
               <span className={styles.photo}>
                 <Portrait
-                  src={who.listed?.photo ?? null}
+                  src={who.face?.photo ?? null}
                   initials={who.initials}
-                  focus={who.listed?.focus}
+                  focus={who.face?.focus}
                   sizes="128px"
                   className={styles.portrait}
                 />
