@@ -77,9 +77,6 @@
 .other {
   --tile-ink: currentcolor;
 
-  /* On narrow paper the longest word would run into the next column. */
-  overflow-wrap: anywhere;
-
   color: var(--text-tertiary);
 }
 .cell.us {
@@ -252,6 +249,12 @@
   }
   .way > :last-child {
     width: 100%;
+  }
+}
+/* On narrow paper the longest word would run into the next column. */
+@media print {
+  .other {
+    overflow-wrap: anywhere;
   }
 }
 
