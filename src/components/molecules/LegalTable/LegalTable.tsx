@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { SideScroll } from '@/components/atoms/SideScroll/SideScroll';
 import styles from './LegalTable.module.css';
 
 type LegalTableProps = {
@@ -11,7 +12,7 @@ type LegalTableProps = {
 /** A table inside running text. On a narrow screen it scrolls sideways, by keyboard too. */
 export function LegalTable({ caption, head, rows }: LegalTableProps) {
   return (
-    <div role="region" aria-label={caption} tabIndex={0} className={styles.scroll}>
+    <SideScroll label={caption} className={styles.scroll}>
       <table className={styles.table}>
         <caption className="sr-only">{caption}</caption>
         <thead>
@@ -34,6 +35,6 @@ export function LegalTable({ caption, head, rows }: LegalTableProps) {
           ))}
         </tbody>
       </table>
-    </div>
+    </SideScroll>
   );
 }
