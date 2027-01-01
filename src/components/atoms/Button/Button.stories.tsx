@@ -22,6 +22,7 @@ export const PrimaryOnDark: Story = {
   globals: { backgrounds: { value: 'navy' } },
 };
 export const Dark: Story = { args: { variant: 'dark', size: 'pill' } };
+export const White: Story = { args: { variant: 'white', size: 'pill' } };
 export const Small: Story = { args: { size: 'sm' } };
 export const Pill: Story = { args: { size: 'pill' } };
 export const WithArrow: Story = { args: { size: 'pill', arrow: true } };

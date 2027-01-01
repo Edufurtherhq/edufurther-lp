@@ -138,7 +138,7 @@ export function MentorFeed({ people }: { people: readonly Person[] }) {
                 size={48}
                 faceClassName={styles.face}
               >
-                <Chip tone="live">Available</Chip>
+                <Chip tone="available">Available</Chip>
               </PersonRow>
             )}
           </Roll>
@@ -160,7 +160,7 @@ export function MentorFeed({ people }: { people: readonly Person[] }) {
                 {rating !== null && (
                   <li>
                     <b>
-                      <Rating value={rating} />
+                      <Rating value={rating} starAfter />
                     </b>{' '}
                     rating
                   </li>

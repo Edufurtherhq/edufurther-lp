@@ -8,20 +8,24 @@ type UniversityStripProps = {
   heading: string;
   /** Names. Logos join them once each school has cleared its own. */
   schools: readonly string[];
-  /** Part of the section above it: no line between them, and less air. */
-  follows?: boolean;
+  /**
+   * follows: part of the section above it, so no line between them, and less air.
+   * inside: within another section, with a heading under that section's.
+   */
+  place?: 'follows' | 'inside';
   /** A way on, under them. */
   children?: ReactNode;
 };
 
-export function UniversityStrip({ heading, schools, follows, children }: UniversityStripProps) {
+export function UniversityStrip({ heading, schools, place, children }: UniversityStripProps) {
   const id = useId();
+  const Heading = place === 'inside' ? 'h3' : 'h2';
   if (schools.length === 0) return null;
   return (
-    <section aria-labelledby={id} className={cx(styles.strip, follows && styles.follows)}>
-      <h2 id={id} className={styles.heading}>
+    <section aria-labelledby={id} className={cx(styles.strip, place && styles[place])}>
+      <Heading id={id} className={styles.heading}>
         {heading}
-      </h2>
+      </Heading>
       <Marquee label="Schools" gap="xl">
         {schools.map((school) => (
           <span key={school} className={styles.school}>

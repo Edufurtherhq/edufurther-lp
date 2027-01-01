@@ -25,7 +25,7 @@ export function PartnerHero({ stats, mentors }: PartnerHeroProps) {
             {WAY_IN.partner}
           </Button>
           <Button
-            variant="secondary-outlined"
+            variant="white"
             size="pill"
             href={`#${JOURNEY_ID}`}
             {...cta('hero_journey', 'page')}

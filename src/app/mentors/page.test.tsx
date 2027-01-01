@@ -1,5 +1,6 @@
 import { render } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { OUR_SCHOOLS } from '@/content/home';
 import { FIT, MENTOR_QUOTES } from '@/content/mentors';
 import { NOMINATE } from '@/content/requests';
 import { signup } from '@/lib/links';
@@ -32,7 +33,6 @@ describe('Mentors', () => {
       'From “I could help” to your first call.',
       'Less admin. More meaningful mentoring.',
       'You’ll be in good company.',
-      'Our mentors study and work at',
       'Mentees remember who helped them.',
       'Before you apply',
       'Someone is applying to your program right now.',
@@ -64,6 +64,12 @@ describe('Mentors', () => {
     await show(true);
     const asks = main().queryAllByRole('button', { name: NOMINATE.action });
     expect(asks).toHaveLength(on ? 1 : 0);
+    // The schools are part of the company, ahead of asking for one more.
+    const under = main()
+      .getAllByRole('heading', { level: 3 })
+      .map((h) => h.textContent)
+      .filter((words) => words === OUR_SCHOOLS || words === NOMINATE.title);
+    expect(under).toEqual(on ? [OUR_SCHOOLS, NOMINATE.title] : [OUR_SCHOOLS]);
     vi.unstubAllEnvs();
   });
 

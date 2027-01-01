@@ -8,4 +8,5 @@ type Story = StoryObj<typeof meta>;
 export const Rated: Story = {};
 export const New: Story = { args: { value: null } };
 export const InALine: Story = { args: { said: 'rated' } };
+export const StarAfter: Story = { args: { starAfter: true } };
 export const Large: Story = { args: { size: 20 } };

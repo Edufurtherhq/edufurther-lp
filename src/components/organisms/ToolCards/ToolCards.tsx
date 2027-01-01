@@ -1,7 +1,7 @@
 import { Chip } from '@/components/atoms/Chip/Chip';
 import { Icon } from '@/components/atoms/Icon/Icon';
 import { SmartLink } from '@/components/atoms/SmartLink/SmartLink';
-import { COMING_SOON, TOOLS, type Tool } from '@/content/tools';
+import { COMING_SOON, TOOLS, TRY_IT, type Tool } from '@/content/tools';
 import { freeTool } from '@/lib/analytics/ctaClicks';
 import { cx } from '@/lib/utils/cx';
 import { Section, type SectionProps } from '../Section/Section';
@@ -9,7 +9,7 @@ import styles from './ToolCards.module.css';
 
 const SOON = { blue: 'soon-on-blue', navy: 'soon-on-dark', mint: 'soon' } as const;
 
-function ToolCard({ name, body, icon, tone, href, go = 'Try it free' }: Tool) {
+function ToolCard({ name, body, icon, tone, href, go = TRY_IT }: Tool) {
   const words = (
     <>
       <div className={styles.top}>
@@ -40,14 +40,20 @@ function ToolCard({ name, body, icon, tone, href, go = 'Try it free' }: Tool) {
 /** Our free tools, for someone not ready to book. */
 export function ToolCards({
   tools = TOOLS,
+  go,
   ...words
-}: { tools?: readonly Tool[]; lead: string } & Pick<SectionProps, 'leadWidth'>) {
+}: {
+  tools?: readonly Tool[];
+  lead: string;
+  /** What every live one's link says here, in place of its own. */
+  go?: string;
+} & Pick<SectionProps, 'leadWidth'>) {
   return (
     <Section size="sm" eyebrow="Free resources" title="Not ready to book? Start here." {...words}>
       <ul className="cols-3">
         {tools.map((tool) => (
           <li key={tool.name}>
-            <ToolCard {...tool} />
+            <ToolCard {...tool} go={go ?? tool.go} />
           </li>
         ))}
       </ul>

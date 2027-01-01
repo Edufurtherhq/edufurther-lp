@@ -39,6 +39,10 @@ export const SoonOnBlue: Story = {
   args: { tone: 'soon-on-blue', children: 'Coming soon' },
   globals: { backgrounds: { value: 'action' } },
 };
+export const Available: Story = {
+  args: { tone: 'available', children: 'Available' },
+  globals: { backgrounds: { value: 'navy' } },
+};
 export const Live: Story = {
   args: { tone: 'live', children: 'Live' },
   globals: { backgrounds: { value: 'navy' } },

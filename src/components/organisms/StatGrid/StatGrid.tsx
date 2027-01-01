@@ -31,19 +31,21 @@ export function StatGrid({ stats, items, variant, ...section }: StatGridProps) {
   const tiles = shownStats(stats, items);
   if (tiles.length === 0) return null;
   return (
-    <Section {...section}>
-      <ul className={cx('cols-4', styles.grid)} data-count={tiles.length}>
-        {tiles.map(({ key, ...tile }, i) => (
-          <li key={key}>
-            <StatTile
-              {...tile}
-              variant={variant}
-              star={key === 'averageRating'}
-              delay={i * STAGGER_SECONDS}
-            />
-          </li>
-        ))}
-      </ul>
-    </Section>
+    <div className={styles.stats}>
+      <Section {...section}>
+        <ul className={cx('cols-4', styles.grid)} data-count={tiles.length}>
+          {tiles.map(({ key, ...tile }, i) => (
+            <li key={key}>
+              <StatTile
+                {...tile}
+                variant={variant}
+                star={key === 'averageRating'}
+                delay={i * STAGGER_SECONDS}
+              />
+            </li>
+          ))}
+        </ul>
+      </Section>
+    </div>
   );
 }

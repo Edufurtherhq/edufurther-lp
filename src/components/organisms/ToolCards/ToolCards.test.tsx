@@ -19,3 +19,8 @@ it('links a live tool, and only says so of one that is coming', () => {
   expect(screen.getByRole('heading', { name: 'Fundable' })).toBeInTheDocument();
   expect(screen.getAllByText('Coming soon')).toHaveLength(1);
 });
+
+it('can say the same on every link', () => {
+  render(<ToolCards tools={[finder!]} lead="Free tools." go="Try it free" />);
+  expect(screen.getByRole('link')).toHaveTextContent('Try it free');
+});

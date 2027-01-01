@@ -48,7 +48,7 @@
 }
 .words {
   --text-chapter: clamp(1.75rem, 2.6vw, 2.4rem);
-  --text-chapter-lead: 1.0625rem;
+  --text-chapter-lead: var(--text-lead);
 
   align-items: center;
 }

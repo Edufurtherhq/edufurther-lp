@@ -16,7 +16,7 @@ const EACH_SECONDS = 4;
 export function ProblemBrowser() {
   return (
     <Section
-      ground="navy"
+      ground="night"
       size="md"
       layout="split"
       align="middle"

@@ -17,7 +17,7 @@ export function PartnerSteps() {
       aside={
         <div className="button-row">
           <Button
-            variant="secondary-outlined"
+            variant="white"
             size="pill"
             href={partnerForm()}
             {...cta('steps_partner', 'page')}

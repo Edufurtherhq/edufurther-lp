@@ -30,89 +30,94 @@ const Other = ({ from, children }: { from: string; children: string }) => (
  */
 export function CompareTable({ mentors }: { mentors: readonly Mentor[] }) {
   return (
-    <Section
-      eyebrow="Why EduFurther"
-      title={['Information is everywhere.', { text: 'The right guidance isn’t.', tone: 'action' }]}
-      leadAt="column"
-      lead="You can find thousands of answers online. But when you’re applying to grad school abroad, you need more than answers. You need someone who understands the process."
-    >
-      <div className={styles.all}>
-        <div className={styles.frame}>
-          <table role="table" className={styles.table}>
-            <caption className="sr-only">
-              {COMPARED_WITH.map(({ name }) => name).join(', ')} and EduFurther compared
-            </caption>
-            <thead role="rowgroup" className={styles.head}>
-              <tr role="row">
-                <th role="columnheader" scope="col" className={styles.first}>
-                  <span className="sr-only">Situation</span>
-                </th>
-                {COMPARED_WITH.map(({ key, name, icon }) => (
-                  <th key={key} role="columnheader" scope="col">
-                    <Chip tone="quiet" size="lg" icon={icon}>
-                      {name}
+    <div className={styles.compare}>
+      <Section
+        eyebrow="Why EduFurther"
+        title={[
+          'Information is everywhere.',
+          { text: 'The right guidance isn’t.', tone: 'action' },
+        ]}
+        leadAt="column"
+        lead="You can find thousands of answers online. But when you’re applying to grad school abroad, you need more than answers. You need someone who understands the process."
+      >
+        <div className={styles.all}>
+          <div className={styles.frame}>
+            <table role="table" className={styles.table}>
+              <caption className="sr-only">
+                {COMPARED_WITH.map(({ name }) => name).join(', ')} and EduFurther compared
+              </caption>
+              <thead role="rowgroup" className={styles.head}>
+                <tr role="row">
+                  <th role="columnheader" scope="col" className={styles.first}>
+                    <span className="sr-only">Situation</span>
+                  </th>
+                  {COMPARED_WITH.map(({ key, name, icon }) => (
+                    <th key={key} role="columnheader" scope="col">
+                      <Chip tone="quiet" size="lg" icon={icon}>
+                        {name}
+                      </Chip>
+                    </th>
+                  ))}
+                  <th role="columnheader" scope="col" className={styles.last}>
+                    <Chip tone="on-dark" size="lg">
+                      <Logo mark tone="inverse" height={16} alt="" />
+                      EduFurther
                     </Chip>
                   </th>
-                ))}
-                <th role="columnheader" scope="col" className={styles.last}>
-                  <Chip tone="dark" size="lg">
-                    <Logo mark tone="inverse" height={16} alt="" />
-                    EduFurther
-                  </Chip>
-                </th>
-              </tr>
-            </thead>
-            <tbody role="rowgroup">
-              {COMPARED.map(({ icon, when, us, ...answers }) => (
-                <tr key={when} role="row" className={styles.row}>
-                  <th
-                    role="rowheader"
-                    scope="row"
-                    className={cx('motion-arrive', styles.cell, styles.when)}
-                  >
-                    <span className={styles.line}>
-                      <IconTile name={icon} size={34} iconSize={18} />
-                      {when}
-                    </span>
-                  </th>
-                  {COMPARED_WITH.map(({ key, short }) => (
-                    <Other key={key} from={short}>
-                      {answers[key]}
-                    </Other>
-                  ))}
-                  <td role="cell" className={cx('motion-arrive', styles.cell, styles.us)}>
-                    <span className={styles.line}>
-                      <b className={styles.from}>
-                        <span className="sr-only">EduFurther</span>
-                      </b>
-                      <IconTile
-                        name="check"
-                        size={26}
-                        iconSize={16}
-                        round
-                        className={styles.tick}
-                      />
-                      {us}
-                    </span>
-                  </td>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <div className={styles.way}>
-          <div className={styles.people}>
-            {mentors.length > 0 && <AvatarStack people={toFaces(mentors)} max={3} size={42} />}
-            <p>
-              <b className={styles.say}>Skip the guesswork. Talk to someone who’s been there.</b>
-              <span className={styles.free}>Your first session is free.</span>
-            </p>
+              </thead>
+              <tbody role="rowgroup">
+                {COMPARED.map(({ icon, when, us, ...answers }) => (
+                  <tr key={when} role="row" className={styles.row}>
+                    <th
+                      role="rowheader"
+                      scope="row"
+                      className={cx('motion-arrive', styles.cell, styles.when)}
+                    >
+                      <span className={styles.line}>
+                        <IconTile name={icon} size={34} iconSize={18} />
+                        {when}
+                      </span>
+                    </th>
+                    {COMPARED_WITH.map(({ key, short }) => (
+                      <Other key={key} from={short}>
+                        {answers[key]}
+                      </Other>
+                    ))}
+                    <td role="cell" className={cx('motion-arrive', styles.cell, styles.us)}>
+                      <span className={styles.line}>
+                        <b className={styles.from}>
+                          <span className="sr-only">EduFurther</span>
+                        </b>
+                        <IconTile
+                          name="check"
+                          size={26}
+                          iconSize={16}
+                          round
+                          className={styles.tick}
+                        />
+                        {us}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
-          <Button href={explore()} {...cta('compare_find_mentor', 'explore')}>
-            {FIND_YOUR_MENTOR}
-          </Button>
+          <div className={styles.way}>
+            <div className={styles.people}>
+              {mentors.length > 0 && <AvatarStack people={toFaces(mentors)} max={3} size={42} />}
+              <p>
+                <b className={styles.say}>Skip the guesswork. Talk to someone who’s been there.</b>
+                <span className={styles.free}>Your first session is free.</span>
+              </p>
+            </div>
+            <Button href={explore()} {...cta('compare_find_mentor', 'explore')}>
+              {FIND_YOUR_MENTOR}
+            </Button>
+          </div>
         </div>
-      </div>
-    </Section>
+      </Section>
+    </div>
   );
 }

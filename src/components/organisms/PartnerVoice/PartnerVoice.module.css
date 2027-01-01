@@ -1,6 +1,7 @@
 .section {
   --cols: minmax(0, 0.8fr) minmax(0, 1.2fr);
   --grid-foot: var(--section-pad);
+  --lead-ink: var(--text-secondary);
 }
 .card {
   position: relative;
@@ -20,6 +21,14 @@
   position: absolute;
   top: calc(-1 * var(--space-7));
   left: clamp(var(--space-7), 4vw, var(--space-12));
+}
+/* Drawn as an opening mark here. The one on a mentor's photo is the icon, as drawn there. */
+.glyph {
+  height: 100%;
+  font-family: var(--font-document);
+  font-size: var(--text-mark);
+  font-weight: var(--weight-bold);
+  line-height: 1.05;
 }
 .quote {
   margin: 0;

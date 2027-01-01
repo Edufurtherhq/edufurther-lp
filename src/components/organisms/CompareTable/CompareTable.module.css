@@ -1,3 +1,6 @@
+.compare {
+  --band-pad: var(--section-pad-tall);
+}
 .all {
   display: grid;
   gap: clamp(var(--space-10), 5vw, var(--space-16));
@@ -38,6 +41,9 @@
   width: 25%;
 }
 .last {
+  /* Fainter than drawn: with more white behind them, white words are too faint on blue. */
+  --chip-ground: var(--on-dark-fill);
+
   width: var(--us-width);
 }
 .cell {
@@ -106,7 +112,7 @@
 }
 .say {
   display: block;
-  font-size: var(--text-chapter-lead);
+  font-size: var(--text-lead);
 }
 .free {
   color: var(--text-secondary);
