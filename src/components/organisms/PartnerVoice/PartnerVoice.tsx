@@ -7,12 +7,12 @@ import { initialsOf } from '@/lib/utils/initials';
 import { Section } from '../Section/Section';
 import styles from './PartnerVoice.module.css';
 
-/** What partners can help with most. */
-const LOOKED_FOR = /scholarship|fully funded/i;
+/** What partners can help with most: the review shown is about it. */
+const ABOUT_FUNDING = /scholarship|fully funded/i;
 
-/** What a student learned about that from a mentor, in their words. With no such review it is not there. */
+/** What a student learned about funding from a mentor, in their words. With no such review it is not there. */
 export function PartnerVoice({ reviews }: { reviews: readonly Review[] }) {
-  const review = tellingReview(reviews, LOOKED_FOR);
+  const review = tellingReview(reviews, ABOUT_FUNDING);
   if (!review) return null;
   const [first = '', last] = review.author.split(' ');
   return (

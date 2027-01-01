@@ -41,7 +41,7 @@ export const TALKS: Record<PageKey, Talk> = {
     answers: {
       initials: 'YO',
       who: 'Your organization',
-      says: 'Yes. Here’s our scholarship, and what we look for when you apply.',
+      says: 'Yes. Here’s our scholarship, and how to apply.',
     },
     mint: 'EduFurther',
   },

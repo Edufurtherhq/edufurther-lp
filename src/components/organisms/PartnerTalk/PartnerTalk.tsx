@@ -15,7 +15,7 @@ type PartnerTalkProps = {
   form: boolean;
 };
 
-/** Where every way to partner ends: tell us who you are. */
+/** Where every way to partner ends: tell us how you’d like to help. */
 export function PartnerTalk({ form }: PartnerTalkProps) {
   return (
     <div className={styles.section}>

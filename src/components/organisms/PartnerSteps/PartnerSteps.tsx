@@ -7,7 +7,7 @@ import { cx } from '@/lib/utils/cx';
 import { Section } from '../Section/Section';
 import styles from './PartnerSteps.module.css';
 
-/** From a first message to a partnership students can see. */
+/** From a first message to helping students. */
 export function PartnerSteps() {
   return (
     <Section

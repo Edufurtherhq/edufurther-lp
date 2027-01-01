@@ -48,9 +48,9 @@ export function StudentBoard() {
             />
             <div className={styles.row}>
               <Chip tone="quiet">{stage}</Chip>
-              <span className={cx('motion-loop', styles.fit)}>
+              <span className={cx('motion-loop', styles.supported)}>
                 <Chip tone="bright" icon="check">
-                  Has a mentor
+                  Supported
                 </Chip>
               </span>
             </div>

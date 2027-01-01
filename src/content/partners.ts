@@ -12,8 +12,7 @@ export const JOURNEY = {
     name: 'Exploring',
     says: 'Browsing countries, courses, costs and funding. Often alone, often late at night.',
     icon: 'travel_explore',
-    offer:
-      'Make funding easier to find. Add your scholarships to the free finder students use to plan.',
+    offer: 'Make funding easier to find. Share your scholarships in the free Scholarship Finder.',
   },
   shortlisting: {
     name: 'Shortlisting',
@@ -80,7 +79,7 @@ export const OPPORTUNITY = {
 export const LISTED = {
   title: 'Your scholarship matches',
   status: 'Open',
-  by: 'Your university',
+  by: 'Your organization',
   facts: [
     ['Funding type', 'Fully funded'],
     ['Degree', DEGREE],
@@ -89,7 +88,7 @@ export const LISTED = {
   more: 'View details',
 } as const;
 export const INFO_SESSION = {
-  label: 'Live info session',
+  label: 'Live Q&A',
   where: 'Online',
   day: '06',
   month: 'Feb',
@@ -164,7 +163,7 @@ export const PARTNER_STEPS = [
   {
     icon: 'edit_note',
     title: 'Tell us about you',
-    body: 'Tell us what you do and how you’d like to help. It takes a few minutes.',
+    body: 'A few lines on what you do and how you’d like to help.',
   },
   {
     icon: 'mail',
@@ -184,7 +183,7 @@ export const PARTNER_STEPS = [
 ] as const satisfies readonly { icon: IconName; title: string; body: string }[];
 
 /** Beside the form. */
-export const TELL_US = `Big or small, tell us what you have in mind. ${REPLY}`;
+export const TELL_US = `Big or small, every idea is welcome. ${REPLY}`;
 export const ASSURANCES = [NO_ACCOUNT, 'Takes a few minutes', 'A real person replies'];
 /** In place of the form while it is off. */
 export const WRITE_TO_US = {

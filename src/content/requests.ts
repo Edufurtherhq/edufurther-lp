@@ -159,8 +159,8 @@ export const PAID_INTEREST: RequestForm = {
 
 const PARTNERSHIP_NAMES: Record<(typeof PARTNERSHIP_KINDS)[number], string> = {
   university: 'University',
-  scholarship: 'Scholarship body',
-  organization: 'Organization or company',
+  scholarship: 'Scholarship or funder',
+  organization: 'Nonprofit, company or community',
   other: 'Something else',
 };
 
@@ -179,7 +179,7 @@ export const PARTNERSHIP: RequestForm = {
         {
           name: 'organization',
           label: 'Organization',
-          placeholder: 'University, nonprofit, company or community',
+          placeholder: 'University, nonprofit or company',
           autoComplete: 'organization',
         },
         {

@@ -46,7 +46,7 @@ export const DOORS: readonly Door[] = [
     tone: 'outline',
     icon: 'handshake',
     who: 'For partners',
-    title: 'Help more students get to grad school.',
+    title: 'Open doors for more students.',
     body: PAGES.partner.description,
     checks: ['Programs and scholarships', 'Free sessions and mentors'],
   },
