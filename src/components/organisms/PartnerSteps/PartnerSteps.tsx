@@ -7,13 +7,13 @@ import { cx } from '@/lib/utils/cx';
 import { Section } from '../Section/Section';
 import styles from './PartnerSteps.module.css';
 
-/** From a first message to a partnership students can see. */
+/** From a first message to helping students. */
 export function PartnerSteps() {
   return (
     <Section
       wideTitle
       eyebrow="How it works"
-      title={['From hello to live', { text: 'in four steps.', tone: 'action' }]}
+      title={['It starts', { text: 'with a hello.', tone: 'action' }]}
       aside={
         <div className="button-row">
           <Button

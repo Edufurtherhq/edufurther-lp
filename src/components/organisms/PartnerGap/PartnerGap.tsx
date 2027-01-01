@@ -2,7 +2,7 @@ import { NOISE } from '@/content/partners';
 import { Section } from '../Section/Section';
 import styles from './PartnerGap.module.css';
 
-/** Why a good opportunity does not reach the right student by itself. */
+/** Why talented students miss out, and who can change it. */
 export function PartnerGap() {
   return (
     <div className={styles.section}>
@@ -12,7 +12,7 @@ export function PartnerGap() {
         align="end"
         motion="lit"
         eyebrow="The gap"
-        title="Every year, talented students miss opportunities that were built for them. Not because they weren’t good enough, but because nobody told them in time."
+        title="Every year, talented students miss opportunities that were built for them. Not because they aren’t good enough, but because they lack the support and guidance they need."
       >
         <div className={styles.side}>
           <ul aria-hidden="true" className={styles.noise}>
@@ -21,8 +21,8 @@ export function PartnerGap() {
             ))}
           </ul>
           <p className={styles.words}>
-            Your program could be exactly what a student needs. EduFurther puts it in front of them
-            while they’re still choosing, alongside a mentor who can help them apply well.
+            Closing that gap is why we’re here. Mentors give the guidance, and partners help more
+            students get it.
           </p>
         </div>
       </Section>

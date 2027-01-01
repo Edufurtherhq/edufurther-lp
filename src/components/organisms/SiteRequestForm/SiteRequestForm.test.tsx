@@ -17,13 +17,13 @@ describe('SiteRequestForm, as part of a page', () => {
     await type('Your name', 'Amaka Example');
     await type('Organization', 'Example University');
     await type('Work email', 'amaka@example.edu');
-    await type('What do you have in mind?', 'A talk for applicants');
+    await type('What do you have in mind?', 'A talk for students');
     await send();
     const kinds = screen.getByRole('radiogroup', { name: 'You’re reaching out as' });
     expect(kinds).toHaveAccessibleDescription('Choose one');
     expect(screen.getByLabelText('University')).toHaveFocus();
 
-    await userEvent.click(screen.getByLabelText('Scholarship body'));
+    await userEvent.click(screen.getByLabelText('Scholarship or funder'));
     expect(kinds).not.toHaveAttribute('aria-invalid');
     await send();
     await waitFor(() =>

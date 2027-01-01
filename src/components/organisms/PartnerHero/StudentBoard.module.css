@@ -123,12 +123,12 @@
   }
 }
 @media screen and (prefers-reduced-motion: no-preference) {
-  .fit {
-    animation: board-fit 8s var(--ease-arrive) calc(var(--i) * 0.9s + 0.8s) infinite both;
+  .supported {
+    animation: board-supported 8s var(--ease-arrive) calc(var(--i) * 0.9s + 0.8s) infinite both;
   }
 }
 /* By size alone: a fade that repeats leaves its words too faint to read each time. */
-@keyframes board-fit {
+@keyframes board-supported {
   0%,
   4%,
   90%,
