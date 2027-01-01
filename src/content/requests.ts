@@ -179,7 +179,7 @@ export const PARTNERSHIP: RequestForm = {
         {
           name: 'organization',
           label: 'Organization',
-          placeholder: 'University, scholarship body or company',
+          placeholder: 'University, nonprofit, company or community',
           autoComplete: 'organization',
         },
         {
@@ -191,7 +191,7 @@ export const PARTNERSHIP: RequestForm = {
         {
           name: 'message',
           label: 'What do you have in mind?',
-          placeholder: 'A program to share, an event to host, an idea to explore…',
+          placeholder: 'Scholarships to share, a session to run, mentors to bring…',
           rows: 3,
         },
       ],

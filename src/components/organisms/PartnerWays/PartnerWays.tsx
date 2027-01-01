@@ -16,7 +16,7 @@ export function PartnerWays() {
       follows
       wideTitle
       eyebrow="Ways to partner"
-      title={['Three ways to', { text: 'work together.', tone: 'action' }]}
+      title={['Three ways to', { text: 'help students.', tone: 'action' }]}
     >
       <ul className={cx('cols-3', styles.grid)}>
         {WAYS.map(({ tone, icon, title, body, tags }) => (

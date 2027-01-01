@@ -25,7 +25,7 @@ export const PAGES: Record<PageKey, PageCopy> = {
   partner: {
     title: 'Partner with EduFurther',
     description:
-      'Universities, scholarship bodies and education organizations: share your programs with students ready for their next step.',
+      'Universities, funders, employers and communities: work with us to help more students get to grad school.',
   },
 };
 

@@ -24,7 +24,7 @@ export function PartnerTalk({ form }: PartnerTalkProps) {
         ground="navy-grid"
         layout="split"
         eyebrow={WAY_IN.partner}
-        title={['Let’s talk about the students', { text: 'heading your way.', tone: 'mint' }]}
+        title={['Tell us how', { text: 'you’d like to help.', tone: 'mint' }]}
         lead={TELL_US}
         leadWidth={480}
         under={

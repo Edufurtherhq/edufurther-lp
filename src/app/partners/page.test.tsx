@@ -23,31 +23,27 @@ describe('Partners', () => {
     expect(
       main().getByRole('heading', {
         level: 1,
-        name: 'Your next great applicant is already getting ready.',
+        name: 'Getting a student to grad school takes all of us.',
       }),
     ).toBeInTheDocument();
     expect(titles()).toEqual([
       expect.stringMatching(/^Every year, talented students/),
-      'Meet students at the moment they’re deciding.',
-      'Three ways to work together.',
+      'Be there at the stage you can help most.',
+      'Three ways to help students.',
       ...(up
-        ? [
-            'The students are already here.',
-            OUR_SCHOOLS,
-            'Students want to know what you’re looking for.',
-          ]
+        ? ['A community that’s already helping.', OUR_SCHOOLS, 'What one good conversation can do.']
         : []),
-      'From hello to live in four steps.',
-      'Let’s talk about the students heading your way.',
+      'It starts with a hello.',
+      'Tell us how you’d like to help.',
     ]);
     expect(main().queryAllByText(/community members/)).toHaveLength(up ? 2 : 0);
   });
 
   it('leads from the opening to where a partner comes in', async () => {
     await show(true);
-    const link = main().getByRole('link', { name: 'See where you come in' });
+    const link = main().getByRole('link', { name: 'See how you can help' });
     const target = document.getElementById(link.getAttribute('href')!.slice(1));
-    expect(target).toHaveTextContent('Meet students at the moment');
+    expect(target).toHaveTextContent('Be there at the stage');
   });
 
   it('leads every way to partner to the same place', async () => {
@@ -57,7 +53,7 @@ describe('Partners', () => {
     const [target] = links;
     expect(links.filter((href) => href === target)).toHaveLength(7);
     const id = new URL(target!, 'http://x').hash.slice(1);
-    expect(document.getElementById(id)).toHaveTextContent('Let’s talk about the students');
+    expect(document.getElementById(id)).toHaveTextContent('Tell us how');
   });
 
   it('asks for an email until the form is on', async () => {

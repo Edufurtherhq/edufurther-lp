@@ -50,7 +50,7 @@ export function StudentBoard() {
               <Chip tone="quiet">{stage}</Chip>
               <span className={cx('motion-loop', styles.fit)}>
                 <Chip tone="bright" icon="check">
-                  Good fit
+                  Has a mentor
                 </Chip>
               </span>
             </div>
@@ -63,7 +63,7 @@ export function StudentBoard() {
               <span className={styles.dot}>
                 <LiveDot />
               </span>
-              Reaching students
+              Open to students
             </span>
           </div>
           <b className={styles.name}>{OPPORTUNITY.name}</b>

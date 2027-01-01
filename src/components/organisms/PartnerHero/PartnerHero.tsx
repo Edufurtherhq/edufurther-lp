@@ -17,8 +17,8 @@ export function PartnerHero({ stats, mentors }: PartnerHeroProps) {
       mentors={mentors}
       titleWidth={13}
       leadWidth={540}
-      title={['Your next great applicant is already', { text: 'getting ready.', tone: 'action' }]}
-      lead="EduFurther is where ambitious students prepare for grad school abroad, with mentors who’ve made the journey. Universities, scholarship bodies and education organizations partner with us to reach them while they’re still deciding."
+      title={['Getting a student to grad school', { text: 'takes all of us.', tone: 'action' }]}
+      lead="Students come to EduFurther for advice from mentors who’ve made the journey. We want to work with universities, funders, employers, nonprofits and communities, so more students get that help."
       buttons={
         <>
           <Button size="pill" arrow href={partnerForm()} {...cta('hero_partner', 'page')}>
@@ -30,7 +30,7 @@ export function PartnerHero({ stats, mentors }: PartnerHeroProps) {
             href={`#${JOURNEY_ID}`}
             {...cta('hero_journey', 'page')}
           >
-            See where you come in
+            See how you can help
           </Button>
         </>
       }

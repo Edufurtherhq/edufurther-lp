@@ -13,28 +13,27 @@ export const JOURNEY = {
     says: 'Browsing countries, courses, costs and funding. Often alone, often late at night.',
     icon: 'travel_explore',
     offer:
-      'Show up where they search. Feature your scholarships in the free tools students use to plan.',
+      'Make funding easier to find. Add your scholarships to the free finder students use to plan.',
   },
   shortlisting: {
     name: 'Shortlisting',
     says: 'Narrowing down schools with a mentor and asking, “Is this the right place for me?”',
     icon: 'fact_check',
-    offer:
-      'Answer that question yourself. Host an info session or Q&A for students weighing their options.',
+    offer: 'Give them a straight answer. Host an open Q&A on programs, costs and funding.',
   },
   applying: {
     name: 'Applying',
     says: 'Drafting SOPs, chasing references and racing deadlines.',
     icon: 'edit_document',
     offer:
-      'Help applications arrive complete. Share requirements and deadlines while mentors help students prepare.',
+      'Take out the guesswork. Explain what a strong application needs while mentors help students prepare.',
   },
   leaving: {
     name: 'Getting ready to go',
     says: 'Admitted, excited and full of practical questions.',
     icon: 'flight_takeoff',
     offer:
-      'Make the move easier. Connect them with your current students as mentors before they arrive.',
+      'Make the move less lonely. Invite your students and alumni to mentor the people coming after them.',
   },
 } as const satisfies Record<string, { name: string; says: string; icon: IconName; offer: string }>;
 
@@ -68,7 +67,7 @@ const deadline = (locale: string, month: 'short' | 'long', year?: 'numeric') =>
 
 /** What a partner brings them. */
 export const OPPORTUNITY = {
-  label: 'Your opportunity',
+  label: 'What you share',
   name: 'Graduate Scholarship 2027',
   facts: [
     { icon: 'school', says: DEGREE },
@@ -95,7 +94,7 @@ export const INFO_SESSION = {
   day: '06',
   month: 'Feb',
   title: 'Graduate programs Q&A',
-  by: 'Hosted by your admissions team · 6:00 PM WAT',
+  by: 'Hosted by your team · 6:00 PM WAT',
   who: 'Students weighing their options',
 } as const;
 export const REQUIREMENTS = {
@@ -136,28 +135,28 @@ export const WAYS: readonly Way[] = [
   {
     tone: 'blue',
     icon: 'campaign',
-    title: 'Share your opportunities',
-    body: 'List programs, scholarships and funding where students are already searching and planning.',
+    title: 'Share an opportunity',
+    body: 'Tell students about scholarships, programs and funding they may never have heard of.',
     tags: ['Programs', 'Scholarships', 'Funding'],
   },
   {
     tone: 'mint',
     icon: 'co_present',
-    title: 'Host sessions and events',
-    body: 'Run info sessions, Q&As and webinars for students who are actively preparing to apply.',
-    tags: ['Info sessions', 'Q&As', 'Webinars'],
+    title: 'Teach what you know',
+    body: 'Run a free session on funding, applications or life at grad school. Come to answer questions, not to pitch.',
+    tags: ['Workshops', 'Q&As', 'Webinars'],
   },
   {
     tone: 'navy',
     icon: 'diversity_3',
-    title: 'Bring mentors from your campus',
-    body: 'Your students and alumni mentor applicants, and help the right people find their way to you.',
-    tags: ['Students', 'Alumni', 'Ambassadors'],
+    title: 'Bring mentors from your community',
+    body: 'Your students, alumni or staff can guide someone a few steps behind them.',
+    tags: ['Students', 'Alumni', 'Staff'],
   },
 ];
 export const ANOTHER_WAY = {
   title: 'Have something else in mind?',
-  body: 'Tell us what you’re working on and we’ll explore it together.',
+  body: 'Support a group of students, share your research or bring us a new idea. We’ll explore it together.',
   action: 'Start a conversation',
 } as const;
 
@@ -165,7 +164,7 @@ export const PARTNER_STEPS = [
   {
     icon: 'edit_note',
     title: 'Tell us about you',
-    body: 'Send a short request. It takes a few minutes and no account is needed.',
+    body: 'Tell us what you do and how you’d like to help. It takes a few minutes.',
   },
   {
     icon: 'mail',
@@ -175,17 +174,17 @@ export const PARTNER_STEPS = [
   {
     icon: 'handshake',
     title: 'Shape it together',
-    body: 'We agree on the audience, format and timing that fit what you’re trying to achieve.',
+    body: 'We work out what would help students most, and what you can offer.',
   },
   {
     icon: 'rocket_launch',
-    title: 'Go live',
-    body: 'Your opportunity reaches students preparing for their next step.',
+    title: 'Start helping',
+    body: 'We share it with students, see what helped and build from there.',
   },
 ] as const satisfies readonly { icon: IconName; title: string; body: string }[];
 
 /** Beside the form. */
-export const TELL_US = `Tell us who you are and what you have in mind. ${REPLY}`;
+export const TELL_US = `Big or small, tell us what you have in mind. ${REPLY}`;
 export const ASSURANCES = [NO_ACCOUNT, 'Takes a few minutes', 'A real person replies'];
 /** In place of the form while it is off. */
 export const WRITE_TO_US = {

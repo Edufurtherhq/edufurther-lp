@@ -7,7 +7,7 @@ import { initialsOf } from '@/lib/utils/initials';
 import { Section } from '../Section/Section';
 import styles from './PartnerVoice.module.css';
 
-/** What a partner looks for, as students say it. */
+/** What partners can help with most. */
 const LOOKED_FOR = /scholarship|fully funded/i;
 
 /** What a student learned about that from a mentor, in their words. With no such review it is not there. */
@@ -22,9 +22,9 @@ export function PartnerVoice({ reviews }: { reviews: readonly Review[] }) {
         layout="split"
         align="middle"
         eyebrow="In their words"
-        title={['Students want to know', { text: 'what you’re looking for.', tone: 'action' }]}
+        title={['What one good conversation', { text: 'can do.', tone: 'action' }]}
         leadWidth={440}
-        lead="Our mentors help them understand it. Your partnership helps them hear it from you."
+        lead="A mentee’s own words about a session. With partners, more students can have one like it."
       >
         <figure className={styles.card}>
           <IconTile size={64} tone="action" className={styles.mark}>

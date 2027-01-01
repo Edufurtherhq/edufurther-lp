@@ -13,7 +13,7 @@ export function PartnerSteps() {
     <Section
       wideTitle
       eyebrow="How it works"
-      title={['From hello to live', { text: 'in four steps.', tone: 'action' }]}
+      title={['It starts', { text: 'with a hello.', tone: 'action' }]}
       aside={
         <div className="button-row">
           <Button
