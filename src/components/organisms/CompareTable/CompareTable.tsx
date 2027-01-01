@@ -10,6 +10,7 @@ import { cta } from '@/lib/analytics/ctaClicks';
 import type { Mentor } from '@/lib/backend';
 import { explore } from '@/lib/links';
 import { toFaces } from '@/lib/mentors';
+import { turn } from '@/lib/motion/delay';
 import { cx } from '@/lib/utils/cx';
 import { Section } from '../Section/Section';
 import styles from './CompareTable.module.css';
@@ -69,8 +70,8 @@ export function CompareTable({ mentors }: { mentors: readonly Mentor[] }) {
                   </tr>
                 </thead>
                 <tbody role="rowgroup">
-                  {COMPARED.map(({ icon, when, us, ...answers }) => (
-                    <tr key={when} role="row" className={styles.row}>
+                  {COMPARED.map(({ icon, when, us, ...answers }, i) => (
+                    <tr key={when} role="row" className={styles.row} style={turn(i)}>
                       <th
                         role="rowheader"
                         scope="row"

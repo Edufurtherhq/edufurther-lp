@@ -1,4 +1,5 @@
 import { act, render, screen } from '@testing-library/react';
+import { mockResize } from '@/test/intersection';
 import { SideScroll } from './SideScroll';
 
 let look: () => void;
@@ -9,16 +10,7 @@ const wide = (px: number) =>
   });
 
 beforeEach(() => {
-  vi.stubGlobal(
-    'ResizeObserver',
-    class {
-      constructor(call: () => void) {
-        look = call;
-      }
-      observe() {}
-      disconnect() {}
-    },
-  );
+  look = mockResize();
   render(
     <SideScroll label="Prices">
       <p>words</p>
