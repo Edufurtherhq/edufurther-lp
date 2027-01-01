@@ -26,7 +26,7 @@
   /* The line the page zooms into. */
   --text-zoom: clamp(2.75rem, 7.4vw, 7rem);
   --text-chapter-lead: clamp(17px, 1.4vw, 19px);
-  /* A lead that tells a story, and one beside a list. */
+  /* A lead that tells a story, and words a step over the page's own. */
   --text-telling: clamp(17px, 1.4vw, 20px);
   --text-lead: 1.0625rem;
   /* A mentor's own words. */
@@ -65,6 +65,8 @@
   /* The faint grid behind a page's title. */
   --grid-line: rgba(0, 100, 255, 0.07);
   --grid-size: 48px;
+  /* Under that grid, where a scene is shown on white. */
+  --surface-stage: var(--modal-icon-ring);
   --navy-tint: rgba(9, 22, 35, 0.08);
   /* Under words on a photo, and white on it still passes over a white picture. */
   --navy-veil: rgba(9, 22, 35, 0.78);
@@ -95,6 +97,7 @@
   --window-grow: #28c840;
   --file-violet: #7c3aed;
   --mark-yellow: #fff1c2;
+  /* A page of writing, and the mark over a quote. */
   --font-document: Georgia, 'Times New Roman', serif;
 
   /* The route map. */

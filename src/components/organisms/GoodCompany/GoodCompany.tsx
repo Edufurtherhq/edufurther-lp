@@ -42,7 +42,7 @@ export function GoodCompany({ listed, mentors, schools, invite }: GoodCompanyPro
               <MentorCards mentors={mentors} />
             </div>
           )}
-          <UniversityStrip inside heading={OUR_SCHOOLS} schools={schools} />
+          <UniversityStrip place="inside" heading={OUR_SCHOOLS} schools={schools} />
           {invite && (
             <div className="site-wrap">
               <NominateCard mentors={listed} invite={invite} />

@@ -1,5 +1,5 @@
 .stats {
-  --section-pad-md: clamp(72px, 9vw, 120px);
+  --band-pad: clamp(72px, 9vw, 120px);
 }
 /* A hidden tile leaves no hole. */
 .grid[data-count='2'] {

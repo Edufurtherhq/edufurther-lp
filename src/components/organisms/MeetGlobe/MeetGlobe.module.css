@@ -1,5 +1,5 @@
 .meet {
-  --section-pad-md: clamp(var(--space-16), 8vw, 120px);
+  --band-pad: clamp(var(--space-16), 8vw, 120px);
 }
 .row {
   --cols: minmax(0, 4fr) minmax(0, 8fr);

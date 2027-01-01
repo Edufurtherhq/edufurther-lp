@@ -16,4 +16,5 @@ export const Many: Story = {
     schools: [...schools, 'Elm Polytechnic', 'Fir Academy of Science and Technology', 'Gorse'],
   },
 };
-export const Inside: Story = { args: { inside: true } };
+export const Follows: Story = { args: { place: 'follows' } };
+export const Inside: Story = { args: { place: 'inside' } };

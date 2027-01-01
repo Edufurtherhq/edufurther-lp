@@ -37,8 +37,6 @@ describe('Mentors', () => {
       'Before you apply',
       'Someone is applying to your program right now.',
     ]);
-    // The schools are part of that company, ahead of asking for one more.
-    expect(main().getByRole('heading', { level: 3, name: OUR_SCHOOLS })).toBeInTheDocument();
     expect(main().getByText(/^1,000\+ community members ·/)).toBeInTheDocument();
     expect(main().getAllByRole('heading', { level: 3, name: /^You’/ })).toHaveLength(FIT.length);
   });
@@ -66,6 +64,12 @@ describe('Mentors', () => {
     await show(true);
     const asks = main().queryAllByRole('button', { name: NOMINATE.action });
     expect(asks).toHaveLength(on ? 1 : 0);
+    // The schools are part of the company, ahead of asking for one more.
+    const under = main()
+      .getAllByRole('heading', { level: 3 })
+      .map((h) => h.textContent)
+      .filter((words) => words === OUR_SCHOOLS || words === NOMINATE.title);
+    expect(under).toEqual(on ? [OUR_SCHOOLS, NOMINATE.title] : [OUR_SCHOOLS]);
     vi.unstubAllEnvs();
   });
 

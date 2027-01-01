@@ -1,5 +1,5 @@
 .compare {
-  --section-pad: var(--section-pad-tall);
+  --band-pad: var(--section-pad-tall);
 }
 .all {
   display: grid;

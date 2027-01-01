@@ -22,7 +22,7 @@
   top: calc(-1 * var(--space-7));
   left: clamp(var(--space-7), 4vw, var(--space-12));
 }
-/* The mark's own box is as tall as its line, and its ink sits at the top of it. */
+/* Drawn as an opening mark here. The one on a mentor's photo is the icon, as drawn there. */
 .glyph {
   height: 100%;
   font-family: var(--font-document);

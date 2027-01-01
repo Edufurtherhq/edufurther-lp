@@ -78,7 +78,7 @@
   min-height: 620px;
   overflow: hidden;
   border-radius: var(--radius-end);
-  background: var(--grid), color-mix(in srgb, var(--blue-50) 40%, var(--white));
+  background: var(--grid), var(--surface-stage);
 }
 .panel {
   display: grid;

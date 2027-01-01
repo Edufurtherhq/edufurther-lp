@@ -1,5 +1,5 @@
 .company {
-  --section-pad: var(--section-pad-md) var(--space-12);
+  --band-pad: var(--section-pad-md) var(--space-12);
 }
 .parts,
 .row {

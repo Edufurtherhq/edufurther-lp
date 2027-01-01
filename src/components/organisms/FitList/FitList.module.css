@@ -3,7 +3,7 @@
   --section-glow:
     radial-gradient(circle at calc(100% - 140px) 180px, var(--mint-glow), transparent 471px),
     radial-gradient(circle at 140px calc(100% - 80px), var(--navy-glow), transparent 442px);
-  --section-pad: var(--section-pad-tall);
+  --band-pad: var(--section-pad-tall);
   --header-gap: var(--space-6);
   --lead-size: var(--text-lead);
 }

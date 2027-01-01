@@ -62,7 +62,7 @@ export default async function MenteesPage() {
       />
       {/* Its words go on from the mentors above, when there are any. */}
       <UniversityStrip
-        follows={stories.length > 0}
+        place={stories.length > 0 ? 'follows' : undefined}
         heading={stories.length > 0 ? 'And they’ve been where you want to go' : OUR_SCHOOLS}
         schools={schools}
       >

@@ -7,7 +7,7 @@ import { SmartLink } from '../SmartLink/SmartLink';
 import styles from './Button.module.css';
 
 type Common = {
-  /** quiet: a grey pill beside something else. done: the same, for a moment. dark: navy, and always with an arrow in a mint circle. white: beside a blue pill, with a grey line around it. */
+  /** quiet: a grey pill beside something else. done: the same, for a moment. dark: navy, and always with an arrow in a mint circle. white: solid, with a grey line around it, on any ground. */
   variant?:
     | 'primary'
     | 'secondary'

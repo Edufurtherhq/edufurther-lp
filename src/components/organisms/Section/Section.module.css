@@ -2,7 +2,8 @@
   position: relative;
   display: grid;
   gap: var(--section-gap);
-  padding-block: var(--section-pad);
+  /* --band-pad: where the design gives a section air of its own. */
+  padding-block: var(--band-pad, var(--section-pad));
   /* Not hidden: that would stop anything inside from sticking to the screen. */
   overflow: clip;
 }
@@ -43,13 +44,13 @@
 .narrow > :first-child {
   max-width: 760px;
 }
-/* The story sits lower in its band. --navy-pad: where another section needs its own air. */
+/* The story sits lower in its band. */
 .navy.lg {
-  padding-block: var(--navy-pad, var(--section-pad-tall) clamp(var(--space-16), 8vw, 110px));
+  padding-block: var(--band-pad, var(--section-pad-tall) clamp(var(--space-16), 8vw, 110px));
 }
 .md {
   gap: var(--space-10);
-  padding-block: var(--section-pad-md);
+  padding-block: var(--band-pad, var(--section-pad-md));
 }
 .sm {
   --lead-width: 520px;

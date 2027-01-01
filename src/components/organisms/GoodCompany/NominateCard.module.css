@@ -92,27 +92,32 @@
   --copy-parts: contents;
 
   position: relative;
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   gap: var(--space-2);
   align-items: center;
   padding: 5px 6px 5px var(--space-4);
   border: var(--border-hairline) solid var(--border-default);
   border-radius: var(--radius-panel);
 }
+/* People are asked to select it then, so all of it shows and the button goes under it. */
+.link:has([data-failed]) {
+  display: flex;
+  flex-wrap: wrap;
+}
 .chain {
   color: var(--text-tertiary);
 }
 .address {
-  /* All of it shows, with the button beside it. When a copy fails and people are asked to
-     select it, the message goes under them. */
-  flex: 1 1 auto;
-  min-width: 0;
+  /* Too long for its room, it is cut and the button stays beside it. */
   overflow: hidden;
   font-size: var(--text-p-sm);
   font-weight: var(--weight-semibold);
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+.link:has([data-failed]) .address {
+  flex: 1 1 auto;
 }
 .note {
   color: var(--text-tertiary);
@@ -123,8 +128,11 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
-/* The address and its button stay on one line. */
+/* All of the address, before a picture of a link. */
 @media (max-width: 380px) {
+  .link {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
   .chain {
     display: none;
   }
