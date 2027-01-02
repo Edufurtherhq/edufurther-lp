@@ -20,14 +20,18 @@ describe('Footer', () => {
     expect(link).not.toHaveAttribute('target');
   });
 
-  it('opens the FAQ of the page you are on, or the general one', () => {
-    const hrefs = (['home', 'mentee', 'mentor', 'partner'] as const).map((page) => {
+  it('has the FAQ of each page that has one, from every page', () => {
+    for (const page of ['home', 'mentee', 'mentor', 'partner'] as const) {
       const { unmount } = render(<Footer active={page} />);
-      const href = screen.getByRole('link', { name: 'FAQ' }).getAttribute('href');
+      const links = screen
+        .getAllByRole('link', { name: /FAQ/ })
+        .map((link) => [link.textContent, link.getAttribute('href')]);
+      expect(links).toEqual([
+        ['Mentee FAQ', '/mentees#faq'],
+        ['Mentor FAQ', '/mentors#faq'],
+      ]);
       unmount();
-      return href;
-    });
-    expect(hrefs).toEqual(['/#faq', '/mentees#faq', '/mentors#faq', '/#faq']);
+    }
   });
 
   it('has the log-in the nav drops on phones', () => {
