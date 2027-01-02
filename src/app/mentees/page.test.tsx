@@ -83,4 +83,16 @@ describe('Mentees', () => {
       COMPARED.map(({ when }) => expect.stringContaining(when)),
     );
   });
+
+  it('has one picked to compare with, whose answers the styles can find', async () => {
+    await show(true);
+    const choice = within(screen.getByRole('group', { name: 'Compare EduFurther with' }));
+    expect(choice.getByRole('radio', { checked: true })).toHaveAttribute('value', 'google');
+    const table = screen.getByRole('table', { name: /Google, WhatsApp/ });
+    for (const radio of choice.getAllByRole('radio'))
+      // Its name, then its answer in every row.
+      expect(table.querySelectorAll(`[data-with="${radio.getAttribute('value')}"]`)).toHaveLength(
+        1 + COMPARED.length,
+      );
+  });
 });

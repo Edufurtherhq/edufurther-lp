@@ -3,19 +3,15 @@
 }
 .all {
   display: grid;
-  /* Never as wide as the table in it, which scrolls. */
-  grid-template-columns: minmax(0, 1fr);
   gap: clamp(var(--space-10), 5vw, var(--space-16));
+}
+.pick {
+  display: none;
 }
 .frame {
   --us-width: 27%;
 
   position: relative;
-}
-/* Only phones scroll. Elsewhere it must not be a scroller at all: what arrives inside it
-   would follow it and not the page. */
-.scroll {
-  --scroll-x: visible;
 }
 /* The blue behind the last column, one piece from its head to its foot. */
 .frame::before {
@@ -153,94 +149,118 @@
   }
 }
 /*
- * Too narrow for three answers side by side. Ours stays at the edge and the others scroll
- * past it, the next one cut off to show that it is there. Widths are parts of what is seen:
- * an answer and a bit, then ours.
+ * Too narrow for three answers side by side: ours and the one picked. The moment goes above its
+ * answer, and ours beside both.
  */
 @media screen and (max-width: 760px) {
-  .scroll {
-    --scroll-x: auto;
-
-    border-radius: 0 var(--radius-card) var(--radius-card) 0;
-    scroll-snap-type: x proximity;
+  .all {
+    gap: var(--space-5);
   }
-  .frame::before {
+  .pick {
+    display: block;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .pick legend {
+    padding: 0;
+    margin-bottom: var(--space-2);
+    color: var(--text-secondary);
+  }
+  .choices {
+    /* Not blue: that is ours. */
+    --pill-picked: var(--navy-900);
+
+    display: grid;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    grid-auto-rows: 48px;
+  }
+  .choices > * {
+    --pill-radius: 0;
+  }
+  .choices > :first-child {
+    --pill-radius: var(--radius-pill) 0 0 var(--radius-pill);
+  }
+  .choices > :last-child {
+    --pill-radius: 0 var(--radius-pill) var(--radius-pill) 0;
+  }
+  .choice {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-p-md);
+  }
+  /* Without :has() the others all show, one under the other. */
+  .all:has([value='google']:checked) [data-with]:not([data-with='google']),
+  .all:has([value='groups']:checked) [data-with]:not([data-with='groups']) {
     display: none;
   }
-  .table {
-    display: block;
-    width: 141%;
+  .frame {
+    --us-width: 45%;
   }
+  .frame::before {
+    box-shadow: none;
+  }
+  .way {
+    margin-top: var(--space-5);
+  }
+  .table,
   .table thead,
   .table tbody {
     display: block;
   }
   .table tr {
     display: grid;
-    grid-template-columns: minmax(0, 48fr) minmax(0, 50fr) minmax(0, 43fr);
+    grid-template-columns: minmax(0, 1fr) var(--us-width);
+  }
+  .table tr > * {
+    grid-column: 1;
+    width: auto;
+  }
+  .table tr > :last-child {
+    grid-column: 2;
+    grid-row: 1 / span 3;
   }
   .head .first {
     position: absolute;
   }
   .head th {
-    width: auto;
-    padding: var(--space-4) var(--space-3) var(--space-3) 0;
+    padding: var(--space-2) 0;
   }
-  .row .cell {
-    height: auto;
-    padding: var(--space-2) var(--space-4) var(--space-5) 0;
-    font-size: var(--text-p-md);
+  .head th > * {
+    padding-inline: 0;
+    background: none;
   }
-  .row .when {
-    grid-column: 1 / 3;
-    padding-top: 18px;
-    padding-bottom: 0;
-  }
-  /* The moment stays in sight while its answers pass under it. As wide as what shows of the
-     other two columns beside ours. */
-  .when .line {
-    position: sticky;
-    left: 0;
-    width: 55%;
-  }
-  .row .other {
-    border-top: 0;
-    scroll-snap-align: start;
-  }
-  .other .line > :first-child {
-    display: none;
-  }
-  .table .last,
+  .head .last,
   .row .us {
-    position: sticky;
-    z-index: 1;
-    right: 0;
-    background: var(--action-primary);
-  }
-  .table .last {
-    padding-inline: var(--space-3) 0;
-    border-start-start-radius: var(--radius-card);
-  }
-  .row .us {
-    grid-column: 3;
-    grid-row: 1 / 3;
-    padding: 18px var(--space-3);
-  }
-  .row:last-child .us {
-    border-end-start-radius: var(--radius-card);
-  }
-  .us .line {
-    flex-direction: column;
-    align-items: flex-start;
+    padding-inline: var(--space-4) var(--space-3);
   }
   .last img {
     display: none;
   }
-}
-/* Swiping needs no bar. A mouse does. */
-@media screen and (max-width: 760px) and (pointer: coarse) {
-  .scroll {
-    scrollbar-width: none;
+  .row .cell {
+    height: auto;
+    padding-block: 18px var(--space-5);
+    font-size: var(--text-p-md);
+  }
+  .row .cell:not(.us) {
+    padding-inline: 0 var(--space-4);
+  }
+  .row .when {
+    padding-bottom: 0;
+  }
+  .row .other {
+    padding-top: var(--space-2);
+    border-top: 0;
+  }
+  .when .line > :first-child,
+  .other .line > :first-child {
+    display: none;
+  }
+  .us .line {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 @media (max-width: 640px) {
@@ -270,23 +290,6 @@
       animation: pop linear both;
       animation-timeline: view();
       animation-range: entry 40% entry 100%;
-    }
-  }
-  /* What is inside a scroller follows that and not the page, so here the rows take their turn
-     from the frame around it: the head, then five rows of about 18% each. */
-  @media screen and (max-width: 760px) and (prefers-reduced-motion: no-preference) {
-    .frame {
-      view-timeline: --compare;
-    }
-    .row .cell {
-      --from: calc(9% + var(--i) * 18%);
-
-      animation-timeline: --compare;
-      animation-range: entry var(--from) entry calc(var(--from) + 16%);
-    }
-    .row .tick {
-      animation-timeline: --compare;
-      animation-range: entry calc(var(--from) + 6%) entry calc(var(--from) + 18%);
     }
   }
 }
