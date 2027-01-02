@@ -124,6 +124,8 @@ export function SiteRequestForm({
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...answers, kind }),
+        // Or one given up on could still go, and the next try would send it twice.
+        signal: AbortSignal.timeout(SEND_LIMIT_MS),
       });
       const response = await inTime(sending, SEND_LIMIT_MS);
       if (response.ok) {
