@@ -11,7 +11,6 @@ vi.mock('@/lib/analytics/events');
 const server = mockFormServer();
 beforeEach(() => {
   mockDialog();
-  Element.prototype.scrollIntoView = vi.fn();
 });
 
 const COULD_NOT = /We couldn’t send that/;
@@ -85,6 +84,11 @@ describe('RequestButton', () => {
       'too many were sent',
       () => Promise.resolve(new Response(null, { status: 429 })),
       /Try again later/,
+    ],
+    [
+      'it was taken for a robot',
+      () => Promise.resolve(new Response(null, { status: 403 })),
+      /Please write to us instead/,
     ],
     ['the server failed', () => Promise.resolve(new Response(null, { status: 502 })), COULD_NOT],
     ['there is no connection', () => Promise.reject(new TypeError('offline')), COULD_NOT],

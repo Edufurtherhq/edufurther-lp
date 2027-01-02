@@ -11,6 +11,12 @@
 .icon {
   flex: none;
 }
+/* Link blue is too faint on these tints. The line under it is what says link. */
+.notice a {
+  color: inherit;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+}
 .danger {
   background: var(--red-50);
   box-shadow: inset 0 0 0 var(--border-emphasis) var(--red-500);

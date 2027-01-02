@@ -9,7 +9,7 @@ import { Notice } from '@/components/molecules/Notice/Notice';
 import type { RequestForm } from '@/content/requests';
 import { track } from '@/lib/analytics/events';
 import { SmartLink } from '@/components/atoms/SmartLink/SmartLink';
-import { LEGAL } from '@/lib/links';
+import { LEGAL, support } from '@/lib/links';
 import {
   answersFrom,
   checkField,
@@ -22,14 +22,30 @@ import {
   type FieldErrors,
 } from '@/lib/siteRequests';
 import { cx } from '@/lib/utils/cx';
+import { inTime } from '@/lib/utils/inTime';
 import { Field } from './Field';
 import styles from './SiteRequestForm.module.css';
 
 const [PRIVACY_POLICY] = LEGAL;
-const FAILURES = {
-  failed: 'We couldn’t send that. Check your connection and try again.',
+/**
+ * Longer than our server ever takes. The bot check waits in the browser for a script of its own,
+ * and for good when something there has blocked it.
+ */
+const SEND_LIMIT_MS = 40_000;
+type Phase = 'filling' | 'sending' | 'sent' | 'failed' | 'blocked' | 'too_many';
+const FAILURES: Partial<Record<Phase, { say: string; email?: true }>> = {
+  /** Something in the browser can stop every try, so there is another way to reach us. */
+  failed: {
+    say: 'We couldn’t send that. Check your connection and try again, or write to us at',
+    email: true,
+  },
+  /** Taken for a robot. It may be a person. */
+  blocked: {
+    say: 'We couldn’t check that a person sent this. Please write to us instead at',
+    email: true,
+  },
   /** Trying again at once would only fail again. */
-  too_many: 'We can’t take another one just yet. Try again later.',
+  too_many: { say: 'We can’t take another one just yet. Try again later.' },
 };
 
 type SiteRequestFormProps = {
@@ -60,13 +76,12 @@ export function SiteRequestForm({
   onDone,
   onSentChange,
 }: SiteRequestFormProps) {
-  const { kind, title, lead, groups, promise, send, sent } = form;
+  const { kind, title, lead, groups, promise, send, sent, writeTo } = form;
   const id = useId();
   const titleId = givenId ?? `${id}-title`;
   const ref = useRef<HTMLFormElement>(null);
-  const [phase, setPhase] = useState<'filling' | 'sending' | 'sent' | keyof typeof FAILURES>(
-    'filling',
-  );
+  const [phase, setPhase] = useState<Phase>('filling');
+  const failure = FAILURES[phase];
   const [errors, setErrors] = useState<FieldErrors>({});
   /** The last one sent, for what stays the same in the next. */
   const [last, setLast] = useState<Answers>({});
@@ -91,7 +106,7 @@ export function SiteRequestForm({
     (document.getElementById(titleId) ?? ref.current?.querySelector('input'))?.focus();
   }
 
-  function fail(why: keyof typeof FAILURES = 'failed') {
+  function fail(why: 'failed' | 'blocked' | 'too_many' = 'failed') {
     flushSync(() => setPhase(why));
     ref.current?.scrollIntoView({ block: 'start' });
   }
@@ -105,17 +120,21 @@ export function SiteRequestForm({
     setErrors({});
     setPhase('sending');
     try {
-      const response = await fetch(REQUESTS_PATH, {
+      const sending = fetch(REQUESTS_PATH, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...answers, kind }),
+        // Or one given up on could still go, and the next try would send it twice.
+        signal: AbortSignal.timeout(SEND_LIMIT_MS),
       });
+      const response = await inTime(sending, SEND_LIMIT_MS);
       if (response.ok) {
         track('site_request_submitted', { kind });
         setLast(answers);
         return turnTo('sent');
       }
       if (response.status === 429) return fail('too_many');
+      if (response.status === 403) return fail('blocked');
       const refused = response.status === 422 ? await errorsIn(response) : {};
       if (Object.keys(refused).length > 0) return showErrors(refused);
       fail();
@@ -188,7 +207,20 @@ export function SiteRequestForm({
         {lead && <p className={styles.lead}>{lead}</p>}
         <div className={styles.notice}>
           <Notice tone="danger">
-            {(phase === 'failed' || phase === 'too_many') && FAILURES[phase]}
+            {failure && (
+              <>
+                {failure.say}
+                {failure.email && (
+                  <>
+                    {' '}
+                    <SmartLink href={support(writeTo.draft, writeTo.address)}>
+                      {writeTo.address}
+                    </SmartLink>
+                    .
+                  </>
+                )}
+              </>
+            )}
           </Notice>
         </div>
       </div>
