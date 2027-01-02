@@ -1,6 +1,7 @@
+import { readFileSync } from 'node:fs';
 import { cleanup, render, screen, within } from '@testing-library/react';
 import { OUR_SCHOOLS } from '@/content/home';
-import { COMPARED } from '@/content/mentees';
+import { COMPARED, COMPARED_WITH } from '@/content/mentees';
 import { readMentors, readSchools, readStories } from '@/lib/backend';
 import { main, mockBackend, mockBrowser, titles } from '@/test/page';
 import { mentors, schools } from '@/test/people';
@@ -77,22 +78,28 @@ describe('Mentees', () => {
 
   it('compares in a real table, each row named by its moment', async () => {
     await show(true);
-    const table = within(screen.getByRole('table', { name: /Google, WhatsApp/ }));
+    const table = within(screen.getByRole('table', { name: /^EduFurther compared/ }));
     expect(table.getAllByRole('columnheader')).toHaveLength(4);
     expect(table.getAllByRole('rowheader').map((cell) => cell.textContent)).toEqual(
       COMPARED.map(({ when }) => expect.stringContaining(when)),
     );
   });
 
-  it('has one picked to compare with, whose answers the styles can find', async () => {
+  it('has one picked to compare with, and a rule on phones for each that can be', async () => {
     await show(true);
     const choice = within(screen.getByRole('group', { name: 'Compare EduFurther with' }));
     expect(choice.getByRole('radio', { checked: true })).toHaveAttribute('value', 'google');
-    const table = screen.getByRole('table', { name: /Google, WhatsApp/ });
-    for (const radio of choice.getAllByRole('radio'))
+    const table = screen.getByRole('table', { name: /^EduFurther compared/ });
+    const styles = readFileSync(
+      'src/components/organisms/CompareTable/CompareTable.module.css',
+      'utf8',
+    );
+    for (const { key } of COMPARED_WITH) {
       // Its name, then its answer in every row.
-      expect(table.querySelectorAll(`[data-with="${radio.getAttribute('value')}"]`)).toHaveLength(
-        1 + COMPARED.length,
+      expect(table.querySelectorAll(`[data-with="${key}"]`)).toHaveLength(1 + COMPARED.length);
+      expect(styles).toContain(
+        `:has([value='${key}']:checked) [data-with]:not([data-with='${key}'])`,
       );
+    }
   });
 });

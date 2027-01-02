@@ -16,7 +16,7 @@ import { cx } from '@/lib/utils/cx';
 import { Section } from '../Section/Section';
 import styles from './CompareTable.module.css';
 
-const COMPARISON = `${COMPARED_WITH.map(({ name }) => name).join(', ')} and EduFurther compared`;
+const COMPARISON = 'EduFurther compared with where students look now';
 
 const Other = ({ from, children }: { from: string; children: string }) => (
   <td role="cell" data-with={from} className={cx('motion-arrive', styles.cell, styles.other)}>
@@ -55,7 +55,7 @@ export function CompareTable({ mentors }: { mentors: readonly Mentor[] }) {
                   name="compare-with"
                   value={key}
                   defaultChecked={i === 0}
-                  className={styles.choice}
+                  className={cx(styles.line, styles.choice)}
                 >
                   <Icon name={icon} size={18} />
                   {short}

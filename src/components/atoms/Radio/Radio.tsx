@@ -3,7 +3,7 @@ import { cx } from '@/lib/utils/cx';
 import styles from './Radio.module.css';
 
 type RadioProps = Omit<ComponentPropsWithRef<'input'>, 'type' | 'children'> & {
-  /** A button of its own, blue once picked, not a dot beside words. */
+  /** A button of its own, filled once picked, not a dot beside words. */
   pill?: boolean;
   children: ReactNode;
 };

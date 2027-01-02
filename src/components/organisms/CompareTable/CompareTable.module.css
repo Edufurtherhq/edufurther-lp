@@ -174,7 +174,7 @@
     display: grid;
     grid-auto-columns: 1fr;
     grid-auto-flow: column;
-    grid-auto-rows: 48px;
+    grid-auto-rows: minmax(var(--button-h-large), auto);
   }
   .choices > * {
     --pill-radius: 0;
@@ -186,12 +186,9 @@
     --pill-radius: 0 var(--radius-pill) var(--radius-pill) 0;
   }
   .choice {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
     font-size: var(--text-p-md);
   }
-  /* Without :has() the others all show, one under the other. */
+  /* One for each we compare with. */
   .all:has([value='google']:checked) [data-with]:not([data-with='google']),
   .all:has([value='groups']:checked) [data-with]:not([data-with='groups']) {
     display: none;
@@ -213,6 +210,8 @@
   .table tr {
     display: grid;
     grid-template-columns: minmax(0, 1fr) var(--us-width);
+    /* When ours is the taller, the room left over goes under the answer. */
+    grid-template-rows: auto 1fr;
   }
   .table tr > * {
     grid-column: 1;
@@ -220,7 +219,16 @@
   }
   .table tr > :last-child {
     grid-column: 2;
-    grid-row: 1 / span 3;
+    grid-row: 1 / span 2;
+  }
+  /* There the others all show, one under the other. */
+  @supports not selector(:has(*)) {
+    .table tr {
+      grid-template-rows: none;
+    }
+    .table tr > :last-child {
+      grid-row: 1 / span 9;
+    }
   }
   .head .first {
     position: absolute;
