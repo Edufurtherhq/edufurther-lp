@@ -47,11 +47,12 @@ export function isOutside(href: string): boolean {
 }
 
 export const SUPPORT_EMAIL = 'support@edufurther.org';
+export const PARTNERSHIP_EMAIL = 'partnership@edufurther.org';
 export type EmailDraft = { subject: string; body: string };
 /** Opens an email to us, already started. The reader sees it, and can change all of it. */
-export const support = ({ subject, body }: EmailDraft): string =>
+export const support = ({ subject, body }: EmailDraft, address = SUPPORT_EMAIL): string =>
   // Not URLSearchParams: mail apps show its "+" for a space. Lines end the way email's do.
-  `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
+  `mailto:${address}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
     body.replace(/\n/g, '\r\n'),
   )}`;
 

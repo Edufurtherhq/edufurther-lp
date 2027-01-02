@@ -66,6 +66,16 @@ describe('checkField', () => {
   });
 
   it.each([
+    ['N8zP62wDG3aTM483Qw9a4ueK4xASN3VKZzVlJt3aB2Bw61vSHCVEsQx', false],
+    ['scholarship  partnership', false],
+    ['Share our scholarship', true],
+    ['Une bourse à partager\navec vos étudiants', true],
+  ])('asks for a sentence of a partner: %s', (message, takes) => {
+    const says = checkField('partner', 'message', { message });
+    expect(says).toBe(takes ? null : 'Tell us a little more, in a sentence or two');
+  });
+
+  it.each([
     [501, 'Remove 1 character to fit'],
     [509, 'Remove 9 characters to fit'],
   ])('at %i characters says how many to cut', (length, says) => {

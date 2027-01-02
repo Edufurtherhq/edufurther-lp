@@ -11,10 +11,13 @@ type Rule = {
   /** Another field that will do in its place, and what to say when both are empty. */
   or?: { field: string; missing: string };
   is?: 'email' | 'linkedin';
+  /** Written by a person: a few words. Robots send one long one. */
+  sentence?: true;
   oneOf?: readonly string[];
 };
 
 const PICK_ONE = 'Choose one';
+const FEWEST_WORDS = 3;
 const YES_NO = ['yes', 'no'] as const;
 export const PARTNERSHIP_KINDS = ['university', 'scholarship', 'organization', 'other'] as const;
 
@@ -24,7 +27,7 @@ export const REQUESTS = {
     organization: { max: 160, missing: 'Add your organization' },
     work_email: { max: 254, missing: 'Add your work email', is: 'email' },
     partnership_kind: { max: 20, missing: PICK_ONE, oneOf: PARTNERSHIP_KINDS },
-    message: { max: 2000, missing: 'Tell us what you have in mind' },
+    message: { max: 2000, missing: 'Tell us what you have in mind', sentence: true },
   },
   nomination: {
     nominator_name: { max: 120, missing: 'Add your name' },
@@ -94,6 +97,8 @@ export function checkField(kind: RequestKind, name: string, answers: Answers): s
   const over = text.length - rule.max;
   if (over > 0) return `Remove ${over} ${plural(over, 'character')} to fit`;
   if (rule.oneOf && !rule.oneOf.includes(text)) return PICK_ONE;
+  if (rule.sentence && text.split(/\s+/).length < FEWEST_WORDS)
+    return 'Tell us a little more, in a sentence or two';
   return rule.is && !LOOKS[rule.is].like.test(text) ? LOOKS[rule.is].say : null;
 }
 

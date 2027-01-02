@@ -1,4 +1,5 @@
 import { isRow, sendRequest } from '@/lib/backend';
+import { isRobot } from '@/lib/botCheck';
 import { formOn } from '@/lib/config/env';
 import {
   answersFrom,
@@ -36,7 +37,8 @@ async function answersIn(request: Request): Promise<Answers | null> {
 
 /**
  * Takes a form from our own pages and passes it to the backend with the secret, so the browser
- * never needs one. Answers 202, or 422 with what to fix by field, or 429, or 502.
+ * never needs one. Answers 202, or 422 with what to fix by field, or 403 to a
+ * robot, or 429, or 502.
  */
 export async function POST(request: Request): Promise<Response> {
   if (!fromOurPage(request.headers)) return nothing(403);
@@ -49,6 +51,11 @@ export async function POST(request: Request): Promise<Response> {
 
   const errors = checkRequest(kind, answers);
   if (Object.keys(errors).length > 0) return Response.json({ errors }, { status: 422 });
+
+  if (await isRobot()) {
+    console.warn(`Site request refused, from a robot: ${kind}`);
+    return nothing(403);
+  }
 
   // Vercel writes this header itself, over anything a visitor sent.
   const visitor = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || null;

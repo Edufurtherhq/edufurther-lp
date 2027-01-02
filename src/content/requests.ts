@@ -1,4 +1,6 @@
 import type { Option } from '@/components/atoms/Input/Input';
+import { EMAILS } from '@/content/emails';
+import { PARTNERSHIP_EMAIL, SUPPORT_EMAIL, type EmailDraft } from '@/lib/links';
 import { PARTNERSHIP_KINDS, type FieldName, type RequestKind } from '@/lib/siteRequests';
 
 export type RequestField<Name extends string = string> = {
@@ -40,6 +42,8 @@ type FormOf<K extends RequestKind> = {
   /** What we do with it, beside the button. */
   promise: string;
   send: string;
+  /** Where to write when the form cannot be sent. */
+  writeTo: { address: string; draft: EmailDraft };
   sent: { title: string; body: string; again?: string };
 };
 export type RequestForm = { [K in RequestKind]: FormOf<K> }[RequestKind];
@@ -58,6 +62,8 @@ const YOUR_EMAIL = {
   autoComplete: 'email',
   half: true,
 } as const;
+
+const WRITE_TO_SUPPORT = { address: SUPPORT_EMAIL, draft: EMAILS.mentor };
 
 /** The words are the drawing's and the PRD's. */
 export const NOMINATION: RequestForm = {
@@ -124,6 +130,7 @@ export const NOMINATION: RequestForm = {
   ],
   promise: 'We’ll only use these details to invite your nominee.',
   send: 'Send nomination',
+  writeTo: WRITE_TO_SUPPORT,
   sent: {
     title: 'Thank you for the nomination!',
     body: 'We’ll review it and reach out to invite them to apply. Know someone else who’d be great?',
@@ -151,6 +158,7 @@ export const PAID_INTEREST: RequestForm = {
   ],
   promise: 'We’ll only use this to tell you when paid sessions launch.',
   send: 'Tell me when it’s live',
+  writeTo: WRITE_TO_SUPPORT,
   sent: {
     title: 'You’re on the list.',
     body: 'We’ll email you when paid sessions open.',
@@ -199,6 +207,7 @@ export const PARTNERSHIP: RequestForm = {
   ],
   promise: 'We’ll use these details only to reply to you.',
   send: 'Send request',
+  writeTo: { address: PARTNERSHIP_EMAIL, draft: EMAILS.partner },
   sent: {
     title: 'Thanks, we’ve got it.',
     body: 'Your request is with the partnerships team. Expect a reply at the email you gave us.',

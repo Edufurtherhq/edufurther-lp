@@ -13,6 +13,27 @@ const type = (label: string, text: string) => userEvent.type(screen.getByLabelTe
 const send = () => userEvent.click(screen.getByRole('button', { name: PARTNERSHIP.send }));
 
 describe('SiteRequestForm, as part of a page', () => {
+  it('offers the partnerships address to a person taken for a robot, and keeps their words', async () => {
+    server.mockResolvedValue(new Response(null, { status: 403 }));
+    await type('Your name', 'Amaka Example');
+    await type('Organization', 'Example University');
+    await type('Work email', 'amaka@example.edu');
+    await type('What do you have in mind?', 'xQ7');
+    await userEvent.click(screen.getByLabelText('University'));
+    await send();
+    const message = screen.getByLabelText('What do you have in mind?');
+    expect(message).toHaveAccessibleDescription(/in a sentence or two/);
+    expect(server).not.toHaveBeenCalled();
+
+    await userEvent.type(message, ' A talk for students');
+    await send();
+    expect(await screen.findByRole('link', { name: 'partnership@edufurther.org' })).toHaveAttribute(
+      'href',
+      expect.stringMatching(/^mailto:partnership@edufurther\.org\?subject=Partnering/),
+    );
+    expect(message).toHaveValue('xQ7 A talk for students');
+  });
+
   it('asks for a kind of partnership, sends it, and offers another', async () => {
     await type('Your name', 'Amaka Example');
     await type('Organization', 'Example University');

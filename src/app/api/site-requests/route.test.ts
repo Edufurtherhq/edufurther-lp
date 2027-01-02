@@ -2,8 +2,12 @@ import { TRAP } from '@/lib/siteRequests';
 import { mockBackend } from '@/test/backend';
 import { POST } from './route';
 
+const isRobot = vi.hoisted(() => vi.fn());
+vi.mock('@/lib/botCheck', () => ({ isRobot }));
+
 const { fetch: backend, logged } = mockBackend({ PAID_TEASER_ENABLED: 'true' });
 beforeEach(() => {
+  isRobot.mockReset().mockResolvedValue(false);
   backend.mockResolvedValue(new Response(null, { status: 202 }));
 });
 
@@ -46,6 +50,7 @@ describe('POST /api/site-requests', () => {
   ])('refuses %s', async (_, body, headers, status) => {
     expect((await send(body, headers)).status).toBe(status);
     expect(backend).not.toHaveBeenCalled();
+    expect(isRobot).not.toHaveBeenCalled();
   });
 
   it('checks the form again, whatever the browser said', async () => {
@@ -55,6 +60,17 @@ describe('POST /api/site-requests', () => {
       errors: { email: 'Enter an email like name@example.com' },
     });
     expect(backend).not.toHaveBeenCalled();
+    // Each one is billed, so a mistake never costs one.
+    expect(isRobot).not.toHaveBeenCalled();
+  });
+
+  it('refuses a robot that fills the form in like a person, and logs nothing it typed', async () => {
+    const warned = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    isRobot.mockResolvedValue(true);
+    expect((await send(form)).status).toBe(403);
+    expect(backend).not.toHaveBeenCalled();
+    expect(warned.mock.calls).toEqual([['Site request refused, from a robot: paid_interest']]);
+    warned.mockRestore();
   });
 
   it('tells a robot it worked, and sends nothing', async () => {
