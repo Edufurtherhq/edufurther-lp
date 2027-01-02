@@ -1,6 +1,5 @@
 import { Button } from '@/components/atoms/Button/Button';
 import { CheckLine } from '@/components/molecules/CheckLine/CheckLine';
-import { EMAILS } from '@/content/emails';
 import { WAY_IN } from '@/content/home';
 import { ASSURANCES, TELL_US, WRITE_TO_US } from '@/content/partners';
 import { PARTNERSHIP } from '@/content/requests';
@@ -48,7 +47,7 @@ export function PartnerTalk({ form }: PartnerTalkProps) {
               <Button
                 size="pill"
                 arrow
-                href={support(EMAILS.partner)}
+                href={support(PARTNERSHIP.writeTo.draft, PARTNERSHIP.writeTo.address)}
                 {...cta('partner_email', 'email')}
               >
                 {WRITE_TO_US.action}

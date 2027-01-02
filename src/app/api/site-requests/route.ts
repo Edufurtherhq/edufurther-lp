@@ -52,7 +52,7 @@ export async function POST(request: Request): Promise<Response> {
   const errors = checkRequest(kind, answers);
   if (Object.keys(errors).length > 0) return Response.json({ errors }, { status: 422 });
 
-  if (await isRobot()) {
+  if (await isRobot(request.headers)) {
     console.warn(`Site request refused, from a robot: ${kind}`);
     return nothing(403);
   }

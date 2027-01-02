@@ -18,6 +18,11 @@ type Rule = {
 
 const PICK_ONE = 'Choose one';
 const FEWEST_WORDS = 3;
+/** Written without spaces between words, so they cannot be counted. */
+const NO_SPACES =
+  /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}\p{Script=Lao}\p{Script=Khmer}\p{Script=Myanmar}]/u;
+const isSentence = (text: string) =>
+  NO_SPACES.test(text) || text.split(/\s+/).length >= FEWEST_WORDS;
 const YES_NO = ['yes', 'no'] as const;
 export const PARTNERSHIP_KINDS = ['university', 'scholarship', 'organization', 'other'] as const;
 
@@ -97,8 +102,7 @@ export function checkField(kind: RequestKind, name: string, answers: Answers): s
   const over = text.length - rule.max;
   if (over > 0) return `Remove ${over} ${plural(over, 'character')} to fit`;
   if (rule.oneOf && !rule.oneOf.includes(text)) return PICK_ONE;
-  if (rule.sentence && text.split(/\s+/).length < FEWEST_WORDS)
-    return 'Tell us a little more, in a sentence or two';
+  if (rule.sentence && !isSentence(text)) return 'Tell us a little more, in a sentence or two';
   return rule.is && !LOOKS[rule.is].like.test(text) ? LOOKS[rule.is].say : null;
 }
 

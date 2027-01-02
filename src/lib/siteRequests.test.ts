@@ -69,6 +69,7 @@ describe('checkField', () => {
     ['N8zP62wDG3aTM483Qw9a4ueK4xASN3VKZzVlJt3aB2Bw61vSHCVEsQx', false],
     ['scholarship  partnership', false],
     ['Share our scholarship', true],
+    ['我们想与贵组织合作为学生提供奖学金信息。', true],
     ['Une bourse à partager\navec vos étudiants', true],
   ])('asks for a sentence of a partner: %s', (message, takes) => {
     const says = checkField('partner', 'message', { message });

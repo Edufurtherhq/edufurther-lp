@@ -63,8 +63,6 @@ const YOUR_EMAIL = {
   half: true,
 } as const;
 
-const WRITE_TO_SUPPORT = { address: SUPPORT_EMAIL, draft: EMAILS.mentor };
-
 /** The words are the drawing's and the PRD's. */
 export const NOMINATION: RequestForm = {
   kind: 'nomination',
@@ -130,7 +128,7 @@ export const NOMINATION: RequestForm = {
   ],
   promise: 'We’ll only use these details to invite your nominee.',
   send: 'Send nomination',
-  writeTo: WRITE_TO_SUPPORT,
+  writeTo: { address: SUPPORT_EMAIL, draft: EMAILS.nomination },
   sent: {
     title: 'Thank you for the nomination!',
     body: 'We’ll review it and reach out to invite them to apply. Know someone else who’d be great?',
@@ -158,7 +156,7 @@ export const PAID_INTEREST: RequestForm = {
   ],
   promise: 'We’ll only use this to tell you when paid sessions launch.',
   send: 'Tell me when it’s live',
-  writeTo: WRITE_TO_SUPPORT,
+  writeTo: { address: SUPPORT_EMAIL, draft: EMAILS.paid_interest },
   sent: {
     title: 'You’re on the list.',
     body: 'We’ll email you when paid sessions open.',
