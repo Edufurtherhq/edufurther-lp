@@ -65,7 +65,10 @@ export const DEMO_SEARCH = 'PhD';
 
 type IconRow = { icon: IconName; [words: string]: string };
 
-/** Where students look now. From tablets down the short name heads the column. */
+/**
+ * Where students look now. From tablets down the short name is shown. Each needs its own rule in
+ * CompareTable.module.css, for phones.
+ */
 export const COMPARED_WITH = [
   { key: 'google', name: 'Google', short: 'Google', icon: 'search' },
   { key: 'groups', name: 'WhatsApp / Telegram', short: 'Groups', icon: 'groups' },

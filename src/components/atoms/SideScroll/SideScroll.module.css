@@ -1,5 +1,4 @@
-/* --scroll-x: visible, where a page never needs it to scroll. */
 .scroll {
-  overflow-x: var(--scroll-x, auto);
+  overflow-x: auto;
   overscroll-behavior-x: contain;
 }

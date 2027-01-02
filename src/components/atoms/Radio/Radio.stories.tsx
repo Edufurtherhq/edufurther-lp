@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { Radio } from './Radio';
 
@@ -24,6 +25,32 @@ export const Pills: Story = {
       </Radio>
     </fieldset>
   ),
+};
+/** Joined, and in a color of their own. */
+export const Joined: Story = {
+  render: () => {
+    const side = (radius: string) =>
+      ({
+        display: 'inline-block',
+        '--pill-radius': radius,
+        '--pill-picked': 'var(--navy-900)',
+      }) as CSSProperties;
+    return (
+      <fieldset>
+        <legend>Compare EduFurther with</legend>
+        <span style={side('var(--radius-pill) 0 0 var(--radius-pill)')}>
+          <Radio pill name="with" value="google" defaultChecked>
+            Google
+          </Radio>
+        </span>
+        <span style={side('0 var(--radius-pill) var(--radius-pill) 0')}>
+          <Radio pill name="with" value="groups">
+            Groups
+          </Radio>
+        </span>
+      </fieldset>
+    );
+  },
 };
 export const Group: Story = {
   render: () => (
