@@ -14,47 +14,6 @@ export const FAQ_ID = 'faq';
  * A change to credits, notice periods or who can mentor changes these too.
  */
 export const FAQS = {
-  home: {
-    title: 'The questions people ask first',
-    lead: 'Can’t find your question?',
-    items: [
-      {
-        question: 'What is EduFurther?',
-        answer:
-          'EduFurther connects people applying to graduate school abroad with mentors who have done it. You book a one-on-one video session and get advice from someone who has been through it.',
-      },
-      {
-        question: 'Who is it for?',
-        answer:
-          'Anyone planning to apply for a master’s, an MBA or a PhD abroad. You can join even if you haven’t chosen a school or country yet.',
-      },
-      {
-        question: 'Who are the mentors?',
-        answer:
-          'People who are studying, or have studied, for a master’s or PhD at a university outside their home country. Our team reviews each mentor application before listing the mentor.',
-      },
-      {
-        question: 'Is EduFurther free?',
-        answer:
-          'Yes. Accounts and mentor sessions are free today. Mentees book with credits, which they get at no cost.',
-      },
-      {
-        question: 'How do sessions happen?',
-        answer:
-          'On a one-on-one video call, using EduFurther video or Google Meet. Your booking has the link, and EduFurther video opens in your browser with nothing to download.',
-      },
-      {
-        question: 'Which countries can I get help with?',
-        answer:
-          'It depends on where our mentors have studied, and that grows as more join. Search on this page by country, school or program to see who can help.',
-      },
-      {
-        question: 'How do you handle my personal information?',
-        answer:
-          'We don’t sell your data. You can delete your account in Settings, and our Privacy Policy explains what we collect and why.',
-      },
-    ],
-  },
   mentee: {
     title: 'Answers to questions we get asked the most',
     lead: 'Have more questions or not sure if EduFurther is the right fit?',
@@ -145,9 +104,10 @@ export const FAQS = {
   },
 } as const satisfies Partial<Record<PageKey, FaqSet>>;
 
-/**
- * A page's own questions, or the general ones on Home when it has none. Always the
- * full address: Privacy, Terms and the not-found page sit under "home" without being it.
- */
-export const faqHref = (from: PageKey): string =>
-  `${pagePath(from in FAQS ? from : 'home')}#${FAQ_ID}`;
+const faqHref = (page: keyof typeof FAQS) => `${pagePath(page)}#${FAQ_ID}`;
+
+/** Named for who asks, as the footer of every page has them all. */
+export const FAQ_LINKS = [
+  { label: 'Mentee FAQ', href: faqHref('mentee') },
+  { label: 'Mentor FAQ', href: faqHref('mentor') },
+] as const;

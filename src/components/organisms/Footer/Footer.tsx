@@ -3,7 +3,7 @@ import { Logo } from '@/components/atoms/Logo/Logo';
 import { SmartLink } from '@/components/atoms/SmartLink/SmartLink';
 import { RolePills } from '@/components/molecules/RolePills/RolePills';
 import { EMAILS } from '@/content/emails';
-import { faqHref } from '@/content/faq';
+import { FAQ_LINKS } from '@/content/faq';
 import { COMING_SOON, TOOLS } from '@/content/tools';
 import { freeTool } from '@/lib/analytics/ctaClicks';
 import { HELP, LEGAL, login, SOCIAL, SUPPORT_EMAIL, support, type PageKey } from '@/lib/links';
@@ -48,8 +48,7 @@ export function Footer({ active }: { active: PageKey }) {
           <Column title="Get help">
             {/* The nav drops its own on phones. */}
             <Item href={login()}>Log in</Item>
-            <Item href={faqHref(active)}>FAQ</Item>
-            {HELP.map(({ label, href }) => (
+            {[...FAQ_LINKS, ...HELP].map(({ label, href }) => (
               <Item key={label} href={href}>
                 {label}
               </Item>
