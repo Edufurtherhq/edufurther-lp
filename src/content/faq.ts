@@ -104,10 +104,13 @@ export const FAQS = {
   },
 } as const satisfies Partial<Record<PageKey, FaqSet>>;
 
-const faqHref = (page: keyof typeof FAQS) => `${pagePath(page)}#${FAQ_ID}`;
+/** Named for who asks: the footer of every page links to them all. */
+const FAQ_NAMES: Record<keyof typeof FAQS, string> = {
+  mentee: 'Mentee FAQ',
+  mentor: 'Mentor FAQ',
+};
 
-/** Named for who asks, as the footer of every page has them all. */
-export const FAQ_LINKS = [
-  { label: 'Mentee FAQ', href: faqHref('mentee') },
-  { label: 'Mentor FAQ', href: faqHref('mentor') },
-] as const;
+export const FAQ_LINKS = Object.entries(FAQ_NAMES).map(([page, label]) => ({
+  label,
+  href: `${pagePath(page as keyof typeof FAQS)}#${FAQ_ID}`,
+}));

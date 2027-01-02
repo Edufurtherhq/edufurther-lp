@@ -23,8 +23,13 @@ describe('Footer', () => {
   it('has the FAQ of each page that has one, from every page', () => {
     for (const page of ['home', 'mentee', 'mentor', 'partner'] as const) {
       const { unmount } = render(<Footer active={page} />);
-      const hrefs = screen.getAllByRole('link', { name: /FAQ/ }).map((a) => a.getAttribute('href'));
-      expect(hrefs).toEqual(['/mentees#faq', '/mentors#faq']);
+      const links = screen
+        .getAllByRole('link', { name: /FAQ/ })
+        .map((link) => [link.textContent, link.getAttribute('href')]);
+      expect(links).toEqual([
+        ['Mentee FAQ', '/mentees#faq'],
+        ['Mentor FAQ', '/mentors#faq'],
+      ]);
       unmount();
     }
   });
