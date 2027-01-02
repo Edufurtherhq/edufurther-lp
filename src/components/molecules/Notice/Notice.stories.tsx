@@ -3,7 +3,14 @@ import { Notice } from './Notice';
 
 const meta = {
   component: Notice,
-  args: { tone: 'danger', children: "We couldn't send that. Check your connection and try again." },
+  args: {
+    tone: 'danger',
+    children: (
+      <>
+        Something went wrong. Write to us at <a href="mailto:us@example.com">us@example.com</a>.
+      </>
+    ),
+  },
 } satisfies Meta<typeof Notice>;
 export default meta;
 type Story = StoryObj<typeof meta>;

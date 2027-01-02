@@ -61,7 +61,7 @@ describe('Partners', () => {
     expect(main().queryByRole('button', { name: PARTNERSHIP.send })).toBeNull();
     expect(main().getByRole('link', { name: WRITE_TO_US.action })).toHaveAttribute(
       'href',
-      support(EMAILS.partner),
+      support(EMAILS.partner, 'partnership@edufurther.org'),
     );
   });
 

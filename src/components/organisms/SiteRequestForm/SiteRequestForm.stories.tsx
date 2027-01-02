@@ -36,6 +36,8 @@ export const CouldNotSend: Story = {
   beforeEach: answering(502),
   play: fillAndSend,
 };
+/** Taken for a robot, which may be wrong. */
+export const Blocked: Story = { ...CouldNotSend, beforeEach: answering(403) };
 export const TooMany: Story = { ...CouldNotSend, beforeEach: answering(429) };
 export const Sent: Story = {
   args: { form: PAID_INTEREST },
